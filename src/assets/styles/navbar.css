@@ -278,3 +278,36 @@ background: #4e9c95 !important;
 #btnsize{
   font-size: 20px;
 }
+
+/* Forces items to stay on one line and allows horizontal scrolling */
+.scrollable-navbar {
+  overflow-x: auto;
+  white-space: nowrap;
+  
+  /* MAGIC FIX: Create invisible vertical space for dropdowns to drop into */
+  padding-bottom: 350px !important; 
+  margin-bottom: -350px !important; 
+  
+  /* Prevent the invisible 350px padding from blocking clicks on the rest of your page */
+  pointer-events: none;
+  
+  /* Hides the scrollbar in Firefox and IE/Edge */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+/* Re-enable clicks for the actual navbar list items */
+.scrollable-navbar > li {
+  pointer-events: auto;
+}
+
+/* Hides the scrollbar in Chrome, Safari, and Opera */
+.scrollable-navbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ensures dropdown toggles and text don't wrap internally */
+.scrollable-navbar .nav-item, 
+.scrollable-navbar .nav-link {
+  white-space: nowrap;
+}

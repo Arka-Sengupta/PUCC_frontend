@@ -46,7 +46,8 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
     <div className="pucc-menubar text-white p-2">
       <div className="container-fluid d-flex justify-content-between align-items-center">
         {/* LEFT MENU */}
-        <ul className="nav pucc-menu gap-3">
+        {/* <ul className="nav pucc-menu gap-3 "> */}
+        <ul className="nav pucc-menu gap-3 flex-nowrap scrollable-navbar">
           {/* ADMIN */}
           {role === "ADMIN" && (
             <>
@@ -230,6 +231,53 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
                         to="/pucc-dashboard/vahan-data-correction"
                       >
                         Vahan Data Correction
+                      </Link>
+                    </li>
+                  </ul>
+                </li>
+                <li className="nav-item menu-heading dropdown">
+                  <button
+                    type="button"
+                    className="nav-link dropdown-toggle border-0 bg-transparent"
+                    onClick={() =>
+                      toggleDropdown(
+                        "online"
+                      )
+                    }
+                  >
+                    Transfer of Ownership
+                    <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                  </button>
+                  <ul
+                    className={`dropdown-menu modern-dropdown ${
+                      openDropdown ===
+                      "online"
+                        ? "show"
+                        : ""
+                    }`}
+                  >
+                    <li>
+                      <Link
+                        className="dropdown-item"
+                        to="/pucc-dashboard/transfer-of-ownership"
+                      >
+                        Transfer of Ownership
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        className="dropdown-item"
+                        to="/pucc-dashboard/transfer-of-ownership-upload"
+                      >
+                        Transfer of Ownership upload document
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        className="dropdown-item"
+                        to="/pucc-dashboard/transfer-of-ownership-status"
+                      >
+                        Transfer of Ownership Status
                       </Link>
                     </li>
                   </ul>
@@ -460,7 +508,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
                     }
                   >
                     <FaUserEdit size={"0.77em"} />
-                    Edit Profile
+                    Profile
                     <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                   </button>
                   <ul
@@ -558,7 +606,8 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
           )}
         </ul>
         {/* RIGHT SIDE */}
-        <div className="d-flex align-items-center gap-3">
+        {/* <div className="d-flex align-items-center gap-3"> */}
+        <div className="d-flex align-items-center gap-3 flex-shrink-0 ms-3">
           <span>Welcome {username}</span>
           <button
             className="btn btn-sm"
