@@ -51,6 +51,8 @@ import DownloadWorkPlaceChangeApp from "../../pages/landingPages/PUCC Center/Dow
 import WorkPlaceChangeUploadDoc from "../../pages/landingPages/PUCC Center/WorkPlaceChangeUploadDoc";
 import WorkPlaceChangeStatusCheck from "../../pages/landingPages/PUCC Center/WorkPlaceChangeStatusCheck";
 import TransferOfOwnership from "../../pages/landingPages/PUCC Center/TransferOfOwnership";
+import OwnershipTransferDocUpload from "../../pages/landingPages/PUCC Center/OwnershipTransferDocUpload";
+import OwnershipTransferStatusCheck from "../../pages/landingPages/PUCC Center/OwnerShipTransferStatusCheck";
 
 const AppRoutes = () => {
   return (
@@ -128,6 +130,8 @@ const AppRoutes = () => {
             <Route path="pucc-dashboard/work-place-change-document-upload" element={<WorkPlaceChangeUploadDoc/>}/>
             <Route path="pucc-dashboard/work-place-change-status-check" element={<WorkPlaceChangeStatusCheck/>}/>
             <Route path="pucc-dashboard/transfer-of-ownership" element={<TransferOfOwnership/>}/>
+            <Route path="pucc-dashboard/transfer-of-ownership-upload" element={<OwnershipTransferDocUpload/>}/>
+            <Route path="pucc-dashboard/transfer-of-ownership-status" element={<OwnershipTransferStatusCheck/>}/>
           </Route>
         </Route>
       </Routes>

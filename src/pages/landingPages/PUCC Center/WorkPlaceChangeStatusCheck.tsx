@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../../../assets/styles/dashboardmenu.css"
+import WorkPlaceChangeStatusDownload from "../../../services/menu/PUCC_center/WorkPlaceChangeStatusDownload";
 interface FormDataTypes{
         centercode:string;
         centername:string;
@@ -18,6 +19,9 @@ interface FormDataTypes{
     }
 const WorkPlaceChangeStatusCheck = () =>{
     const [FormData,SetFormData] = useState<FormDataTypes>(initialvalues);
+    const handleDownload = () =>{
+        WorkPlaceChangeStatusDownload(FormData);
+    }
     return(
             <div className="container mt-4" id="card_comp">
                 <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
@@ -79,6 +83,20 @@ const WorkPlaceChangeStatusCheck = () =>{
                             <p className="mb-0 text-break text-danger">
                                 {FormData.siteverstatus}
                             </p>
+                        </div>
+                    </div>
+                    {/* ROW 4 */}
+                    <div className="row px-md-4 mb-3">
+                        <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
+                            {/* <p className="mb-0 fw-bold text-nowrap">
+                                Document Upload Status
+                            </p>
+                            <p className="mb-0 text-break text-danger">
+                                {FormData.docuploadstatus}
+                            </p> */}
+                            <button className="btn btn-outline-secondary" onClick={handleDownload}>
+                                Download Status
+                            </button>
                         </div>
                     </div>
                 </div>
