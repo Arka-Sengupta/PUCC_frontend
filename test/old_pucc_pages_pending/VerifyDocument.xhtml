@@ -1,0 +1,2047 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formVerifyDocument" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="checkboxDT" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{verifyDocuments.documentVerifyHeading}">
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccApproveStatus" value="Verification Status " />
+
+														</label>
+														<p:selectOneMenu id="puccApproveStatus"
+															value="#{verifyDocuments.puccApprovedStatus}"
+															style="width:150px">
+															<p:ajax
+																listener="#{verifyDocuments.onPuccApproveStatusChane}"
+																update="refreshDtls" />
+															<f:selectItem itemLabel="Select Approve Status"
+																itemValue="no" noSelectionOption="true" />
+															<f:selectItems
+																value="#{verifyDocuments.puccApprovedStatusMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+												<h:panelGroup id="refreshDtls">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																styleClass="big-font"
+																value="#{verifyDocuments.documentVerifyList}"
+																filteredValue="#{verifyDocuments.filterDocumentVerifyList}"
+																rowKey="#{pucc.applicationId}" style="margin-bottom:0">
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{verifyDocuments.onRowSelect}"
+																	update=":formVerifyDocument:multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{verifyDocuments.onRowUnselect}"
+																	update=":formVerifyDocument:multiCarDetail" />
+																<f:facet name="header">
+																	<p:outputLabel value="#{verifyDocuments.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+
+																<p:column headerText="#{msg.puccApplicationId}"
+																	sortBy="#{pucc.applicationId}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.applicationId}">
+																	<h:outputText value="#{pucc.applicationId}" />
+																</p:column>
+																<p:column headerText="#{msg.puccCentreName}"
+																	sortBy="#{pucc.puccCentreTo.pucc_authorised_name}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreTo.pucc_authorised_name}">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText="#{msg.puccCentreAddress}">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_addresss},#{pucc.puccCentreTo.pucc_addresss1},Pin: #{pucc.puccCentreTo.pucc_pinCode}" />
+																</p:column>
+																<p:column headerText="#{msg.applicationDate}"
+																	sortBy="#{pucc.op_dt}" filterMatchMode="contains"
+																	filterBy="#{pucc.op_dt}">
+																	<h:outputText value="#{pucc.op_dt}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+																<p:column headerText="#{msg.applicationPurpose}">
+																	<h:outputText value="New Registration"
+																		rendered="#{pucc.applicationType=='N'}" />
+																	<h:outputText value="Renewal"
+																		rendered="#{pucc.applicationType=='R'}" />
+
+																	<h:outputText value="Add New Machine"
+																		rendered="#{pucc.applicationType=='Z'}" />
+																	<h:outputText value="Centre Surrender"
+																		rendered="#{pucc.applicationType=='S'}" />
+
+																	<h:outputText value="Work place Change"
+																		rendered="#{pucc.applicationType=='W'}" />
+																		
+																		<h:outputText value="Transfer Ownership"
+																		rendered="#{pucc.applicationType=='TO'}" />
+																</p:column>
+
+																<p:column headerText="Old Puc Centre"
+																	rendered="#{verifyDocuments.oldPucCenterDtlsRandered}">
+
+																	<h:outputText
+																		rendered="#{pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="Yes" />
+																	<h:outputText
+																		rendered="#{!pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="No" />
+																</p:column>
+
+																<p:column headerText="#{msg.oldPucCenterCode}"
+																	rendered="#{verifyDocuments.oldPucCenterDtlsRandered}"
+																	sortBy="#{pucc.puccCentreTo.oldPuccCentreCode}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreTo.oldPuccCentreCode}">
+																	<h:outputText
+																		rendered="#{pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="#{pucc.puccCentreTo.oldPuccCentreCode}" />
+																</p:column>
+
+															</p:dataTable>
+
+														</div>
+													</div>
+
+
+													<p:dialog dynamic="true"
+														header="#{verifyDocuments.documentVerifySelected.puccCentreTo.pucc_authorised_name}"
+														widgetVar="multiCarDialog" modal="true"
+														id="multiCarDetail" responsive="true" showEffect="fade"
+														style="overflow: scroll; max-height: 85%;"
+														hideEffect="fade" resizable="true">
+														<p:messages id="messagesDialog" showDetail="true"
+															showSummary="false" autoUpdate="true" closable="true" />
+
+														<p:panelGrid>
+
+															<p:row>
+																<p:column colspan="1" style="font-weight: bold;">
+																	<p:outputLabel value="#{msg.puccApplicationId}" />
+																</p:column>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel id="ApplicationId"
+																		value="#{verifyDocuments.documentVerifySelected.applicationId}">
+																	</p:outputLabel>
+																</p:column>
+																<h:panelGroup
+																	rendered="#{verifyDocuments.pucCenterCodeRandered}">
+																	<p:column colspan="1" style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.centrecode}" />
+																	</p:column>
+																	<p:column colspan="2" style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.pucCenterCode}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+															</p:row>
+
+
+
+
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="pucc_authorised_name"
+																		value="#{msg.pucCenterName}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel id="pucc_authorised_name"
+																		value="#{verifyDocuments.documentVerifySelected.puccCentreTo.pucc_authorised_name}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="pucc_authorised_Person"
+																		value="#{msg.applicantName}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel id="pucc_authorised_Person"
+																		value="#{verifyDocuments.documentVerifySelected.puccCentreTo.pucc_authorised_Person}">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.fatherNameRandered}">
+																<p:row>
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel for="FatherNameOrHusbandName"
+																			value="#{msg.FatherNameOrHusbandName}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel id="FatherNameOrHusbandName"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.father_name}">
+																		</p:outputLabel>
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.applicationPurpose}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.documentVerifySelected.applicationType=='N'}"
+																		value="New Registration">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.documentVerifySelected.applicationType=='R'}"
+																		value="Renewal">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.documentVerifySelected.applicationType=='Z'}"
+																		value="New Machine Details Add">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.documentVerifySelected.applicationType=='S'}"
+																		value="Centre Surrender">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.documentVerifySelected.applicationType=='W'}"
+																		value="Work place Change">
+																	</p:outputLabel>
+																	
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.documentVerifySelected.applicationType=='TO'}"
+																		value="Transfer Of Ownership">
+																	</p:outputLabel>
+
+
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.oldPucCenterDtlsRandered}"
+																		value="puc center Application type" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.oldPucCenterDtlsRandered==true and verifyDocuments.documentVerifySelected.puccCentreTo.oldPucCenterDetails==true}"
+																		value="Old">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.oldPucCenterDtlsRandered==true and verifyDocuments.documentVerifySelected.puccCentreTo.oldPucCenterDetails==false}"
+																		value="New">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<h:panelGroup
+																	rendered="#{verifyDocuments.oldPucCenterDtlsRandered and verifyDocuments.documentVerifySelected.puccCentreTo.oldPucCenterDetails==true}">
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel for="oldPucCenterCode"
+																			value="#{msg.oldPucCenterCode}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel id="oldPucCenterCode"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.oldPuccCentreCode}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+
+
+																<h:panelGroup
+																	rendered="#{verifyDocuments.oldPucCenterDtlsRandered and verifyDocuments.documentVerifySelected.puccCentreTo.oldPucCenterDetails==true}">
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel for="exitingPucCenterValidity"
+																			value="#{msg.exitingPucCenterValidity}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel id="exitingPucCenterValidity"
+																			value="From: #{verifyDocuments.documentVerifySelected.puccCentreTo.old_puc_center_valid_from} Upto: #{verifyDocuments.documentVerifySelected.puccCentreTo.old_puc_center_valid_to}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+															</p:row>
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.securityDepositeapplicable}">
+																<p:row>
+																	<p:column colspan="4" style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.centre_locality}" />
+																	</p:column>
+																	<p:column colspan="4" style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.centre_locality}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+															</h:panelGroup>
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="PUC Centre Address" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentreAddress}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{verifyDocuments.documentVerifySelected.puccCentreTo.pucc_addresss}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentreAddress1}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{verifyDocuments.documentVerifySelected.puccCentreTo.pucc_addresss1}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentrePincode}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{verifyDocuments.documentVerifySelected.puccCentreTo.pucc_pinCode}" />
+																</p:column>
+															</p:row>
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.center_districtRandered}">
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel value="#{msg.center_district}:" />
+																		<p:outputLabel
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.center_district_desc}" />
+																	</p:column>
+																</p:row>
+
+															</h:panelGroup>
+
+
+
+
+
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.applicant_permanent_address_requiredRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<h:outputLabel value="Authorised Person Address" />
+																	</p:column>
+																</p:row>
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{msg.applicant_permanent_addresss}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.applicant_permanent_addresss}">
+																		</h:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{msg.applicant_permanent_addresss1}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.applicant_permanent_addresss1}">
+																		</h:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel value="#{msg.applicant_pin_code}"
+																			styleClass="#{(verifyDocuments.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.applicant_pin_code}" />
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.applicant_permanent_address_district_requiredRandered}">
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.permanentAddresssDistChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{msg.applicant_permanent_addresss_district}:" />
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.permanentAddresssDistChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.applicant_permanent_addresss_district_desc}" />
+																	</p:column>
+																</p:row>
+
+															</h:panelGroup>
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="Contact Details" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mobileNo}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{verifyDocuments.documentVerifySelected.puccCentreTo.contactDtlsTo.mobileNumber}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mailId}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{verifyDocuments.documentVerifySelected.puccCentreTo.contactDtlsTo.emailId}">
+																	</p:outputLabel>
+
+																</p:column>
+																<h:panelGroup
+																	rendered="#{verifyDocuments.applicant_mobile_number_requiredRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.applicant_mobile_number}" />
+
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+															</p:row>
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.otherDetailsRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="Other Details" />
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+															<p:row>
+																<h:panelGroup
+																	rendered="#{verifyDocuments.center_applicant_educationRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.center_applicant_educationR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.center_applicant_education}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+																<h:panelGroup
+																	rendered="#{verifyDocuments.center_applicant_experienceRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.center_applicant_experienceR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.center_applicant_experience}">
+																		</p:outputLabel>
+
+																	</p:column>
+																</h:panelGroup>
+
+															</p:row>
+															<p:row>
+
+																<h:panelGroup
+																	rendered="#{verifyDocuments.center_categoryRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel value="#{msg.center_categoryR}"
+																			styleClass="#{(verifyDocuments.centerCategoryChangedRandered!=true) ? 'black' : 'red'}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.centerCategoryChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.center_category_desc}">
+																		</h:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+
+																<h:panelGroup
+																	rendered="#{verifyDocuments.center_working_placeRandered}">
+
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<h:outputLabel value="#{msg.center_working_placeR}:"
+																			styleClass="#{(verifyDocuments.centerWorkingPlaceChangedRandered!=true) ? 'black' : 'red'}" />
+																		<h:outputLabel
+																			styleClass="#{(verifyDocuments.centerWorkingPlaceChangedRandered!=true) ? 'black' : 'red'}"
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.center_working_place_desc}">
+																		</h:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+
+															</p:row>
+
+
+
+															<p:row>
+																<h:panelGroup
+																	rendered="#{verifyDocuments.gstApplicable}">
+
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel value="#{msg.gstNumber}:" />
+																		<p:outputLabel value="#{verifyDocuments.gstNumber}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+
+															</p:row>
+
+
+
+
+
+
+
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.otherDetails_pnlRandered}">
+
+
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.operator_name}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.operator_name}"
+																				styleClass="#{(verifyDocuments.operatorNameChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.operatorNameChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.operator_name}">
+																			</h:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.operator_education}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.operator_education}"
+																				styleClass="#{(verifyDocuments.operatorEducationChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.operatorEducationChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.educationDesc}">
+																			</h:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+
+																</p:row>
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.operator_trained}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.operator_trained}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.operator_trained}">
+																			</h:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.driver_license}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.driver_license}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.driver_license}">
+																			</h:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.computer_hardware}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.computer_hardware}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.computer_hardware}">
+																			</h:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																</p:row>
+
+
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.software_os}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.software_os}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.software_os}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}">
+																			</h:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.software_office}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.software_office}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.software_office}">
+																			</h:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.int_connect}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.int_connect}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.int_connect}">
+																			</h:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																</p:row>
+
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.perking_space}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.perking_space}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.perking_space}">
+																			</h:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.authority_latter}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.authority_latter}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.authority_latter}">
+																			</h:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.complain_register}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.complain_register}"
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel
+																				styleClass="#{(verifyDocuments.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.complain_register}">
+																			</h:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																</p:row>
+															</h:panelGroup>
+
+
+
+
+
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.owcatgRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="#{msg.owcatg}" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.owcatg}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{verifyDocuments.ownerCategortTo.descr}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+															</h:panelGroup>
+
+
+															<h:panelGroup rendered="#{verifyDocuments.ngoRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="NGO Registration" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="NGO Registration Number" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.ngo_regn_no}" />
+																	</p:column>
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="NGO Registration From" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.ngo_regn_no_valid_from}" />
+																	</p:column>
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="NGO Registration Upto" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{verifyDocuments.documentVerifySelected.puccCentreTo.ngo_regn_no_valid_to}" />
+																	</p:column>
+
+																</p:row>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.person_address_other_stateRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="Person Address Other State" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value=" State Name" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{verifyDocuments.otherStateName}" />
+																	</p:column>
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="Office" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{verifyDocuments.otherStateOfficeName}" />
+																	</p:column>
+
+																</p:row>
+															</h:panelGroup>
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.surrenderPucCenterDtlsRandered}">
+
+																<p:row>
+																	<p:column colspan="2" style="font-weight: bold;">
+																		<p:outputLabel for="surrenderPUCCentreRemark"
+																			value="#{msg.surrenderPUCCentreRemark}" />
+																	</p:column>
+																	<p:column colspan="4" style="font-weight: bold;">
+																		<p:inputTextarea id="surrenderPUCCentreRemark"
+																			disabled="true"
+																			value="#{verifyDocuments.surrenderPucCenterTo.application_remark}"
+																			vrows="5" cols="30" autoResize="true" />
+
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.workplaceCHangeDtlsRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="#{msg.work_place_change}" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.add1}" />
+																	</p:column>
+																	<p:column style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.workPlaceChangeTo.center_addresss}" />
+																	</p:column>
+
+																	<p:column style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.add2}" />
+																	</p:column>
+																	<p:column style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.workPlaceChangeTo.center_addresss1}" />
+																	</p:column>
+
+																	<p:column style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.pincode}" />
+																	</p:column>
+																	<p:column style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.workPlaceChangeTo.center_pin_code}" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column colspan="2" style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.center_district}" />
+																	</p:column>
+																	<p:column colspan="4" style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.workPlaceChangeTo.center_district_desc}" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column colspan="2" style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.workplaceChangeRemark}" />
+																	</p:column>
+																	<p:column colspan="4" style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.workPlaceChangeTo.work_place_change_remark}" />
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+
+															<p:row>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel for="documentVerificationRemark"
+																		value="#{msg.documentVerificationRemark}" />
+																</p:column>
+																<p:column colspan="4" style="font-weight: bold;">
+																	<p:inputTextarea id="documentVerificationRemark"
+																		value="#{verifyDocuments.documentVerifySelected.documentVerificationRemark}"
+																		vrows="5" cols="30" counter="display" maxlength="150"
+																		counterTemplate="{0} characters remaining."
+																		autoResize="false" />
+																	<h:outputText id="display" />
+																</p:column>
+															</p:row>
+
+
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.renderUploadDoc}">
+																<p:row>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:12px; text-align: center;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.uploadFileHeading}" />
+
+
+																	</p:column>
+																	<p:column colspan="4"
+																		style="font-weight: bold; font-size:12px; text-align: center;">
+																		<p:outputLabel for="documentUploadApplicationId"
+																			value="Upload File"
+																			title="#{verifyDocuments.uploadFileLimitHeading}" />
+																		<p:fileUpload id="documentUploadApplicationId"
+																			update="uploadedFileName"
+																			required="#{verifyDocuments.renderUploadDoc}"
+																			fileUploadListener="#{verifyDocuments.onfileUpload}"
+																			mode="advanced" auto="true" sizeLimit="1000000"
+																			allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|PDF)$/" />
+																		<p:tooltip for="documentUploadApplicationId"
+																			showEvent="focus" hideEvent="blur" />
+																		<h:outputText id="uploadedFileName"
+																			value="#{verifyDocuments.uploadedFileName}" />
+
+																	</p:column>
+																</p:row>
+
+															</h:panelGroup>
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center">
+																	<p:commandButton value="View Document"
+																		action="#{verifyDocuments.modifyDocs}"
+																		update="test_opnFrame"></p:commandButton>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.deviceAMCDetailsRandered}">
+
+
+																		<p:commandButton value="Machine Details"
+																			action="#{verifyDocuments.openMachineDetails}"
+																			update="machineDtls_Frame"></p:commandButton>
+
+
+																	</h:panelGroup>
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center">
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.editDtlsRandered}">
+
+
+																		<p:commandButton value="Edit Details"
+																			action="#{verifyDocuments.openEditDetails}"
+																			update="editDtls_Frame"></p:commandButton>
+
+
+																	</h:panelGroup>
+																</p:column>
+															</p:row>
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center">
+																	<p:commandButton value="Approve"
+																		rendered="#{verifyDocuments.approveBtnRandered}"
+																		oncomplete="PF('multiCarDialog').hide()"
+																		action="#{verifyDocuments.approveDocument}"
+																		update="checkboxDT,:formVerifyDocument"></p:commandButton>
+
+																	<p:commandButton value="Revert"
+																		rendered="#{verifyDocuments.rejectBtnRandered}"
+																		action="#{verifyDocuments.rejectDocument}"
+																		oncomplete="PF('multiCarDialog').hide()"
+																		update="checkboxDT">
+																		<p:confirm header="Confirmation" message="Are you sure?"
+												icon="ui-icon-alert" />
+																		</p:commandButton>
+
+																	<p:commandButton value="Dispose Application"
+																		rendered="#{verifyDocuments.disposeApplication and verifyDocuments.applicationDisposeRandered}"
+																		action="#{verifyDocuments.disposeApplicationAction}"
+																		oncomplete="PF('multiCarDialog').hide()"
+																		update="checkboxDT">
+																		<p:confirm header="Confirmation" message="Note: Once dispose the application can not be reverted?"
+												icon="ui-icon-alert" />
+																		</p:commandButton>
+
+																	<p:commandButton value="Download Offer Latter"
+																		ajax="false" icon="ui-icon-arrowthick-1-s"
+																		rendered="#{verifyDocuments.downloadBtnRandered}"
+																		actionListener="#{verifyDocuments.downloadPucCertificate}">
+																		<p:fileDownload value="#{verifyDocuments.file}" />
+																	</p:commandButton>
+																</p:column>
+															</p:row>
+														</p:panelGrid>
+
+
+													</p:dialog>
+
+
+
+
+
+													<p:dialog header="MACHINE DETAILS"
+														style="max-height:600px;overflow:auto"
+														widgetVar="multiCarDialog1" modal="true"
+														id="multiCarDetail1" responsive="true" showEffect="fade"
+														hideEffect="fade" resizable="true">
+														<p:messages id="messagesDialog1" showDetail="true"
+															showSummary="false" autoUpdate="true" closable="true" />
+														<p:panelGrid id="machineDtls_Frame">
+															<ui:repeat
+																value="#{verifyDocuments.deviceAmcDetailsToList}"
+																var="deviceAmcDetailsTo">
+
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:12px; text-align: center;">
+																		<p:outputLabel value="Machine Type:" />
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.pucMachineTypeDesc}">
+																		</p:outputLabel>
+																	</p:column>
+
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.manufacturerName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.manufacturerName}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.modelName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.model}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.serialNumber}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineserialNo}" />
+																	</p:column>
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.nameOfApprovingAgency}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovalNo}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.approvingDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovingUptoDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.amcDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcExpiryDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.amcExpiryDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.machineCalibrationFromDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationFromDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationToDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+																<h:panelGroup
+																	rendered="#{center_machine_purchase_dtRandered}">
+
+																	<p:row>
+																		<p:column colspan="6"
+																			style="font-weight: bold; font-size:12px; text-align: center;">
+																			<p:outputLabel
+																				value="#{msg.center_machine_purchase_dt}:" />
+																			<p:outputLabel
+																				value="#{deviceAmcDetailsTo.center_machine_purchase_dt}">
+																				<f:convertDateTime pattern="dd-MMM-yyyy" />
+																			</p:outputLabel>
+																		</p:column>
+
+
+																	</p:row>
+																</h:panelGroup>
+
+
+
+															</ui:repeat>
+														</p:panelGrid>
+													</p:dialog>
+
+
+
+
+
+
+													<p:dialog header="EDIT DETAILS" widgetVar="editDtlsDialog"
+														dynamic="true" modal="true" id="editDtlsDetail"
+														responsive="true" showEffect="fade" hideEffect="fade"
+														style="overflow: scroll; max-height: 85%;"
+														resizable="true">
+														<p:messages id="messagesDialog2" showDetail="true"
+															showSummary="false" autoUpdate="true" closable="true" />
+
+														<p:panelGrid id="editDtls_Frame">
+															<p:row>
+																<p:column colspan="6">
+																	<p:outputLabel value="Center Details" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column colspan="3"
+																	style="font-weight: bold; font-size:12px; text-align: center;">
+																	<p:outputLabel value="application_id:" />
+																	<p:outputLabel
+																		value="#{verifyDocuments.puccCentreTo.application_id}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.office}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{verifyDocuments.puccCentreTo.officeName}">
+																	</p:outputLabel>
+
+																</p:column>
+
+
+															</p:row>
+
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentreName}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="puccCentreName" autocomplete="off"
+																		required="true"
+																		title="puc center Name maximum character 60"
+																		value="#{verifyDocuments.puccCentreTo.pucc_authorised_name}"
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter" maxlength="60" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccAuthorisedPerson}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="puccAuthorisedPerson" maxlength="60"
+																		required="true" autocomplete="off"
+																		title="puc Authorised Person maximum character 60 "
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		value="#{verifyDocuments.puccCentreTo.pucc_authorised_Person}" />
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="center_applicant_experience"
+																		rendered="#{verifyDocuments.center_applicant_educationRandered}"
+																		value="#{msg.center_applicant_experience}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="center_applicant_experience"
+																		maxlength="40" autocomplete="off"
+																		rendered="#{verifyDocuments.center_applicant_educationRandered}"
+																		title="center_applicant_experience maximum character 40 "
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		value="#{verifyDocuments.puccCentreTo.center_applicant_experience}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.center_categoryR}"
+																		rendered="#{verifyDocuments.center_categoryRandered}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:selectOneMenu id="center_category" filter="true"
+																		rendered="#{verifyDocuments.center_categoryRandered}"
+																		filterMatchMode="startsWith"
+																		value="#{verifyDocuments.puccCentreTo.center_category}"
+																		style="width:150px">
+																		<p:ajax
+																			listener="#{verifyDocuments.onCenterCatgChane}" />
+																		<f:selectItems
+																			value="#{verifyDocuments.centerCategoryMap}" />
+																	</p:selectOneMenu>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.center_working_placeR}"
+																		rendered="#{verifyDocuments.center_working_placeRandered}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:selectOneMenu id="center_working_place"
+																		rendered="#{verifyDocuments.center_working_placeRandered}"
+																		filter="true" filterMatchMode="startsWith"
+																		value="#{verifyDocuments.puccCentreTo.center_working_place}"
+																		style="width:150px">
+																		<p:ajax listener="#{verifyDocuments.onWorkPlaceChane}" />
+																		<f:selectItems
+																			value="#{verifyDocuments.centerWorkPlaceMap}" />
+																	</p:selectOneMenu>
+																</p:column>
+															</p:row>
+
+
+
+
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="puccCentreAddress"
+																		value="#{msg.puccCentreAddress}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="puccCentreAddress" maxlength="50"
+																		onkeyup="makeCaps(this)" required="true"
+																		converter="toUpperCaseConverter" autocomplete="off"
+																		title="puc center Address maximum character 50"
+																		value="#{verifyDocuments.puccCentreTo.pucc_addresss}">
+																		<p:ajax event="blur" update=""
+																			listener="#{verifyDocuments.updateValue}" />
+																	</p:inputText>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="puccCentreAddress1"
+																		value="#{msg.puccCentreAddress1}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="puccCentreAddress1" maxlength="50"
+																		onkeyup="makeCaps(this)" required="true"
+																		converter="toUpperCaseConverter" autocomplete="off"
+																		title="puc center Address maximum character 50"
+																		value="#{verifyDocuments.puccCentreTo.pucc_addresss1}">
+																		<p:ajax event="blur" update=""
+																			listener="#{verifyDocuments.updateValue}" />
+																	</p:inputText>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentrePincode}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="pucc_picCode" maxlength="6"
+																		autocomplete="off" required="true"
+																		title="Pin Code maximum character 6 "
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		value="#{verifyDocuments.puccCentreTo.pucc_pinCode}">
+																		<f:validateLength minimum="6" maximum="6" />
+																		<p:keyFilter mask="num" />
+
+																		<p:ajax listener="#{verifyDocuments.updateValue}" />
+																	</p:inputText>
+																</p:column>
+
+															</p:row>
+
+
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="center_district"
+																		rendered="#{verifyDocuments.center_working_placeRandered}"
+																		value="#{msg.center_district}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+
+																	<p:selectOneMenu id="center_district" filter="true"
+																		filterMatchMode="startsWith"
+																		rendered="#{verifyDocuments.center_working_placeRandered}"
+																		value="#{verifyDocuments.puccCentreTo.center_district}"
+																		style="width:150px">
+																		<p:ajax listener="#{verifyDocuments.onDistrictChane}" />
+																		<f:selectItems value="#{verifyDocuments.districtMap}" />
+																	</p:selectOneMenu>
+																</p:column>
+
+
+															</p:row>
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="applicant_permanent_addresss"
+																		rendered="#{verifyDocuments.applicant_permanent_address_requiredRandered}"
+																		value="#{msg.applicant_permanent_addresss}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="applicant_permanent_addresss"
+																		maxlength="50" onkeyup="makeCaps(this)"
+																		rendered="#{verifyDocuments.applicant_permanent_address_requiredRandered}"
+																		converter="toUpperCaseConverter" autocomplete="off"
+																		title="puc center Address maximum character 50"
+																		value="#{verifyDocuments.puccCentreTo.applicant_permanent_addresss}">
+																		<p:ajax event="blur" update=""
+																			listener="#{verifyDocuments.updateValue}" />
+																	</p:inputText>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="applicant_permanent_addresss1"
+																		rendered="#{verifyDocuments.applicant_permanent_address_requiredRandered}"
+																		value="#{msg.applicant_permanent_addresss1}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="applicant_permanent_addresss1"
+																		maxlength="50"
+																		rendered="#{verifyDocuments.applicant_permanent_address_requiredRandered}"
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter" autocomplete="off"
+																		title="puc center Address maximum character 50"
+																		value="#{verifyDocuments.puccCentreTo.applicant_permanent_addresss1}">
+																		<p:ajax event="blur" update=""
+																			listener="#{verifyDocuments.updateValue}" />
+																	</p:inputText>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.applicant_permanent_address_requiredRandered}"
+																		value="#{msg.applicant_pin_code}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="pucc_picCode11" maxlength="6"
+																		rendered="#{verifyDocuments.applicant_permanent_address_requiredRandered}"
+																		autocomplete="off"
+																		title="Pin Code maximum character 6 "
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		value="#{verifyDocuments.puccCentreTo.applicant_pin_code}">
+																		<f:validateLength minimum="6" maximum="6" />
+																		<p:keyFilter mask="num" />
+
+																		<p:ajax listener="#{verifyDocuments.updateValue}" />
+																	</p:inputText>
+																</p:column>
+
+															</p:row>
+															<ui:remove>
+																<p:row>
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			for="applicant_permanent_addresss_district"
+																			value="#{msg.applicant_permanent_addresss_district}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:selectOneMenu
+																			id="applicant_permanent_addresss_district"
+																			filter="true" filterMatchMode="startsWith"
+																			value="#{verifyDocuments.puccCentreTo.applicant_permanent_addresss_district}"
+																			style="width:150px">
+																			<p:ajax listener="#{verifyDocuments.onDistrictChane}" />
+																			<f:selectItem itemLabel="Select District"
+																				itemValue="999999" noSelectionOption="true" />
+																			<f:selectItems
+																				value="#{verifyDocuments.districtMapAll}" />
+																		</p:selectOneMenu>
+																	</p:column>
+
+
+																</p:row>
+															</ui:remove>
+
+
+															<p:row>
+																<p:column colspan="6">
+																	<p:outputLabel value="Existing PUC Center Details"
+																		rendered="#{verifyDocuments.oldPucCenterDetails}" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.oldPucCenterDetails}"
+																		for="oldPucCenterRegistrationFromDate"
+																		value="#{msg.oldPucCenterRegistrationFromDate}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+
+																	<p:calendar id="oldPucCenterRegistrationFromDate"
+																		autocomplete="off" navigator="true"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		rendered="#{verifyDocuments.oldPucCenterDetails}"
+																		value="#{verifyDocuments.puccCentreTo.old_puc_center_valid_from}">
+																		<p:ajax event="dateSelect"
+																			listener="#{verifyDocuments.onOldPucCentreFromDateSelect}"
+																			update="oldPucCenterRegistrationToDate" />
+																	</p:calendar>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="oldPucCenterRegistrationToDate"
+																		rendered="#{verifyDocuments.oldPucCenterDetails}"
+																		value="#{msg.oldPucCenterRegistrationToDate}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+
+																	<p:calendar id="oldPucCenterRegistrationToDate"
+																		rendered="#{verifyDocuments.oldPucCenterDetails}"
+																		autocomplete="off" navigator="true"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		value="#{verifyDocuments.puccCentreTo.old_puc_center_valid_to}">
+																		<p:ajax event="dateSelect"
+																			listener="#{verifyDocuments.onOldPucCentreToDateSelect}"
+																			update="oldPucCenterRegistrationToDate" />
+																	</p:calendar>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="oldPucCenterCode1"
+																		value="#{msg.oldPucCenterCode}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+
+																	<p:inputText id="oldPucCenterCode1" autocomplete="off"
+																		title="old Puc Center Code maximum character 30"
+																		value="#{verifyDocuments.puccCentreTo.oldPuccCentreCode}"
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter" maxlength="30" />
+																</p:column>
+
+
+															</p:row>
+															
+															
+															<p:row>
+																<p:column colspan="6">
+																	<p:outputLabel value="centre locality"
+																		rendered="#{verifyDocuments.securityDepositeapplicable}" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{verifyDocuments.securityDepositeapplicable}"
+																		for="centre_security_fees11"
+																		value="centre locality" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+
+																	<h:selectOneRadio id="centre_security_fees11"
+																		value="#{verifyDocuments.centreLocation}"
+																		rendered="#{verifyDocuments.securityDepositeapplicable}">
+																		<f:selectItems value="#{verifyDocuments.favColor2Value}" />
+																	</h:selectOneRadio>
+
+																</p:column>
+															
+															</p:row>
+
+															<p:row>
+																<p:column colspan="6">
+																	<p:outputLabel value="Contact Details" />
+																</p:column>
+															</p:row>
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mobileNumber}"
+																		for="mobileNumber" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+
+																	<p:inputText id="mobileNumber" maxlength="10"
+																		autocomplete="off" converter="toUpperCaseConverter"
+																		title="mobile number should be 10" required="true"
+																		value="#{verifyDocuments.puccCentreTo.contactDtlsTo.mobileNumber}"
+																		requiredMessage="Mobile Number can not be empty"
+																		size="10">
+																		<f:validateLength minimum="9" maximum="10" />
+																		<p:keyFilter mask="num" />
+																	</p:inputText>
+																</p:column>
+
+
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="applicant_mobile_number"
+																		rendered="#{verifyDocuments.applicant_mobile_number_requiredRandered}"
+																		value="#{msg.applicant_mobile_number}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+
+																	<p:inputText id="applicant_mobile_number"
+																		rendered="#{verifyDocuments.applicant_mobile_number_requiredRandered}"
+																		maxlength="10" autocomplete="off"
+																		converter="toUpperCaseConverter"
+																		title="Office number should be 10"
+																		value="#{verifyDocuments.puccCentreTo.contactDtlsTo.applicant_mobile_number}"
+																		requiredMessage="applicant mobile Number can not be empty"
+																		size="10">
+																		<f:validateLength minimum="9" maximum="10" />
+																		<p:keyFilter mask="num" />
+																	</p:inputText>
+																</p:column>
+
+
+															</p:row>
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mailId}" for="mailId" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+
+																	<p:inputText id="mailId" label="email" size="40"
+																		autocomplete="off"
+																		title="should be in the format abc@domain.aaa"
+																		requiredMessage="Please enter your email address."
+																		validatorMessage="Invalid email format"
+																		required="true"
+																		value="#{verifyDocuments.puccCentreTo.contactDtlsTo.emailId}">
+
+
+																		<f:validateRegex
+																			pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+																	</p:inputText>
+																</p:column>
+
+
+
+
+															</p:row>
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.deviceAMCDetailsRandered}">
+																<p:row>
+																	<p:column colspan="6">
+																		<p:outputLabel value="Machine Details" />
+																	</p:column>
+																</p:row>
+
+																<ui:remove>	//  **********   For Edit Details at site verification Open  *********  </ui:remove>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="Select Machine" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:panelGrid columns="2" style="margin-bottom:10px"
+																			cellpadding="5">
+																			<p:selectOneMenu id="machine"
+																				value="#{verifyDocuments.machineId}"
+																				unselectable="false">
+																				<f:selectItems
+																					value="#{verifyDocuments.amcMachineMap}" />
+																				<p:ajax
+																					listener="#{verifyDocuments.onMachineChange}"
+																					update="machineType,companyname,model" />
+																			</p:selectOneMenu>
+																		</h:panelGrid>
+																	</p:column>
+																</p:row>
+
+
+																<p:row>
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="Machine Type" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<h:panelGrid columns="2" style="margin-bottom:10px"
+																			cellpadding="5">
+																			<p:selectOneMenu id="machineType"
+																				value="#{verifyDocuments.amcDetailsSelected.pucMachineType}"
+																				unselectable="false">
+																				<f:selectItems
+																					value="#{verifyDocuments.pucMachineMap}" />
+																				<p:ajax
+																					listener="#{verifyDocuments.machineTypeChange}"
+																					update="companyname,model" />
+																			</p:selectOneMenu>
+																		</h:panelGrid>
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.manufacturerName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:selectOneMenu id="companyname" filter="true"
+																			filterMatchMode="startsWith"
+																			value="#{verifyDocuments.amcDetailsSelected.manufacturer_code}"
+																			style="width:150px">
+																			<f:selectItems
+																				value="#{verifyDocuments.manufacturerMap}" />
+																			<p:ajax
+																				listener="#{verifyDocuments.manufacturerTypeChange}"
+																				update="model" />
+																		</p:selectOneMenu>
+
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.modelName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:selectOneMenu id="model" filter="true"
+																			filterMatchMode="startsWith"
+																			value="#{verifyDocuments.amcDetailsSelected.model_code}"
+																			style="width:150px">
+																			<f:selectItems
+																				value="#{verifyDocuments.machineModelMap}" />
+																			<ui:remove>
+																				<!-- <p:ajax
+																			listener="#{verifyDocuments.machineModelTypeChange}"
+																			update="serialNoPanel,typeApprovalNoPanel" /> 
+																		 -->
+																			</ui:remove>
+																		</p:selectOneMenu>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.serialNumber}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:inputText
+																			value="#{verifyDocuments.amcDetailsSelected.machineserialNo}" />
+																	</p:column>
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.nameOfApprovingAgency}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.typeApprovalNo}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.approvingDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.typeApprovingUptoDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.amcDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcExpiryDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.amcExpiryDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.machineCalibrationFromDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.machineCalibrationFromDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{verifyDocuments.amcDetailsSelected.machineCalibrationToDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+																<h:panelGroup
+																	rendered="#{verifyDocuments.center_machine_purchase_dtRandered}">
+
+																	<p:row>
+																		<p:column colspan="6"
+																			style="font-weight: bold; font-size:12px; text-align: center;">
+																			<p:outputLabel
+																				value="#{msg.center_machine_purchase_dt}:" />
+																			<p:outputLabel
+																				value="#{verifyDocuments.amcDetailsSelected.center_machine_purchase_dt}">
+																				<f:convertDateTime pattern="dd-MMM-yyyy" />
+																			</p:outputLabel>
+																		</p:column>
+
+
+																	</p:row>
+																</h:panelGroup>
+															</h:panelGroup>
+
+
+															<h:panelGroup
+																rendered="#{verifyDocuments.otherDetails_pnlRandered}">
+
+
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.operator_name}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.operator_name}"
+																				styleClass="#{(verifyDocuments.operatorNameChangedRandered!=true) ? 'black' : 'red'}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+
+
+																			<p:inputText title="Operatior name"
+																				requiredMessage="Operatior name" required="true"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.operator_name}">
+
+
+																			</p:inputText>
+
+																		</p:column>
+																	</h:panelGroup>
+
+
+
+
+
+
+
+
+																	<h:panelGroup
+																		rendered="#{verifyDocuments.stateWiseConfigurationDtlsTo.operator_education}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<h:outputLabel value="#{msg.operator_education}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+
+																			<p:selectOneMenu id="operator_education1"
+																				filter="true" onchange=""
+																				filterMatchMode="startsWith"
+																				value="#{verifyDocuments.documentVerifySelected.puccCentreTo.operator_education_code}"
+																				style="width:150px">
+
+																				<f:selectItem itemLabel="Select Education"
+																					itemValue="0" noSelectionOption="true" />
+																				<f:selectItems var="entry" itemValue="#{entry.key}"
+																					itemLabel="#{entry.value}"
+																					value="#{verifyDocuments.educationMap.entrySet()}" />
+
+
+																			</p:selectOneMenu>
+
+																		</p:column>
+																	</h:panelGroup>
+
+																</p:row>
+
+															</h:panelGroup>
+															<h:panelGroup>
+																<p:row>
+																	<p:column colspan="6" style="text-align: center">
+																		<p:commandButton value="Save"
+																			action="#{verifyDocuments.editSave}"
+																			update="registerpucc"></p:commandButton>
+																		<p:commandButton value="Cancel"
+																			action="#{verifyDocuments.editCancel}"></p:commandButton>
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+															<ui:remove>	//  **********   For Edit Details at site verification Close   *********  </ui:remove>
+														</p:panelGrid>
+
+
+													</p:dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+													<p:dialog widgetVar="ifrmDlg" modal="true" dynamic="true"
+														header="Upload Document">
+														<p:ajax event="close" />
+														<p:outputPanel id="test_opnFrame">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<iframe id="iframeCenter" src="#{verifyDocuments.url}"
+																		height="600" width="1200" frameborder="0"
+																		scrolling="auto" marginheight="1" marginwidth="1">
+																	</iframe>
+																</div>
+
+															</div>
+
+														</p:outputPanel>
+													</p:dialog>
+
+
+												</h:panelGroup>
+
+
+
+
+
+											</p:panel>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</div>
+
+
+
+
+
+
+		</h:body>
+	</ui:define>
+</ui:composition>

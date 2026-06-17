@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formonlineFineSelection" style="width: 100%"
+						prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc" header="Online payment Selection">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<h:panelGroup
+													rendered="#{onlineFineSelection.displayDetailsRandered}">
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.regnNumber}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<h:outputLabel
+																		value="#{onlineFineSelection.puccFineTo.regn_no}"></h:outputLabel>
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.puccApplicationId}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<h:outputLabel
+																		value="#{onlineFineSelection.puccFineTo.transaction_id}"></h:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="Payment Status" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:selectOneRadio id="console"
+																		requiredMessage="payment Status Required"
+																		value="#{onlineFineSelection.paymentStatus}"
+																		required="true">
+																		<f:selectItems
+																			value="#{onlineFineSelection.paymentStatusList}" />
+
+																	</p:selectOneRadio>
+																</div>
+															</div>
+														</div>
+
+													</div>
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4"></div>
+																<div class="ui-grid-col-8">
+
+																	<p:commandButton value="Submit" ajax="false"
+																		action="#{onlineFineSelection.verifyBank}"></p:commandButton>
+																</div>
+															</div>
+														</div>
+
+													</div>
+
+												</h:panelGroup>
+
+
+
+
+
+
+
+
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

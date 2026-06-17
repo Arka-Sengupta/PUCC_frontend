@@ -1,0 +1,945 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formMachineDtlsApprove" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="checkboxDT" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{machineDtlsApprove.documentVerifyHeading}">
+												
+
+												<h:panelGroup id="refreshDtls">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																styleClass="big-font"
+																value="#{machineDtlsApprove.deviceAmcDetailsToList}"
+																filteredValue="#{machineDtlsApprove.filterDeviceAmcDetailsToList}"
+																rowKey="#{pucc.applicationId}" style="margin-bottom:0">
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{machineDtlsApprove.onRowSelect}"
+																	update=":formMachineDtlsApprove:machineDetailsDesc" />
+																<p:ajax event="rowUnselect"
+																	listener="#{machineDtlsApprove.onRowUnselect}"
+																	update=":formMachineDtlsApprove:machineDetailsDesc" />
+																<f:facet name="header">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+
+																<p:column headerText="#{msg.puccApplicationId}"
+																	sortBy="#{pucc.applicationId}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.applicationId}">
+																	<h:outputText value="#{pucc.applicationId}" />
+																</p:column>
+																<p:column headerText="#{msg.puccCentreName}"
+																	sortBy="#{pucc.puccCentreTo.pucc_authorised_name}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreTo.pucc_authorised_name}">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText="#{msg.puccCentreAddress}">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_addresss}" />
+																</p:column>
+																<p:column headerText="#{msg.applicationDate}"
+																	sortBy="#{pucc.opDate}" filterMatchMode="contains"
+																	filterBy="#{pucc.opDate}">
+																	<h:outputText value="#{pucc.opDate}" />
+																</p:column>
+
+
+															</p:dataTable>
+
+														</div>
+													</div>
+
+
+
+
+
+
+
+
+													<p:dialog style="max-height:600px;overflow:auto"
+														header="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.pucc_authorised_name} -#{machineDtlsApprove.deviceAmcDetailsToSelected.contactDtlsTo.mobileNumber}"
+														widgetVar="multiCarDialog" modal="true" responsive="true"
+														id="machineDetailsDesc" showEffect="fade"
+														hideEffect="fade" resizable="true">
+
+														<p:panelGrid>
+
+															<p:messages id="messagesDialog" showDetail="true"
+																showSummary="false" autoUpdate="true" closable="true" />
+
+
+															<p:row>
+																<p:column colspan="3"
+																	style="font-weight: bold;font-family:verdana;">
+																	<p:outputLabel value="#{msg.applicationPurpose}" />
+																</p:column>
+																<p:column colspan="3" style="font-weight: bold;">
+																	<p:outputLabel
+																		rendered="#{machineDtlsApprove.deviceAmcDetailsToSelected.applicationType=='N'}"
+																		value="New Registration">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{machineDtlsApprove.deviceAmcDetailsToSelected.applicationType=='R'}"
+																		value="Renewal">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{machineDtlsApprove.deviceAmcDetailsToSelected.applicationType=='M'}"
+																		value="Machine Details Altration">
+																	</p:outputLabel>
+
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column colspan="3"
+																	style="font-weight: bold;font-family:verdana;">
+																	<p:outputLabel value="#{msg.puccApplicationId}" />
+																</p:column>
+																<p:column colspan="3" style="font-weight: bold;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.applicationId}">
+																	</p:outputLabel>
+
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold;font-family:verdana;">
+																	<p:outputLabel value="#{msg.pucCenterName}" />
+																</p:column>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.pucc_authorised_name}">
+																	</p:outputLabel>
+
+																</p:column>
+
+																<p:column style="font-weight: bold;font-family:verdana;">
+																	<p:outputLabel value="#{msg.applicantName}" />
+																</p:column>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.pucc_authorised_Person}">
+																	</p:outputLabel>
+
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="Address" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold;font-family:verdana;">
+																	<p:outputLabel value="#{msg.puccCentreAddress}" />
+																</p:column>
+																<p:column style="font-weight: bold;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.pucc_addresss}">
+																	</p:outputLabel>
+
+																</p:column>
+
+																<p:column style="font-weight: bold;font-family:verdana;">
+																	<p:outputLabel value="#{msg.puccCentreAddress1}" />
+																</p:column>
+																<p:column style="font-weight: bold;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.pucc_addresss1}">
+																	</p:outputLabel>
+
+																</p:column>
+
+																<p:column style="font-weight: bold;font-family:verdana;">
+																	<p:outputLabel value="#{msg.puccCentrePincode}" />
+																</p:column>
+																<p:column style="font-weight: bold;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.pucc_pinCode}">
+																	</p:outputLabel>
+
+																</p:column>
+															</p:row>
+
+															<h:panelGroup
+																rendered="#{machineDtlsApprove.center_districtRandered}">
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel value="#{msg.center_district}:" />
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.center_district_desc}" />
+																	</p:column>
+																</p:row>
+
+															</h:panelGroup>
+
+
+
+
+															<h:panelGroup
+																rendered="#{machineDtlsApprove.applicant_permanent_address_requiredRandered}">
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.applicant_permanent_addresss}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.applicant_permanent_addresss}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.applicant_permanent_addresss1}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.applicant_permanent_addresss1}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.applicant_pin_code}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.applicant_pin_code}" />
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{machineDtlsApprove.applicant_permanent_address_district_requiredRandered}">
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel
+																			value="#{msg.applicant_permanent_addresss_district}:" />
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.applicant_permanent_addresss_district_desc}" />
+																	</p:column>
+																</p:row>
+
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{machineDtlsApprove.otherDetailsRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="Other Details" />
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+															<p:row>
+																<h:panelGroup
+																	rendered="#{machineDtlsApprove.center_applicant_educationRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.center_applicant_educationR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.center_applicant_education}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+																<h:panelGroup
+																	rendered="#{machineDtlsApprove.center_applicant_experienceRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.center_applicant_experienceR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.center_applicant_experience}">
+																		</p:outputLabel>
+
+																	</p:column>
+																</h:panelGroup>
+																<h:panelGroup
+																	rendered="#{machineDtlsApprove.center_categoryRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.center_categoryR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.center_category_desc}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+															</p:row>
+															<p:row>
+																<h:panelGroup
+																	rendered="#{machineDtlsApprove.center_working_placeRandered}">
+
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel value="#{msg.center_working_placeR}:" />
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.center_working_place_desc}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+
+															</p:row>
+
+
+
+
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="Contact Details" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mobileNo}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.contactDtlsTo.mobileNumber}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mailId}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.contactDtlsTo.emailId}">
+																	</p:outputLabel>
+
+																</p:column>
+																<h:panelGroup
+																	rendered="#{machineDtlsApprove.applicant_mobile_number_requiredRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.applicant_mobile_number}" />
+
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="Old Machine Details" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:11px; text-align: center">
+																	<p:outputLabel value="Machine Type:" />
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.pucMachineTypeDesc}" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.manufacturerName}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.manufacturerName}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.modelName}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.model}" />
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.serialNumber}" />
+
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.machineserialNo}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.nameOfApprovingAgency}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.typeApprovalNo}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.approvingDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.typeApprovingUptoDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.amcDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.amcDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.amcExpiryDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.amcExpiryDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{msg.machineCalibrationFromDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.machineCalibrationFromDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.machineCalibrationToDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+															<p:row>
+
+																<p:column colspan="3"
+																	style="font-weight: bold; font-size:12px; text-align: center;">
+																	<p:outputLabel value="#{msg.manufacturingYeay}:" />
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.manufactureYear}">
+
+																	</p:outputLabel>
+																</p:column>
+																<h:panelGroup
+																	rendered="#{machineDtlsApprove.center_machine_purchase_dtRandered}">
+
+																	<p:column colspan="3"
+																		style="font-weight: bold; font-size:12px; text-align: center;">
+																		<p:outputLabel
+																			value="#{msg.center_machine_purchase_dt}:" />
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToOld.center_machine_purchase_dt}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+
+															</p:row>
+
+
+
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.lambdaTestCapability}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.lamdaTestcapability}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.rectoficationDetails}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.rectoficationDetails}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{msg.rectoficationTypeapprovalNo}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.rectoficationTypeApprovalNo}">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.bsNorms}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.bsNormsDesc}" />
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.bsNormsUptoDate}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToOld.bsNormsUptoDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+
+															</p:row>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="New Machine Details" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:11px; text-align: center">
+																	<p:outputLabel value="Machine Type:" />
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.pucMachineTypeDesc}" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.manufacturerName}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.manufacturerName}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.modelName}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.model}" />
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.serialNumber}" />
+
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.machineserialNo}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.nameOfApprovingAgency}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.typeApprovalNo}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.approvingDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.typeApprovingUptoDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.amcDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.amcDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.amcExpiryDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.amcExpiryDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{msg.machineCalibrationFromDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.machineCalibrationFromDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.machineCalibrationToDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+															<p:row>
+
+																<p:column colspan="3"
+																	style="font-weight: bold; font-size:12px; text-align: center;">
+																	<p:outputLabel value="#{msg.manufacturingYeay}:" />
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.manufactureYear}">
+
+																	</p:outputLabel>
+																</p:column>
+																<h:panelGroup
+																	rendered="#{machineDtlsApprove.center_machine_purchase_dtRandered}">
+
+																	<p:column colspan="3"
+																		style="font-weight: bold; font-size:12px; text-align: center;">
+																		<p:outputLabel
+																			value="#{msg.center_machine_purchase_dt}:" />
+																		<p:outputLabel
+																			value="#{machineDtlsApprove.deviceAmcDetailsToSelected.center_machine_purchase_dt}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+
+															</p:row>
+
+
+
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.lambdaTestCapability}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.lamdaTestcapability}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.rectoficationDetails}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.rectoficationDetails}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{msg.rectoficationTypeapprovalNo}:" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.rectoficationTypeApprovalNo}">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.bsNorms}:" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px; ">
+
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.bsNormsDesc}" />
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel value="#{msg.bsNormsUptoDate}:" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px; ">
+																	<p:outputLabel
+																		value="#{machineDtlsApprove.deviceAmcDetailsToSelected.bsNormsUptoDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+
+															</p:row>
+
+
+
+
+
+
+
+
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:12px; text-align: center;">
+																	<p:commandButton value="View Document"
+																		action="#{machineDtlsApprove.modifyDocs}"
+																		update="test_opnFrame"></p:commandButton>
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:12px; text-align: center;">
+																	<p:commandButton value="Approve"
+																		oncomplete="PF('multiCarDialog').hide()"
+																		action="#{machineDtlsApprove.approveDocument}"
+																		update="checkboxDT,:formMachineDtlsApprove"></p:commandButton>
+
+																	<p:commandButton value="Reject"
+																		action="#{machineDtlsApprove.rejectDocument}"
+																		oncomplete="PF('multiCarDialog').hide()"
+																		update="checkboxDT"></p:commandButton>
+																</p:column>
+															</p:row>
+
+
+
+
+														</p:panelGrid>
+
+													</p:dialog>
+
+
+													<p:dialog widgetVar="ifrmDlg" modal="true"
+														header="Upload Document">
+														<p:ajax event="close" />
+														<p:outputPanel id="test_opnFrame">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<iframe id="iframeCenter"
+																		src="#{machineDtlsApprove.url}" height="600"
+																		width="1200" frameborder="0" scrolling="auto"
+																		marginheight="1" marginwidth="1"> </iframe>
+																</div>
+
+															</div>
+
+														</p:outputPanel>
+													</p:dialog>
+
+
+
+
+
+
+												</h:panelGroup>
+
+											</p:panel>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</div>
+
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

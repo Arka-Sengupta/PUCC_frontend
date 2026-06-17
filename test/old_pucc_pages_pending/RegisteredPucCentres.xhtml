@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<h:form id="formRegisteredPucCentres" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="Registered PUC Centres">
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+
+												<div style="padding: 20px;">
+
+
+													<div class="ui-grid-row mar-bot">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{registeredPucCentres.editUserTo.stateCodeRandered}"
+																	for="state" value="#{msg.state}" />
+
+															</label>
+															<p:selectOneMenu id="state"
+																rendered="#{registeredPucCentres.editUserTo.stateCodeRandered}"
+																required="#{registeredPucCentres.editUserTo.stateCodeRequired}"
+																disabled="#{registeredPucCentres.editUserTo.stateCodeDisabled}"
+																value="#{registeredPucCentres.stateCode}"
+																filter="true" filterMatchMode="startsWith"
+																style="width:150px">
+																<p:ajax listener="#{registeredPucCentres.onStateChange}"
+																	update="formRegisteredPucCentres" />
+																<f:selectItem itemLabel="All" itemValue="998"
+																	 />
+																<f:selectItems value="#{registeredPucCentres.stateMap}" />
+															</p:selectOneMenu>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{registeredPucCentres.editUserTo.officeCodeRandered}"
+																	for="office" value="#{msg.office}" />
+
+															</label>
+															<p:selectOneMenu id="office"
+																rendered="#{registeredPucCentres.editUserTo.officeCodeRandered}"
+																filter="true" filterMatchMode="startsWith"
+																required="#{registeredPucCentres.editUserTo.officeCodeRequired}"
+																disabled="#{registeredPucCentres.editUserTo.officeCodeDisabled}"
+																value="#{registeredPucCentres.officeCode}"
+																style="width:150px">
+																	<f:selectItem itemLabel="All" itemValue="998"
+																	 />
+																<p:ajax listener="#{registeredPucCentres.onOfficeChange}"
+																	update="formRegisteredPucCentres" />
+																<f:selectItems value="#{registeredPucCentres.officeMap}" />
+															</p:selectOneMenu>
+														</div>
+														
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="centreStatusRadio" value="PUC Centre Status:" />
+															</label>
+															<p:selectOneRadio id="centreStatusRadio" value="#{registeredPucCentres.centreStatus}">
+																<p:ajax listener="#{registeredPucCentres.onCentreStatusChange}"
+																	update="formRegisteredPucCentres" />
+            													<f:selectItem itemLabel="Active" itemValue="A" />
+            													<f:selectItem itemLabel="Inactive" itemValue="I" />
+        													</p:selectOneRadio>
+														</div>
+														
+														<div class="ui-grid-col-12">
+															<p:selectBooleanCheckbox id="amcExpiryCheckBox" value="#{registeredPucCentres.amcExpired}" itemLabel="AMC Expired?">
+            													<p:ajax update="formRegisteredPucCentres" listener="#{registeredPucCentres.onAmcExpiredChanged}" />
+        													</p:selectBooleanCheckbox>
+														</div>
+														
+														<div class="ui-grid-col-12">
+															<p:selectBooleanCheckbox id="calibCheckBox" value="#{registeredPucCentres.calibrationExpired}" itemLabel="Machine Calibration Expired?">
+            													<p:ajax update="formRegisteredPucCentres" listener="#{registeredPucCentres.onCalibrationExpiredChange}" />
+        													</p:selectBooleanCheckbox>
+														</div>
+														
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{registeredPucCentres.editUserTo.officeCodeRandered}"
+																	for="machineTypeSelect" value="PUC Machine Type" />
+
+															</label>
+															<p:selectOneMenu id="machineTypeSelect"
+																filter="true" filterMatchMode="startsWith"
+																value="#{registeredPucCentres.pucMachineType}"
+																style="width:150px">
+																<p:ajax listener="#{registeredPucCentres.onPucMachineTypeChange}"
+																	update="formRegisteredPucCentres" />
+																	<f:selectItem itemLabel="Select Machine Type" noSelectionOption="true" />
+																<f:selectItems var="entry"
+																	value="#{registeredPucCentres.pucMachineMap.entrySet()}"
+																	itemValue="#{entry.value}" itemLabel="#{entry.key}" />
+															</p:selectOneMenu>
+														</div>
+														
+														<div class="ui-grid-col-12">
+																	<label class="field-label resp-label-section"> <p:outputLabel
+																		for="fromDate"
+																		value="Select From Date" />
+																	</label>
+																	<p:calendar id="fromDate" navigator="true" required="true"
+																		requiredMessage="From date is required"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		maxdate="#{registeredPucCentres.rptFromMaxDate}"
+																		value="#{registeredPucCentres.rptFrom}">
+
+																		<p:ajax event="dateSelect"
+																			listener="#{registeredPucCentres.onDateSelect}"
+																			update="uptoDate" />
+																	</p:calendar>
+														</div>
+														
+														
+														
+														
+														<div class="ui-grid-col-12">
+																	<label class="field-label resp-label-section"> <p:outputLabel
+																		for="uptoDate"
+																		value="Select To Date" />
+																	</label>
+																	<p:calendar id="uptoDate" navigator="true" required="true"
+																		requiredMessage="To date is required"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		maxdate="#{registeredPucCentres.rptFromMaxDateOneMonth}"
+																		mindate="#{registeredPucCentres.rptFromMinDate}"
+																		value="#{registeredPucCentres.rptUpto}">
+																		
+																		<p:ajax event="dateSelect"
+																			listener="#{registeredPucCentres.onDateSelect}"/>
+																	</p:calendar>
+																</div>
+														
+														
+														
+
+
+													</div>
+
+												<p:commandButton  value="Get Details"
+													id="show"
+													action="#{registeredPucCentres.getDetails}"
+													update="formRegisteredPucCentres">
+												</p:commandButton>
+												<p:commandButton value="Download Excel" ajax="false"
+													icon="ui-icon-arrowthick-1-s"
+													actionListener="#{registeredPucCentres.downloadPucCertificate}">
+													<p:fileDownload value="#{registeredPucCentres.file}" />
+												</p:commandButton>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" rowIndexVar="index"
+																value="#{registeredPucCentres.puccDetailsList}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+
+																	<h:commandLink id="excel" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Registered_PUC_Centres_Excel_Report"
+																			postProcessor="#{registeredPucCentres.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="Registered_PUC_Centres_PDF_Report"
+																			preProcessor="#{registeredPucCentres.printPDFFile}" />
+																	</h:commandLink>
+
+																</f:facet>
+
+																<p:column headerText="S. No.">
+																	<h:outputText value="#{index + 1}" />
+																</p:column>
+
+																<p:column headerText="Authorised PUC Centre Code">
+																	<h:outputText value="#{pucc.pucc_centre_code}" />
+																</p:column>
+																<p:column headerText=" PUC Centre Name">
+																	<h:outputText value="#{pucc.pucc_authorised_name}" />
+																</p:column>
+																<p:column headerText="RTO">
+																	<h:outputText value="#{pucc.officeName}" />
+																</p:column>
+																<p:column headerText="PUC Centre Address">
+																	<h:outputText value="#{pucc.puc_center_compete_address}" />
+																</p:column>
+																
+																<p:column headerText="PUC Centre Type">
+																	<h:outputText value="#{pucc.pucCenterType}" />
+																</p:column>
+																
+																<p:column headerText="PUC Machine Type">
+																	<h:outputText value="#{pucc.deviceAmcDetailsTo.pucMachineTypeDesc}" />
+																</p:column>
+																
+																
+																<p:column headerText="PUC Centre Approval Status">
+																	<h:outputText value="Active"
+																		rendered="#{pucc.pucc_approval_status=='A'}" />
+																	<h:outputText value="Rejected"
+																		rendered="#{pucc.pucc_approval_status=='R'}" />
+																	<h:outputText value="Pending"
+																		rendered="#{pucc.pucc_approval_status=='P'}" />
+																</p:column>
+																<p:column headerText="PUC Centre Status">
+																	<h:outputText value="Active"
+																		rendered="#{pucc.pucc_centre_status=='A'}" />
+																	<h:outputText value="Inactive"
+																		rendered="#{pucc.pucc_centre_status=='I'}" />
+																</p:column>
+																<p:column headerText="Account created on">
+																	<h:outputText value="#{pucc.op_dt}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+																<f:facet name="footer">
+																	<h:commandLink id="excel1" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Registered_PUC_Centres_Excel_Report"
+																			postProcessor="#{registeredPucCentres.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf1" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="Registered_PUC_Centres_PDF_Report"
+																			preProcessor="#{registeredPucCentres.printPDFFile}" />
+																	</h:commandLink>
+																</f:facet>
+
+															</p:dataTable>
+														</div>
+													</div>
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.update}" ajax="false"
+																rendered="#{registeredPucCentres.puccUserDtlsRandared}"
+																action="#{registeredPucCentres.UpdateUserDtls}"
+																update=":formRegisteredPucCentres,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																rendered="#{registeredPucCentres.puccUserDtlsRandared}"
+																action="#{registeredPucCentres.reset}"
+																update=":formRegisteredPucCentres,:menuForm"></p:commandButton>
+														</div>
+													</div>
+
+												</div>
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<p:blockUI block="registerpucc" trigger="show">
+						<h:graphicImage library="resources"
+							name="images/ajax_loader_blue.gif" />
+					</p:blockUI>
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

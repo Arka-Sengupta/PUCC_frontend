@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">#{msg.pucCenterMeargeLabel}</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="pucCenterMearge" style="width: 100%" prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.pucCenterMeargeLabel}">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12  center-position">
+															<h:outputText value="#{msg.stateHeading}"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+
+
+												</div>
+
+
+
+												<p:panel id="existingPucCenterDtls"
+													header="#{msg.ExistingPUCCenterDetails}">
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucCenterName}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<h:outputText
+																		value="#{pucCenterMearge.puccCentreTo.pucc_authorised_name}" />
+																</div>
+															</div>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucCenterAddress}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo.puc_center_compete_address}" />
+																</div>
+															</div>
+														</div>
+
+													</div>
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.applicationNumber}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo.application_id}" />
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.certificateNumber}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo.pucc_centre_code}" />
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucValidityFrom}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo.valid_from}" />
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucValidityUpto}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo.valid_to}" />
+																</div>
+															</div>
+														</div>
+													</div>
+
+												</p:panel>
+
+												<p:panel id="pucCenterTobemarger"
+													header="#{msg.PUCCenterDetailsToBeMerged}">
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.centrecode}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:inputText id="puccCentreCode" autocomplete="off"
+																		disabled="#{pucCenterMearge.pucCentreCodeDisabled}"
+																		value="#{pucCenterMearge.pucCentreCode}"
+																		required="true" />
+																	<p:tooltip id="toolTippuccCentreCode"
+																		for="puccCentreCode" showEvent="focus"
+																		hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+
+
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+
+																<div class="ui-grid-col-12">
+																	<p:commandButton value="#{msg.getCentreDtls}" ajax="false"
+																		action="#{pucCenterMearge.getCentreDetails}"
+																		rendered="#{pucCenterMearge.pUCCenterDetailsBtnRandared}"
+																		update=":pucCenterMearge:pucCenterDtlsToBeMerged,:menuForm"></p:commandButton>
+
+																</div>
+															</div>
+														</div>
+
+
+													</div>
+
+												</p:panel>
+												
+												<p:panel rendered="#{pucCenterMearge.pucCenterDtlsToBeMergedRandered}">
+												<p:panel id="pucCenterDtlsToBeMerged"
+													header="#{msg.PUCCenterDetailsToBeMerged}">
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucCenterName}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<h:outputText
+																		value="#{pucCenterMearge.puccCentreTo_ToBeMarged.pucc_authorised_name}" />
+																</div>
+															</div>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucCenterAddress}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo_ToBeMarged.puc_center_compete_address}" />
+																</div>
+															</div>
+														</div>
+
+													</div>
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.applicationNumber}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo_ToBeMarged.application_id}" />
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.certificateNumber}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo_ToBeMarged.pucc_centre_code}" />
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucValidityFrom}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo_ToBeMarged.valid_from}" />
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucValidityUpto}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{pucCenterMearge.puccCentreTo_ToBeMarged.valid_to}" />
+																</div>
+															</div>
+														</div>
+													</div>
+													
+													<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+
+																<div class="ui-grid-col-12">
+																	<p:commandButton value="#{msg.submitDtls}" ajax="false"
+																		action="#{pucCenterMearge.editDetails}"
+																		
+																		update=":pucCenterMearge:otpPanelEditDtls"></p:commandButton>
+
+																</div>
+															</div>
+														</div>
+														</div>
+
+												</p:panel>
+												
+												<h:panelGroup id="otpPanelEditDtls">
+
+													<p:outputPanel
+														rendered="#{pucCenterMearge.renderOtp}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-8">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="otp_text" value="Enter OTP" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-2">
+																		<p:inputText id="otp_text" autocomplete="off"
+																			value="#{pucCenterMearge.checkOtp}"
+																			requiredMessage="#{msg.otpMsg}">
+
+																		</p:inputText>
+																	</div>
+																	<div class="ui-grid-col-2">
+																		<p:commandButton value="#{msg.resendOtpBtn}"
+																			ajax="false"
+																			disabled="#{pucCenterMearge.otpBtnDisabled}"
+																			action="#{pucCenterMearge.generateOtpAction}">
+
+																		</p:commandButton>
+																	</div>
+																</div>
+															</div>
+
+														</div>
+													</p:outputPanel>
+
+												</h:panelGroup>
+												
+												</p:panel>
+
+
+
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.save}" ajax="false"
+															action="#{pucCenterMearge.SaveUserDtls}"
+															rendered="#{pucCenterMearge.saveBtnRandared}"
+															update=":pucCenterMearge,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.deleteRecord}" ajax="false"
+															action="#{pucCenterMearge.DeleteRecord}"
+															rendered="#{pucCenterMearge.deleteBtnRandered}"
+															update=":pucCenterMearge,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{pucCenterMearge.reset}" rendered="#{pucCenterMearge.resetBtnRandered}"
+															update=":pucCenterMearge,:menuForm"></p:commandButton>
+													</div>
+												</div>
+
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

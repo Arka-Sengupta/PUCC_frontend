@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html">
+
+<h:head>
+	<title>Vehicle Details</title>
+</h:head>
+<h:body>
+	<h2>Vehicle Receipt Details</h2>
+	<h3>Please check response is coming from </h3>
+	<h2>https://puc.parivahan.gov.in/...</h2>
+	<div class="container-fluid">
+		<h:form>
+			<div class="ui-grid ui-grid-responsive">
+				<div class="ui-grid-row">
+
+					<div class="ui-grid-col-12">
+
+						<div class="containerSection content-bg content-Space">
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12">
+
+
+									
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="State Name :" />
+											</label>
+											<p:outputLabel value="#{displayDetails.receiptDetailsTo.stateName}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="ARTO/ARTO Code :" />
+											</label>
+											<p:outputLabel value="#{displayDetails.receiptDetailsTo.officeCode}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="ARTO/RTO Name :" />
+											</label>
+											<p:outputLabel value="#{displayDetails.receiptDetailsTo.officeName}"></p:outputLabel>
+										</div>
+									</div>
+
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Vehicle Registration Number :" />
+											</label>
+											<p:outputLabel value="#{displayDetails.receiptDetailsTo.regnNo}"></p:outputLabel>
+										</div>
+									</div>
+
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Vehicle Class :" />
+											</label>
+											<p:outputLabel value="#{displayDetails.receiptDetailsTo.vhClassDescr}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Receipt Number :" />
+											</label>
+											<p:outputLabel value="#{displayDetails.receiptDetailsTo.rcptNo}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Receipt Date / Time :" />
+											</label>
+											<p:outputLabel value="#{displayDetails.receiptDetailsTo.receiptDate}"></p:outputLabel>
+										</div>
+									</div>
+
+
+									<ui:repeat var="dobj" value="#{displayDetails.dobj}">
+									<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="***************************************" />
+												</label>
+
+											</div>
+										</div>
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<b> <label class="field-label resp-label-section">
+													<p:outputLabel value="Purpose Description :" />
+											</label> <p:outputLabel value="#{dobj.purDescr}"></p:outputLabel>
+											</b>
+										</div>
+									</div>
+									
+									
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Fee/ Tax Amount  :" />
+												</label>
+												<p:outputLabel value="#{dobj.amount}"></p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Fine / Penalty  :" />
+												</label>
+												<p:outputLabel value="#{dobj.fine}"></p:outputLabel>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Total Amount (receipt) :" />
+												</label>
+												<p:outputLabel value="#{dobj.receiptAmt}"></p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value=" Tax From  :" />
+												</label>
+												<p:outputLabel value="#{dobj.taxFrom}"></p:outputLabel>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="  Tax Upto  :" />
+												</label>
+												<p:outputLabel value="#{dobj.taxUpto}"></p:outputLabel>
+											</div>
+										</div>
+
+										
+									</ui:repeat>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</h:form>
+	</div>
+</h:body>
+</html>

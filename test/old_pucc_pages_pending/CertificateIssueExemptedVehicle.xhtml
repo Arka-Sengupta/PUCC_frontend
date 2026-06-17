@@ -1,0 +1,175 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+
+	<ui:define name="content">
+		<style type="text/css">
+.ui-panelgrid.form-group .ui-panelgrid-cell {
+	padding: 8px 12px;
+}
+
+.info-label {
+	font-weight: 600;
+	color: #555;
+	display: block;
+	margin-bottom: 5px;
+}
+
+.info-value {
+	font-weight: bold;
+	color: #2c3e50;
+	font-size: 1.1em;
+}
+
+.section-header {
+	border-bottom: 2px solid #e0e0e0;
+	margin-bottom: 15px;
+	padding-bottom: 5px;
+	color: #007ad9;
+	font-weight: bold;
+}
+
+.vehicle-header {
+	font-weight: bold;
+	font-size: 20px;
+	color: red;
+	margin-bottom: 15px;
+}
+</style>
+
+		<h:form id="formExemptedVehicle" enctype="multipart/form-data">
+			<p:panel header="Vehicle Certificate Issue Exemption"
+				style="width:80%; margin:20px auto; border:none; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+
+			
+				<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+				
+
+				<div
+					style="background: #f4f7f9; padding: 25px; border-radius: 8px; text-align: center;">
+					<h:panelGroup id="searchArea">
+						<p:outputLabel for="regn_no" value="Vehicle Registration Number"
+							style="display:block; margin-bottom:10px; font-weight:bold;" />
+						<p:inputText id="regn_no" value="#{exemptedVchBean.regn_no}"
+							placeholder="e.g. DL01AB1234" maxlength="10" required="true"
+							style="width:250px; text-transform:uppercase; text-align:center; font-size: 1.5em; height: 40px; border-radius: 5px;" />
+						<div style="margin-top: 15px;">
+							<p:commandButton value="Fetch Vehicle Details"
+								icon="pi pi-search" action="#{exemptedVchBean.getOwnerDtls}"
+								update="exemptionDetailsPanel" styleClass="ui-button-raised" />
+						</div>
+					</h:panelGroup>
+				</div>
+
+				<p:outputPanel id="exemptionDetailsPanel" style="margin-top:20px;">
+					<h:panelGroup rendered="#{exemptedVchBean.showDetails}">
+
+						<div class="ui-g">
+							<div class="ui-g-12 ui-md-4"
+								style="border-right: 1px solid #eee; padding: 20px;">
+								<div class="vehicle-header">Please Verify Vehicle
+									Information</div>
+
+								<div style="margin-bottom: 18px;">
+									<h:outputLabel value="State Name" class="info-label" />
+									<h:outputText value="#{exemptedVchBean.stateName}"
+										class="info-value" />
+								</div>
+
+								<div style="margin-bottom: 18px;">
+									<h:outputLabel value="Registration Number" class="info-label" />
+									<h:outputText value="#{exemptedVchBean.owner.regn_no}"
+										class="info-value" />
+								</div>
+
+								<div style="margin-bottom: 18px;">
+									<h:outputLabel value="Owner Name" class="info-label" />
+									<h:outputText value="#{exemptedVchBean.owner.ownerName}"
+										class="info-value" />
+								</div>
+
+								<div style="margin-bottom: 18px;">
+									<h:outputLabel value="Vehicle Category" class="info-label" />
+									<h:outputText value="#{exemptedVchBean.owner.vch_catg}"
+										class="info-value" />
+								</div>
+
+								<div style="margin-bottom: 18px;">
+									<h:outputLabel value="Manufacturer" class="info-label" />
+									<h:outputText value="#{exemptedVchBean.owner.maker_descr}"
+										class="info-value" />
+								</div>
+
+								<div style="margin-bottom: 18px;">
+									<h:outputLabel value="Model" class="info-label" />
+									<h:outputText value="#{exemptedVchBean.owner.maker_model_desc}"
+										class="info-value" />
+								</div>
+
+								<div style="margin-bottom: 18px;">
+									<h:outputLabel value="Emission Norms" class="info-label" />
+									<h:outputText value="#{exemptedVchBean.owner.norms_desc}"
+										class="info-value" />
+								</div>
+
+								<div style="margin-bottom: 15px;">
+									<h:outputLabel value="Current Status" class="info-label" />
+									<h:outputText
+										value="#{exemptedVchBean.viewTo.otp_exempted ? 'OTP EXEMPTED' : 'NORMAL'}"
+										styleClass="badge #{exemptedVchBean.viewTo.otp_exempted ? 'badge-success' : 'badge-info'}" />
+								</div>
+							</div>
+
+							<div class="ui-g-12 ui-md-8" style="padding: 20px;">
+								<div class="section-header">Exemption Settings</div>
+
+								<p:panelGrid columns="2" layout="grid"
+									styleClass="ui-panelgrid-blank"
+									columnClasses="ui-grid-col-4, ui-grid-col-8">
+
+									<p:outputLabel for="otp_ex" value="Allow OTP Exemption?" />
+									<p:selectBooleanCheckbox id="otp_ex"
+										value="#{exemptedVchBean.viewTo.otp_exempted}" />
+
+									<p:outputLabel for="age_ex" value="Allow Age Exemption?" />
+									<p:selectBooleanCheckbox id="age_ex"
+										value="#{exemptedVchBean.viewTo.vehicle_age_exempted}" />
+
+									<p:outputLabel for="order_no" value="Order Number" />
+									<p:inputText id="order_no"
+										value="#{exemptedVchBean.viewTo.order_no}" required="true"
+										style="width:100%" />
+
+									<p:outputLabel for="order_date" value="Order Date" />
+									<p:calendar id="order_date"
+										value="#{exemptedVchBean.viewTo.order_date}"
+										pattern="dd-MMM-yyyy" navigator="true" readonlyInput="true"
+										required="true" />
+
+								</p:panelGrid>
+							</div>
+						</div>
+
+						<div
+							style="text-align: center; padding: 20px; background: #fdfdfd; border-top: 1px solid #eee;">
+							<p:commandButton value="Save Exemption"
+								action="#{exemptedVchBean.saveExemption}" process="@form"
+								update="formExemptedVehicle messages" icon="pi pi-save"
+								styleClass="ui-button-success" />
+							<p:spacer width="10" />
+							<p:commandButton value="Reset" action="#{exemptedVchBean.reset}"
+								update="formExemptedVehicle" process="@this"
+								icon="pi pi-refresh" />
+						</div>
+
+					</h:panelGroup>
+				</p:outputPanel>
+			</p:panel>
+		</h:form>
+	</ui:define>
+
+</ui:composition>

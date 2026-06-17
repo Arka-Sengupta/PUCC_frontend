@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formcreateSerialNumber" style="width: 100%"
+				prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc" header="#{msg.createSerialNumber}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+
+											<div class="ui-grid-col-12">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-4">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="pucMachineType" value="Machine Type" />
+														</label>
+													</div>
+													<div class="ui-grid-col-8">
+														<p:selectOneMenu id="pucMachineType" filter="true"
+															required="true" filterMatchMode="startsWith"
+															value="#{createSerialNumber.manufacturerDetailsTo.puc_machine_type}"
+															style="width:150px">
+															<f:selectItem itemLabel="Select Machine Type"
+																itemValue="" noSelectionOption="true" />
+
+															<f:selectItems
+																value="#{createSerialNumber.pucMachineMap}" />
+															<p:ajax
+																listener="#{createSerialNumber.machineTypeChange}"
+																update="modelName" />
+
+														</p:selectOneMenu>
+													</div>
+												</div>
+											</div>
+											<div class="clear"></div>
+
+
+
+											<h:panelGroup
+												rendered="#{createSerialNumber.manufacturerDetailsTo.manufacture_codeRandered}">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="companyname" value="Manufacturer Name" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+
+
+
+															<p:selectOneMenu id="companyname" filter="true"
+																title="Manufacturer Name" filterMatchMode="startsWith"
+																value="#{createSerialNumber.manufacturerDetailsTo.manufacture_code}"
+																required="#{createSerialNumber.manufacturerDetailsTo.manufacture_codeRequired}"
+																style="width:150px">
+																<p:ajax
+																	listener="#{createSerialNumber.manufacturerTypeChange}"
+																	update="modelName" />
+																<f:selectItem itemLabel="Select manufacturer"
+																	itemValue="999" noSelectionOption="true" />
+																<f:selectItems
+																	value="#{createSerialNumber.manufacturerMap}" />
+															</p:selectOneMenu>
+
+
+															<p:tooltip id="toolTipcompanyname" for="companyname"
+																showEvent="focus" hideEvent="blur" />
+														</div>
+													</div>
+												</div>
+											</h:panelGroup>
+
+											<div class="ui-grid-col-12">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-4">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="modelName" value="#{msg.modelName}" />
+														</label>
+													</div>
+													<div class="ui-grid-col-8">
+
+
+
+														<p:selectOneMenu id="modelName" filter="true"
+															title="Select Model Name" filterMatchMode="startsWith"
+															value="#{createSerialNumber.manufacturerDetailsTo.machineModel_code}"
+															required="#{createSerialNumber.manufacturerDetailsTo.machineModel_codeRequired}"
+															style="width:150px">
+															<p:ajax
+																listener="#{createSerialNumber.machineModelTypeChange}"
+																update="" />
+															<f:selectItem itemLabel="Select model" itemValue="999"
+																noSelectionOption="true" />
+
+															<f:selectItems var="entry"
+																value="#{createSerialNumber.machineModelMap.entrySet()}"
+																itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+
+														</p:selectOneMenu>
+
+
+														<p:tooltip id="toolTipmodelName" for="modelName"
+															showEvent="focus" hideEvent="blur" />
+													</div>
+												</div>
+											</div>
+
+
+
+
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="#{msg.serialNumber}" for="serialNumber"
+																	rendered="#{createSerialNumber.manufacturerDetailsTo.machineSerialNoRandered}" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="serialNumber" autocomplete="off"
+																	rendered="#{createSerialNumber.manufacturerDetailsTo.machineSerialNoRandered}"
+																	disabled="#{createSerialNumber.manufacturerDetailsTo.machineSerialNoDisabled}"
+																	required="#{createSerialNumber.manufacturerDetailsTo.machineSerialNoRequired}"
+																	onkeyup="makeCaps(this)"
+																	value="#{createSerialNumber.manufacturerDetailsTo.machineSerialNo}"
+																	maxlength="40">
+																	<p:ajax event="blur" update="serialNumber messages"
+																		listener="#{createSerialNumber.checkMachineSerial}" />
+																</p:inputText>
+																<p:tooltip id="toolTipSerialNumber" for="serialNumber"
+																	showEvent="focus" hideEvent="blur" />
+
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<div class="ui-grid-row center-position ">
+												<div class="ui-grid-col-12">
+													<p:commandButton value="#{msg.save}" ajax="false"
+														onclick="return checkPasswordPucc();"
+														action="#{createSerialNumber.SaveSerialNumberDtls}"
+														update=":formcreateSerialNumber,:menuForm"></p:commandButton>
+													<p:commandButton value="#{msg.resetBtn}" ajax="false"
+														action="#{createSerialNumber.reset}"
+														update=":formcreateSerialNumber,:menuForm"></p:commandButton>
+												</div>
+											</div>
+
+										</p:panel>
+
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

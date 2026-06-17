@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formfeesCollect" style="width: 100%" prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						globalOnly="true" autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="paymentStatus" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{feesCollect.feesCollectionHeading}">
+
+
+
+
+												<div style="padding: 10px;">
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="paymentStatus" value="Payment Status"
+																	rendered="#{feesCollect.paymentStatusRandard}" />
+
+															</label>
+															<p:selectOneMenu id="paymentStatus"
+																rendered="#{feesCollect.paymentStatusRandard}"
+																value="#{feesCollect.paymentStatusId}"
+																style="width:150px">
+																<p:ajax listener="#{feesCollect.onPaymentStatusChane}"
+																	update="checkboxDT" />
+																<f:selectItem itemLabel="Select Payment Status"
+																	itemValue="" noSelectionOption="true" />
+																<f:selectItems value="#{feesCollect.paymentStatusMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+
+
+
+
+
+
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																styleClass="big-font"
+																value="#{feesCollect.paymentToList}"
+																filteredValue="#{feesCollect.filterPaymentToListToList}"
+																rowKey="#{pucc.transactionId} #{pucc.applicationType}"
+																style="margin-bottom:0">
+																<p:ajax event="rowSelect"
+																	listener="#{feesCollect.onRowSelect}" />
+																<p:ajax event="rowUnselect"
+																	listener="#{feesCollect.onRowUnselect}"
+																	update="multiCarDetail" />
+																<f:facet name="header">
+																	<p:outputLabel value="#{feesCollect.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+
+																<p:column headerText="Application Id"
+																	sortBy="#{pucc.pucc_centre_code}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.transactionId}">
+																	<h:outputText value="#{pucc.transactionId}" />
+																</p:column>
+																<p:column headerText="pucc authorised name"
+																	sortBy="#{pucc.puccCentreTo.pucc_authorised_name}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreTo.pucc_authorised_name}">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText="pucc addresss">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_addresss}" />
+																</p:column>
+																<p:column headerText="Request Date"
+																	sortBy="#{pucc.opDate}" filterMatchMode="contains"
+																	filterBy="#{pucc.opDate}">
+																	<h:outputText value="#{pucc.opDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+																<p:column headerText="application purpose">
+																	<h:outputText value="New Registration"
+																		rendered="#{pucc.applicationType=='N'}" />
+																	<h:outputText value="Renewal"
+																		rendered="#{pucc.applicationType=='R'}" />
+																	<h:outputText value="Certificate issue"
+																		rendered="#{pucc.applicationType=='C'}" />
+																	<h:outputText value="Renewal Certificate issue"
+																		rendered="#{pucc.applicationType=='RC'}" />
+																	<h:outputText value="New Machine Add"
+																		rendered="#{pucc.applicationType=='Z'}" />
+																	<h:outputText value="New Machine Add Certificate issue"
+																		rendered="#{pucc.applicationType=='Y'}" />
+																		<h:outputText value="Work place Change"
+																		rendered="#{pucc.applicationType=='W'}" />
+																		<h:outputText value="Work place Change Certificate Issue"
+																		rendered="#{pucc.applicationType=='WA'}" />
+																		<h:outputText value="Transfer of Ownership"
+																		rendered="#{pucc.applicationType=='TO'}" />
+																</p:column>
+
+
+															</p:dataTable>
+
+														</div>
+
+
+													</div>
+
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+						<p:commandButton value="Yes" type="button"
+							styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+						<p:commandButton value="No" type="button"
+							styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+					</p:confirmDialog>
+
+
+					<p:dialog header="MACHINE DETAILS" widgetVar="multiCarDialog1"
+						style="max-height:600px;overflow:auto" modal="true"
+						id="multiCarDetail1" responsive="true" showEffect="fade"
+						hideEffect="fade" resizable="true">
+						<p:messages id="messagesDialog1" showDetail="true"
+							showSummary="false" autoUpdate="true" closable="true" />
+
+						<p:panelGrid id="machineDtls_Frame">
+							<ui:repeat value="#{feesCollect.deviceAmcDetailsToList}"
+								var="deviceAmcDetailsTo">
+								<p:row>
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:12px; text-align: center;">
+										<p:outputLabel value="Machine Type:" />
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.pucMachineTypeDesc}">
+										</p:outputLabel>
+									</p:column>
+
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.manufacturerName}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.manufacturerName}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.modelName}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.model}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.serialNumber}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.machineserialNo}" />
+									</p:column>
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.nameOfApprovingAgency}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.typeApprovalNumber}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.typeApprovalNo}">
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.type_approval_valid_from}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.approvingDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.typeApprovingUptoDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.amcDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.amcDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.amcExpiryDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.amcExpiryDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.machineCalibrationFromDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.machineCalibrationFromDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.machineCalibrationToDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+								<h:panelGroup
+									rendered="#{feesCollect.center_machine_purchase_dtRandered}">
+
+									<p:row>
+										<p:column colspan="6"
+											style="font-weight: bold; font-size:12px; text-align: center;">
+											<p:outputLabel value="#{msg.center_machine_purchase_dt}:" />
+											<p:outputLabel
+												value="#{deviceAmcDetailsTo.center_machine_purchase_dt}">
+												<f:convertDateTime pattern="dd-MMM-yyyy" />
+											</p:outputLabel>
+										</p:column>
+
+
+									</p:row>
+								</h:panelGroup>
+							</ui:repeat>
+						</p:panelGrid>
+
+
+					</p:dialog>
+
+
+
+					<p:dialog header="Payment Status" widgetVar="dlg2" modal="true"
+						height="100">
+						<div class="ui-grid-col-12">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<h:outputText value="#{feesCollect.paymentStatus}" />
+								</div>
+							</div>
+						</div>
+						<p:commandButton value="Download Receipt"
+							actionListener="#{feesCollect.downloadFeesCertificate}"
+							ajax="false">
+							<p:fileDownload value="#{feesCollect.file}" />
+						</p:commandButton>
+
+						<p:commandButton value="Close" onclick="dlg2.hide()" />
+					</p:dialog>
+
+
+				</h:form>
+
+
+				<p:dialog header="Payment Details" widgetVar="multiCarDialog"
+					modal="true" showEffect="fade" hideEffect="fade" closable="false"
+					resizable="true" style="width:1200px;">
+
+					<h:form id="multiCarDetail" style="width: 100%" prependId="false">
+
+						<b><h:outputText
+								value="#{feesCollect.paymentToSelected.puccCentreTo.pucc_authorised_name}  have to pay Rs.#{feesCollect.paymentToSelected.totalAmount}" />
+						</b>
+						<p:messages id="messagesDialog" showDetail="true"
+							showSummary="false" autoUpdate="true" closable="true" />
+
+						<p:panelGrid>
+
+							<p:row>
+								<p:column colspan="2"
+									style="font-weight: bold;font-family:verdana;">
+									<p:outputLabel value="Application Id" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel id="ApplicationID"
+										value="#{feesCollect.paymentToSelected.transactionId}" />
+
+								</p:column>
+
+								<p:column colspan="2"
+									style="font-weight: bold;font-family:verdana;">
+									<p:outputLabel value="PUC Center Code" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel id="pucc_centre_code"
+										value="#{feesCollect.paymentToSelected.puccCentreTo.pucc_centre_code}" />
+
+								</p:column>
+							</p:row>
+
+
+
+							<p:row>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.puccCentreName}" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{feesCollect.paymentToSelected.puccCentreTo.pucc_authorised_name}">
+									</p:outputLabel>
+								</p:column>
+
+							</p:row>
+
+							<p:row>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.puccAuthorisedPerson}" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{feesCollect.paymentToSelected.puccCentreTo.pucc_authorised_Person}">
+									</p:outputLabel>
+								</p:column>
+
+							</p:row>
+
+							<p:row>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel value="Application Date" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel id="requestDt"
+										value="#{feesCollect.paymentToSelected.puccCentreTo.op_dt}">
+										<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+									</p:outputLabel>
+								</p:column>
+
+							</p:row>
+							
+							<h:panelGroup rendered="#{feesCollect.securityDepositeapplicable}">
+							<p:row>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.centre_locality}" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{feesCollect.centre_locality}">
+									</p:outputLabel>
+								</p:column>
+
+							</p:row>
+							
+							</h:panelGroup>
+
+							<p:row>
+								<p:column colspan="8" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Address" />
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="puccCentreAddress"
+										value="#{msg.puccCentreAddress}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="puccCentreAddress"
+										value="#{feesCollect.paymentToSelected.puccCentreTo.pucc_addresss}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="puccCentreAddress1"
+										value="#{msg.puccCentreAddress1}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="puccCentreAddress1"
+										value="#{feesCollect.paymentToSelected.puccCentreTo.pucc_addresss1}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentrePincode}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{feesCollect.paymentToSelected.puccCentreTo.pucc_pinCode}" />
+								</p:column>
+							</p:row>
+
+
+							<h:panelGroup rendered="#{feesCollect.center_districtRandered}">
+
+								<p:row>
+									<p:column colspan="8"
+										style="font-weight: bold; font-size:11px;text-align: center;">
+										<p:outputLabel value="#{msg.center_district}:" />
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.puccCentreTo.center_district_desc}" />
+									</p:column>
+								</p:row>
+
+							</h:panelGroup>
+
+
+							<h:panelGroup
+								rendered="#{feesCollect.applicant_permanent_address_requiredRandered}">
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.applicant_permanent_addresss}"
+											styleClass="#{(feesCollect.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.applicant_permanent_addresss}">
+										</h:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.applicant_permanent_addresss1}"
+											styleClass="#{(feesCollect.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.applicant_permanent_addresss1}">
+										</h:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.applicant_pin_code}"
+											styleClass="#{(feesCollect.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.applicant_pin_code}" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+							<h:panelGroup
+								rendered="#{feesCollect.applicant_permanent_address_district_requiredRandered}">
+
+								<p:row>
+									<p:column colspan="8"
+										style="font-weight: bold; font-size:11px;text-align: center;">
+										<h:outputLabel
+											value="#{msg.applicant_permanent_addresss_district}:"
+											styleClass="#{(feesCollect.permanentAddresssDistChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.permanentAddresssDistChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.applicant_permanent_addresss_district_desc}" />
+									</p:column>
+								</p:row>
+
+							</h:panelGroup>
+
+							<h:panelGroup rendered="#{feesCollect.otherDetailsRandered}">
+								<p:row>
+									<p:column colspan="8" style="text-align: center"
+										styleClass="ui-widget-header">
+										<p:outputLabel value="Other Details" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+							<p:row>
+								<h:panelGroup
+									rendered="#{feesCollect.center_applicant_educationRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.center_applicant_educationR}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.puccCentreTo.center_applicant_education}">
+										</p:outputLabel>
+									</p:column>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{feesCollect.center_applicant_experienceRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.center_applicant_experienceR}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.puccCentreTo.center_applicant_experience}">
+										</p:outputLabel>
+
+									</p:column>
+								</h:panelGroup>
+
+							</p:row>
+
+							<p:row>
+								<h:panelGroup rendered="#{feesCollect.center_categoryRandered}">
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.center_categoryR}"
+											styleClass="#{(feesCollect.centerCategoryChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.centerCategoryChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.center_category_desc}">
+										</h:outputLabel>
+									</p:column>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{feesCollect.center_working_placeRandered}">
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.center_working_placeR}:"
+											styleClass="#{(feesCollect.centerWorkingPlaceChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.centerWorkingPlaceChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.center_working_place_desc}">
+										</h:outputLabel>
+									</p:column>
+
+								</h:panelGroup>
+
+
+
+							</p:row>
+
+
+
+							<p:row>
+
+
+								<h:panelGroup rendered="#{feesCollect.operatorNameRandered}">
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.operator_name}:"
+											styleClass="#{(feesCollect.operatorNameChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.operatorNameChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.operator_name}">
+										</h:outputLabel>
+									</p:column>
+
+								</h:panelGroup>
+
+
+								<h:panelGroup
+									rendered="#{feesCollect.operatorEducationRandered}">
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.operator_education}:"
+											styleClass="#{(feesCollect.operatorEducationChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.operatorEducationChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.educationDesc}">
+										</h:outputLabel>
+									</p:column>
+
+								</h:panelGroup>
+
+							</p:row>
+
+
+
+
+
+
+
+
+
+
+
+							<h:panelGroup
+								rendered="#{feesCollect.otherDetailsSystemRandered}">
+								<p:row>
+
+
+
+
+
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.operator_trained}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.operator_trained}">
+										</h:outputLabel>
+									</p:column>
+
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.computer_hardware}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.computer_hardware}">
+										</h:outputLabel>
+									</p:column>
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.software_os}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.software_os}">
+										</h:outputLabel>
+									</p:column>
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.software_office}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.software_office}">
+										</h:outputLabel>
+									</p:column>
+								</p:row>
+								<p:row>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.int_connect}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.int_connect}">
+										</h:outputLabel>
+									</p:column>
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.perking_space}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.perking_space}">
+										</h:outputLabel>
+									</p:column>
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.authority_latter}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.authority_latter}">
+										</h:outputLabel>
+									</p:column>
+
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.complain_register}:"
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(feesCollect.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{feesCollect.paymentToSelected.puccCentreTo.complain_register}">
+										</h:outputLabel>
+									</p:column>
+
+
+
+
+
+
+
+
+								</p:row>
+
+							</h:panelGroup>
+
+
+
+
+							<p:row>
+								<p:column colspan="8" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Contact Details" />
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.mobileNo}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{feesCollect.paymentToSelected.puccCentreTo.mobileNumber}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.mailId}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{feesCollect.paymentToSelected.puccCentreTo.emailId}">
+									</p:outputLabel>
+
+								</p:column>
+								<h:panelGroup
+									rendered="#{feesCollect.applicant_mobile_number_requiredRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.applicant_mobile_number}" />
+
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.puccCentreTo.applicant_mobile_number}">
+										</p:outputLabel>
+									</p:column>
+								</h:panelGroup>
+							</p:row>
+
+							<h:panelGroup rendered="#{feesCollect.deviceAMCDetailsRandered}">
+								<p:row>
+									<p:column colspan="8" style="text-align: center">
+
+										<p:commandButton value="Machine Details"
+											action="#{feesCollect.openMachineDetails}"
+											update="machineDtls_Frame"></p:commandButton>
+
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+
+							<h:panelGroup rendered="#{feesCollect.owcatgRandered}">
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.owcatg}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{feesCollect.ownerCategortTo.descr}" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+
+							<h:panelGroup rendered="#{feesCollect.ngoRandered}">
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="NGO Registration Number" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.puccCentreTo.ngo_regn_no}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="NGO Registration From" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.puccCentreTo.ngo_regn_no_valid_from}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="NGO Registration Upto" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.puccCentreTo.ngo_regn_no_valid_to}" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+
+							<h:panelGroup
+								rendered="#{feesCollect.person_address_other_stateRandered}">
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="Person Address Other State Name" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{feesCollect.otherStateName}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="Person Address Other State Office" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{feesCollect.otherStateOfficeName}" />
+									</p:column>
+
+								</p:row>
+							</h:panelGroup>
+
+
+
+							<p:row>
+								<p:column colspan="8" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Fees Details" />
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.applicationAmt}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{feesCollect.paymentToSelected.paymentAmt}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.fineAmount}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="fineAmount"
+										value="#{feesCollect.paymentToSelected.penalty}">
+									</p:outputLabel>
+
+								</p:column>
+
+							</p:row>
+
+							<p:row>
+								<h:panelGroup rendered="#{feesCollect.userCharge1Randered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.userCharge}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.userCharge1}" />
+									</p:column>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{feesCollect.userCharge2Randered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.userCharge1}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.userCharge2}">
+										</p:outputLabel>
+
+									</p:column>
+								</h:panelGroup>
+							</p:row>
+							
+							
+							<p:row>
+								<h:panelGroup rendered="#{feesCollect.securityFeesRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.security_fees}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{feesCollect.paymentToSelected.security_fees}" />
+									</p:column>
+								</h:panelGroup>
+								
+							</p:row>
+
+
+
+							<p:row>
+								<p:column colspan="8" style="text-align: center">
+									<p:outputLabel for="totalAmount" value="#{msg.totalAmount}:" />
+
+									<p:outputLabel id="totalAmount"
+										value="#{feesCollect.paymentToSelected.totalAmount}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column colspan="8" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Paymeny Collection Details"
+										rendered="#{feesCollect.feesPaymentDisRandered}" />
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column colspan="8" style="text-align: center">
+									<p:outputLabel for="paymentMode" value="Payment Mode:"
+										rendered="#{feesCollect.feesPaymentDisRandered}" />
+
+
+									<p:selectOneMenu id="paymentMode" filter="true" required="true"
+										rendered="#{feesCollect.feesPaymentDisRandered}"
+										filterMatchMode="startsWith"
+										value="#{feesCollect.paymentModeType}" style="width:150px">
+										<p:ajax listener="#{feesCollect.onPaymentModeChange}"
+											update="@form" event="change" />
+
+										<f:selectItems value="#{feesCollect.paymentModeMap}" />
+									</p:selectOneMenu>
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<h:panelGroup rendered="#{feesCollect.posPaymentDetails}">
+									<p:column colspan="8" style="text-align: center">
+
+										<h:panelGrid columns="8" style="width:100%;">
+											<p:outputLabel value="Payment Bank:" />
+											<p:selectOneMenu id="bank_code" filter="true" required="true"
+												filterMatchMode="startsWith"
+												value="#{feesCollect.posPaymentDetailsTo.bank_code}">
+												<p:ajax listener="#{feesCollect.onBankChange}" update="" />
+
+												<f:selectItems value="#{feesCollect.bankDetailsMap}" />
+											</p:selectOneMenu>
+
+											<p:outputLabel value="Number:" />
+											<p:inputText id="posNumber" autocomplete="off"
+												title="POS number maximum character 20"
+												value="#{feesCollect.posPaymentDetailsTo.pos_number}"
+												onkeyup="makeCaps(this)" converter="toUpperCaseConverter"
+												maxlength="20" required="true" />
+
+											<p:outputLabel value="Payment Date:" />
+											<p:calendar id="posPaymentDate" autocomplete="off"
+												navigator="true" pattern="dd/MMM/yyyy" readonlyInput="true"
+												value="#{feesCollect.posPaymentDetailsTo.payment_date}" />
+
+											<p:outputLabel value="Amount:" />
+											<p:inputText id="amount" autocomplete="off" disabled="true"
+												value="#{feesCollect.posPaymentDetailsTo.payment_amount}"
+												onkeyup="makeCaps(this)" converter="toUpperCaseConverter"
+												required="true" />
+										</h:panelGrid>
+									</p:column>
+								</h:panelGroup>
+
+
+
+								<p:panel
+									rendered="#{feesCollect.posPaymentDetailsDisplayRandered}">
+									<h:panelGrid columns="6" style="width:100%;">
+										<p:outputLabel value="Payment Bank:" />
+										<p:outputLabel
+											value="#{feesCollect.posPaymentDetailsTo.bank_name}" />
+
+
+										<p:outputLabel value="Number:" />
+										<p:outputLabel
+											value="#{feesCollect.posPaymentDetailsTo.pos_number}">
+										</p:outputLabel>
+
+										<p:outputLabel value="Payment Date:" />
+										<p:calendar id="posPaymentDate1" disabled="true"
+											value="#{feesCollect.posPaymentDetailsTo.payment_date}">
+
+										</p:calendar>
+
+										<p:outputLabel value="Amount:" />
+										<p:outputLabel id="amount1"
+											value="#{feesCollect.posPaymentDetailsTo.payment_amount}" />
+									</h:panelGrid>
+								</p:panel>
+							</p:row>
+
+							<p:row>
+								<p:column colspan="8" style="text-align: center">
+
+									<p:commandButton value="Pay"
+										action="#{feesCollect.collectFees}"
+										rendered="#{feesCollect.paymentFeesRandered and feesCollect.approveBtnRandered}"
+										oncomplete="PF('dlg2').show();" update="formfeesCollect">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+
+									<p:commandButton value="Revert"
+										action="#{feesCollect.rejectFees}"
+										rendered="#{feesCollect.paymentFeesRandered and feesCollect.rejectBtnRandered}"
+										update="formfeesCollect">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+
+
+
+									<p:commandButton value="Reprint Receipt"
+										action="#{feesCollect.reprintReceipt}"
+										rendered="#{feesCollect.canclePaymentRandered}"
+										oncomplete="PF('dlg2').show();" update="formfeesCollect">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+									<p:commandButton value="Close" immediate="true"
+										onclick="PF('multiCarDialog').hide()" />
+
+									<p:commandButton value="Cancel Payment"
+										action="#{feesCollect.calcelFees}"
+										rendered="#{feesCollect.canclePaymentRandered}"
+										oncomplete="PF('dlg2').show();" update="formfeesCollect">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+								</p:column>
+							</p:row>
+
+
+						</p:panelGrid>
+
+
+					</h:form>
+
+
+				</p:dialog>
+
+
+
+
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

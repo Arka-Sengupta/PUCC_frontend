@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formapproveSurrenderPucCenter" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="state" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{approveSurrenderPucCenter.reportHeading}">
+
+
+
+
+												<div style="padding: 10px;">
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="state" value="#{msg.state}"
+																	rendered="#{approveSurrenderPucCenter.statecodeRandard}" />
+
+															</label>
+															<p:selectOneMenu id="state"
+																rendered="#{approveSurrenderPucCenter.statecodeRandard}"
+																value="#{approveSurrenderPucCenter.state_code}"
+																style="width:150px">
+																<p:ajax
+																	listener="#{approveSurrenderPucCenter.onStateChane}"
+																	update="office" />
+																<f:selectItem itemLabel="Select State" itemValue=""
+																	noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approveSurrenderPucCenter.stateMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{approveSurrenderPucCenter.officecodeRandard}"
+																	for="office" value="#{msg.office}" />
+
+															</label>
+															<p:selectOneMenu id="office"
+																rendered="#{approveSurrenderPucCenter.officecodeRandard}"
+																value="#{approveSurrenderPucCenter.office_code}"
+																style="width:150px">
+																<p:ajax
+																	listener="#{approveSurrenderPucCenter.onOfficeChane}"
+																	update="checkboxDT" />
+																<f:selectItem itemLabel="Select Office"
+																	itemValue="999999" noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approveSurrenderPucCenter.officeMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="puccApproveStatus"
+																	rendered="#{approveSurrenderPucCenter.puccApproveStatusRandered}"
+																	value="#{msg.puccApproveStatusLabel}" />
+
+															</label>
+															<p:selectOneMenu id="puccApproveStatus"
+																rendered="#{approveSurrenderPucCenter.puccApproveStatusRandered}"
+																value="#{approveSurrenderPucCenter.puccApprovedStatus}"
+																style="width:150px">
+																<p:ajax
+																	listener="#{approveSurrenderPucCenter.onPuccApproveStatusChane}"
+																	update="checkboxDT ,btnID" />
+																<f:selectItem itemLabel="Select Approve Status"
+																	itemValue="no" noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approveSurrenderPucCenter.puccApprovedStatusMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="puccCenterStatus"
+																	rendered="#{approveSurrenderPucCenter.puccCenterStatusRandered}"
+																	value="#{msg.puccCenterStatusLabel}" />
+
+															</label>
+															<p:selectOneMenu id="puccCenterStatus"
+																rendered="#{approveSurrenderPucCenter.puccCenterStatusRandered}"
+																value="#{approveSurrenderPucCenter.puccCenterStatus}">
+																<p:ajax
+																	listener="#{approveSurrenderPucCenter.onPuccCenterStatusChane}"
+																	update="checkboxDT,btnID" />
+																<f:selectItem itemLabel="Select Center Status"
+																	itemValue="no" noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approveSurrenderPucCenter.puccCenterStatusMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																value="#{approveSurrenderPucCenter.surrenderPucCenterToList}"
+																filteredValue="#{approveSurrenderPucCenter.filterSurrenderPucCenterToList}"
+																rowKey="#{pucc.applicationId}" style="margin-bottom:0"
+																paginator="true" rows="10" selectionMode="single">
+																<f:facet name="header">
+																	<p:outputLabel
+																		value="#{approveSurrenderPucCenter.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{approveSurrenderPucCenter.onRowSelect}"
+																	update=":formapproveSurrenderPucCenter:multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{approveSurrenderPucCenter.onRowUnselect}"
+																	update=":formapproveSurrenderPucCenter:multiCarDetail" />
+
+
+																<p:column headerText="#{msg.applicationNumber}"
+																	sortBy="#{pucc.applicationId}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.applicationId}">
+																	<h:outputText value="#{pucc.applicationId}" />
+																</p:column>
+
+
+																<p:column headerText="#{msg.puccCentreCode}"
+																	sortBy="#{pucc.puccCentreCode}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreCode}">
+																	<h:outputText value="#{pucc.puccCentreCode}" />
+																</p:column>
+
+																<p:column headerText="#{msg.puccCentreName}"
+																	sortBy="#{pucc.pucc_authorised_name}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.pucc_authorised_name}">
+																	<h:outputText value="#{pucc.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText="#{msg.puccCentreAddress}"
+																	sortBy="#{pucc.pucc_addresss}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.pucc_addresss}">
+																	<h:outputText value="#{pucc.pucc_addresss}" />
+																</p:column>
+
+
+
+																<p:column headerText="Request Date"
+																	sortBy="#{pucc.opDate}" filterMatchMode="contains"
+																	filterBy="#{pucc.opDate}">
+																	<h:outputText value="#{pucc.opDate}" />
+																</p:column>
+																<p:column headerText="pucc approval status"
+																	rendered="true">
+																	<h:outputText value="Active"
+																		rendered="#{pucc.approvalStatus=='A'}" />
+																	<h:outputText value="Rejected"
+																		rendered="#{pucc.approvalStatus=='R'}" />
+																	<h:outputText value="Pending"
+																		rendered="#{pucc.approvalStatus=='P'}" />
+																</p:column>
+
+
+																<f:facet name="footer">
+																	<p:commandButton process="checkboxDT"
+																		update=":formapproveSurrenderPucCenter:multiCarDetail"
+																		icon="ui-icon-search" value="View"
+																		oncomplete="PF('multiCarDialog').show()" />
+																</f:facet>
+															</p:dataTable>
+
+														</div>
+
+
+													</div>
+
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+						<p:commandButton value="Yes" type="button"
+							styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+						<p:commandButton value="No" type="button"
+							styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+					</p:confirmDialog>
+
+
+
+
+
+
+					<p:dialog
+						header="#{approveSurrenderPucCenter.puccCentreTo.pucc_authorised_name}"
+						widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+						responsive="true" showEffect="fade" hideEffect="fade"
+						resizable="true">
+
+
+						<p:panelGrid>
+							<p:messages id="messagesDialog" showDetail="true"
+								showSummary="false" autoUpdate="true" closable="true" />
+
+							<p:row>
+								<p:column colspan="1" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.puccApplicationId}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel id="ApplicationId"
+										value="#{approveSurrenderPucCenter.surrenderPucCenterToSelected.applicationId}">
+									</p:outputLabel>
+								</p:column>
+
+
+								<p:column colspan="1" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.centrecode}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{approveSurrenderPucCenter.puccCentreTo.pucc_centre_code}">
+									</p:outputLabel>
+								</p:column>
+
+							</p:row>
+
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="pucc_authorised_name"
+										value="#{msg.pucCenterName}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="pucc_authorised_name"
+										value="#{approveSurrenderPucCenter.surrenderPucCenterToSelected.pucc_authorised_name}">
+									</p:outputLabel>
+								</p:column>
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="pucc_authorised_Person"
+										value="#{msg.applicantName}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="pucc_authorised_Person"
+										value="#{approveSurrenderPucCenter.puccCentreTo.pucc_authorised_Person}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+
+
+
+							<p:row>
+
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="exitingPucCenterValidity"
+										value="#{msg.exitingPucCenterValidity}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="exitingPucCenterValidity"
+										value="From: #{approveSurrenderPucCenter.puccCentreTo.valid_from} Upto: #{approveSurrenderPucCenter.puccCentreTo.valid_to}">
+									</p:outputLabel>
+								</p:column>
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="NewPucCenterValidity"
+										value="#{msg.NewPucCenterValidity}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="NewPucCenterValidity"
+										value="From: #{approveSurrenderPucCenter.pucCenterValidityTo.valid_from} Upto: #{approveSurrenderPucCenter.pucCenterValidityTo.valid_to}">
+									</p:outputLabel>
+								</p:column>
+
+
+							</p:row>
+
+							<p:row>
+
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="exitingPucCenterCode"
+										value="#{msg.exitingPucCenterCode}"
+										rendered="#{approveSurrenderPucCenter.oldPucCenterValidityTo.oldPucCenterDetails}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="exitingPucCenterCode"
+										rendered="#{approveSurrenderPucCenter.oldPucCenterValidityTo.oldPucCenterDetails}"
+										value="#{approveSurrenderPucCenter.oldPucCenterValidityTo.oldPuccCentreCode}">
+									</p:outputLabel>
+								</p:column>
+
+
+
+
+							</p:row>
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Address" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentreAddress}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approveSurrenderPucCenter.puccCentreTo.pucc_addresss}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentreAddress1}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approveSurrenderPucCenter.puccCentreTo.pucc_addresss1}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentrePincode}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approveSurrenderPucCenter.puccCentreTo.pucc_pinCode}" />
+								</p:column>
+							</p:row>
+
+
+							<h:panelGroup
+								rendered="#{approveSurrenderPucCenter.center_districtRandered}">
+
+								<p:row>
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:11px;text-align: center;">
+										<p:outputLabel value="#{msg.center_district}:" />
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.center_district_desc}" />
+									</p:column>
+								</p:row>
+
+							</h:panelGroup>
+
+
+
+							<h:panelGroup
+								rendered="#{approveSurrenderPucCenter.applicant_permanent_address_requiredRandered}">
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.applicant_permanent_addresss}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.applicant_permanent_addresss}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.applicant_permanent_addresss1}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.applicant_permanent_addresss1}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.applicant_pin_code}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.applicant_pin_code}" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+							<h:panelGroup
+								rendered="#{approveSurrenderPucCenter.applicant_permanent_address_district_requiredRandered}">
+
+								<p:row>
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:11px;text-align: center;">
+										<p:outputLabel
+											value="#{msg.applicant_permanent_addresss_district}:" />
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.applicant_permanent_addresss_district_desc}" />
+									</p:column>
+								</p:row>
+
+							</h:panelGroup>
+
+							<h:panelGroup
+								rendered="#{approveSurrenderPucCenter.otherDetailsRandered}">
+								<p:row>
+									<p:column colspan="6" style="text-align: center"
+										styleClass="ui-widget-header">
+										<p:outputLabel value="Other Details" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+							<p:row>
+								<h:panelGroup
+									rendered="#{approveSurrenderPucCenter.center_applicant_educationRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.center_applicant_educationR}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.center_applicant_education}">
+										</p:outputLabel>
+									</p:column>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{approveSurrenderPucCenter.center_applicant_experienceRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.center_applicant_experienceR}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.center_applicant_experience}">
+										</p:outputLabel>
+
+									</p:column>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{approveSurrenderPucCenter.center_categoryRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.center_categoryR}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.center_category_desc}">
+										</p:outputLabel>
+									</p:column>
+								</h:panelGroup>
+							</p:row>
+							<p:row>
+								<h:panelGroup
+									rendered="#{approveSurrenderPucCenter.center_working_placeRandered}">
+
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:11px;text-align: center;">
+										<p:outputLabel value="#{msg.center_working_placeR}:" />
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.puccCentreTo.center_working_place_desc}">
+										</p:outputLabel>
+									</p:column>
+
+								</h:panelGroup>
+
+							</p:row>
+
+
+
+
+
+
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Contact Details" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.mobileNo}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approveSurrenderPucCenter.surrenderPucCenterToSelected.contactDtlsTo.mobileNumber}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.mailId}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approveSurrenderPucCenter.surrenderPucCenterToSelected.contactDtlsTo.emailId}">
+									</p:outputLabel>
+
+								</p:column>
+								<h:panelGroup
+									rendered="#{approveSurrenderPucCenter.applicant_mobile_number_requiredRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.applicant_mobile_number}" />
+
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approveSurrenderPucCenter.surrenderPucCenterToSelected.contactDtlsTo.applicant_mobile_number}">
+										</p:outputLabel>
+									</p:column>
+								</h:panelGroup>
+							</p:row>
+
+
+							<p:row>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel for="surrenderPUCCentreRemark"
+										value="#{msg.surrenderPUCCentreRemark}" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:inputTextarea id="surrenderPUCCentreRemark" disabled="true"
+										value="#{approveSurrenderPucCenter.surrenderPucCenterToSelected.application_remark}"
+										vrows="5" cols="30" autoResize="true" />
+
+								</p:column>
+							</p:row>
+
+							<h:panelGroup
+								rendered="#{approveSurrenderPucCenter.siteVerificationDetailsRandered}">
+								<p:row>
+									<p:column colspan="2" style="font-weight: bold;">
+										<p:outputLabel for="surrenderPUCCentreSiteVerificationRemark"
+											value="#{msg.surrenderPUCCentreSiteVerificationRemark}" />
+									</p:column>
+									<p:column colspan="4" style="font-weight: bold;">
+										<p:inputTextarea id="surrenderPUCCentreSiteVerificationRemark"
+											disabled="true"
+											value="#{approveSurrenderPucCenter.documentTo.documentVerificationRemark}"
+											vrows="5" cols="30" autoResize="true" />
+
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+							<h:panelGroup
+								rendered="#{approveSurrenderPucCenter.pcbVerificationDetailsRandered}">
+								<p:row>
+									<p:column colspan="2" style="font-weight: bold;">
+										<p:outputLabel for="surrenderPUCCentrePCBVerificationRemark"
+											value="#{msg.surrenderPUCCentrePCBVerificationRemark}" />
+									</p:column>
+									<p:column colspan="4" style="font-weight: bold;">
+										<p:inputTextarea id="surrenderPUCCentrePCBVerificationRemark"
+											disabled="true"
+											value="#{approveSurrenderPucCenter.siteVerificationTo.siteVerificationRemark}"
+											vrows="5" cols="30" autoResize="true" />
+
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+
+<p:row>
+													<p:column colspan="2"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:outputLabel for="surrenderPUCApprovalRemark"
+															value="#{msg.surrenderPUCApprovalRemark}" />
+													</p:column>
+													<p:column colspan="4"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:inputTextarea id="surrenderPUCApprovalRemark"
+															value="#{approveSurrenderPucCenter.surrenderPucCenterToSelected.approved_remark}"
+															vrows="5" cols="30" counter="display" maxlength="250"
+															counterTemplate="{0} characters remaining."
+															autoResize="false" />
+														<h:outputText id="display" />
+													</p:column>
+												</p:row>
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton value="View Document"
+										action="#{approveSurrenderPucCenter.modifyDocs}"
+										update="test_opnFrame"></p:commandButton>
+
+
+									<p:commandButton value="Machine Details"
+										action="#{approveSurrenderPucCenter.openMachineDetails}"
+										update="machineDtls_Frame"></p:commandButton>
+
+									<p:commandButton value="View PCB Verified Document"
+										rendered="#{approveSurrenderPucCenter.pcb_verificate_document_upload_required}"
+										action="#{approveSurrenderPucCenter.modifyPCBDocs}"
+										update="test_opnFrame"></p:commandButton>
+
+									<p:commandButton value="View Site Verified  Document"
+										rendered="#{approveSurrenderPucCenter.site_verificate_document_upload_required}"
+										action="#{approveSurrenderPucCenter.modifySiteVerifyDocs}"
+										update="test_opnFrame"></p:commandButton>
+
+								</p:column>
+							</p:row>
+
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton
+										value="#{approveSurrenderPucCenter.approveBtnDesc}"
+										rendered="#{approveSurrenderPucCenter.puccApproveUserBtnRandered}"
+										action="#{approveSurrenderPucCenter.approvepuccUserDtls}"
+										update=":formapproveSurrenderPucCenter,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+									<p:commandButton
+										value="#{approveSurrenderPucCenter.rejectBtnDesc}"
+										rendered="#{approveSurrenderPucCenter.puccRejectUserBtnRandered}"
+										action="#{approveSurrenderPucCenter.rejectPuccUserDtls}"
+										update=":formapproveSurrenderPucCenter,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+								</p:column>
+							</p:row>
+
+						</p:panelGrid>
+
+
+					</p:dialog>
+
+
+
+
+
+					<p:dialog header="MACHINE DETAILS" widgetVar="multiCarDialog1"
+						style="max-height:600px;overflow:auto" modal="true"
+						id="multiCarDetail1" responsive="true" showEffect="fade"
+						hideEffect="fade" resizable="true">
+						<p:messages id="messagesDialog1" showDetail="true"
+							showSummary="false" autoUpdate="true" closable="true" />
+
+						<p:panelGrid id="machineDtls_Frame">
+							<ui:repeat
+								value="#{approveSurrenderPucCenter.deviceAmcDetailsToList}"
+								var="deviceAmcDetailsTo">
+								<p:row>
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:12px; text-align: center;">
+										<p:outputLabel value="Machine Type:" />
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.pucMachineTypeDesc}">
+										</p:outputLabel>
+									</p:column>
+
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.manufacturerName}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.manufacturerName}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.modelName}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.model}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.serialNumber}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.machineserialNo}" />
+									</p:column>
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.nameOfApprovingAgency}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.typeApprovalNumber}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.typeApprovalNo}">
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.type_approval_valid_from}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.approvingDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.typeApprovingUptoDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.amcDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.amcDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.amcExpiryDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.amcExpiryDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.machineCalibrationFromDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.machineCalibrationFromDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.machineCalibrationToDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+								<h:panelGroup
+									rendered="#{approveSurrenderPucCenter.center_machine_purchase_dtRandered}">
+
+									<p:row>
+										<p:column colspan="6"
+											style="font-weight: bold; font-size:12px; text-align: center;">
+											<p:outputLabel value="#{msg.center_machine_purchase_dt}:" />
+											<p:outputLabel
+												value="#{deviceAmcDetailsTo.center_machine_purchase_dt}">
+												<f:convertDateTime pattern="dd-MMM-yyyy" />
+											</p:outputLabel>
+										</p:column>
+
+
+									</p:row>
+								</h:panelGroup>
+							</ui:repeat>
+
+						</p:panelGrid>
+					</p:dialog>
+
+					<p:dialog widgetVar="ifrmDlg" modal="true" header="Upload Document">
+						<p:ajax event="close" />
+						<p:outputPanel id="test_opnFrame">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<iframe id="iframeCenter"
+										src="#{approveSurrenderPucCenter.url}" height="600"
+										width="1200" frameborder="0" scrolling="auto" marginheight="1"
+										marginwidth="1"> </iframe>
+								</div>
+
+							</div>
+
+						</p:outputPanel>
+					</p:dialog>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

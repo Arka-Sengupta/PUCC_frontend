@@ -1,0 +1,46 @@
+.pucc-footer {
+  background: linear-gradient(
+    90deg,
+    #4e9c95,
+    #3e8680
+  );
+
+  color: white;
+
+  padding: 18px 10px;
+
+  margin-top: 50px;
+}
+
+.disable-image-options {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.footer-logo {
+  height: 45px;
+}
+
+.footer-center {
+  text-align: center;
+
+  font-weight: 500;
+}
+
+.footer-right {
+  text-align: right;
+
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+  .footer-center,
+  .footer-right,
+  .footer-left {
+    text-align: center;
+
+    margin-top: 10px;
+  }
+
+}

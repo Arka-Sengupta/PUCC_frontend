@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+<h:head>
+
+    <meta charset="UTF-8"/>
+
+    <meta http-equiv="X-UA-Compatible"
+          content="IE=edge"/>
+
+    <meta http-equiv="Content-Security-Policy"
+          content="upgrade-insecure-requests"/>
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0"/>
+
+    <title>PUC Center Certificate Details</title>
+
+    <style>
+
+        body{
+            background:#f4f7f6;
+            font-family:Arial, Helvetica, sans-serif;
+            margin:0;
+            padding:10px;
+        }
+
+        .cert-container{
+
+            max-width:900px;
+
+            margin:20px auto;
+
+            background:#ffffff;
+
+            border-radius:8px;
+
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+
+            padding:20px;
+
+            border-top:6px solid #2980b9;
+        }
+
+        .cert-header{
+
+            text-align:center;
+
+            border-bottom:2px solid #e0e0e0;
+
+            padding-bottom:15px;
+
+            margin-bottom:25px;
+        }
+
+        .cert-header h2{
+
+            color:#2c3e50;
+
+            margin:0;
+
+            font-size:24px;
+        }
+
+        .section-title{
+
+            background:#f8f9fa;
+
+            padding:10px 15px;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            color:#2c3e50;
+
+            margin-top:20px;
+
+            margin-bottom:15px;
+
+            border-left:4px solid #2980b9;
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+        }
+
+        td{
+
+            padding:12px;
+
+            border-bottom:1px solid #eeeeee;
+
+            vertical-align:top;
+
+            word-break:break-word;
+        }
+
+        .label{
+
+            width:35%;
+
+            font-weight:bold;
+
+            color:#555555;
+
+            background:#fafafa;
+        }
+
+        .value{
+
+            width:65%;
+
+            color:#222222;
+
+            font-size:15px;
+        }
+
+        .active{
+            color:#27ae60;
+            font-weight:bold;
+        }
+
+        .rejected{
+            color:#c0392b;
+            font-weight:bold;
+        }
+
+        .pending{
+            color:#f39c12;
+            font-weight:bold;
+        }
+
+        .blocked{
+            color:#7f8c8d;
+            font-weight:bold;
+        }
+
+        @media only screen and (max-width:768px){
+
+            table,
+            tbody,
+            tr,
+            td{
+
+                display:block;
+
+                width:100%;
+            }
+
+            tr{
+
+                margin-bottom:12px;
+
+                border:1px solid #eeeeee;
+            }
+
+            .label{
+
+                border-bottom:1px solid #dddddd;
+            }
+        }
+
+    </style>
+
+</h:head>
+
+<h:body>
+
+<div class="cert-container">
+
+    <div class="cert-header">
+        <h2>PUC Center Certificate Details</h2>
+    </div>
+
+    <h:form>
+
+        <div class="section-title">
+            Center Information
+        </div>
+
+        <table>
+
+            <tr>
+                <td class="label">
+                    PUCC Centre Code
+                </td>
+
+                <td class="value">
+                    <h:outputText
+                        value="#{pucCenterCertificateDetails.puccCentreTo.pucc_centre_code}" />
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">
+                    Authorised Name
+                </td>
+
+                <td class="value">
+                    <h:outputText
+                        value="#{pucCenterCertificateDetails.puccCentreTo.pucc_authorised_name}" />
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">
+                    Address
+                </td>
+
+                <td class="value">
+                    <h:outputText
+                        value="#{pucCenterCertificateDetails.puccCentreTo.pucc_addresss}" />
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">
+                    Authorised Person
+                </td>
+
+                <td class="value">
+                    <h:outputText
+                        value="#{pucCenterCertificateDetails.puccCentreTo.pucc_authorised_Person}" />
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="section-title">
+            Status &amp; Validity
+        </div>
+
+        <table>
+
+            <tr>
+
+                <td class="label">
+                    Status
+                </td>
+
+                <td class="value">
+
+                    <h:panelGroup
+                        rendered="#{pucCenterCertificateDetails.puccCentreTo.pucc_approval_status=='A'}">
+
+                        <span class="active">
+                            Active
+                        </span>
+
+                    </h:panelGroup>
+
+                    <h:panelGroup
+                        rendered="#{pucCenterCertificateDetails.puccCentreTo.pucc_approval_status=='R'}">
+
+                        <span class="rejected">
+                            Rejected
+                        </span>
+
+                    </h:panelGroup>
+
+                    <h:panelGroup
+                        rendered="#{pucCenterCertificateDetails.puccCentreTo.pucc_approval_status=='P'}">
+
+                        <span class="pending">
+                            Pending
+                        </span>
+
+                    </h:panelGroup>
+
+                    <h:panelGroup
+                        rendered="#{pucCenterCertificateDetails.puccCentreTo.pucc_approval_status=='B'}">
+
+                        <span class="blocked">
+                            Blocked
+                        </span>
+
+                    </h:panelGroup>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td class="label">
+                    Valid From
+                </td>
+
+                <td class="value">
+
+                    <h:outputText
+                        value="#{pucCenterCertificateDetails.puccCentreTo.strValid_from}" />
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td class="label">
+                    Valid Upto
+                </td>
+
+                <td class="value">
+
+                    <h:outputText
+                        value="#{pucCenterCertificateDetails.puccCentreTo.strValid_to}" />
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </h:form>
+
+</div>
+
+</h:body>
+
+</html>

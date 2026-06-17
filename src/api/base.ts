@@ -1,0 +1,1 @@
+export const BASE_URL = "http://10.173.17.106:9090/api/v1";

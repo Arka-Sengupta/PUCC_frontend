@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formpucCenterFeesCollection" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc" header="#{msg.pucCenterFeesCollectionLabel}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-row">
+											<h:panelGroup
+												rendered="#{pucCenterFeesCollection.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{pucCenterFeesCollection.stateRandared}"
+														value="#{pucCenterFeesCollection.stateCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pucCenterFeesCollection.onStateChange}"
+															update="formpucCenterFeesCollection" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{pucCenterFeesCollection.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{pucCenterFeesCollection.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{pucCenterFeesCollection.officeCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pucCenterFeesCollection.onOfficeChange}"
+															update="formpucCenterFeesCollection" />
+														<f:selectItem itemLabel="Select Office"
+															itemValue="9999999" noSelectionOption="true" />
+														<f:selectItems
+															value="#{pucCenterFeesCollection.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{pucCenterFeesCollection.puccCenterRandared}">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="puccCenter" value="#{msg.pucUser}" />
+													</label>
+													<p:selectOneMenu id="puccCenter"
+														value="#{pucCenterFeesCollection.puccCenterCode}" filter="true"
+														filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pucCenterFeesCollection.onPollutionCenterChange}"
+															update="formpucCenterFeesCollection" />
+														<f:selectItem itemLabel="Select Pollution Center"
+															itemValue="999999" noSelectionOption="true" />
+
+														<f:selectItems var="entry"
+															value="#{pucCenterFeesCollection.puccCenterMap.entrySet()}"
+															itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{pucCenterFeesCollection.pollutionCheckReportFromDateRandered}"
+														for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+												</label>
+												<p:calendar id="fromDate" navigator="true" required="true"
+													requiredMessage="from date is required"
+													pattern="dd/MMM/yyyy" readonlyInput="true"
+													maxdate="#{pucCenterFeesCollection.puccFromMaxDate}"
+													rendered="#{pucCenterFeesCollection.pollutionCheckReportFromDateRandered}"
+													value="#{pucCenterFeesCollection.puccFrom}">
+
+													<p:ajax event="dateSelect"
+														listener="#{pucCenterFeesCollection.onDateSelect}"
+														update="uptoDate" />
+												</p:calendar>
+											</div>
+
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{pucCenterFeesCollection.pollutionCheckReportUptoDateRandered}"
+														for="uptoDate" value="#{msg.pollutionCheckReportUptoDate}" />
+												</label>
+												<p:calendar id="uptoDate" navigator="true" required="true"
+													requiredMessage="To date is required" pattern="dd/MMM/yyyy"
+													readonlyInput="true"
+													maxdate="#{pucCenterFeesCollection.puccFromMaxDateOneMonth}"
+													mindate="#{pucCenterFeesCollection.puccFromMinDate}"
+													rendered="#{pucCenterFeesCollection.pollutionCheckReportUptoDateRandered}"
+													value="#{pucCenterFeesCollection.puccUpto}">
+
+												</p:calendar>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="#{pucCenterFeesCollection.dateSelectionHeading}" />
+												</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="#{msg.getDetails}"
+													action="#{pucCenterFeesCollection.getDetails}"
+													update="formpucCenterFeesCollection">
+
+												</p:commandButton>
+												<p:commandButton value="#{msg.resetBtn}" ajax="false"
+													action="#{pucCenterFeesCollection.reset}"
+													update=":formpucCenterFeesCollection">
+												</p:commandButton>
+											</div>
+										</div>
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<p:dataTable id="detailsReportId" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{pucCenterFeesCollection.filterPolutionVehicleToList}"
+													value="#{pucCenterFeesCollection.polutionVehicleToList}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel value="#{pucCenterFeesCollection.reportHeading}" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="#{msg.Exporttoexcel}"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{pucCenterFeesCollection.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="#{msg.Exporttopdf}">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{pucCenterFeesCollection.printPDFFile}" />
+														</h:commandLink>
+
+													</f:facet>
+
+
+
+													<p:column headerText="#{msg.slno}">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+													
+
+													<p:column headerText="#{msg.FeesCollectionDate}" sortBy="#{pucc.feesCollectionDate}">
+														<h:outputText value="#{pucc.feesCollectionDate}">
+															<f:convertDateTime pattern="dd/MMM/yyyy " />
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="#{msg.amount}"
+														filterMatchMode="contains" filterBy="#{pucc.amount}">
+														<h:outputText value="#{pucc.amount}" />
+													</p:column>
+
+													
+
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="#{msg.Exporttoexcel}"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{pucCenterFeesCollection.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="#{msg.Exporttopdf}">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{pucCenterFeesCollection.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+											</div>
+										</div>
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

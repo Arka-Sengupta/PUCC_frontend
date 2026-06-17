@@ -1,0 +1,350 @@
+
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<style type="text/css">
+.pendingStatus {
+	color: red !important;
+	font-weight: bold !important;
+}
+
+.approvalStatus {
+	color: green !important;
+	font-weight: bold !important;
+}
+
+.greenStatus {
+	/* background-color: red !important; */
+	
+}
+
+.rejectedStatus {
+	font-weight: bold !important;
+}
+
+.uploadedStatus {
+	
+}
+</style>
+		</h:head>
+		<h:body>
+			<div class="container-fluid mar-all ">
+				<h:form id="formRtoWiseSummary1" style="width: 100%"
+					prependId="false">
+
+					<p:panel id="panel">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<div class="containerSection content-bg content-Space">
+										<p:panel id="DS" header="#{msg.pucSurrenderStatusHeading}">
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+											<div class="container">
+												<h:panelGroup
+													rendered="#{pucCentreSurrenderStatus.puccCenterRandared}">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="puccCenter" value="#{msg.status}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:selectOneMenu id="puccCenter"
+																	value="#{pucCentreSurrenderStatus.status}" filter="true"
+																	filterMatchMode="startsWith">
+																	<p:ajax
+																		listener="#{pucCentreSurrenderStatus.getPucCentreDtls}"
+																		update="" />
+																	<f:selectItem itemValue="null"
+																		itemLabel="Select Status" />
+																	<f:selectItems var="entry"
+																		value="#{pucCentreSurrenderStatus.pucCentreStatusMap.entrySet()}"
+																		itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+																</p:selectOneMenu>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="puccCenterCode" value="CentreCode" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:selectOneMenu id="puccCenterCode"
+																	value="#{pucCentreSurrenderStatus.puc_centre_code}"
+																	filter="true" filterMatchMode="startsWith">
+																	<p:ajax
+																		listener="#{pucCentreSurrenderStatus.showStatusNew}"
+																		update="allCentres" />
+																	<f:selectItem itemValue="null"
+																		itemLabel="Select Puc Centre Code" />
+																	<f:selectItems var="entry"
+																		value="#{pucCentreSurrenderStatus.pucCentreMap.entrySet()}"
+																		itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+																</p:selectOneMenu>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<p:dataTable id="allCentres" selectionMode="single"
+																var="renewStatus"
+																value="#{pucCentreSurrenderStatus.surrenderPucCenterToList}"
+																widgetVar="carsTable1" styleClass="big-font"
+																rendered="#{pucCentreSurrenderStatus.centreListTableRandered}"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10"
+																sortBy="#{renewStatus.applicationDt}"
+																sortOrder="DESCENDING"
+																rowKey="#{renewStatus.applicationId}">
+																<p:ajax event="rowSelect"
+																	listener="#{pucCentreSurrenderStatus.onRowSelect}"
+																	update="details" />
+																<p:ajax event="rowUnselect"
+																	listener="#{pucCentreSurrenderStatus.onRowUnselect}"
+																	update="" />
+																<p:column headerText="Application Id">
+																	<h:outputText value="#{renewStatus.applicationId}" />
+																</p:column>
+																<p:column headerText="PUCC Centre Code"
+																	filterMatchMode="contains"
+																	filterBy="#{renewStatus.puccCentreCode}">
+																	<h:outputText value="#{renewStatus.puccCentreCode}" />
+																</p:column>
+																<p:column headerText="Authorised Name">
+																	<h:outputText
+																		value="#{renewStatus.puccAuthorisedPerson}" />
+																</p:column>
+																<p:column headerText="Application Date">
+																	<h:outputText value="#{renewStatus.applicationDt}" />
+																</p:column>
+																<p:column headerText="Status">
+																	<h:outputText value="#{renewStatus.pucAprprovalStatus}" />
+																</p:column>
+															</p:dataTable>
+
+														</div>
+													</div>
+												</h:panelGroup>
+												<h:panelGroup id="details">
+													<h:panelGroup
+														rendered="#{pucCentreSurrenderStatus.displayRenewalDtlsPucCentreCodeBased}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="PUCC Centre Code" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:outputLabel
+																			value="#{pucCentreSurrenderStatus.pucc_centre_code}" />
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="PUCC Centre Name" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:outputLabel
+																			value="#{pucCentreSurrenderStatus.pucc_authorised_name}" />
+																	</div>
+																</div>
+															</div>
+
+														</div>
+														<h:panelGroup
+															rendered="#{pucCentreSurrenderStatus.displayRenewalDtls}">
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel value="Renewal Application ID" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:outputLabel
+																				value="#{pucCentreSurrenderStatus.surrenderPucCenterTo.applicationId}" />
+																		</div>
+																	</div>
+																</div>
+
+
+
+															</div>
+
+															<h:panelGroup
+																rendered="#{pucCentreSurrenderStatus.applicationAmountRequired}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value="Application Amount Payment Status" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.application_amount_payment_statusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.application_amount_payment_status} Amount is Rs. " />
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.application_amount_payment_statusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.applicationAmount}" />
+
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+
+															<h:panelGroup
+																rendered="#{pucCentreSurrenderStatus.siteVerificationRequired}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value="Document Upload Status" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.documentUploadStatusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.documentUploadStatus}" />
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{pucCentreSurrenderStatus.siteVerificationRequired}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value="Site Verification Status" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.documentVerificationStatusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.documentVerificationStatus}" />
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+
+															<h:panelGroup
+																rendered="#{pucCentreSurrenderStatus.pcbVerificationRequired}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value=" Verification Status" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.pcbVerificationStatusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.pcbVerificationStatus}" />
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{pucCentreSurrenderStatus.certificateFeesRequired}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value="Certificate Fees Payment  Status" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.approval_amount_payment_statusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.approval_amount_payment_status} Amount Is Rs. " />
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.approval_amount_payment_statusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.approvalAmount}" />
+
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{pucCentreSurrenderStatus.pcbVerificationRequired}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value=" Final Approval Status" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+
+																				<h:outputLabel
+																					styleClass="#{(pucCentreSurrenderStatus.finalApprovalStatusB!=true) ? 'red' : 'green'}"
+																					value="#{pucCentreSurrenderStatus.finalApprovalStatus}" />
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+														</h:panelGroup>
+													</h:panelGroup>
+												</h:panelGroup>
+											</div>
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</p:panel>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>
+

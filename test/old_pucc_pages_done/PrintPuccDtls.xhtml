@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container">
+				<h:form id="formPrintfPUC" style="width: 100%" prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="regn_no" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="#{printPuccDtlsNew.header}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<div style="padding: 10px;">
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-3"></div>
+																<div class="ui-grid-col-6">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="regn_no"
+																			value="#{msg.vehicleNumber}" />
+
+																	</label>
+																	<p:inputText id="regn_no"
+																		value="#{printPuccDtlsNew.regn_no}" autocomplete="off"
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		disabled="#{printPuccDtlsNew.regn_noDisabled}"
+																		required="true">
+
+																	</p:inputText>
+																</div>
+
+
+															</div>
+
+
+														</div>
+													</div>
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.pucDtlsBtn}" ajax="false"
+																id="showDetails" update="formPrintfPUC"
+																rendered="#{!printPuccDtlsNew.regn_noDisabled}"
+																action="#{printPuccDtlsNew.getDetails}">
+
+															</p:commandButton>
+
+
+														</div>
+													</div>
+
+													<h:panelGroup
+														rendered="#{printPuccDtlsNew.vehicleDetailsRandered}">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="category"
+																				value="#{msg.category}::" />
+
+																		</label>
+
+																	</div>
+																	<div class="ui-grid-col-7">
+
+																		<p:outputLabel id="category"
+																			value="#{printPuccDtlsNew.issuePuccTo.ownerDetailsTo.catg_desc}">
+																		</p:outputLabel>
+																	</div>
+
+
+
+																</div>
+
+
+															</div>
+
+															<div class="ui-grid-col-12">
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="make" value="#{msg.make}::" />
+
+																		</label>
+
+
+																	</div>
+																	<div class="ui-grid-col-7">
+
+																		<p:outputLabel id="make"
+																			value="#{printPuccDtlsNew.issuePuccTo.ownerDetailsTo.maker_descr}">
+																		</p:outputLabel>
+
+																	</div>
+
+
+
+																</div>
+
+
+
+
+
+															</div>
+														</div>
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="engineStroke"
+																				value="#{msg.engineStroke}::" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-7">
+																		<p:outputLabel id="engineStroke"
+																			value="#{printPuccDtlsNew.issuePuccTo.ownerDetailsTo.norms_desc}">
+																		</p:outputLabel>
+
+																	</div>
+
+
+																</div>
+
+
+
+
+															</div>
+
+															<div class="ui-grid-col-12">
+
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="model" value="#{msg.model}::" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-7">
+																		<p:outputLabel id="model"
+																			value="#{printPuccDtlsNew.issuePuccTo.ownerDetailsTo.maker_model_desc}">
+																		</p:outputLabel>
+
+																	</div>
+
+
+																</div>
+
+
+															</div>
+														</div>
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="dateOfManufacturing"
+																				value="#{msg.dateOfManufacturing}::" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-7">
+																		<p:outputLabel id="dateOfManufacturing"
+																			value="#{printPuccDtlsNew.issuePuccTo.ownerDetailsTo.manuDate}">
+																			<f:convertDateTime pattern="dd/MMM/yyyy" />
+																		</p:outputLabel>
+																	</div>
+
+
+																</div>
+
+
+															</div>
+
+															<div class="ui-grid-col-12">
+
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="fuel" value="#{msg.fuel}::" />
+
+																		</label>
+
+																	</div>
+																	<div class="ui-grid-col-7">
+																		<p:outputLabel id="fuel"
+																			value="#{printPuccDtlsNew.issuePuccTo.ownerDetailsTo.fuel_desc}">
+																		</p:outputLabel>
+
+																	</div>
+
+
+																</div>
+
+
+
+															</div>
+														</div>
+
+
+
+														<h:panelGroup id="currentPucDetails" rendered="#{printPuccDtlsNew.displayTestResult}">
+
+															<div class="ui-grid-row">
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{printPuccDtlsNew.issuePuccTo.pucc_fromRandared}"
+																					value="PUC Details:" />
+
+																			</label>
+																		</div>
+																	</div>
+																</div>
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{printPuccDtlsNew.issuePuccTo.pucc_fromRandared}"
+																					for="pucc_from" value="From:" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+
+																			<p:calendar id="pucc_from" navigator="true"
+																				requiredMessage="from date is required"
+																				pattern="dd/MMM/yyyy" readonlyInput="true"
+																				rendered="#{printPuccDtlsNew.issuePuccTo.pucc_fromRandared}"
+																				required="#{printPuccDtlsNew.issuePuccTo.pucc_fromRequired}"
+																				disabled="#{printPuccDtlsNew.issuePuccTo.pucc_fromDisabled}"
+																				value="#{printPuccDtlsNew.issuePuccTo.pucc_from}">
+
+
+																			</p:calendar>
+
+																		</div>
+
+
+																	</div>
+
+																</div>
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{printPuccDtlsNew.issuePuccTo.pucc_uptoRandared}"
+																					for="pucc_upto" value="To" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+
+
+
+																			<p:calendar id="pucc_upto" navigator="true"
+																				requiredMessage="Upto date is required"
+																				pattern="dd/MMM/yyyy" readonlyInput="true"
+																				required="#{printPuccDtlsNew.issuePuccTo.pucc_uptoRequired}"
+																				rendered="#{printPuccDtlsNew.issuePuccTo.pucc_uptoRandared}"
+																				disabled="#{printPuccDtlsNew.issuePuccTo.pucc_uptoDisabled}"
+																				value="#{printPuccDtlsNew.issuePuccTo.pucc_upto}">
+
+
+																			</p:calendar>
+																		</div>
+
+
+																	</div>
+
+
+																</div>
+															</div>
+
+
+
+
+
+														</h:panelGroup>
+
+
+
+
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+
+																	<div class="ui-grid-col-8">
+																		<p:outputLabel
+																			value="#{printPuccDtlsNew.issuePuccTo.printCertificateMachineTypeDesc}">
+
+
+																		</p:outputLabel>
+																	</div>
+																</div>
+															</div>
+
+
+
+														</div>
+
+
+
+
+
+
+
+														<p:panelGrid columns="3" layout="grid" rendered="#{printPuccDtlsNew.displayTestResult}">
+															<h:outputText value="" />
+															<h:outputText value="Prescribed Value" />
+															<h:outputText value="Measured Value" />
+
+															<p:outputLabel
+																value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading1}"
+																rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading1Randered}" />
+															<p:outputLabel
+																rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading1Randered}"
+																value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue1Prescribed}" />
+
+															<p:outputLabel
+																rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading1Randered}"
+																value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue1Measured}" />
+
+
+
+
+															<p:outputLabel
+																value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading2}"
+																rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading2Randered}" />
+															<p:outputLabel
+																rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading2Randered}"
+																value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue2Prescribed}" />
+
+															<p:outputLabel
+																rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading2Randered}"
+																value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue2Measured}" />
+														</p:panelGrid>
+
+
+														<h:panelGroup
+															rendered="#{printPuccDtlsNew.issuePuccTo.lamdaRpmRandered and printPuccDtlsNew.displayTestResult}">
+															<p:outputLabel
+																value="#{printPuccDtlsNew.issuePuccTo.printCertificateLamdaHeading}" />
+															<p:panelGrid columns="3" layout="grid">
+																<h:outputText value="" />
+																<h:outputText value="Prescribed Value" />
+																<h:outputText value="Measured Value" />
+
+
+																<p:outputLabel
+																	value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading3}"
+																	rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading3Randered}" />
+																<p:outputLabel
+																	rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading3Randered}"
+																	value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue3Prescribed}" />
+
+																<p:outputLabel
+																	rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading3Randered}"
+																	value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue3Measured}" />
+
+
+
+
+																<p:outputLabel
+																	value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading4}"
+																	rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading4Randered}" />
+																<p:outputLabel
+																	rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading4Randered}"
+																	value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue4Prescribed}" />
+
+																<p:outputLabel
+																	rendered="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValueheading4Randered}"
+																	value="#{printPuccDtlsNew.issuePuccTo.printCertificateMeasuredValue4Measured}" />
+
+
+
+															</p:panelGrid>
+														</h:panelGroup>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Fee Without GST"
+																		rendered="#{printPuccDtlsNew.gstApplicable}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel rendered="#{printPuccDtlsNew.gstApplicable}"
+																	value="#{printPuccDtlsNew.issuePuccTo.fee_without_gst}">
+																</p:outputLabel>
+															</div>
+
+														</div>
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="CGST" rendered="#{printPuccDtlsNew.gstApplicable}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel rendered="#{printPuccDtlsNew.gstApplicable}"
+																	value="#{printPuccDtlsNew.issuePuccTo.cGST}">
+																</p:outputLabel>
+															</div>
+														</div>
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="SGST" rendered="#{printPuccDtlsNew.gstApplicable}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel rendered="#{printPuccDtlsNew.gstApplicable}"
+																	value="#{printPuccDtlsNew.issuePuccTo.sGST}">
+																</p:outputLabel>
+															</div>
+														</div>
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Govt Fees"
+																		rendered="#{printPuccDtlsNew.prepaidFee_applicableRandered}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel decimalPlaces="2"
+																	rendered="#{printPuccDtlsNew.prepaidFee_applicableRandered}"
+																	value="#{printPuccDtlsNew.issuePuccTo.govtFees}">
+
+																</p:outputLabel>
+															</div>
+														</div>
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Center Fees"
+																		rendered="#{printPuccDtlsNew.prepaidFee_applicableRandered}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel decimalPlaces="2"
+																	rendered="#{printPuccDtlsNew.prepaidFee_applicableRandered}"
+																	value="#{printPuccDtlsNew.issuePuccTo.centerFees}">
+
+																</p:outputLabel>
+															</div>
+														</div>
+
+
+
+														<div class="ui-grid-row">
+
+
+
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="fees" value="#{msg.fees}::" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-7">
+																		<p:outputLabel id="fees"
+																			value="#{printPuccDtlsNew.issuePuccTo.fees}">
+																			<f:convertNumber pattern="#0.00" />
+																		</p:outputLabel>
+																	</div>
+																</div>
+															</div>
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section"><p:outputLabel
+																				for="pollutionUnderControl" rendered="#{printPuccDtlsNew.displayTestResult}"
+																				value="#{msg.pollutionUnderControl}::" /> </label>
+																	</div>
+																	<div class="ui-grid-col-7 ">
+
+																		<p:outputLabel id="pollutionUnderControl" rendered="#{printPuccDtlsNew.displayTestResult}"
+																			value="#{printPuccDtlsNew.issuePuccTo.pollutionUnderControl==0?  msg.yes :msg.no}">
+																		</p:outputLabel>
+																	</div>
+																</div>
+															</div>
+
+
+
+														</div>
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5 left-position">
+																		<p:graphicImage id="img" stream="false"
+																			value="#{printPuccDtlsNew.issuePuccTo.uploadedPictureStream}"
+																			width="150" height="150"
+																			styleClass="img-responsive img-rounded" />
+																	</div>
+																	<div class="ui-grid-col-5 left-position top-mar-15">
+																		<p:commandButton value="Print" ajax="false"
+																			action="#{printPuccDtlsNew.printNew}">
+
+																		</p:commandButton>
+
+
+																		<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																			action="#{printPuccDtlsNew.reset}"
+																			update="formPrintfPUC">
+																		</p:commandButton>
+
+
+																	</div>
+
+
+																</div>
+
+
+
+															</div>
+														</div>
+
+
+
+													</h:panelGroup>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<h:panelGrid id="displayDtls" columns="4" border="0"
+						style="margin: 0 auto;">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						<h:panelGroup></h:panelGroup>
+						<h:panelGroup></h:panelGroup>
+						<h:panelGroup></h:panelGroup>
+						<h:panelGroup>
+
+						</h:panelGroup>
+
+
+					</h:panelGrid>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

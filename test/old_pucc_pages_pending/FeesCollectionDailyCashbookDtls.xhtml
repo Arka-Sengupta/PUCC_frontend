@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formfeesCollectionDailyCashbookDtls" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc" header="#{msg.feesCollectionDailyCashbookDtlsLabel}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-row">
+											<h:panelGroup
+												rendered="#{feesCollectionDailyCashbookDtls.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{feesCollectionDailyCashbookDtls.stateRandared}"
+														value="#{feesCollectionDailyCashbookDtls.stateCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{feesCollectionDailyCashbookDtls.onStateChange}"
+															update="formfeesCollectionDailyCashbookDtls" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{feesCollectionDailyCashbookDtls.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{feesCollectionDailyCashbookDtls.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{feesCollectionDailyCashbookDtls.officeCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{feesCollectionDailyCashbookDtls.onOfficeChange}"
+															update="formfeesCollectionDailyCashbookDtls" />
+														<f:selectItem itemLabel="Select Office"
+															itemValue="9999999" noSelectionOption="true" />
+														<f:selectItems
+															value="#{feesCollectionDailyCashbookDtls.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{feesCollectionDailyCashbookDtls.puccCenterRandared}">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="puccCenter" value="#{msg.pucUser}" />
+													</label>
+													<p:selectOneMenu id="puccCenter"
+														value="#{feesCollectionDailyCashbookDtls.puccCenterCode}" filter="true"
+														filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{feesCollectionDailyCashbookDtls.onPollutionCenterChange}"
+															update="formfeesCollectionDailyCashbookDtls" />
+														<f:selectItem itemLabel="Select Pollution Center"
+															itemValue="999999" noSelectionOption="true" />
+
+														<f:selectItems var="entry"
+															value="#{feesCollectionDailyCashbookDtls.puccCenterMap.entrySet()}"
+															itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{feesCollectionDailyCashbookDtls.pollutionCheckReportFromDateRandered}"
+														for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+												</label>
+												<p:calendar id="fromDate" navigator="true" required="true"
+													requiredMessage="from date is required"
+													pattern="dd/MMM/yyyy" readonlyInput="true"
+													maxdate="#{feesCollectionDailyCashbookDtls.puccFromMaxDate}"
+													rendered="#{feesCollectionDailyCashbookDtls.pollutionCheckReportFromDateRandered}"
+													value="#{feesCollectionDailyCashbookDtls.puccFrom}">
+
+													<p:ajax event="dateSelect"
+														listener="#{feesCollectionDailyCashbookDtls.onDateSelect}"
+														update="uptoDate" />
+												</p:calendar>
+											</div>
+
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{feesCollectionDailyCashbookDtls.pollutionCheckReportUptoDateRandered}"
+														for="uptoDate" value="#{msg.pollutionCheckReportUptoDate}" />
+												</label>
+												<p:calendar id="uptoDate" navigator="true" required="true"
+													requiredMessage="To date is required" pattern="dd/MMM/yyyy"
+													readonlyInput="true"
+													maxdate="#{feesCollectionDailyCashbookDtls.puccFromMaxDateOneMonth}"
+													mindate="#{feesCollectionDailyCashbookDtls.puccFromMinDate}"
+													rendered="#{feesCollectionDailyCashbookDtls.pollutionCheckReportUptoDateRandered}"
+													value="#{feesCollectionDailyCashbookDtls.puccUpto}">
+
+												</p:calendar>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="#{feesCollectionDailyCashbookDtls.dateSelectionHeading}" />
+												</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="Get Details"
+													action="#{feesCollectionDailyCashbookDtls.getDetails}"
+													update="formfeesCollectionDailyCashbookDtls">
+
+												</p:commandButton>
+												<p:commandButton value="#{msg.resetBtn}" ajax="false"
+													action="#{feesCollectionDailyCashbookDtls.reset}"
+													update=":formfeesCollectionDailyCashbookDtls">
+												</p:commandButton>
+											</div>
+										</div>
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<p:dataTable id="detailsReportId" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{feesCollectionDailyCashbookDtls.filterPolutionVehicleToList}"
+													value="#{feesCollectionDailyCashbookDtls.polutionVehicleToList}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel value="#{feesCollectionDailyCashbookDtls.reportHeading}" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{feesCollectionDailyCashbookDtls.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{feesCollectionDailyCashbookDtls.printPDFFile}" />
+														</h:commandLink>
+
+													</f:facet>
+
+
+
+													<p:column headerText="S. No.">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+													
+
+													<p:column headerText="Fees Collection Date" sortBy="#{pucc.feesCollectionDate}">
+														<h:outputText value="#{pucc.feesCollectionDate}">
+															<f:convertDateTime pattern="dd/MMM/yyyy " />
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="amount"
+														filterMatchMode="contains" filterBy="#{pucc.amount}">
+														<h:outputText value="#{pucc.amount}" />
+													</p:column>
+
+													
+
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{feesCollectionDailyCashbookDtls.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{feesCollectionDailyCashbookDtls.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+											</div>
+										</div>
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

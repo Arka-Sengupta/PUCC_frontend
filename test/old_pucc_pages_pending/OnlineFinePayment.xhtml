@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formonlinePayment" style="width: 100%"
+						prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+									<p:focus for="regnNumber" />
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc" header="#{msg.onlinePayment}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<h:inputHidden id="pass" value="#{onlineFinePayment.pass}" />
+												<h:inputHidden id="txtNumber" binding="#{endComponent}"
+													value="#{onlineFinePayment.txtNumber}" />
+
+
+
+
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<p:outputLabel value="#{msg.regnNumber}" />
+
+															</div>
+															<div class="ui-grid-col-4">
+
+																<p:inputText id="regnNumber" autocomplete="off"
+																	title="#{msg.regNumMaxten}"
+																	value="#{onlineFinePayment.registrationNumber}"
+																	onkeyup="makeCaps(this)"
+																	disabled="#{onlineFinePayment.registrationNoDisabled}"
+																	converter="toUpperCaseConverter" maxlength="10"
+																	required="true" />
+																<p:tooltip id="regnNumberToolTip" for="regnNumber"
+																	showEvent="focus" hideEvent="blur" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												
+												
+
+
+
+
+
+
+
+												<p:outputPanel
+													rendered="#{onlineFinePayment.displayDetailsRandered}">
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.regnNumber}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="puccCentreName"
+																		value="#{onlineFinePayment.ownerDetailsTo.regn_no}" />
+
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.ownerName}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="puccCentreAddress"
+																		value="#{onlineFinePayment.ownerDetailsTo.ownerName}" />
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.existingPUCCValidFrom}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="puccFrom"
+																		value="#{onlineFinePayment.puccVaildityToPrevious.puccFrom}" />
+
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.existingPUCCValidUpto}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="puccUpto"
+																		value="#{onlineFinePayment.puccVaildityToPrevious.puccUpto}" />
+
+																</div>
+															</div>
+														</div>
+													</div>
+													
+													
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.fineAdvanceAmountPayable}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="fineAdvanceAmountPayable"
+																		value="#{onlineFinePayment.puc_certificate_amt_payable}" />
+
+																</div>
+															</div>
+														</div>
+														
+													</div>
+
+
+												</p:outputPanel>
+
+												<h:panelGroup id="ShowDetails"
+													rendered="#{onlineFinePayment.imgDtlsRandered}">
+													<div class="ui-grid-row">
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<h:outputLabel for="txtCaptchaId"
+																		value="#{msg.otpImg}*" />
+																</div>
+																<div class="ui-grid-col-4">
+																	<p:inputText id="txtCaptchaId" required="true"
+																		value="#{onlineFinePayment.captchaText}"
+																		label="#{msg.enterCaptach}"
+																		placeholder="Enter Security Code" autocomplete="off">
+																		<f:validator validatorId="captchaValidatorNew" />
+																		<f:attribute name="endComponent"
+																			value="#{endComponent}" />
+																	</p:inputText>
+																	<p:graphicImage id="imgCaptchaId" value="/captcha.jpg" />
+																	<h:commandLink
+																		onclick="document.getElementById('imgCaptchaId').src = '/puc/captcha.jpg?' + Math.random();  return false">
+																		<p:graphicImage name="cap.png" library="images"
+																			alt="puc" width="50" height="50" />
+																	</h:commandLink>
+																</div>
+															</div>
+														</div>
+
+													</div>
+
+												</h:panelGroup>
+
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.checkFineDtls}"
+															ajax="false"  widgetVar="saveButton" actionListener="PF('saveButton').disabled()"
+															rendered="#{onlineFinePayment.viewDtlsBtnRandered}"
+															action="#{onlineFinePayment.viewApplicationDtls}"
+															update=":formonlinePayment,:menuForm,:dialog"></p:commandButton>
+														<p:commandButton value="#{msg.chekfrmbank}" ajax="false"
+															rendered="#{onlineFinePayment.checkFailBtnRandered}"
+															actionListener="#{onlineFinePayment.checktoBank}">
+
+														</p:commandButton>
+														<p:commandButton value="#{msg.payAmount}" ajax="false"
+															rendered="#{onlineFinePayment.payAmountBtnRandered}"
+															actionListener="#{onlineFinePayment.payFeesToBank}">
+														</p:commandButton>
+
+
+														<p:commandButton value="#{msg.downloadappfeercpt}"
+															rendered="#{onlineFinePayment.downloadNewCenterRegistrationCertificateBtnRandered}"
+															actionListener="#{onlineFinePayment.downloadFeesCertificateRegistrationFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlineFinePayment.file}" />
+														</p:commandButton>
+														
+														<p:commandButton value="#{msg.downloadcertfeercpt}"
+															rendered="#{onlineFinePayment.downloadNewCenterCertificateCertificateBtnRandered}"
+															actionListener="#{onlineFinePayment.downloadFeesCertificateCertificateFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlineFinePayment.file}" />
+														</p:commandButton>
+														
+														<p:commandButton value="#{msg.downloadappcertfeercptrenlw}"
+															rendered="#{onlineFinePayment.downloadRenewalCenterRegistrationCertificateBtnRandered}"
+															actionListener="#{onlineFinePayment.downloadFeesCertificateRenewalFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlineFinePayment.file}" />
+														</p:commandButton>
+														
+														<p:commandButton value="#{msg.downloadrnwalcertfeercptrenlw}"
+															rendered="#{onlineFinePayment.downloadRenewalCenterCertificateCertificateBtnRandered}"
+															actionListener="#{onlineFinePayment.downloadFeesCertificateRenewalCertificateFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlineFinePayment.file}" />
+														</p:commandButton>
+
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{onlineFinePayment.reset}"
+															rendered="#{onlineFinePayment.resetBtnRandered}"
+															update=":formonlinePayment,:menuForm,:dialog">
+														</p:commandButton>
+													</div>
+												</div>
+
+
+
+
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

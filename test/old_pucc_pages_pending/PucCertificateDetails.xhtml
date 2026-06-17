@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html">
+
+<h:head>
+	<title>Vehicle Details</title>
+	<style type="text/css">
+		/*<![CDATA[*/
+		body {
+			background-color: #f4f7f6;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+		.cert-container {
+			max-width: 900px;
+			margin: 30px auto;
+			background: #ffffff;
+			border-radius: 8px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+			padding: 30px;
+			border-top: 6px solid #2980b9;
+		}
+		.cert-header {
+			text-align: center;
+			border-bottom: 2px solid #e0e0e0;
+			padding-bottom: 15px;
+			margin-bottom: 25px;
+		}
+		.cert-header h2 {
+			color: #2c3e50;
+			margin: 0;
+			font-size: 26px;
+			font-weight: 700;
+			text-transform: uppercase;
+		}
+		.section-title {
+			background-color: #f8f9fa;
+			padding: 10px 15px;
+			font-size: 16px;
+			font-weight: 600;
+			color: #2c3e50;
+			margin-top: 25px;
+			margin-bottom: 15px;
+			border-left: 4px solid #2980b9;
+			border-radius: 4px;
+		}
+		.field-label {
+			font-weight: 600;
+			color: #555555;
+		}
+		.field-value {
+			color: #222222;
+			font-weight: 500;
+			font-size: 15px;
+		}
+		.result-table {
+			width: 100%;
+			margin-top: 15px;
+			border-collapse: collapse;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+		}
+		.result-table th {
+			background-color: #2980b9;
+			color: #ffffff;
+			padding: 12px;
+			text-align: center;
+			border: 1px solid #dcdcdc;
+			font-weight: 600;
+		}
+		.result-table td {
+			padding: 12px;
+			text-align: center;
+			border: 1px solid #dcdcdc;
+			color: #333333;
+		}
+		.result-table tr:nth-child(even) {
+			background-color: #fdfdfd;
+		}
+		.puc-status-yes {
+			color: #27ae60;
+			font-weight: 700;
+			font-size: 16px;
+		}
+		.puc-status-no {
+			color: #c0392b;
+			font-weight: 700;
+			font-size: 16px;
+		}
+		/*]]>*/
+	</style>
+</h:head>
+<h:body>
+	<div class="cert-container">
+		<div class="cert-header">
+			<h2>Pollution Under Control Certificate</h2>
+		</div>
+
+		<h:form>
+			<div class="section-title">General Information</div>
+			<p:panelGrid columns="4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid" style="margin-bottom: 10px;">
+				<p:outputLabel value="Registration Number:" styleClass="field-label" />
+				<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.ownerDetailsTo.regn_no}" styleClass="field-value" />
+
+				<p:outputLabel value="Certificate Number:" styleClass="field-label" />
+				<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.pucc_certificate_no}" styleClass="field-value" />
+
+				<p:outputLabel value="Center Code:" styleClass="field-label" />
+				<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.pucc_centre_code}" styleClass="field-value" />
+
+				<p:outputLabel value="Vehicle Type:" styleClass="field-label" />
+				<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMachineTypeDesc}" styleClass="field-value" />
+			</p:panelGrid>
+
+			<div class="section-title">Validity &amp; Status</div>
+			<p:panelGrid columns="4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid" style="margin-bottom: 10px;">
+				
+				<h:panelGroup rendered="#{pucCertificateDetails.issuePuccTo.pucc_uptoRandared}">
+					<p:outputLabel value="Test Date:" styleClass="field-label" />
+				</h:panelGroup>
+				<h:panelGroup rendered="#{pucCertificateDetails.issuePuccTo.pucc_uptoRandared}">
+					<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.opDate}" styleClass="field-value">
+						<f:convertDateTime pattern="dd-MMM-yyyy" />
+					</p:outputLabel>
+				</h:panelGroup>
+
+				<h:panelGroup rendered="#{pucCertificateDetails.issuePuccTo.pucc_uptoRandared}">
+					<p:outputLabel value="Valid Upto:" styleClass="field-label" />
+				</h:panelGroup>
+				<h:panelGroup rendered="#{pucCertificateDetails.issuePuccTo.pucc_uptoRandared}">
+					<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.pucc_upto}" styleClass="field-value">
+						<f:convertDateTime pattern="dd-MMM-yyyy" />
+					</p:outputLabel>
+				</h:panelGroup>
+
+				<p:outputLabel value="#{msg.fees}:" styleClass="field-label" />
+				<p:outputLabel value="₹ #{pucCertificateDetails.issuePuccTo.fee_without_gst}" styleClass="field-value" />
+
+				<p:outputLabel value="#{msg.pollutionUnderControl}:" styleClass="field-label" />
+				<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.pollutionUnderControl == 0 ? msg.yes : msg.no}" 
+							   styleClass="#{pucCertificateDetails.issuePuccTo.pollutionUnderControl == 0 ? 'puc-status-yes' : 'puc-status-no'}" />
+			</p:panelGrid>
+
+			<div class="section-title">Emission Test Results</div>
+			
+			<table class="result-table">
+				<tr>
+					<th style="width: 40%;">Parameter</th>
+					<th style="width: 30%;">Prescribed Value</th>
+					<th style="width: 30%;">Measured Value</th>
+				</tr>
+				
+				<ui:fragment rendered="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading1Randered}">
+					<tr>
+						<td style="text-align: left; padding-left: 20px;"><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading1}" /></td>
+						<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue1Prescribed}" /></td>
+						<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue1Measured}" /></td>
+					</tr>
+				</ui:fragment>
+				
+				<ui:fragment rendered="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading2Randered}">
+					<tr>
+						<td style="text-align: left; padding-left: 20px;"><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading2}" /></td>
+						<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue2Prescribed}" /></td>
+						<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue2Measured}" /></td>
+					</tr>
+				</ui:fragment>
+			</table>
+
+			<h:panelGroup rendered="#{pucCertificateDetails.issuePuccTo.lamdaRpmRandered}">
+				
+				<div style="margin-top: 25px; text-align: center; color: #34495e; font-weight: 600; font-size: 15px;">
+					<p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateLamdaHeading}" />
+				</div>
+
+				<table class="result-table">
+					<tr>
+						<th style="width: 40%;">Parameter</th>
+						<th style="width: 30%;">Prescribed Value</th>
+						<th style="width: 30%;">Measured Value</th>
+					</tr>
+					
+					<ui:fragment rendered="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading3Randered}">
+						<tr>
+							<td style="text-align: left; padding-left: 20px;"><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading3}" /></td>
+							<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue3Prescribed}" /></td>
+							<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue3Measured}" /></td>
+						</tr>
+					</ui:fragment>
+					
+					<ui:fragment rendered="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading4Randered}">
+						<tr>
+							<td style="text-align: left; padding-left: 20px;"><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValueheading4}" /></td>
+							<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue4Prescribed}" /></td>
+							<td><p:outputLabel value="#{pucCertificateDetails.issuePuccTo.printCertificateMeasuredValue4Measured}" /></td>
+						</tr>
+					</ui:fragment>
+				</table>
+			</h:panelGroup>
+
+		</h:form>
+	</div>
+</h:body>
+</html>

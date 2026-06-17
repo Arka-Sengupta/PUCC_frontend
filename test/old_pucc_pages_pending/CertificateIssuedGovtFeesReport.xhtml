@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formcertificateIssuedGovtFeesReport" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="#{msg.certificateIssuedGovtFeesReportLabel}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-row">
+											<h:panelGroup
+												rendered="#{certificateIssuedGovtFeesReport.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{certificateIssuedGovtFeesReport.stateRandared}"
+														value="#{certificateIssuedGovtFeesReport.stateCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{certificateIssuedGovtFeesReport.onStateChange}"
+															update="formcertificateIssuedGovtFeesReport" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{certificateIssuedGovtFeesReport.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{certificateIssuedGovtFeesReport.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{certificateIssuedGovtFeesReport.officeCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{certificateIssuedGovtFeesReport.onOfficeChange}"
+															update="formcertificateIssuedGovtFeesReport" />
+														<f:selectItem itemLabel="Select Office"
+															itemValue="9999999" noSelectionOption="true" />
+														<f:selectItems
+															value="#{certificateIssuedGovtFeesReport.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+
+										</div>
+
+
+
+
+										<div class="ui-grid-row">
+
+											<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														for="pucMachineType" value="Machine Type" />
+												</label>
+												<p:selectOneMenu id="pucMachineType" required="true"
+													value="#{certificateIssuedGovtFeesReport.pucMachineType}"
+													style="width:150px">
+													<f:selectItem itemLabel="Select Machine Type" itemValue=""
+														noSelectionOption="true" />
+
+													<f:selectItems
+														value="#{certificateIssuedGovtFeesReport.pucMachineMap}" />
+
+
+												</p:selectOneMenu>
+											</div>
+
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{certificateIssuedGovtFeesReport.pollutionCheckReportFromDateRandered}"
+														for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+												</label>
+												<p:calendar id="fromDate" navigator="true" required="true"
+													requiredMessage="from date is required"
+													pattern="dd/MMM/yyyy" readonlyInput="true"
+													maxdate="#{certificateIssuedGovtFeesReport.puccFromMaxDate}"
+													rendered="#{certificateIssuedGovtFeesReport.pollutionCheckReportFromDateRandered}"
+													value="#{certificateIssuedGovtFeesReport.puccFrom}">
+
+													<p:ajax event="dateSelect"
+														listener="#{certificateIssuedGovtFeesReport.onDateSelect}"
+														update="uptoDate" />
+												</p:calendar>
+											</div>
+
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{certificateIssuedGovtFeesReport.pollutionCheckReportUptoDateRandered}"
+														for="uptoDate" value="#{msg.pollutionCheckReportUptoDate}" />
+												</label>
+												<p:calendar id="uptoDate" navigator="true" required="true"
+													requiredMessage="To date is required" pattern="dd/MMM/yyyy"
+													readonlyInput="true"
+													maxdate="#{certificateIssuedGovtFeesReport.puccFromMaxDateOneMonth}"
+													mindate="#{certificateIssuedGovtFeesReport.puccFromMinDate}"
+													rendered="#{certificateIssuedGovtFeesReport.pollutionCheckReportUptoDateRandered}"
+													value="#{certificateIssuedGovtFeesReport.puccUpto}">
+
+												</p:calendar>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="#{certificateIssuedGovtFeesReport.dateSelectionHeading}" />
+												</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="Get Details"
+													action="#{certificateIssuedGovtFeesReport.getDetails}"
+													update=":formcertificateIssuedGovtFeesReport">
+
+												</p:commandButton>
+
+
+
+												<p:commandButton value="Download Excel" ajax="false"
+													icon="ui-icon-arrowthick-1-s"
+													actionListener="#{certificateIssuedGovtFeesReport.downloadCenterApprovalDetails}">
+													<p:fileDownload
+														value="#{certificateIssuedGovtFeesReport.file}" />
+												</p:commandButton>
+											</div>
+										</div>
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<p:dataTable id="detailsReportId" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{certificateIssuedGovtFeesReport.filterCentreApplicationStatusToList}"
+													value="#{certificateIssuedGovtFeesReport.centreApplicationStatusToList}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel
+															value="#{certificateIssuedGovtFeesReport.reportHeading}" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{certificateIssuedGovtFeesReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{certificateIssuedGovtFeesReport.printPDFFile}" />
+														</h:commandLink>
+
+													</f:facet>
+
+
+
+													<p:column headerText="S. No.">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+													<p:column headerText="officeName"
+														sortBy="#{pucc.puccCentreTo.officeName}">
+														<h:outputText
+															value="#{pucc.puccCentreTo.officeName}">
+														</h:outputText>
+													</p:column>
+													<p:column headerText="pucc_centre_code"
+														sortBy="#{pucc.puccCentreTo.pucc_centre_code}"
+														filterMatchMode="contains"
+														filterBy="#{pucc.puccCentreTo.pucc_centre_code}">
+
+														<p:commandLink
+															action="#{certificateIssuedGovtFeesReport.getSelectedCertificateDetails}"
+															oncomplete="PF('multiCarDialog').show();"
+															update="multiCarDetail"
+															value="#{pucc.puccCentreTo.pucc_centre_code}">
+															<f:param name="pucc_centre_code"
+																value="#{pucc.puccCentreTo.pucc_centre_code}" />
+															<f:param name="requestType" value="total" />
+														</p:commandLink>
+													</p:column>
+
+													<p:column headerText="pucc_authorised_name"
+														sortBy="#{pucc.puccCentreTo.pucc_authorised_name}">
+														<h:outputText
+															value="#{pucc.puccCentreTo.pucc_authorised_name}">
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="mobileNumber"
+														sortBy="#{pucc.puccCentreTo.contactDtlsTo.mobileNumber}">
+														<h:outputText
+															value="#{pucc.puccCentreTo.contactDtlsTo.mobileNumber}">
+
+														</h:outputText>
+													</p:column>
+													
+													<p:column headerText="puc_center_compete_address"
+														sortBy="#{pucc.puccCentreTo.puc_center_compete_address}">
+														<h:outputText
+															value="#{pucc.puccCentreTo.puc_center_compete_address}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Two_Wheeler"
+														sortBy="#{pucc.certificate_issue_Two_Wheeler}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Two_Wheeler}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Two_Wheeler_fees"
+														sortBy="#{pucc.certificate_issue_Two_Wheeler_fees}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Two_Wheeler_fees}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Three_Wheeler"
+														sortBy="#{pucc.certificate_issue_Three_Wheeler}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Three_Wheeler}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Three_Wheeler_fees"
+														sortBy="#{pucc.certificate_issue_Three_Wheeler_fees}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Three_Wheeler_fees}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Four_Wheeler"
+														sortBy="#{pucc.certificate_issue_Four_Wheeler}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Four_Wheeler}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Four_Wheeler_fees"
+														sortBy="#{pucc.certificate_issue_Four_Wheeler_fees}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Four_Wheeler_fees}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Four_Wheeler"
+														sortBy="#{pucc.certificate_issue_Medium_Vehicle}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Medium_Vehicle}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column
+														headerText="certificate_issue_Medium_Vehicle_fees"
+														sortBy="#{pucc.certificate_issue_Medium_Vehicle_fees}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Medium_Vehicle_fees}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Heavy_Vehicle"
+														sortBy="#{pucc.certificate_issue_Heavy_Vehicle}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Heavy_Vehicle}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="certificate_issue_Heavy_Vehicle_fees"
+														sortBy="#{pucc.certificate_issue_Heavy_Vehicle_fees}">
+														<h:outputText
+															value="#{pucc.certificate_issue_Heavy_Vehicle_fees}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="problem"
+														sortBy="#{pucc.certificate_issue_xxx}">
+														<h:outputText value="#{pucc.certificate_issue_xxx}">
+
+														</h:outputText>
+													</p:column>
+
+
+
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{certificateIssuedGovtFeesReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{certificateIssuedGovtFeesReport.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+										<p:dialog
+											header="#{certificateIssuedGovtFeesReport.subHeading}"
+											widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+											responsive="true" showEffect="fade"
+											style="overflow: scroll; max-height: 85%;" hideEffect="fade"
+											resizable="true">
+											<p:messages id="messagesDialog" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+											<p:panelGrid id="detailsReportIdPanel">
+
+
+												<p:dataTable id="detailsReportId1" var="pucc1"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{certificateIssuedGovtFeesReport.filterCencentreApplicationStatusDetailsToList}"
+													value="#{certificateIssuedGovtFeesReport.centreApplicationStatusDetailsToList}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel
+															value="#{certificateIssuedGovtFeesReport.reportHeading}" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId1"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{certificateIssuedGovtFeesReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId1"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{certificateIssuedGovtFeesReport.printPDFFile}" />
+														</h:commandLink>
+
+													</f:facet>
+
+
+
+													<p:column headerText="S. No.">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+													<p:column headerText="regn_no" sortBy="#{pucc1.regn_no}"
+														filterMatchMode="contains" filterBy="#{pucc1.regn_no}">
+														<h:outputText value="#{pucc1.regn_no}" />
+													</p:column>
+
+
+
+													<p:column headerText="state_cd" sortBy="#{pucc1.state_cd}">
+														<h:outputText value="#{pucc1.state_cd}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="off_cd" sortBy="#{pucc1.off_cd}">
+														<h:outputText value="#{pucc1.off_cd}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="vch_catg" sortBy="#{pucc1.vch_catg}">
+														<h:outputText value="#{pucc1.vch_catg}">
+
+														</h:outputText>
+													</p:column>
+
+
+
+													<p:column headerText="pucc_certificate_no"
+														sortBy="#{pucc1.pucc_certificate_no}">
+														<h:outputText value="#{pucc1.pucc_certificate_no}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="pucc_from"
+														sortBy="#{pucc1.pucc_from}">
+														<h:outputText value="#{pucc1.pucc_from}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="pucc_upto"
+														sortBy="#{pucc1.pucc_upto}">
+														<h:outputText value="#{pucc1.pucc_upto}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="op_dt" sortBy="#{pucc1.op_dt}">
+														<h:outputText value="#{pucc1.op_dt}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="fees" sortBy="#{pucc1.fees}">
+														<h:outputText value="#{pucc1.fees}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="govt_fees"
+														sortBy="#{pucc1.govt_fees}">
+														<h:outputText value="#{pucc1.govt_fees}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="center_fees"
+														sortBy="#{pucc1.center_fees}">
+														<h:outputText value="#{pucc1.center_fees}">
+
+														</h:outputText>
+													</p:column>
+
+
+
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId1"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{certificateIssuedGovtFeesReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId1"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{certificateIssuedGovtFeesReport.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+
+
+
+
+
+
+
+
+											</p:panelGrid>
+
+
+										</p:dialog>
+
+
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

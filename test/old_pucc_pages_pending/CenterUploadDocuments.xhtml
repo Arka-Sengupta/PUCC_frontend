@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">PUC Center Upload Documents</ui:insert></title>
+
+		</h:head>
+
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formUploadDocument" style="width: 100%"
+						prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc"
+												header="#{msg.uploadDocumentsHeading}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<h:inputHidden id="pass"
+													value="#{centerUploadDocuments.pass}" />
+												<h:inputHidden id="txtNumber" binding="#{endComponent}"
+													value="#{centerUploadDocuments.txtNumber}" />
+
+
+
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <h:outputText
+																		value="Renewal Application ID: " />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<h:outputText
+																	value="#{centerUploadDocuments.applicationId}" />
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccCentreName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:outputLabel id="puccCentreName"
+																	value="#{centerUploadDocuments.puccCentreTo.pucc_authorised_name}" />
+
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccCentreAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:outputLabel id="puccCentreAddress"
+																	value="#{centerUploadDocuments.puccCentreTo.pucc_addresss}" />
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+
+
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.state}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:outputLabel id="state"
+																	value="#{centerUploadDocuments.stateName}" />
+
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.office}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:outputLabel id="office"
+																	value="#{centerUploadDocuments.rtoName}" />
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+
+
+												<p:outputPanel
+													rendered="#{centerUploadDocuments.documentUploadFlag}">
+													<div class="center-position"
+														style="font-size: 14px !important;">
+														<h:outputText styleClass="red inline-section font-bold"
+															value="Use this link, If you want to Upload Documents"
+															rendered="#{centerUploadDocuments.renderUploadDoc}" />
+
+														<p:commandLink value="(Upload Document)" immediate="true"
+															action="#{centerUploadDocuments.openIframeForUploadDocument}"
+															styleClass="display-none font-bold"
+															update="test_opnFrame"
+															rendered="#{centerUploadDocuments.renderUploadDoc}" />
+
+													</div>
+
+													<p:dialog widgetVar="ifrmDlg" modal="true" id="dialog"
+														header="Upload Document">
+														<p:ajax event="close"
+															listener="#{centerUploadDocuments.onCloseDialog}" />
+														<p:outputPanel id="test_opnFrame">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<iframe id="iframeCenter"
+																		src="#{centerUploadDocuments.url}" height="500"
+																		width="1200" frameborder="0" scrolling="auto"
+																		marginheight="1" marginwidth="1"> </iframe>
+																</div>
+
+															</div>
+
+														</p:outputPanel>
+													</p:dialog>
+												</p:outputPanel>
+
+
+
+												<p:outputPanel
+													rendered="#{centerUploadDocuments.documentModificationDtlsRandered}">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 center-position">
+															<p:commandButton value="View /Modify Documents"
+																action="#{centerUploadDocuments.modifyDocs}"
+																update="test_opnFrame1"></p:commandButton>
+														</div>
+													</div>
+													<p:dialog widgetVar="ifrmDlgMod" modal="true"
+														header="Upload Document">
+														<p:ajax event="close" />
+														<p:outputPanel id="test_opnFrame1">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<iframe id="iframeCenter"
+																		src="#{centerUploadDocuments.url}" height="600"
+																		width="1200" frameborder="0" scrolling="auto"
+																		marginheight="1" marginwidth="1"> </iframe>
+																</div>
+
+															</div>
+
+														</p:outputPanel>
+													</p:dialog>
+												</p:outputPanel>
+
+
+
+
+
+
+
+
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<p:dialog header="Confirmation" id="myDialogID"
+							widgetVar="myDialogVar" minHeight="40">
+							<h:outputText
+								value="PUC User Details submitted successfully….Forwarded to concerned RTO for approval" />
+							<br />
+							<h:outputText
+								value="Application ID: #{centerUploadDocuments.applicationId}" />
+						</p:dialog>
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

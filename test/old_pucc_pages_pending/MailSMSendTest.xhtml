@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formmailSMSendTest" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc" header="Mail SMS sending">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="Mail Id" for="mailID" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="mailID" autocomplete="off"
+																	value="#{mailSMSendTest.mailID}" maxlength="100">
+
+																</p:inputText>
+																<p:tooltip id="toolTipmailID" for="mailID"
+																	showEvent="focus" hideEvent="blur" />
+
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+											
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="mobile number" for="mobileNumber" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="mobileNumber" autocomplete="off"
+																	value="#{mailSMSendTest.mobileNumber}" maxlength="100">
+
+																</p:inputText>
+																<p:tooltip id="toolTipmobileNumber" for="mobileNumber"
+																	showEvent="focus" hideEvent="blur" />
+
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+											
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="Template ID" for="templateID" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="templateID" autocomplete="off"
+																	value="#{mailSMSendTest.templateID}" >
+
+																</p:inputText>
+																<p:tooltip id="toolTiptemplateID" for="templateID"
+																	showEvent="focus" hideEvent="blur" />
+
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+											
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="Template Msg" for="templateMsg" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="templateMsg" autocomplete="off"
+																	value="#{mailSMSendTest.templateMsg}" >
+
+																</p:inputText>
+																<p:tooltip id="toolTipTemplateMsg" for="templateMsg"
+																	showEvent="focus" hideEvent="blur" />
+
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+											
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="template Configure For" for="templateConfigureFor" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="templateConfigureFor" autocomplete="off"
+																	value="#{mailSMSendTest.templateConfigureFor}" >
+
+																</p:inputText>
+																<p:tooltip id="toolTiptemplateConfigureFor" for="templateConfigureFor"
+																	showEvent="focus" hideEvent="blur" />
+
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+
+											
+
+
+
+											<h:panelGroup id="btnPanel">
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="Send SMS" ajax="false"
+															 action="#{mailSMSendTest.sendSMS}"
+															update=":formmailSMSendTest,:menuForm"></p:commandButton>
+															
+															
+															<p:commandButton value="Send Mail" ajax="false"
+															 action="#{mailSMSendTest.sendmail}"
+															update=":formmailSMSendTest,:menuForm"></p:commandButton>
+													</div>
+												</div>
+											</h:panelGroup>
+										</p:panel>
+
+									</div>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

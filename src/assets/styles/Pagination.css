@@ -1,0 +1,18 @@
+.Pagination-color .page-link{
+    color: #5fa9a2;
+}
+.Pagination-color .page-item.active .page-link {
+  background-color: #5fa9a2;
+  border-color: #5fa9a2;
+  color: white;
+}
+.Pagination-color .page-item.active .page-link:hover{
+    color: #5fa9a2;
+    background-color: #5fa9a2;
+    border-color: #5fa9a2;
+    color: white;   
+}
+
+.page-link:hover{
+    color:#18504a !important;
+}

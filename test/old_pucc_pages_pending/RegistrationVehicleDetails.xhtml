@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formVehicleDetails" style="width: 100%" prependId="false">
+				<div class="container">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row content-section">
+							<div class="ui-grid-col-2 "></div>
+							<div class="ui-grid-col-8">
+
+								<div class="containerSection main-mar-top ">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.registrationNewVehicleHeading}">
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div style="padding-top: 20px;">
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-3">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="regn_no"
+																			value="#{msg.vehicleNumber}" />
+																	</label>
+																</div>
+
+																<div class="ui-grid-col-9 left-position">
+
+																	<p:inputText id="regn_no" autocomplete="off"
+																		value="#{registrationVehicleDetails.regn_no}"
+																		disabled="#{registrationVehicleDetails.regn_noDisabled}"
+																		required="true">
+																		<p:ajax event="blur" update="formVehicleDetails"
+																			listener="#{registrationVehicleDetails.getOwnerDtls}" />
+																	</p:inputText>
+																</div>
+
+															</div>
+
+															<div class="ui-grid-col-12 center-position">
+																<p:commandButton value="#{msg.showDtlsBtn}" ajax="false"
+																	rendered="#{!registrationVehicleDetails.regn_noDisabled}"
+																	action="#{registrationVehicleDetails.getOwnerDtls}"
+																	update="formVehicleDetails">
+
+																</p:commandButton>
+
+															</div>
+
+
+														</div>
+
+
+
+
+													</div>
+
+													<h:panelGroup id="displayDtls"
+														rendered="#{registrationVehicleDetails.displaydetailsRandered}">
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="ownerName"
+																				value="#{msg.ownerName}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="ownerName" maxlength="50"
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter" autocomplete="off"
+																			title="puc center Address maximum character 50"
+																			value="#{registrationVehicleDetails.registrationVehicleDetailsTo.ownerName}"
+																			required="true" />
+																		<p:tooltip id="toolTipownerName" for="ownerName"
+																			showEvent="focus" hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+
+														</div>
+														
+														
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="chessiNo"
+																				value="#{msg.chessiNo}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="chessiNo" maxlength="50"
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter" autocomplete="off"
+																			title="chassi number maximum character 50"
+																			value="#{registrationVehicleDetails.registrationVehicleDetailsTo.chasi_no}"
+																			required="true" />
+																		<p:tooltip id="toolTipchessiNo" for="chessiNo"
+																			showEvent="focus" hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+
+														</div>
+														
+															<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="engineNumber"
+																				value="#{msg.engineNumber}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="engineNumber" maxlength="50"
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter" autocomplete="off"
+																			title="engine Number maximum character 50"
+																			value="#{registrationVehicleDetails.registrationVehicleDetailsTo.engineNumber}"
+																			required="true" />
+																		<p:tooltip id="toolTipengineNumber" for="engineNumber"
+																			showEvent="focus" hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+
+														</div>
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="state" value="#{msg.state}:" />
+																</label>
+																<p:selectOneMenu id="state" effect="fade" filter="true"
+																	filterMatchMode="startsWith"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.state_cd}">
+																	<p:ajax
+																		listener="#{registrationVehicleDetails.onStateChane}"
+																		update="office" />
+																	<f:selectItem itemLabel="Select State" itemValue=""
+																		noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.stateMap}" />
+																</p:selectOneMenu>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="office" value="#{msg.office}:" />
+																</label>
+																<p:selectOneMenu id="office" effect="fade" filter="true"
+																	filterMatchMode="startsWith"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.off_cd}"
+																	style="width:150px">
+
+																	<f:selectItem itemLabel="Select Office" itemValue="999999"
+																		noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.officeMap}" />
+																</p:selectOneMenu>
+															</div>
+														</div>
+
+
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="vchcatg" value="#{msg.printPucVehicleCatagory}:" />
+																</label>
+																<p:selectOneMenu id="vchcatg" effect="fade"
+																	filter="true" filterMatchMode="startsWith"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.catg}"
+																	style="width:150px">
+
+																	<f:selectItem itemLabel="Select Vehicle Category"
+																		itemValue="" noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.vchcatgMap}" />
+																</p:selectOneMenu>
+															</div>
+
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="maker" value="#{msg.printPucMaker}:" />
+																</label>
+																<p:selectOneMenu id="maker"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.makerCode}"
+																	style="width:150px" effect="fade" filter="true"
+																	filterMatchMode="startsWith">
+
+																	<f:selectItem itemLabel="Select Maker" itemValue="0"
+																		noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.makerMap}" />
+																</p:selectOneMenu>
+															</div>
+														</div>
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		rendered="false" value="model not available: " />
+																</label>
+																<p:selectBooleanCheckbox rendered="false"
+																	value="#{registrationVehicleDetails.modelChecked}">
+																	<p:ajax update="modelId"
+																		listener="#{registrationVehicleDetails.modelCheck}" />
+																</p:selectBooleanCheckbox>
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.printPucModel}:" />
+																</label>
+																<h:panelGroup id="modelId">
+																	<p:inputText id="modelText" autocomplete="off"
+																		requiredMessage="Please enter model" maxlength="30"
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		value="#{registrationVehicleDetails.registrationVehicleDetailsTo.modelDescr}"
+																		rendered="#{!registrationVehicleDetails.modelDescRandered}">
+
+																	</p:inputText>
+
+																	<p:selectOneMenu id="model"
+																		rendered="#{registrationVehicleDetails.modelDescRandered}"
+																		value="#{registrationVehicleDetails.registrationVehicleDetailsTo.modelDescr}"
+																		requiredMessage="Please select model"
+																		style="width:150px">
+
+																		<f:selectItem itemLabel="Select model" itemValue=""
+																			noSelectionOption="true" />
+																		<f:selectItems
+																			value="#{registrationVehicleDetails.vm_modelsMap}" />
+																	</p:selectOneMenu>
+																</h:panelGroup>
+															</div>
+
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="fuel" value="#{msg.fuel}:" />
+																</label>
+																<p:selectOneMenu id="fuel"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.fuelCode}"
+																	style="width:150px">
+
+																	<f:selectItem itemLabel="Select fuel" itemValue="0"
+																		noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.fuelMap}" />
+																</p:selectOneMenu>
+															</div>
+
+														</div>
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="norms" value="#{msg.norms}:" />
+																</label>
+																<p:selectOneMenu id="norms"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.normsCode}"
+																	style="width:150px">
+
+																	<f:selectItem itemLabel="Select norms" itemValue="0"
+																		noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.normsMap}" />
+																</p:selectOneMenu>
+															</div>
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="dateOfRegistration" value="#{msg.dateOfRegistration}" />
+																</label>
+																<p:calendar id="dateOfRegistration" navigator="true"
+																	required="true" pattern="dd/MMM/yyyy"
+																	readonlyInput="true"
+																	maxdate="#{registrationVehicleDetails.manufacturingMaxDate}"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.registrationDate}">
+
+																</p:calendar>
+															</div>
+
+														</div>
+														
+														<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="manuDate" value="#{msg.dateOfManuFacture}" />
+																</label>
+																<p:calendar id="manuDate" navigator="true"
+																	required="true" pattern="dd/MMM/yyyy"
+																	readonlyInput="true"
+																	maxdate="#{registrationVehicleDetails.manufacturingMaxDate}"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.manufactureDate}">
+
+																</p:calendar>
+															</div>
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="vehicleClass" value="#{msg.vehicleClass}:" />
+																</label>
+																<p:selectOneMenu id="vehicleClass"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.vh_class}"
+																	style="width:150px">
+
+																	<f:selectItem itemLabel="Select vehicle Class" itemValue="0"
+																		noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.vhClassMap}" />
+																</p:selectOneMenu>
+															</div>
+															
+															<div class="ui-grid-col-12">
+
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="ownercd" value="Ownership class :" />
+																</label>
+																<p:selectOneMenu id="ownercd"
+																	value="#{registrationVehicleDetails.registrationVehicleDetailsTo.owner_cd}"
+																	style="width:150px">
+
+																	<f:selectItem itemLabel="Select Owner Class" itemValue="0"
+																		noSelectionOption="true" />
+																	<f:selectItems
+																		value="#{registrationVehicleDetails.ownercdMap}" />
+																</p:selectOneMenu>
+															</div>
+															
+															</div>
+
+
+
+														<div
+															class="ui-grid-row center-position bottom-space top-space">
+															<div class="ui-grid-col-12">
+																<p:commandButton value="#{msg.submit}" ajax="false"
+																	action="#{registrationVehicleDetails.saveVehicleDtls}"
+																	update="formVehicleDetails">
+
+																</p:commandButton>
+																<p:commandButton value="Back" ajax="false"
+																	action="#{registrationVehicleDetails.reset}"
+																	update="formVehicleDetails">
+																</p:commandButton>
+
+
+															</div>
+														</div>
+													</h:panelGroup>
+												</div>
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

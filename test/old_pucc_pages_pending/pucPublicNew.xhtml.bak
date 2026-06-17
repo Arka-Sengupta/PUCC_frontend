@@ -1,0 +1,932 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this template, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+
+<h:head>
+	<h:outputStylesheet library="css" name="layout.css" />
+	<h:outputStylesheet library="bootstrap-3.3.1" name="css/bootstrap.css" />
+</h:head>
+
+
+<h:body>
+
+	<div class="container main-print-bg2">
+		<h:form prependId="false" id="ownerDisclaimerId">
+			<div class="row pad-all">
+				<div class="col-md-12 center-position">
+					<p:commandButton id="back" value="Back" ajax="false"
+						action="#{pucCertificatePublic.forwordHome}"
+						icon="ui-icon-arrowreturnthick-1-w" styleClass="display-none" />
+					<p:commandButton onclick="window.print();" value="Print"
+						ajax="false" styleClass="display-none" />
+
+				</div>
+			</div>
+
+			<div class="row pad-all">
+				<div class="col-md-12 center-position">
+					<h4>Form 59</h4>
+
+				</div>
+				<div class="col-md-12 center-position pad-all">[See rules 115
+					(2)]</div>
+
+
+			</div>
+
+
+			<div class="row line-bot">
+				<div class="col-md-6 border side-w">
+					<div class="row pad-all">
+						<div class="col-md-12 dialogTitle-text font-bold underline-text">
+							Pollution Under Control Certificate</div>
+						<div class="col-md-12 print-top-heading2">Authorised By :</div>
+						<div class="col-md-12">
+							<h:outputText value="#{pucCertificatePublic.stateName}"
+								styleClass=" print-top-heading2 " />
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+
+			<div class="row line-bot border">
+				<div class="col-md-9">
+
+					<table width="100%" border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td width="70%" align="right" valign="top"><table
+									width="100%" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col-md-3"
+													style="width: 30% !important; float: left;">
+													<h:outputText value="Date" escape="false"
+														styleClass="font-bold  dialogTitle-text " />
+												</div>
+												<div class="col-md-1 font-bold "
+													style="width: 5% !important; float: left;">:</div>
+												<div class="col-md-3 "
+													style="width: 35% !important; float: left;">
+													<p:outputLabel styleClass="font-bold  dialogTitle-text "
+														value="#{pucCertificatePublic.issuePuccTo.opDate}">
+														<f:convertDateTime pattern="dd/MM/yyyy"
+															styleClass="font-bold  dialogTitle-text " />
+													</p:outputLabel>
+												</div>
+
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col-md-3"
+													style="width: 30% !important; float: left;">
+													<h:outputText value="Time " rendered="true"
+														styleClass="font-bold  dialogTitle-text" escape="false" />
+												</div>
+												<div class="col-md-1 font-bold "
+													style="width: 5% !important; float: left;">:</div>
+												<div class="col-md-3 "
+													style="width: 35% !important; float: left;">
+													<p:outputLabel styleClass="font-bold  dialogTitle-text "
+														value="#{pucCertificatePublic.issuePuccTo.opDate}">
+														<f:convertDateTime pattern="HH:mm:ss a"
+															styleClass="font-bold  dialogTitle-text " />
+													</p:outputLabel>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col-md-3"
+													style="width: 30% !important; float: left;">
+													<h:outputText value="Validity upto"
+														styleClass="font-bold  dialogTitle-text " />
+												</div>
+												<div class="col-md-1 font-bold "
+													style="width: 5% !important; float: left;">:</div>
+												<div class="col-md-3 "
+													style="width: 35% !important; float: left;">
+													<p:outputLabel styleClass="font-bold  dialogTitle-text "
+														value="#{pucCertificatePublic.issuePuccTo.pucc_upto}">
+														<f:convertDateTime pattern="dd/MM/yyyy"
+															styleClass="font-bold  dialogTitle-text " />
+													</p:outputLabel>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</table></td>
+							<td width="30%" align="right">
+								<div class="row right-position">
+									<div class="col-md-8"></div>
+									<div class="col-md-4 right-position font-bold ">
+
+										<pe:qrCode id="qrCodeElem"
+											renderMethod="#{pucCertificatePublic.renderMethod}"
+											renderMode="#{pucCertificatePublic.mode}"
+											label="#{pucCertificatePublic.label}"
+											text="#{pucCertificatePublic.text}"
+											size="#{pucCertificatePublic.size}"
+											fillColor="#{pucCertificatePublic.fillColor}"
+											fontName="Ubuntu" fontColor="#000000" ecLevel="H"
+											radius="0.5" />
+
+									</div>
+
+
+
+								</div>
+							</td>
+
+						</tr>
+					</table>
+
+
+
+
+
+
+
+				</div>
+
+
+
+			</div>
+
+
+			<div class="row line-bot border">
+
+
+				<div class="col-md-12 ">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="Certificate SL. No." styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificatePublic.issuePuccTo.pucc_certificate_no}" />
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="Registration No. " rendered="true"
+								styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.regn_no}" />
+						</div>
+					</div>
+
+
+
+				</div>
+				<div class="col-md-12">
+
+
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="Date of Registration" styleClass="" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.registrationDate}">
+								<f:convertDateTime pattern="dd/MMM/yyyy" />
+							</p:outputLabel>
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText
+								value="#{pucCertificatePublic.monthAndYearRegnHeading}"
+								styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText
+								value="#{pucCertificatePublic.manuMonth}-#{pucCertificatePublic.manuYear}" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-12">
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="Valid Mobile Number" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{pucCertificatePublic.maskMobile}" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="Emission Norms" styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.norms_desc}" />
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="Fuel" styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.fuel_desc}" />
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="PUC Code" styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificatePublic.issuePuccTo.pucc_centre_code}" />
+						</div>
+					</div>
+
+
+
+				</div>
+				<div class="col-md-12">
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="GSTIN" styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel value="#{pucCertificatePublic.puccCentreTo.gstNo}" />
+						</div>
+					</div>
+
+				</div>
+				<div class="col-md-12">
+
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="Fees" styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel value="Rs.#{pucCertificatePublic.strFees}">
+
+							</p:outputLabel>
+
+							<p:outputLabel value="(GST to be paid extra as applicable)">
+
+							</p:outputLabel>
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="MIL observation " styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText rendered="#{pucCertificatePublic.milObservation}"
+								value="Yes" />
+							<h:outputText rendered="#{!pucCertificatePublic.milObservation}"
+								value="No" />
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+
+
+			<div class="row line-bot border">
+
+				<div class="col-md-6 "
+					style="width: 50%; float: left; font-size: 19px;">
+					Vehicle Photo with Registration plate <br></br>60 mm x 30 mm
+				</div>
+
+				<div class="col-md-6 border photo-size"
+					style="width: 50%; float: left;">
+
+
+					<p:graphicImage id="img1" stream="false"
+						value="#{pucCertificatePublic.issuePuccTo.uploadedPictureStream}"
+						style="width:229px!important; height:111px!important;" />
+
+				</div>
+			</div>
+
+
+			<div class="row line-bot border">
+
+				<div class="col-md-12 print-heading2">
+
+					<table id="customers2">
+						<tr align="center">
+							<td width="13%" class="print-sert-head">Sr. No.</td>
+							<td width="20%" class="print-sert-head">Pollutant (as
+								applicable)</td>
+							<td width="17%" class="print-sert-head">Units (as
+								applicable)</td>
+							<td width="14%" class="print-sert-head">Emission limits</td>
+							<td width="14%" class="print-sert-head">Measured Value (upto
+								2 decimal places)</td>
+						</tr>
+						<tr align="center">
+							<td class="print-table-f">1</td>
+							<td class="print-table-f">2</td>
+							<td class="print-table-f">3</td>
+							<td class="print-table-f">4</td>
+							<td class="print-table-f">5</td>
+						</tr>
+						<tr align="center">
+							<td rowspan="2" class="print-table-f">Idling Emissions</td>
+							<td class="print-table-f">Carbon Monoxide (CO)</td>
+							<td class="print-table-f">percentage (%)</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.idlingEmissionsCarbonMonoxidePrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.idlingEmissionsCarbonMonoxideMeasured}" /></td>
+						</tr>
+						<tr align="center">
+
+							<td class="print-table-f">Hydrocarbon, (THC/HC)</td>
+							<td class="print-table-f">ppm</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.idlingEmissionsHydrocarbonPrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.idlingEmissionsHydrocarbonMeasured}" /></td>
+						</tr>
+
+
+						<tr align="center">
+							<td rowspan="3" class="print-table-f">High idling emissions</td>
+							<td class="print-table-f">CO</td>
+							<td class="print-table-f">percentage (%)</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.highIdlingEmissionsCarbonMonoxidePrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.highIdlingEmissionsCarbonMonoxideMeasured}" /></td>
+						</tr>
+						<tr align="center">
+
+							<td class="print-table-f">RPM</td>
+							<td class="print-table-f">RPM</td>
+							<td class="print-table-f">2500 ± 200</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.highIdlingEmissionsRPMMeasured}" /></td>
+						</tr>
+						<tr align="center">
+
+							<td class="print-table-f">Lambda</td>
+							<td class="print-table-f">-</td>
+							<td class="print-table-f">1 ± 0.03</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.highIdlingEmissionsLambdaMeasured}" /></td>
+						</tr>
+
+						<tr align="center">
+							<td class="print-table-f">Smoke Density</td>
+							<td class="print-table-f">Light absorption coefficient</td>
+							<td class="print-table-f">1/metre</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.lightAbsorptionCofeeicientPrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificatePublic.lightAbsorptionCofeeicientMeasured}" /></td>
+						</tr>
+
+
+
+
+
+						<tr align="center">
+							<td colspan="5" class="print-sert-head">
+								<div class="center-position ">
+									<h5>This PUC certificate is system generated through the
+										national  register of Motor vehicles and does not require any
+										signature.</h5>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+			</div>
+
+
+			<div class="row line-bot border">
+
+				<div class="col-md-12">
+					<h5>Note : 1. Vehicle owners to link their mobile numbers to
+						registered vehicle by logging to https://vahan.parivahan.gov.in</h5>
+				</div>
+
+			</div>
+
+			<h:panelGroup rendered="#{pucCertificatePublic.cert_op_singn_pnl}">
+				<div class="row">
+					<div class="col-md-6 border side-w">
+						<div class="row pad-all">
+							<div class="col-md-12 print-top-heading2 ">
+								Authorised Signature with stamp of PUC operator<br></br> 60mm x
+								20 mm
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+
+			<h:panelGroup rendered="#{!pucCertificatePublic.cert_op_singn_pnl}">
+				<div class="row">
+					<div class="col-md-6  side-w">
+						<div class="row pad-all">
+							<br></br> <br></br> <br></br> <br></br>
+
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+
+
+
+			<div class="clear"></div>
+			<div style="margin-top: 10px;"></div>
+
+
+			<div class="container mar-top-10">
+
+				<h:panelGroup rendered="#{pucCertificatePublic.from59aRandered}">
+					<br></br>
+
+
+					<div class="row pad-all">
+						<div class="col-md-12 center-position font-bold">Form 59-A</div>
+						<div class="col-md-12 center-position font-bold">[See rules
+							115 (2)]</div>
+					</div>
+
+
+
+
+
+					<div class="row line-bot">
+						<div class="col-md-6 border side-w">
+							<div class="row pad-all">
+								<div class="col-md-12 dialogTitle-text font-bold underline-text">
+									Pollution Under Control –<br></br> Rejection Slip
+								</div>
+								<div class="col-md-12 print-top-heading2">Authorised By :</div>
+								<div class="col-md-12">
+									<h:outputText
+										value="Government of #{pucCertificatePublic.stateName}"
+										styleClass=" print-top-heading2 " />
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+
+					<div class="row line-bot border">
+						<div class="col-md-9">
+
+							<div class="row">
+								<div class="col-md-3"
+									style="width: 35% !important; float: left;">
+									<h:outputText value="Date" escape="false"
+										styleClass="font-bold  dialogTitle-text " />
+								</div>
+								<div class="col-md-1 font-bold "
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-3 "
+									style="width: 35% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.opDate}">
+										<f:convertDateTime pattern="dd/MM/yyyy"
+											styleClass="font-bold  dialogTitle-text " />
+									</p:outputLabel>
+								</div>
+
+							</div>
+
+							<div class="row">
+								<div class="col-md-3"
+									style="width: 35% !important; float: left;">
+									<h:outputText value="Time " rendered="true"
+										styleClass="font-bold  dialogTitle-text" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold "
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-3 "
+									style="width: 35% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.opDate}">
+										<f:convertDateTime pattern="HH:mm:ss a"
+											styleClass="font-bold  dialogTitle-text " />
+									</p:outputLabel>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-3"
+									style="width: 35% !important; float: left;">
+									<h:outputText value="Validity upto"
+										styleClass="font-bold  dialogTitle-text " />
+								</div>
+								<div class="col-md-1 font-bold "
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-3 "
+									style="width: 35% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.pucc_upto}">
+										<f:convertDateTime pattern="dd/MM/yyyy"
+											styleClass="font-bold  dialogTitle-text " />
+									</p:outputLabel>
+								</div>
+							</div>
+
+						</div>
+
+
+
+					</div>
+
+
+					<div class="row line-bot border">
+
+
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Certificate SL. No." styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.pucc_certificate_no}" />
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Registration No. " rendered="true"
+										styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.regn_no}" />
+								</div>
+							</div>
+
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Date of Registration" styleClass="" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.registrationDate}">
+										<f:convertDateTime pattern="dd/MMM/yyyy" />
+									</p:outputLabel>
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Month and Year of Manufacturing"
+										styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText
+										value="#{pucCertificatePublic.manuMonth}-#{pucCertificatePublic.manuYear}" />
+								</div>
+							</div>
+
+
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Valid Mobile Number" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{pucCertificatePublic.maskMobile}" />
+								</div>
+							</div>
+						</div>
+
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Emission Norms" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.norms_desc}" />
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Fuel" styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.ownerDetailsTo.fuel_desc}" />
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="PUC Code" styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.issuePuccTo.pucc_centre_code}" />
+								</div>
+							</div>
+
+
+
+						</div>
+						<div class="col-md-12">
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="GSTIN" styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificatePublic.puccCentreTo.gstNo}" />
+								</div>
+							</div>
+
+						</div>
+						<div class="col-md-12">
+
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="Fees" styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel value="Rs.#{pucCertificatePublic.strFees}">
+
+									</p:outputLabel>
+									<p:outputLabel value="(GST to be paid extra as applicable)">
+
+									</p:outputLabel>
+								</div>
+							</div>
+
+
+						</div>
+
+					</div>
+
+
+
+					<div class="row line-bot border">
+
+						<div class="col-md-12 print-heading2">
+
+							<table id="customers2">
+
+								<tr align="center">
+									<td width="100%" colspan="2" class="print-sert-head1">PUC
+										is rejected for ( any one of below reasons)</td>
+
+								</tr>
+
+								<tr align="center">
+									<td width="20%" class="print-sert-head1">MIL “ON”</td>
+									<td width="80%" class="print-sert-head1">The on board
+										diagnostics , Mal function indication lamp (MIL) was observed
+										“ON” condition after starting the engine</td>
+
+								</tr>
+								<tr align="center">
+									<td class="print-sert-head1">Emission Values</td>
+									<td class="print-sert-head1">The emission value exceeds
+										the limits prescribed under the Central Motor Vehicles Rules,
+										1989</td>
+								</tr>
+
+							</table>
+						</div>
+
+					</div>
+
+
+					<div class="row line-bot border">
+
+						<div class="col-md-12">
+							<h5>The vehicle owners are advised to resubmit the vehicle
+								after service and repair to complement the PUC requirements.</h5>
+						</div>
+
+					</div>
+
+					<div class="row line-bot border">
+
+						<div class="col-md-12">
+							<h5>This PUC certificate is system generated through the
+								national  register of motor vehicles and does not require any
+								signature.</h5>
+						</div>
+
+					</div>
+
+					<h:panelGroup rendered="#{pucCertificatePublic.cert_op_singn_pnl}">
+						<div class="row line-bot">
+							<div class="col-md-6 border side-w">
+								<div class="row pad-all">
+									<div class="col-md-12 print-top-heading2 ">
+										Authorised Signature with <br></br> stamp of PUC operator<br></br>
+										60mm x 20 mm
+									</div>
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+					<div class="row line-bot border">
+
+						<div class="col-md-12">
+							<h5>Note : 1<b>.</b> Vehicle owners to link their mobile numbers to
+								registered vehicle by logging to https://parivahan.gov.in</h5>
+						</div>
+
+					</div>
+
+
+
+					<div class="row line-bot border">
+
+						<div class="col-md-6 "
+							style="width: 50%; float: left; font-size: 19px;">
+							Vehicle Photo with Registration plate <br></br>60 mm x 30 mm.
+						</div>
+
+						<div class="col-md-6 border photo-size"
+							style="width: 50%; float: left;">
+
+
+							<p:graphicImage id="img4" stream="false"
+								value="#{pucCertificatePublic.issuePuccTo.uploadedPictureStream1}"
+								style="width:229px!important; height:111px!important;" />
+
+						</div>
+					</div>
+
+				</h:panelGroup>
+
+
+
+			</div>
+
+
+
+
+
+
+
+			<!-- */Test*/-->
+
+
+		</h:form>
+	</div>
+</h:body>
+</html>

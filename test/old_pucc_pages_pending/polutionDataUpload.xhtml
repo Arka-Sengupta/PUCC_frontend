@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formpolutionDataUpload" style="width: 100%" enctype="multipart/form-data"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="registerpucc" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{polutionDataUpload.polutionDataUploadHeading}">
+												<p:fileUpload fileUploadListener="#{polutionDataUpload.handleFileUpload}" mode="advanced"
+													auto="true" sizeLimit="100000" >
+													
+												</p:fileUpload>
+
+												
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</div>
+
+
+
+
+
+		</h:body>
+	</ui:define>
+</ui:composition>

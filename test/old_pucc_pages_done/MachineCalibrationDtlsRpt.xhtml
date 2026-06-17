@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formmachineCalibrationDtlsRpt" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="#{msg.machineCalibrationDtlsRptLabel}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-row">
+										<h:panelGroup>
+										
+										      <p:selectOneRadio id="serviceType" value="#{machineCalibrationDtlsRpt.serviceType}" layout="lineDirection">
+                                                <f:selectItem itemLabel="CALIBRATION" itemValue="C"/>
+                                                <f:selectItem itemLabel="AMC" itemValue="A"/>
+                                                <p:ajax event="valueChange"
+																process="@this"
+																listener="#{machineCalibrationDtlsRpt.onServiceChange}"
+																update="formmachineCalibrationDtlsRpt,detailsReportId,detailsReportIdAMC" />
+													
+        									</p:selectOneRadio>
+        									
+        								
+										
+										</h:panelGroup>
+											<h:panelGroup
+												rendered="#{machineCalibrationDtlsRpt.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{machineCalibrationDtlsRpt.stateRandared}"
+														value="#{machineCalibrationDtlsRpt.stateCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{machineCalibrationDtlsRpt.onStateChange}"
+															update="formmachineCalibrationDtlsRpt" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{machineCalibrationDtlsRpt.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{machineCalibrationDtlsRpt.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{machineCalibrationDtlsRpt.officeCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{machineCalibrationDtlsRpt.onOfficeChange}"
+															update="formmachineCalibrationDtlsRpt" />
+														<f:selectItem itemLabel="Select Office"
+															itemValue="9999999" noSelectionOption="true" />
+														<f:selectItems
+															value="#{machineCalibrationDtlsRpt.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{machineCalibrationDtlsRpt.puccCenterRandared}">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="puccCenter" value="Puc Centre" />
+															<span style="color: red">*</span>
+													</label>
+													<p:selectOneMenu id="puccCenter"
+														value="#{machineCalibrationDtlsRpt.puccCenterCode}"
+														filter="true" filterMatchMode="startsWith" >
+														<p:ajax
+															listener="#{machineCalibrationDtlsRpt.onPollutionCenterChange}"
+															update="formmachineCalibrationDtlsRpt,serviceType" />
+														<f:selectItem itemLabel="Select Pollution Center"
+															itemValue="999999" noSelectionOption="true" />
+
+														<f:selectItems var="entry"
+															value="#{machineCalibrationDtlsRpt.puccCenterMap.entrySet()}"
+															itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<p:dataTable id="detailsReportId" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{machineCalibrationDtlsRpt.filterPolutionVehicleToList}"
+													value="#{machineCalibrationDtlsRpt.machineCalibrationToList}"
+													selectionMode="single" rowKey="#{pucc.applicationId}"
+													rendered="#{machineCalibrationDtlsRpt.calibartionRander}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.reportHeading}" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="#{msg.Exporttoexcel}"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{machineCalibrationDtlsRpt.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="#{msg.Exporttopdf}">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{machineCalibrationDtlsRpt.printPDFFile}" />
+														</h:commandLink>
+														</f:facet>
+
+													<p:ajax event="rowSelect"
+														oncomplete="PF('multiCarDialog').show()"
+														listener="#{machineCalibrationDtlsRpt.onRowSelect}"
+														update=":formmachineCalibrationDtlsRpt:multiCarDetail" />
+													<p:ajax event="rowUnselect"
+														listener="#{machineCalibrationDtlsRpt.onRowUnselect}"
+														update=":formmachineCalibrationDtlsRpt:multiCarDetail" />
+
+													<p:column headerText="#{msg.slno}">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+
+
+													<p:column headerText="#{msg.applicationDate}"
+														sortBy="#{pucc.opDate}">
+														<h:outputText value="#{pucc.opDate}" title="Double Click here More Details">
+															<f:convertDateTime pattern="dd/MMM/yyyy " />
+
+														</h:outputText>
+														
+														
+													</p:column>
+
+													<p:column headerText="#{msg.applicationId}"
+														filterMatchMode="contains"
+														filterBy="#{pucc.applicationId}">
+														<h:outputText value="#{pucc.applicationId}"  title="Double Click here More Details"/>
+													</p:column>
+													
+													
+													
+													<p:column headerText="Pucc Centre Code"
+														filterMatchMode="contains"
+														filterBy="#{pucc.puccCentreCode}">
+														<h:outputText value="#{pucc.puccCentreCode}"  title="Double Click here More Details"/>
+													</p:column>
+
+
+													<p:column headerText="Calibration Valid From">
+													<h:outputText value="#{pucc.machineCalibrationFromDate}"  title="Double Click here More Details">
+														<f:convertDateTime pattern="dd/MMM/yyyy " />
+
+														</h:outputText>
+
+													 </p:column>
+													<p:column headerText="Calibration Valid UPTo" >
+													<h:outputText value="#{pucc.machineCalibrationToDate}"  title="Double Click here More Details">
+													<f:convertDateTime pattern="dd/MMM/yyyy " />
+														</h:outputText>
+
+
+													 </p:column>
+													
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{machineCalibrationDtlsRpt.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{machineCalibrationDtlsRpt.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+												
+												
+												<p:dataTable id="detailsReportIdAMC" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{machineCalibrationDtlsRpt.filterPolutionVehicleToList}"
+													value="#{machineCalibrationDtlsRpt.machineAMCList}"
+													selectionMode="single" rowKey="#{pucc.applicationId}"
+													rendered="#{machineCalibrationDtlsRpt.amcRander}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel
+															value="Machine AMC Details Report" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="#{msg.Exporttoexcel}"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportIdAMC"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{machineCalibrationDtlsRpt.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="#{msg.Exporttopdf}">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportIdAMC"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{machineCalibrationDtlsRpt.printPDFFile}" />
+														</h:commandLink>
+														</f:facet>
+
+													<p:ajax event="rowSelect"
+														oncomplete="PF('multiCarDialog').show()"
+														listener="#{machineCalibrationDtlsRpt.onRowSelect}"
+														update=":formmachineCalibrationDtlsRpt:multiCarDetail1" />
+													<p:ajax event="rowUnselect"
+														listener="#{machineCalibrationDtlsRpt.onRowUnselect}"
+														update=":formmachineCalibrationDtlsRpt:multiCarDetail1" />
+
+													<p:column headerText="#{msg.slno}">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+
+
+													<p:column headerText="#{msg.applicationDate}"
+														sortBy="#{pucc.opDate}">
+														<h:outputText value="#{pucc.opDate}" title="Double Click here More Details">
+															<f:convertDateTime pattern="dd/MMM/yyyy " />
+
+														</h:outputText>
+														
+														
+													</p:column>
+
+													<p:column headerText="#{msg.applicationId}"
+														filterMatchMode="contains"
+														filterBy="#{pucc.applicationId}">
+														<h:outputText value="#{pucc.applicationId}"  title="Double Click here More Details"/>
+													</p:column>
+													
+													
+													
+													<p:column headerText="Pucc Centre Code"
+														filterMatchMode="contains"
+														filterBy="#{pucc.puccCentreCode}">
+														<h:outputText value="#{pucc.puccCentreCode}"  title="Double Click here More Details"/>
+													</p:column>
+
+
+													<p:column headerText="AMC Valid From">
+													<h:outputText value="#{pucc.machineAMCFromDate}"  title="Double Click here More Details">
+														<f:convertDateTime pattern="dd/MMM/yyyy " />
+
+														</h:outputText>
+
+													 </p:column>
+													<p:column headerText="AMC Valid UPTo" >
+													<h:outputText value="#{pucc.machineAMCToDate}"  title="Double Click here More Details">
+													<f:convertDateTime pattern="dd/MMM/yyyy " />
+														</h:outputText>
+
+
+													 </p:column>
+													
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{machineCalibrationDtlsRpt.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{machineCalibrationDtlsRpt.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+												
+											</div>
+										</div>
+
+
+
+
+
+
+										<p:dialog style="max-height:600px;overflow:auto"
+											header="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.applicationId}"
+											widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+											responsive="true" showEffect="fade" hideEffect="fade"
+											resizable="true">
+											<p:panelGrid>
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.applicationId}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.applicationId}">
+														</p:outputLabel>
+
+													</p:column>
+
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.ISSUEPUCCCentreCode}" />
+													</p:column>
+													<p:column style="font-weight: bold;" >
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.puccCentreCode}">
+														</p:outputLabel>
+
+													</p:column>
+												</p:row>
+
+
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.stateCode}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.stateCode}">
+														</p:outputLabel>
+
+													</p:column>
+
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.OfficeCode}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.rtoCode}">
+														</p:outputLabel>
+
+													</p:column>
+												</p:row>
+
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.applicationDate}" />
+													</p:column>
+													<p:column colspan="3" style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.opDate}">
+														</p:outputLabel>
+
+													</p:column>
+
+
+												</p:row>
+
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.pollutionCheckReportFromDate}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.machineCalibrationFromDate}">
+															<f:convertDateTime pattern="dd-MMM-yyyy" />
+														</p:outputLabel>
+
+													</p:column>
+
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.pollutionCheckReportUptoDate}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineCalibrationToSelected.machineCalibrationToDate}">
+															<f:convertDateTime pattern="dd-MMM-yyyy" />
+														</p:outputLabel>
+
+													</p:column>
+												</p:row>
+
+												<p:row>
+													<p:column colspan="4" style="font-weight: bold;font-family:verdana;">
+
+
+														<p:commandButton value="#{msg.ViewDocument}"
+															action="#{machineCalibrationDtlsRpt.viewDocs}"
+															update="test_opnFrame"></p:commandButton>
+													</p:column>
+												</p:row>
+											</p:panelGrid>
+
+
+
+
+										</p:dialog>
+
+
+
+
+										<p:dialog style="max-height:600px;overflow:auto"
+											header="#{machineCalibrationDtlsRpt.machineAMCToSelected.applicationId}"
+											widgetVar="multiCarDialog" modal="true" id="multiCarDetail1"
+											responsive="true" showEffect="fade" hideEffect="fade"
+											resizable="true">
+											<p:panelGrid>
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.applicationId}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineAMCToSelected.applicationId}">
+														</p:outputLabel>
+
+													</p:column>
+
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.ISSUEPUCCCentreCode}" />
+													</p:column>
+													<p:column style="font-weight: bold;" >
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineAMCToSelected.puccCentreCode}">
+														</p:outputLabel>
+
+													</p:column>
+												</p:row>
+
+
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.stateCode}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineAMCToSelected.stateCode}">
+														</p:outputLabel>
+
+													</p:column>
+
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.OfficeCode}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineAMCToSelected.rtoCode}">
+														</p:outputLabel>
+
+													</p:column>
+												</p:row>
+
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.applicationDate}" />
+													</p:column>
+													<p:column colspan="3" style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineAMCToSelected.opDate}">
+														</p:outputLabel>
+
+													</p:column>
+
+
+												</p:row>
+
+												<p:row>
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.pollutionCheckReportFromDate}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineAMCToSelected.machineAMCFromDate}">
+															<f:convertDateTime pattern="dd-MMM-yyyy" />
+														</p:outputLabel>
+
+													</p:column>
+
+													<p:column style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{msg.pollutionCheckReportUptoDate}" />
+													</p:column>
+													<p:column style="font-weight: bold;">
+														<p:outputLabel
+															value="#{machineCalibrationDtlsRpt.machineAMCToSelected.machineAMCToDate}">
+															<f:convertDateTime pattern="dd-MMM-yyyy" />
+														</p:outputLabel>
+
+													</p:column>
+												</p:row>
+
+												<p:row>
+													<p:column colspan="4" style="font-weight: bold;font-family:verdana;">
+
+
+														<p:commandButton value="#{msg.ViewDocument}"
+															action="#{machineCalibrationDtlsRpt.viewDocs}"
+															update="test_opnFrame"></p:commandButton>
+													</p:column>
+												</p:row>
+											</p:panelGrid>
+
+
+
+
+										</p:dialog>
+
+
+										<p:dialog widgetVar="ifrmDlg" modal="true" id="dialog"
+											header="#{msg.uploadDocuments}">
+											<p:ajax event="close"
+												listener="#{machineCalibrationDtlsRpt.onCloseDialog}" />
+											<p:outputPanel id="test_opnFrame">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<iframe id="iframeCenter"
+															src="#{machineCalibrationDtlsRpt.url}" height="600"
+															width="1200" frameborder="0" scrolling="auto"
+															marginheight="1" marginwidth="1"> </iframe>
+													</div>
+
+												</div>
+
+											</p:outputPanel>
+										</p:dialog>
+
+
+
+
+
+
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

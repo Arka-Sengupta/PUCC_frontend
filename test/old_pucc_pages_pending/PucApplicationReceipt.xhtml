@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html">
+
+<h:head>
+	<title>PUC Center Application Details</title>
+</h:head>
+<h:body>
+	<h2>PUC Center Application Details</h2>
+	<h3>Please check response is coming from</h3>
+	<h2>https://puc.parivahan.gov.in/...</h2>
+	<div class="container-fluid">
+		<h:form>
+			<div class="ui-grid ui-grid-responsive">
+				<div class="ui-grid-row">
+
+					<div class="ui-grid-col-12">
+
+						<div class="containerSection content-bg content-Space">
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12">
+
+									<h:panelGroup
+										rendered="#{pucApplicationReceipt.imageUrlRandered}">
+										<div class="watermark">
+											<p:graphicImage library="images"
+												name="#{pucApplicationReceipt.imageUrl}"
+												alt="Parivahan Sewa" class="img-responsive p-bg" />
+										</div>
+									</h:panelGroup>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="PUC APPLICATION DETAILS :" />
+											</label>
+
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="GOVERMENT OF " />
+											</label>
+											<p:outputLabel
+												value="#{pucApplicationReceipt.stateOfficeTo.state_name}"></p:outputLabel>
+										</div>
+									</div>
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+
+											<p:outputLabel
+												value="#{pucApplicationReceipt.stateOfficeTo.office_name}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="PUC Application ID:" />
+											</label>
+											<p:outputLabel
+												value="#{pucApplicationReceipt.puccCentreTo.application_id}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Application Date: " />
+											</label>
+											<p:outputLabel
+												value="#{pucApplicationReceipt.puccCentreTo.op_dt}">
+												<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+											</p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="PUC Center Name :" />
+											</label>
+											<p:outputLabel
+												value="#{pucApplicationReceipt.puccCentreTo.pucc_authorised_name}"></p:outputLabel>
+										</div>
+									</div>
+
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Puc center Address :" />
+											</label>
+
+
+											<p:outputLabel
+												value="#{pucApplicationReceipt.pucCentreAddress}"></p:outputLabel>
+										</div>
+									</div>
+
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Authorised Person :" />
+											</label>
+											<p:outputLabel
+												value="#{pucApplicationReceipt.puccCentreTo.pucc_authorised_Person}"></p:outputLabel>
+										</div>
+									</div>
+									<h:panelGroup
+										rendered="#{pucApplicationReceipt.machineDetailsRandered}">
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="MACHINE DETAILS :" />
+												</label>
+
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="MACHINE TYPE :" />
+												</label>
+												<p:outputLabel value="Opacity Meter(Diesel)"
+													rendered="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.pucMachineType==1}"></p:outputLabel>
+
+												<p:outputLabel value="'Multi Gas Analyser(Petrol/CNG/LPG)"
+													rendered="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.pucMachineType==2}"></p:outputLabel>
+											</div>
+										</div>
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Manufacturer Name :" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.manufacturerName}"></p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Model Name :" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.model}"></p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Type Approval No :" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.typeApprovalNo}"></p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Name Of Approving Agency:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.nameOfApprovingAgency}"></p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Serial no:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.machineserialNo}"></p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Type Approving Date:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.approvingDate}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Type Approving Upto Date:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.typeApprovingUptoDate}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="AMC Date:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.amcDate}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="AMC Expire Date:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.amcExpiryDate}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Machine Caliboration From:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.machineCalibrationFromDate}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Machine Caliboration Upto:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.deviceAmcDetailsTo.machineCalibrationToDate}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+
+
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{pucApplicationReceipt.oldPucDetailsRandered}">
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Existing PUC From Date:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.old_puc_center_valid_from}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+										
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Existing PUC Upto Date:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.old_puc_center_valid_to}">
+													<f:convertDateTime pattern="dd-MMM-yyyy" />
+												</p:outputLabel>
+											</div>
+										</div>
+										
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="Existing Certificate No:" />
+												</label>
+												<p:outputLabel
+													value="#{pucApplicationReceipt.puccCentreTo.oldPuccCentreCode}">
+													
+												</p:outputLabel>
+											</div>
+										</div>
+									</h:panelGroup>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</h:form>
+	</div>
+</h:body>
+</html>

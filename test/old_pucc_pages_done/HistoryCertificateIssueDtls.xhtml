@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container">
+				<h:form id="frmHistoryCertificateIssueDtls" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="regn_no" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{historyCertificateIssueDtls.header}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<div style="padding: 10px;">
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-3"></div>
+																<div class="ui-grid-col-6">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="regn_no"
+																			value="#{msg.vehicleNumber}" />
+
+																	</label>
+																	<p:inputText id="regn_no"
+																		value="#{historyCertificateIssueDtls.regn_no}"
+																		autocomplete="off" onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		disabled="#{!historyCertificateIssueDtls.regn_noRandered}"
+																		required="true">
+
+																	</p:inputText>
+																</div>
+
+
+															</div>
+
+
+														</div>
+													</div>
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.pucDtlsBtn}" ajax="false"
+																id="showDetails" update="frmHistoryCertificateIssueDtls"
+																rendered="#{historyCertificateIssueDtls.regn_noRandered}"
+																action="#{historyCertificateIssueDtls.getDetails}">
+
+															</p:commandButton>
+
+
+														</div>
+													</div>
+
+
+
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<p:dataTable id="detailsReportId" var="pucc"
+															styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															selectionMode="single"
+															value="#{historyCertificateIssueDtls.puccCertificateIssueHistoryList}"
+															rowKey="#{pucc.pucc_certificate_no}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel value="" />
+
+
+
+															</f:facet>
+															<f:facet name="header">
+
+																<h:commandLink id="excel" value="#{msg.Exporttoexcel}"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="detailsReportId"
+																		fileName="puccCertificateIssueHistoryListReport"
+																		postProcessor="#{historyCertificateIssueDtls.printExcelFile_History}" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf" value="#{msg.Exporttopdf}">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="detailsReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{historyCertificateIssueDtls.printPDFFile_History}" />
+																</h:commandLink>
+
+															</f:facet>
+															<p:ajax event="rowSelect"
+																listener="#{historyCertificateIssueDtls.onRowSelect}" />
+															<p:ajax event="rowUnselect"
+																listener="#{historyCertificateIssueDtls.onRowUnselect}" />
+
+
+
+
+															<p:column headerText="#{msg.pucccertificateno}"
+																sortBy="#{pucc.pucc_certificate_no}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.pucc_certificate_no}">
+																<h:outputText value="#{pucc.pucc_certificate_no}" />
+															</p:column>
+
+															<p:column headerText="#{msg.PuccFrom}"
+																sortBy="#{pucc.puccFrom}">
+																<h:outputText value="#{pucc.puccFrom}">
+																	<f:convertDateTime pattern="dd/MMM/yyyy" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="#{msg.PuccTo}"
+																sortBy="#{pucc.puccUpto}">
+																<h:outputText value="#{pucc.puccUpto}">
+																	<f:convertDateTime pattern="dd/MMM/yyyy" />
+																</h:outputText>
+															</p:column>
+
+															<p:column headerText="#{msg.ISSUEPUCCCentreCode} "
+																sortBy="#{pucc.pucc_centre_code}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.pucc_centre_code}">
+																<h:outputText value="#{pucc.pucc_centre_code}" />
+															</p:column>
+
+
+
+
+															<p:column headerText="#{msg.pollutionUnderControl}">
+																<h:outputText value="#{msg.yes}"
+																	rendered="#{pucc.pollution_under_control=='0'}" />
+																<h:outputText value="#{msg.no}"
+																	rendered="#{pucc.pollution_under_control=='1'}" />
+
+															</p:column>
+															<p:column headerText="#{msg.TransactionDate}"
+																sortBy="#{pucc.opDate}">
+																<h:outputText value="#{pucc.opDate}">
+																	<f:convertDateTime pattern="dd/MMM/yyyy HH:mm " />
+																</h:outputText>
+															</p:column>
+
+
+
+															<f:facet name="footer">
+																<h:commandLink id="excel1" value="#{msg.Exporttoexcel}"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="detailsReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{historyCertificateIssueDtls.printExcelFile_History}" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf1" value="#{msg.Exporttopdf}">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="detailsReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{historyCertificateIssueDtls.printPDFFile_History}" />
+																</h:commandLink>
+															</f:facet>
+
+														</p:dataTable>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+				</h:form>
+			</div>
+
+			<p:dialog widgetVar="ifrmDlg_History_dtls-Single" modal="true"
+				header="Display #{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.pucc_certificate_no} Certificate Details">
+
+				<h:form id="dialog_History_single">
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="PUC Certificate No " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.pucc_certificate_no}">
+
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="Pollution Under Control " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<h:outputText value="Yes"
+									rendered="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.pollution_under_control=='0'}" />
+								<h:outputText value="No"
+									rendered="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.pollution_under_control=='1'}" />
+
+							</div>
+						</div>
+					</div>
+
+
+					<div class="ui-grid-col-12">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="PUCC From" />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.puccFrom}">
+									<f:convertDateTime pattern="dd/MMM/yyyy" />
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="ui-grid-col-12">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="PUCC Upto" />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.puccUpto}">
+									<f:convertDateTime pattern="dd/MMM/yyyy" />
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="Fees " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.fees}">
+
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="PUCC Centre Code " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.pucc_centre_code}">
+
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="PUCC Authorised Name " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.pucc_authorised_name}">
+
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="PUCC Addresss " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.pucc_addresss}">
+
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+
+
+
+
+
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="Transaction Date " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.opDate}">
+									<f:convertDateTime pattern="dd/MMM/yyyy HH:mm " />
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6">
+								<label class="field-label resp-label-section"> <p:outputLabel
+										value="PUCC Issued State Code " />
+								</label>
+							</div>
+							<div class="ui-grid-col-6">
+								<p:outputLabel style="color:red;font-weight:bold;"
+									value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.puc_issue_state_cd}">
+
+								</p:outputLabel>
+							</div>
+						</div>
+					</div>
+
+					<div class="ui-grid-col-12">
+						<div class="ui-grid-row">
+							<p:graphicImage id="img" stream="false"
+								value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.uploadedPictureStream}"
+								style="width:400px!important; height:150px!important;" />
+
+							<p:graphicImage id="img1" stream="false"
+								rendered="#{historyCertificateIssueDtls.picture2Randered}"
+								value="#{historyCertificateIssueDtls.puccCertificateIssueHistorySelected.uploadedPictureStream1}"
+								style="width:400px!important; height:150px!important;" />
+
+						</div>
+					</div>
+
+
+
+					<div class="ui-grid-col-12">
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-6"></div>
+							<div class="ui-grid-col-6">
+								<p:commandButton value="View Video"
+									action="#{historyCertificateIssueDtls.openIframeForDIsplayVedio}"
+									update="test_opnFrame111111"></p:commandButton>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</p:dialog>
+
+
+
+
+			<p:dialog widgetVar="ifrmDlg111" modal="true" dynamic="true"
+				header="More details">
+				<p:ajax event="close" />
+				<p:outputPanel id="test_opnFrame111111">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-12">
+							<iframe id="iframeCenter1111"
+								src="#{historyCertificateIssueDtls.urlVedio}" height="600"
+								width="1200" frameborder="0" scrolling="auto" marginheight="1"
+								marginwidth="1"> </iframe>
+						</div>
+
+					</div>
+
+				</p:outputPanel>
+			</p:dialog>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,197 @@
+.modern-card {
+  border-radius: 18px;
+
+  padding: 17px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+
+  background: linear-gradient(
+    135deg,
+    #fecb3f,
+    #e9b013
+  );
+
+  color: #1f2937;
+
+  box-shadow: 0 6px 16px
+    rgba(0, 0, 0, 0.12);
+
+  min-height: 100px;
+}
+
+/* TOP BORDER */
+
+.modern-card::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  height: 5px;
+
+  width: 100%;
+
+  background: #5fa9a2;
+}
+
+/* SHINE EFFECT */
+
+.modern-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -60%;
+  left: -60%;
+
+  width: 220%;
+  height: 220%;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0) 70%
+  );
+
+  transform: rotate(25deg);
+
+  transition: all 0.4s ease;
+}
+
+/* GLOSS EFFECT */
+
+.gloss-top {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  height: 40%;
+  width: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0)
+  );
+
+  pointer-events: none;
+}
+
+/* HOVER */
+
+.modern-card:hover {
+  transform: translateY(-8px)
+    scale(1.02);
+
+  background: linear-gradient(
+    135deg,
+    #f8ba0f,
+    #fdba00
+  );
+
+  box-shadow: 0 14px 28px
+    rgba(0, 0, 0, 0.22);
+}
+
+.modern-card:hover::before {
+  transform: rotate(25deg)
+    translateX(10%);
+
+  opacity: 0.9;
+}
+
+.modern-card:hover::after {
+  background: #4e9c95;
+}
+
+/* BODY */
+
+.modern-card-body {
+  position: relative;
+
+  z-index: 2;
+}
+
+/* TITLE */
+
+.modern-card-title {
+  font-size: 18px;
+
+  font-weight: 600;
+
+  opacity: 0.9;
+
+  line-height: 1.5;
+}
+
+/* COUNT */
+
+.modern-card-count {
+  font-size: 30px;
+
+  font-weight: 700;
+
+  margin-top: 12px;
+
+  color: #111827;
+
+  word-break: break-word;
+}
+
+/* DIVIDER */
+
+.divider {
+  height: 3px;
+
+  width: 45px;
+
+  background: #5fa9a2;
+
+  margin: 10px 0;
+
+  border-radius: 4px;
+
+  transition: all 0.35s ease;
+}
+
+.modern-card:hover .divider {
+  width: 100%;
+
+  background: #4e9c95;
+}
+
+/* WRAPPER */
+
+.title-wrap {
+  display: inline-block;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  .modern-card {
+    min-height: auto;
+
+    padding: 20px;
+  }
+
+  .modern-card-title {
+    font-size: 16px;
+  }
+
+  .modern-card-count {
+    font-size: 24px;
+  }
+
+}

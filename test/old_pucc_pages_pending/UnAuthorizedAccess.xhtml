@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/templateDarpan.xhtml"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+
+	<ui:define name="content">
+
+		<div class="container-fluid mar-all">
+			<div class="container1">
+
+				<h:form id="formError" prependId="false">
+					
+					<div class="ui-grid-col-5">
+
+						<div class="containerSection content-bg content-Space">
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12">
+									<p:panel id="ErrorPanel" header="Error">
+										<div>
+
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+
+													<p:outputLabel value="UnAuthorized  Access"></p:outputLabel>
+												</div>
+											</div>
+										</div>
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+				</h:form>
+			</div>
+
+			<div class="ui-grid-row">
+				<div class="ui-grid-col-12">
+					<div id="footer_view">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+
+
+
+
+
+
+
+
+	</ui:define>
+</ui:composition>

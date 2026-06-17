@@ -1,0 +1,1152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">#{msg.machineCalibrationRequest}</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="machineCalibration" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.machineCalibrationRequest}">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12  center-position">
+															<h:outputText value="#{machineCalibration.stateHeading}"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 center-position">
+															<h:outputText value="#{msg.EDITMACHINECALIBRATIONDETAILS}"
+																styleClass=" dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.centrecode}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{machineCalibration.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{machineCalibration.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccAuthorisedPerson}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{machineCalibration.puccCentreTo.pucc_authorised_Person}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{machineCalibration.puccCentreTo.puc_center_compete_address}" />
+															</div>
+														</div>
+													</div>
+
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{machineCalibration.puccCentreTo.valid_from}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{machineCalibration.puccCentreTo.valid_to}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.ContactDetails}" />
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobileNo}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{machineCalibration.puccCentreTo.contactDtlsTo.mobileNumber}">
+																</p:outputLabel>
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mailId}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{machineCalibration.puccCentreTo.contactDtlsTo.emailId}">
+																</p:outputLabel>
+
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.applicant_mobile_number}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{machineCalibration.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																</p:outputLabel>
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+
+
+												<h:panelGroup id="pucMachineListDtls">
+													<h:panelGroup
+														rendered="#{machineCalibration.pucMachineListRandered}">
+														<div class="ui-grid-row  bottom-space">
+															<div class="ui-grid-col-12">
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="pucMachineList"
+																				value="#{msg.pucMachineList}" />
+																		</label>
+
+
+																		<p:selectOneMenu id="pucMachineList" filter="true"
+																			required="true" filterMatchMode="startsWith"
+																			disabled="#{machineCalibration.pucMachineListDisabled}"
+																			value="#{machineCalibration.deviceApplicationId}"
+																			style="width:150px">
+																			<p:ajax
+																				listener="#{machineCalibration.onMachineChange}"
+																				update="formIssuOfPUC" />
+																			<f:selectItem itemLabel="Select Device" itemValue="0"
+																				noSelectionOption="true" />
+																			<f:selectItems
+																				value="#{machineCalibration.deviceMap.entrySet()}"
+																				var="entry" itemValue="#{entry.key}"
+																				itemLabel="#{entry.value}" />
+																		</p:selectOneMenu>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+												</h:panelGroup>
+
+
+
+
+												<h:panelGroup id="formIssuOfPUC">
+													<h:panelGroup
+														rendered="#{machineCalibration.machineDtlsRandered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="companyname"
+																				value="#{msg.manufacturerName}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+
+																		<p:outputLabel id="companyname"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.manufacturerName}" />
+
+
+																	</div>
+																</div>
+															</div>
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="model" value="#{msg.modelName}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="model"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.model}" />
+
+																	</div>
+																</div>
+															</div>
+
+
+														</div>
+
+
+
+
+
+
+
+
+
+														<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="typeApprovalNo"
+																				value="#{msg.typeApprovalNumber}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="typeApprovalNo"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.typeApprovalNo}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="serialNo"
+																				value="#{msg.serialNumber}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="serialNo"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.machineserialNo}" />
+
+																	</div>
+																</div>
+															</div>
+
+														</div>
+
+
+
+
+
+
+
+
+
+
+														<div class="ui-grid-col-8 mar-bot">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5"></div>
+																<div class="ui-grid-col-3">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="nameOfApprovingAgency"
+																			value="#{msg.typeApprovalAgencyDesc}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+																	<p:outputLabel id="nameOfApprovingAgency"
+																		value="#{machineCalibration.machineCaliborationToAMCTable.nameOfApprovingAgency}" />
+
+
+																</div>
+															</div>
+															<div class="clear"></div>
+														</div>
+
+
+														<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="approvingDate"
+																				value="#{msg.type_approval_valid_from}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="approvingDate"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.approvingDate}" />
+
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="typeApprovingUptoDate"
+																				value="#{msg.type_approval_valid_upto}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+
+																		<p:outputLabel id="typeApprovingUptoDate"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.typeApprovingUptoDate}" />
+
+																	</div>
+																</div>
+															</div>
+
+
+														</div>
+
+
+
+
+														<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="manufactureYear"
+																				value="#{msg.manufacturingYeay}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="manufactureYear"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.manufactureYear}" />
+
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="lamdaTestcapability"
+																				value="#{msg.lambdaTestCapability}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="lamdaTestcapability"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.lamdaTestcapability}" />
+
+
+																	</div>
+																</div>
+															</div>
+
+														</div>
+
+
+														<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="rectoficationDetails"
+																				value="#{msg.rectoficationDetails}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="rectoficationDetails"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.rectoficationDetails}" />
+
+
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="rectoficationTypeApprovalNo"
+																				value="#{msg.rectoficationTypeapprovalNo}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="rectoficationTypeApprovalNo"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.rectoficationTypeApprovalNo}" />
+																	</div>
+																</div>
+															</div>
+
+														</div>
+
+
+														<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="bsNormsId" value="#{msg.bsNorms}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+
+																		<p:outputLabel id="bsNormsId"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.bsNormsDesc}" />
+
+
+																	</div>
+																</div>
+															</div>
+
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="bsNormsUptoDate"
+																				value="#{msg.bsNormsUptoDate}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="bsNormsUptoDate"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.bsNormsUptoDate}" />
+
+
+
+																	</div>
+																</div>
+															</div>
+
+														</div>
+														
+														
+														<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="existingmachinecalibrationFrom" value="#{msg.existingmachinecalibrationFrom}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+
+																		<p:outputLabel id="existingmachinecalibrationFrom"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.machineCalibrationValidFrom}" />
+
+
+																	</div>
+																</div>
+															</div>
+
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="existingmachinecalibrationTo"
+																				value="#{msg.existingmachinecalibrationTo}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:outputLabel id="existingmachinecalibrationTo"
+																			value="#{machineCalibration.machineCaliborationToAMCTable.machineCalibrationValidTo}" />
+
+
+
+																	</div>
+																</div>
+															</div>
+
+														</div>
+
+
+
+													</h:panelGroup>
+
+
+
+
+
+
+
+
+
+
+
+
+
+													<h:panelGroup id="amcDtlsMachineBased11">
+														<h:panelGroup
+															rendered="#{machineCalibration.machineCalibrationRandered}">
+															<p:panel id="pucCheckMachineDetails"
+																header="#{msg.MachineCalibrationRequest}"
+																style="margin-bottom:10px; ">
+
+
+
+																<h:panelGroup id="amcDtlsMachineBased">
+
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.applicationIdRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="applicationId"
+																								value="#{machineCalibration.machineCalibrationConfiguration.applicationIdLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+
+																						<p:inputText id="applicationId" autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.applicationIdTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.applicationId}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.applicationIdDisabled}"
+																							converter="toUpperCaseConverter" maxlength="50"
+																							required="#{machineCalibration.machineCalibrationConfiguration.applicationIdRequired}" />
+																						<p:tooltip id="toolTipapplicationId"
+																							for="applicationId" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.stateCodeRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="stateCode"
+																								value="#{machineCalibration.machineCalibrationConfiguration.stateCodeLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+
+																						<p:inputText id="stateCode" maxlength="50"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.stateCodeDisabled}"
+																							autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.stateCodeTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.stateCodeDesc}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.stateCodeRequired}" />
+																						<p:tooltip id="toolTipstateCode" for="stateCode"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.rtoCodeRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="rtoCode"
+																								value="#{machineCalibration.machineCalibrationConfiguration.rtoCodeLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+
+																						<p:inputText id="rtoCode" autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.rtoCodeTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.rtoCodeDesc}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.rtoCodeDisabled}"
+																							converter="toUpperCaseConverter" maxlength="50"
+																							required="#{machineCalibration.machineCalibrationConfiguration.rtoCodeRequired}" />
+																						<p:tooltip id="toolTiprtoCode" for="rtoCode"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.puccCentreCodeRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="puccCentreCode"
+																								value="#{machineCalibration.machineCalibrationConfiguration.puccCentreCodeLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:inputText id="puccCentreCode"
+																							autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.puccCentreCodeTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.puccCentreCode}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.puccCentreCodeDisabled}"
+																							converter="toUpperCaseConverter" maxlength="50"
+																							required="#{machineCalibration.machineCalibrationConfiguration.puccCentreCodeRequired}" />
+																						<p:tooltip id="toolTiptypepuccCentreCode"
+																							for="puccCentreCode" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+																	</div>
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.opDateRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="opDate"
+																								value="#{machineCalibration.machineCalibrationConfiguration.opDateLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:inputText id="opDate" autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.opDateTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.opDate}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.opDateDisabled}"
+																							converter="toUpperCaseConverter" maxlength="50"
+																							required="#{machineCalibration.machineCalibrationConfiguration.opDateRequired}" />
+																						<p:tooltip id="toolTipopDate" for="opDate"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationStatusRandared and machineCalibration.pcbVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pcbVerificationStatus"
+																								value="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationStatusLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:calendar id="pcbVerificationStatus"
+																							autocomplete="off" navigator="true"
+																							pattern="dd/MMM/yyyy" readonlyInput="true"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationStatusDisabled}"
+																							title="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationStatusTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.pcbVerificationStatusDesc}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationStatusRequired}" />
+																						<p:tooltip id="toolTippcbVerificationStatus"
+																							for="pcbVerificationStatus" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+																	</div>
+
+
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.pcbVerifiedByRandared and machineCalibration.pcbVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pcbVerifiedBy"
+																								value="#{machineCalibration.machineCalibrationConfiguration.pcbVerifiedByLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:inputText id="pcbVerifiedBy" autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.pcbVerifiedByTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.pcbVerifiedBy}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.pcbVerifiedByDisabled}"
+																							converter="toUpperCaseConverter" maxlength="4"
+																							required="#{machineCalibration.machineCalibrationConfiguration.pcbVerifiedByRequired}">
+
+																							<p:keyFilter mask="num" />
+																						</p:inputText>
+																						<p:tooltip id="toolTippcbVerifiedBy"
+																							for="pcbVerifiedBy" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationDateRandared and machineCalibration.pcbVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pcbVerificationDate"
+																								value="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationDateLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:calendar id="pcbVerificationDate"
+																							title="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationDateTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.pcbVerificationDate}"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationDateDisabled}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationDateRequired}" />
+																						<p:tooltip id="toolTippcbVerificationDate"
+																							for="pcbVerificationDate" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationRemarkRandared and machineCalibration.pcbVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pcbVerificationRemark"
+																								value="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationRemarkLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:inputText id="pcbVerificationRemark"
+																							autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationRemarkTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.pcbVerificationRemark}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.pcbVerificationRemarkDisabled}"
+																							converter="toUpperCaseConverter" maxlength="50" />
+																						<p:tooltip id="toolTippcbVerificationRemark"
+																							for="pcbVerificationRemark" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationStatusRandared and machineCalibration.siteVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="rtoVerificationStatus"
+																								value="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationStatusLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:inputText id="rtoVerificationStatus"
+																							autocomplete="off"
+																							title="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationStatusTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.rtoVerificationStatusDesc}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationStatusDisabled}"
+																							converter="toUpperCaseConverter" maxlength="50" />
+																						<p:tooltip id="toolTiprtoVerificationStatus"
+																							for="rtoVerificationStatus" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.rtoVerifiedByRandared and machineCalibration.siteVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="rtoVerifiedBy"
+																								value="#{machineCalibration.machineCalibrationConfiguration.rtoVerifiedByLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:inputText id="rtoVerifiedBy"
+																							title="#{machineCalibration.machineCalibrationConfiguration.rtoVerifiedByTitle}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.rtoVerifiedByRequired}"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.rtoVerifiedByDisabled}"
+																							value="#{machineCalibration.machineCalibrationTo.rtoVerifiedBy}"
+																							style="width:150px">
+																						</p:inputText>
+
+																						<p:tooltip id="toolTiprtoVerifiedBy"
+																							for="rtoVerifiedBy" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationDateRandared and machineCalibration.siteVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="rtoVerificationDate"
+																								value="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationDateLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:calendar id="rtoVerificationDate"
+																							autocomplete="off" navigator="true"
+																							pattern="dd/MMM/yyyy" readonlyInput="true"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationDateDisabled}"
+																							title="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationDateTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.rtoVerificationDate}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationDateRequired}" />
+																						<p:tooltip id="toolTiprtoVerificationDate"
+																							for="rtoVerificationDate" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationRemarkRandared and machineCalibration.siteVerificationRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="rtoVerificationRemark"
+																								value="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationRemarkLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+
+																						<p:inputText id="rtoVerificationRemark"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationRemarkDisabled}"
+																							title="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationRemarkTitle}"
+																							value="#{machineCalibration.machineCalibrationTo.rtoVerificationRemark}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.rtoVerificationRemarkRequired}">
+																						</p:inputText>
+																						<p:tooltip id="toolTiprtoVerificationRemark"
+																							for="rtoVerificationRemark" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+
+
+
+																	</div>
+
+
+
+
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationFromDateRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="machineCalibrationFromDate"
+																								value="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationFromDateLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+
+																						<p:calendar id="machineCalibrationFromDate"
+																							autocomplete="off" navigator="true"
+																							pattern="dd/MMM/yyyy" readonlyInput="true"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationFromDateDisabled}"
+																							title="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationFromDateTitle}"
+																							maxdate="#{machineCalibration.machineCalibrationFromMaxDate}"
+																							value="#{machineCalibration.machineCalibrationTo.machineCalibrationFromDate}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationFromDateRequired}">
+																							<p:ajax event="dateSelect"
+																								listener="#{machineCalibration.onMachineCalibrationFromDateSelect}"
+																								update="machineCalibrationToDate" />
+																						</p:calendar>
+																						<p:tooltip id="toolTipmachineCalibrationFromDate"
+																							for="machineCalibrationFromDate"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationToDateRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="machineCalibrationToDate"
+																								value="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationToDateLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:calendar id="machineCalibrationToDate"
+																							autocomplete="off" navigator="true"
+																							pattern="dd/MMM/yyyy" readonlyInput="true"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationToDateDisabled}"
+																							title="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationToDateTitle}"
+																							maxdate="#{machineCalibration.machineCalibrationToMaxDate}"
+																							mindate="#{machineCalibration.machineCalibrationToMinDate}"
+																							value="#{machineCalibration.machineCalibrationTo.machineCalibrationToDate}"
+																							required="#{machineCalibration.machineCalibrationConfiguration.machineCalibrationToDateRequired}" />
+																						<p:tooltip id="toolTipmachineCalibrationToDate"
+																							for="machineCalibrationToDate" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+																	</div>
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<h:panelGroup
+																			rendered="#{machineCalibration.machineCalibrationConfiguration.documentUploadApplicationIdRandared}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="documentUploadApplicationId"
+																								value="#{machineCalibration.machineCalibrationConfiguration.documentUploadApplicationIdLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+
+																						<p:fileUpload id="documentUploadApplicationId"
+																							update="uploadedFileName" required="true"
+																							disabled="#{machineCalibration.machineCalibrationConfiguration.documentUploadApplicationIdDisabled}"
+																							fileUploadListener="#{machineCalibration.onfileUpload}"
+																							mode="advanced" auto="true" sizeLimit="1000000"
+																							allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|PDF)$/" />
+																						<p:tooltip id="toolTipdocumentUploadApplicationId"
+																							for="documentUploadApplicationId"
+																							showEvent="focus" hideEvent="blur" />
+																						<h:outputText id="uploadedFileName"
+																							value="#{machineCalibration.uploadedFileName}" />
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+
+																</h:panelGroup>
+															</p:panel>
+
+
+
+														</h:panelGroup>
+
+													</h:panelGroup>
+
+
+
+													<div class="ui-grid-row center-position ">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.save}" ajax="false"
+																action="#{machineCalibration.SaveUserDtls}"
+																rendered="#{machineCalibration.saveBtnRandared}"
+																update=":machineCalibration,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.editRecord}" ajax="false"
+																action="#{machineCalibration.editRecord}"
+																rendered="#{machineCalibration.editBtnRandered}"
+																update=":machineCalibration,:menuForm"></p:commandButton>
+
+															<p:commandButton value="#{msg.DeleteRecord}" ajax="false"
+																action="#{machineCalibration.DeleteRecord}"
+																rendered="#{machineCalibration.deleteBtnRandered}"
+																update=":machineCalibration,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}"
+																rendered="#{machineCalibration.saveBtnRandared}"
+																ajax="false" action="#{machineCalibration.reset}"
+																update=":machineCalibration,:menuForm"></p:commandButton>
+														</div>
+													</div>
+												</h:panelGroup>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

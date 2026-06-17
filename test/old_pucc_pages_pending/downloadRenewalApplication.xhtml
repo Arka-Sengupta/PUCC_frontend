@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Download Renewal Request</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="editOperator" style="width: 100%" prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc"
+												header="Download Renewal Application">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 "></div>
+
+													</div>
+												</div>
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position   ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE  DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.centrecode}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{downloadRenewalApp.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccAuthorisedPerson}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{downloadRenewalApp.puccCentreTo.pucc_authorised_Person}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.puccCentreTo.puc_center_compete_address}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{downloadRenewalApp.puccCentreTo.valid_from}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</h:outputText>
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.puccCentreTo.valid_to}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobileNo}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.puccCentreTo.contactDtlsTo.mobileNumber}">
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mailId}" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.puccCentreTo.contactDtlsTo.emailId}">
+																</p:outputLabel>
+
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.applicant_mobile_number}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row"></div>
+													</div>
+												</div>
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position   ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE MACHINE DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Manufacturer Details" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="companyname"
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.manufacturerName}" />
+															</div>
+
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Model Name" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.model}" />
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Certification Number" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.typeApprovalNo}" />
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Serial Number" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.machineserialNo}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Valid From" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.approvingDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Valid to" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.typeApprovingUptoDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Manufactrer Year" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.manufactureYear}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Lamba Test Capability" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.lamdaTestcapability}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Rectofication Details" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.rectoficationDetails}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Rectofication Type Approval No" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.rectoficationTypeApprovalNo}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="BS NORM" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.bsNormsDesc}" />
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="bsNormsUptoDate" value="#{msg.bsNormsUptoDate}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-4">
+																<p:outputLabel id="bsNormsUptoDate"
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.bsNormsUptoDate}" />
+
+
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="existingmachineAMCFrom"
+																		value="#{msg.existingmachineAMCFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:outputLabel id="existingmachineAMCFrom"
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.amcDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+
+
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="existingmachineAMCTo"
+																		value="#{msg.existingmachineAMCTo}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="existingmachineAMCTo"
+																	value="#{downloadRenewalApp.machineCaliborationToAMCTable.amcExpiryDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+
+
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+												
+
+												<h:panelGroup rendered="#{downloadRenewalApp.operatorDetailsRandered}">
+												
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position  ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE OPERATOR DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+												
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="Operator Name" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-1"></div>
+																<div class="ui-grid-col-4">
+																	<p:inputText id="operator_name" maxlength="30"
+																		disabled="true" autocomplete="off"
+																		onkeyup="makeCaps(this)"
+																		title="operator_name should be 30" required="true"
+																		value="#{downloadRenewalApp.puccCentreTo.operator_name}"
+																		requiredMessage="operator_name can not be empty">
+
+																	</p:inputText>
+																</div>
+																<div class="ui-grid-col-2"></div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="Operator Education" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-1"></div>
+																<div class="ui-grid-col-4">
+																	<p:selectOneMenu id="operator_education" filter="true"
+																		disabled="true" onchange="" required="true"
+																		filterMatchMode="startsWith"
+																		value="#{downloadRenewalApp.puccCentreTo.operator_education_code}"
+																		style="width:150px">
+
+																		<f:selectItem itemLabel="Select Education"
+																			itemValue="999999" noSelectionOption="true" />
+																		<f:selectItems var="item"
+																			value="#{downloadRenewalApp.educationList}"
+																			itemValue="#{item.value}" itemLabel="#{item.key}" />
+
+																	</p:selectOneMenu>
+																</div>
+																<div class="ui-grid-col-1"></div>
+
+															</div>
+														</div>
+													</div>
+
+
+
+													<div class="ui-grid-row field-label resp-label-section"
+														style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5">
+																	<p:selectBooleanCheckbox disabled="true"
+																		itemLabel="#{msg.operator_trained}" rendered="true"
+																		value="#{downloadRenewalApp.puccCentreTo.operator_trained}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+
+																<div class="ui-grid-col-6">
+																	<p:selectBooleanCheckbox disabled="true"
+																		itemLabel="#{msg.computer_hardware}" rendered="true"
+																		value="#{downloadRenewalApp.puccCentreTo.computer_hardware}">
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-1"></div>
+
+															</div>
+														</div>
+
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-6">
+																	<p:selectBooleanCheckbox itemLabel="#{msg.software_os}"
+																		rendered="true" disabled="true"
+																		value="#{downloadRenewalApp.puccCentreTo.software_os}">
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-5">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.software_office}" rendered="true"
+																		disabled="true"
+																		value="#{downloadRenewalApp.puccCentreTo.software_office}">
+
+																	</p:selectBooleanCheckbox>
+
+																</div>
+																<div class="ui-grid-col-1"></div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row field-label resp-label-section"
+														style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5">
+																	<p:selectBooleanCheckbox itemLabel="#{msg.int_connect}"
+																		rendered="true" disabled="true"
+																		value="#{downloadRenewalApp.puccCentreTo.int_connect}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-6">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.complain_register}" rendered="true"
+																		disabled="true"
+																		value="#{downloadRenewalApp.puccCentreTo.complain_register}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-1"></div>
+															</div>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-8">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.perking_space}" rendered="true"
+																		disabled="true"
+																		value="#{downloadRenewalApp.puccCentreTo.perking_space}">
+
+																	</p:selectBooleanCheckbox>
+
+																</div>
+																<div class="ui-grid-col-1"></div>
+																<div class="ui-grid-col-1"></div>
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-row field-label resp-label-section"
+														style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.authority_latter}" rendered="true"
+																		disabled="true"
+																		value="#{downloadRenewalApp.puccCentreTo.authority_latter}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+
+															</div>
+														</div>
+													</div>
+
+
+												</h:panelGroup>
+
+												<div class="ui-grid-row center-position "
+													style="margin-top: 15px;">
+													<div class="ui-grid-col-12  ">
+														<p:commandButton value="Download" ajax="false"
+															actionListener="#{downloadRenewalApp.downloadApplication}"
+															rendered="true" update=":editOperator,:menuForm">
+															<p:fileDownload value="#{downloadRenewalApp.file}" />
+														</p:commandButton>
+
+
+
+														<p:commandButton value="#{msg.resetBtn}" rendered="false"
+															ajax="false" action="#{downloadRenewalApp.reset}"
+															update=":editOperator,:menuForm"></p:commandButton>
+													</div>
+												</div>
+												<p:commandButton value="(Upload Document)" immediate="true"
+													action="#{downloadRenewalApp.openIframeForUploadDocument}"
+													styleClass="display-none font-bold" update="test_opnFrame"
+													rendered="false" />
+											</p:panel>
+											<p:dialog widgetVar="ifrmDlg" modal="true" id="dialog"
+												header="Upload Document">
+												<p:ajax event="close"
+													listener="#{downloadRenewalApp.onCloseDialog}" />
+												<p:outputPanel id="test_opnFrame">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<iframe id="iframeCenter" src="#{downloadRenewalApp.url}"
+																height="600" width="1200" frameborder="0"
+																scrolling="auto" marginheight="1" marginwidth="1">
+															</iframe>
+														</div>
+
+													</div>
+
+												</p:outputPanel>
+											</p:dialog>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

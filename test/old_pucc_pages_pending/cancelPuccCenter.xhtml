@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+
+	<ui:define name="content">
+		<div class="container" style="padding-top: 30px;">
+
+			<h:form id="duplicateCertForm" style="width: 100%" prependId="false" enctype="multipart/form-data">
+				
+				<p:messages id="messages" showDetail="true" showSummary="false" autoUpdate="true" closable="true" />
+				
+				<p:panel id="HqReportId">
+					<div class="ui-grid ui-grid-responsive">
+						
+						<p:panel id="panel1">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<h3 style="text-align: center; margin-top:0;">Cancel Pucc Center</h3>
+								</div>
+							</div>
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									
+									<p:selectOneMenu id="puccCenter"
+										value="#{cancelPucc.puccCenterCode}" filter="true"
+										filterMatchMode="startsWith" style="width: 100%;">
+										
+										<p:ajax listener="#{cancelPucc.onPollutionCenterChange}" update="srchData" />
+										
+										<f:selectItem itemLabel="Select Pollution Center" itemValue="999999" noSelectionOption="true" />
+										<f:selectItems var="entry" value="#{cancelPucc.puccCenterMap.entrySet()}"
+											itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+									</p:selectOneMenu>
+								</div>
+							</div>
+						</p:panel>
+
+						<p:outputPanel id="srchData">
+							
+							<p:panel id="srchDatax" style="margin-top: 20px" 
+							         rendered="#{cancelPucc.detailsVisible}">
+								
+								<h4 style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">PUCC Details</h4>
+								
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">PUC Center Name:</div>
+									<div class="ui-grid-col-9">#{cancelPucc.puccDetails.pucc_authorised_name}</div>
+								</div>
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">PUC Center Code:</div>
+									<div class="ui-grid-col-9">#{cancelPucc.puccDetails.pucc_centre_code}</div>
+								</div>
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">Email:</div>
+									<div class="ui-grid-col-9">#{cancelPucc.puccDetails.contactDtlsTo.emailId}</div>
+								</div>
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">Mobile:</div>
+									<div class="ui-grid-col-9">#{cancelPucc.puccDetails.contactDtlsTo.mobileNumber}</div>
+								</div>
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">Address:</div>
+									<div class="ui-grid-col-9">
+										#{cancelPucc.puccDetails.pucc_addresss}-#{cancelPucc.puccDetails.pucc_addresss1}, #{cancelPucc.puccDetails.pucc_pinCode}
+									</div>
+								</div>
+
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">Status:</div>
+									<div class="ui-grid-col-9">
+										<h:outputText value="Active" rendered="#{cancelPucc.puccDetails.pucc_centre_status eq 'A'}" />
+										<h:outputText value="Blocked/Suspended" rendered="#{cancelPucc.puccDetails.pucc_centre_status eq 'I'}" />
+										<h:outputText value="Canceled/Surrender" rendered="#{cancelPucc.puccDetails.pucc_centre_status eq 'S'}" />
+										<h:outputText value="Merged" rendered="#{cancelPucc.puccDetails.pucc_centre_status eq 'M'}" />
+									</div>
+								</div>
+
+								<h4 style="border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 15px;">Machine Details</h4>
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">Manufacturer Name:</div>
+									<div class="ui-grid-col-9">#{cancelPucc.puccDetails.deviceAmcDetailsTo.manufacturerName}</div>
+								</div>
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">Manufacturer Code:</div>
+									<div class="ui-grid-col-9">#{cancelPucc.puccDetails.deviceAmcDetailsTo.manufacturer_code}</div>
+								</div>
+
+								<h4 style="border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 15px;">Cancellation Input</h4>
+								
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">
+										<p:outputLabel for="orderDate" value="Order Date:" />
+									</div>
+									<div class="ui-grid-col-3">
+										<p:calendar id="orderDate" value="#{cancelPucc.orderDate}"
+											pattern="dd-MMM-yyyy" 
+											navigator="true" 
+											readonlyInput="true"
+											showOn="button"
+											maxdate="new Date()"
+											required="true" 
+											requiredMessage="Order Date is required">
+										</p:calendar>
+									</div>
+								</div>
+
+								<div class="ui-grid-row">
+								    <div class="ui-grid-col-3">
+								        <p:outputLabel value="Upload Order Copy:" />
+								    </div>
+								    <div class="ui-grid-col-6">
+								        <p:fileUpload fileUploadListener="#{cancelPucc.onfileUpload}"
+								                      mode="advanced"
+								                      dragDropSupport="true"
+								                      update="messages fileNameDisplay"
+								                      auto="true"
+								                      sizeLimit="200000" 
+								                      fileLimit="1"
+								                      allowTypes="/(\.|\/)(gif|jpe?g|png|pdf)$/"
+								                      label="Choose File"
+								                      invalidSizeMessage="File size limit is 200 KB"
+								                      invalidFileMessage="Only PDF, JPG, PNG allowed" />
+								
+								        <h:outputText id="fileNameDisplay" 
+								                      value="#{cancelPucc.uploadedFileName}" 
+								                      style="color:green; font-weight:bold; display:block; margin-top:5px"/>
+								                      
+								        <h:outputText value="#{cancelPucc.uploadFileLimitHeading}" style="font-size: 10px; color: red;" />
+								    </div>
+								</div>
+
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3">
+										<p:outputLabel for="cancelPuccVerificationRemark" value="#{msg.documentVerificationRemark}" />
+									</div>
+									<div class="ui-grid-col-6">
+										<p:inputTextarea id="cancelPuccVerificationRemark"
+											value="#{cancelPucc.cancelPuccVerificationRemark}"
+											rows="3" cols="30" counter="display" maxlength="150"
+											counterTemplate="{0} characters remaining."
+											autoResize="false" style="width: 100%;" 
+											required="true" requiredMessage="Remarks are required"/>
+										<br/>
+										<h:outputText id="display" />
+									</div>
+								</div>
+
+								<div class="ui-grid-row" style="margin-top: 20px;">
+									<div class="ui-grid-col-12" style="text-align: center;">
+										
+										<p:commandButton value="Cancel Centre" id="Submitbtn"
+											rendered="#{cancelPucc.showSaveButton}"
+											action="#{cancelPucc.saveRequestNew()}"
+											update="duplicateCertForm"
+											icon="pi pi-save">
+											
+											<p:confirm header="Confirm Cancellation" 
+												message="Once the Centre is cancelled, revocation is not possible. Please confirm." 
+												icon="pi pi-exclamation-triangle" />
+										</p:commandButton>
+									</div>
+								</div>
+
+							</p:panel>
+						</p:outputPanel>
+					</div>
+				</p:panel>
+
+				<p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+					<p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+					<p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes" />
+				</p:confirmDialog>
+
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>

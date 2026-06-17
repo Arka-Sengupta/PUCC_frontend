@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Machine Details Edit Pending Request</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="formeditMachineDetailsRequest" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="#{msg.machineDetailsAdd}">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12  center-position">
+															<h:outputText
+																value="#{editMachineDetailsRequest.stateHeading}"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 center-position">
+															<h:outputText
+																value="Machine Details Edit Pending Request"
+																styleClass=" dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<p:dataTable id="checkboxDT" var="pucc"
+															styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" selectionMode="single"
+															value="#{editMachineDetailsRequest.tempMachineDtlsToList}"
+															filteredValue="#{editMachineDetailsRequest.filterSelectedpuccCentreToList}"
+															rowKey="#{pucc.tempMachineDetailsTo.puccCentreCode}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.reportHeading}"
+																	style="color:#fff!important;" />
+															</f:facet>
+															<p:ajax event="rowSelect"
+																oncomplete="PF('multiCarDialog').show()"
+																listener="#{editMachineDetailsRequest.onRowSelect}"
+																update=":formeditMachineDetailsRequest:multiCarDetail" />
+															<p:ajax event="rowUnselect"
+																listener="#{editMachineDetailsRequest.onRowUnselect}"
+																update=":formeditMachineDetailsRequest:multiCarDetail" />
+
+															<p:column headerText="pucc centre code"
+																sortBy="#{pucc.tempMachineDetailsTo.puccCentreCode}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.tempMachineDetailsTo.puccCentreCode}">
+																<h:outputText
+																	value="#{pucc.tempMachineDetailsTo.puccCentreCode}" />
+															</p:column>
+
+															<p:column headerText="Application Id"
+																sortBy="#{pucc.tempMachineDetailsTo.applicationId}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.tempMachineDetailsTo.applicationId}">
+																<h:outputText
+																	value="#{pucc.tempMachineDetailsTo.applicationId}" />
+															</p:column>
+
+
+															<p:column headerText="pucc authorised name"
+																sortBy="#{pucc.puccCentreTo.pucc_authorised_name}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.puccCentreTo.pucc_authorised_name}">
+																<h:outputText
+																	value="#{pucc.puccCentreTo.pucc_authorised_name}" />
+															</p:column>
+
+															<p:column headerText="pucc addresss">
+																<h:outputText value="#{pucc.puccCentreTo.pucc_addresss}" />
+															</p:column>
+															<p:column headerText="Request Date"
+																sortBy="#{pucc.tempMachineDetailsTo.opDate}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.tempMachineDetailsTo.opDate}">
+																<h:outputText
+																	value="#{pucc.tempMachineDetailsTo.opDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																</h:outputText>
+															</p:column>
+
+
+
+
+														</p:dataTable>
+
+													</div>
+
+
+												</div>
+
+
+
+												<p:dialog header="MACHINE DETAILS"
+													widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+													responsive="true" showEffect="fade" hideEffect="fade"
+													resizable="true">
+													<p:messages id="messagesDialog1" showDetail="true"
+														showSummary="false" autoUpdate="true" closable="true" />
+													<p:panelGrid id="machineDtls_Frame">
+
+														<p:row>
+															<p:column colspan="6"
+																style="font-weight: bold; font-size:12px; text-align: center;">
+																<p:outputLabel value="Machine Type:" />
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.pucMachineTypeDesc}">
+																</p:outputLabel>
+															</p:column>
+
+
+														</p:row>
+
+
+														<p:row>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.manufacturerName}" />
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.manufacturerName}">
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.modelName}" />
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.model}">
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.serialNumber}" />
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.machineserialNo}" />
+															</p:column>
+														</p:row>
+
+
+														<p:row>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.nameOfApprovingAgency}">
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.typeApprovalNumber}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.typeApprovalNo}">
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+														<p:row>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.type_approval_valid_from}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.approvingDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.typeApprovingUptoDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+														<p:row>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.amcDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.amcDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.amcExpiryDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.amcExpiryDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+														<p:row>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.machineCalibrationFromDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.machineCalibrationFromDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold; font-size:11px;">
+																<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold; font-size:11px;">
+																<p:outputLabel
+																	value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.machineCalibrationToDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+														<h:panelGroup
+															rendered="#{editMachineDetailsRequest.center_machine_purchase_dtRandered}">
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:12px; text-align: center;">
+																	<p:outputLabel
+																		value="#{msg.center_machine_purchase_dt}:" />
+																	<p:outputLabel
+																		value="#{editMachineDetailsRequest.puccCentreToSelected.tempMachineDetailsTo.center_machine_purchase_dt}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+
+															</p:row>
+														</h:panelGroup>
+														
+														
+														
+														<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton value="#{msg.deleteApplication}"
+										rendered="#{editMachineDetailsRequest.deleteApplicationRandered}"
+										action="#{editMachineDetailsRequest.deleteApplicationDtls}"
+										update=":formeditMachineDetailsRequest,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+									
+								</p:column>
+							</p:row>
+
+													</p:panelGrid>
+												</p:dialog>
+
+
+
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formUploadDocument" style="width: 100%"
+						prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+									<p:focus for="applicationId" />
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc"
+												header="#{msg.uploadDocumentsHeading}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<h:inputHidden id="pass" value="#{uploadDocuments.pass}" />
+												<h:inputHidden id="txtNumber" binding="#{endComponent}"
+													value="#{uploadDocuments.txtNumber}" />
+
+
+
+
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<p:outputLabel value="#{msg.applicationId}" />
+
+															</div>
+															<div class="ui-grid-col-4">
+
+																<p:inputText id="applicationId" autocomplete="off"
+																	title="#{msg.appealertsmg}"
+																	value="#{uploadDocuments.applicationId}"
+																	onkeyup="makeCaps(this)"
+																	disabled="#{uploadDocuments.applicationIdDisabled}"
+																	converter="toUpperCaseConverter" maxlength="20"
+																	required="true" />
+																<p:tooltip id="applicationIdToolTip" for="applicationId"
+																	showEvent="focus" hideEvent="blur" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+
+												<p:outputPanel rendered="#{uploadDocuments.renderUploadDoc}">
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.puccCentreName}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="puccCentreName"
+																		value="#{uploadDocuments.puccCentreTo.pucc_authorised_name}" />
+
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.puccCentreAddress}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="puccCentreAddress"
+																		value="#{uploadDocuments.puccCentreTo.pucc_addresss}" />
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.puccCentreAddress1}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="puccCentreAddress1"
+																		value="#{uploadDocuments.puccCentreTo.pucc_addresss1}" />
+
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.puccCentrePincode}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="pucc_pinCode"
+																		value="#{uploadDocuments.puccCentreTo.pucc_pinCode}" />
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.state}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="state"
+																		value="#{uploadDocuments.stateName}" />
+
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.office}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:outputLabel id="office"
+																		value="#{uploadDocuments.rtoName}" />
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+
+												</p:outputPanel>
+
+
+
+												<p:outputPanel rendered="#{uploadDocuments.renderUploadDoc}">
+													<div class="center-position"
+														style="font-size: 14px !important;">
+														<h:outputText styleClass="red inline-section font-bold"
+															value="#{msg.uploadmsglink}"
+															rendered="#{uploadDocuments.renderUploadDoc}" />
+														&#160;&#160;&#160;
+														<p:commandLink value="(#{msg.uploadDocuments})" immediate="true"
+															action="#{uploadDocuments.openIframeForUploadDocument}"
+															styleClass="display-none font-bold"
+															update="test_opnFrame"
+															rendered="#{uploadDocuments.renderUploadDoc}" />
+
+													</div>
+
+													<p:dialog widgetVar="ifrmDlg" modal="true" id="dialog"
+														header="Upload Document">
+														<p:ajax event="close"
+															listener="#{uploadDocuments.onCloseDialog}" />
+														<p:outputPanel id="test_opnFrame">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<iframe id="iframeCenter" src="#{uploadDocuments.url}"
+																		height="600" width="1200" frameborder="0"
+																		scrolling="auto" marginheight="1" marginwidth="1">
+																	</iframe>
+																</div>
+
+															</div>
+
+														</p:outputPanel>
+													</p:dialog>
+												</p:outputPanel>
+
+
+
+
+
+
+
+												<h:panelGroup id="ShowDetails"
+													rendered="#{uploadDocuments.displayBtnRandered}">
+													<div class="ui-grid-row">
+
+														<!-- 													<div class="ui-grid-col-12"> -->
+														<!-- 														<vahan:vahanCaptcha labelName="Enter Verification Code:" /> -->
+														<!-- 													</div> -->
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<h:outputLabel for="txtCaptchaId"
+																		value="#{msg.otpImg}*" />
+																</div>
+																<div class="ui-grid-col-4">
+																	<p:inputText id="txtCaptchaId" required="true"
+																		value="#{uploadDocuments.captchaText}"
+																		label="#{msg.enterCaptach}"
+																		placeholder="Enter Security Code" autocomplete="off">
+																		<f:validator validatorId="captchaValidatorNew" />
+																		<f:attribute name="endComponent"
+																			value="#{endComponent}" />
+																	</p:inputText>
+																	<p:graphicImage id="imgCaptchaId" value="/captcha.jpg" />
+																	<h:commandLink
+																		onclick="document.getElementById('imgCaptchaId').src = '/puc/captcha.jpg?' + Math.random();  return false">
+																		<p:graphicImage name="cap.png" library="images"
+																			alt="puc" width="50" height="50" />
+																	</h:commandLink>
+																</div>
+															</div>
+														</div>
+
+													</div>
+
+
+
+
+													<div class="ui-grid-row center-position ">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.viewApplicationDtls}"
+																ajax="false"
+																action="#{uploadDocuments.viewApplicationDtls}"
+																update=":formUploadDocument,:menuForm,:dialog"></p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																action="#{uploadDocuments.reset}"
+																update=":formUploadDocument,:menuForm,:dialog"></p:commandButton>
+														</div>
+													</div>
+
+												</h:panelGroup>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<p:dialog header="Confirmation" id="myDialogID"
+							widgetVar="myDialogVar" minHeight="40">
+							<h:outputText
+								value="#{msg.confirmmesgg}" />
+							<br />
+							<h:outputText
+								value="Application ID: #{uploadDocuments.applicationId}" />
+						</p:dialog>
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

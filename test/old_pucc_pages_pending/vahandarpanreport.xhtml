@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/templateDarpan.xhtml"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+	<h:head>
+<script>
+
+$(document).ready(function () {    
+    let url = window.location.href;
+    var splitUrl = url.split('?');
+    if (splitUrl.length > 1) {
+        let params = new URLSearchParams(splitUrl[1]);
+
+        params.delete("cpat");
+        if (params.toString() != "")
+            ChangeUrl('Url', splitUrl[0] + '?' + params);
+        else
+            ChangeUrl('Url', splitUrl[0] + params);
+    }
+
+});
+
+
+function ChangeUrl(title, url) {
+    if (typeof (history.pushState) != "undefined") {
+        var obj = { Title: title, Url: url };
+        history.pushState(obj, obj.Title, obj.Url);
+    } else {
+        alert("Browser does not support HTML5.");
+    }
+}
+setTimeOut(function(){alert('hello')},1000)
+</script>
+</h:head>
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formpucCenterList" style="width: 100%"
+						prependId="false">
+<h4>
+<p:messages id="messages" showDetail="true"
+showSummary="false" autoUpdate="true" closable="true" />
+	
+</h4>
+											
+
+						<h:panelGroup id="amcDtlsMachineBased">
+
+							<h:panelGroup rendered="#{darpanvahan.displayReport}">
+								<div class="ui-grid-col-12">
+									<p:dataTable var="data" id="model"
+										value="#{darpanvahan.puccDarpans}" styleClass="big-font"
+										paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+										paginator="true" rows="50" rowIndexVar="index">
+										<f:facet name="header">
+											<p:outputLabel value="Darpan Summary Report "
+												style="font-weight:bold" />
+
+										
+											
+											<h:commandLink id="pdfc" title="Export to PDF Secure"
+												ajax="false" icon="ui-icon-arrowthick-1-s"
+												actionListener="#{darpanvahan.downloadPDFSummaryReport}">
+												<p:fileDownload value="#{darpanvahan.file}" />
+												<p:graphicImage name="/images/pdf.png" />
+											</h:commandLink> 
+
+											<h:commandLink id="excel" title="Export to excel"
+												ajax="false" icon="ui-icon-arrowthick-1-s"
+												actionListener="#{darpanvahan.printExcelFileTEST}">
+												<p:fileDownload value="#{darpanvahan.file1}" />
+												<p:graphicImage name="/images/excel.png" />
+											</h:commandLink>
+
+										</f:facet>
+
+										<p:column headerText="#{msg.slno}">
+											<h:outputText value="#{index + 1}" />
+										</p:column>
+
+										<p:column headerText="Date" style="font-weight:bold">
+											<h:outputText value="#{data.pushedDate}" />
+										</p:column>
+
+										<p:column headerText="District Name" style="font-weight:bold">
+											<h:outputText value="#{data.offcName}" />
+										</p:column>
+
+
+
+										<p:column headerText="Total Applications">
+
+											<p:commandLink action="#{darpanvahan.getDetailReport}"
+												
+												update="darpanReportPopup ,formpucCenterList,dataTable"
+												value="#{data.kpi1}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="T" />
+											</p:commandLink>
+
+
+
+										</p:column>
+
+										<p:column headerText="Approved Application">
+
+
+											<p:commandLink action="#{darpanvahan.getDetailReport}"
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi2}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="A" />
+											</p:commandLink>
+
+										</p:column>
+										<p:column headerText="Rejected Application">
+
+											<p:commandLink action="#{darpanvahan.getDetailReport}"
+												
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi3}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="R" />
+											</p:commandLink>
+
+
+										</p:column>
+
+										<p:column headerText="Pending Application(In Time)">
+
+
+											<p:commandLink action="#{darpanvahan.getDetailReport}"
+												
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi4}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="PI" />
+											</p:commandLink>
+										</p:column>
+
+										<p:column headerText="Pending Application(Out Time)">
+											<p:commandLink action="#{darpanvahan.getDetailReport}"
+												
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi5}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="PO" />
+											</p:commandLink>
+										</p:column>
+
+									</p:dataTable>
+
+								</div>
+
+							</h:panelGroup>
+
+
+
+						</h:panelGroup>
+						<h:panelGroup id="darpanReportPopup">
+						#{darpanvahan.puccDetailsData.size()}
+							<p:dialog header="#{darpanvahan.dtlReportHeading}" modal="true"
+								width="1200" height="700" widgetVar="helpWidget"
+								scrollable="true" id="dlg">
+								
+								
+								
+								<p:dataTable var="data" id="dataTable" widgetVar="dataTable"
+									value="#{darpanvahan.puccDetailsData}" styleClass="big-font"
+									paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+									paginator="true" rows="14" rowIndexVar="index" globalFilter="globalFilter">
+									
+									
+									<f:facet name="header">
+									
+									<div class="ui-grid-col-3 ">
+										<label class="">
+															<p:outputLabel
+															
+															
+															value="ApplicationId"/>
+															<p:inputText id="applicationID" value="#{darpanvahan.applicationId}"  ></p:inputText>
+															
+
+												</label>
+												</div>
+									
+									<div class="ui-grid-col-3 ">
+										<label class="">
+								 							<p:outputLabel
+															
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+															
+															<p:calendar id="fromDate" navigator="true" 
+														
+														pattern="dd/MMM/yyyy"  maxdate="#{darpanvahan.fromMaxDate}"
+														value="#{darpanvahan.fromDate}" >													
+													</p:calendar>
+
+												</label>
+												</div>
+												<div class="ui-grid-col-3 ">
+												<label class="">
+															<p:outputLabel
+															for="toDate"
+															value="To Date" />
+													<p:calendar id="toDate" navigator="true"  pattern="dd/MMM/yyyy"
+														maxdate="#{darpanvahan.toMaxDate}"
+														value="#{darpanvahan.toDate}">
+													</p:calendar>
+
+												</label>
+												</div>
+												<div class="ui-grid-col-3 ">
+												<label class="">
+															<p:commandButton value="Search" id="saveBtn"
+																action="#{darpanvahan.getDetails}"
+																update="dataTable">
+															</p:commandButton>
+															</label>
+												</div>
+										<div class="ui-grid-col-12 ">		
+										<p:outputLabel value="#{darpanvahan.dtlReportHeading}"
+											style="font-weight:bold" />
+											</div>
+
+										
+										<h:commandLink id="pdf2" title="Download pdf file" ajax="false"
+											icon="ui-icon-arrowthick-1-s"
+											actionListener="#{darpanvahan.downloadPDFPOPUPReport}">
+											<p:fileDownload value="#{darpanvahan.file2}" />
+											<p:graphicImage name="/images/pdf.png" />
+										</h:commandLink>
+										
+										
+
+										<h:commandLink id="excel" title="Export to excel" ajax="false"
+											icon="ui-icon-arrowthick-1-s"
+											actionListener="#{darpanvahan.printPOPUPExcelFile}">
+											<p:fileDownload value="#{darpanvahan.file2}" />
+											<p:graphicImage name="/images/excel.png" />
+										</h:commandLink>
+
+									</f:facet>
+									
+									 <f:facet name="header">
+        <p:inputText id="globalFilter"
+                     placeholder="Global Search"
+                     onkeyup="PF('dataTable').filter()"
+                     style="width:250px" />
+    </f:facet>
+
+									<p:column headerText="#{msg.slno}">
+										<h:outputText value="#{index + 1}" />
+									</p:column>
+									<p:column headerText="Application Date" filterBy="#{data.applicationDate}">
+										<h:outputText value="#{data.applicationDate}" />
+									</p:column>
+
+									<p:column headerText="Application ID" filterBy="#{data.application_id}">
+										<h:outputText value="#{data.application_id}" />
+									</p:column>
+
+
+
+
+									<p:column headerText="Application Status" filterBy="#{data.appStatus}">
+										<h:outputText value="#{data.appStatus}" />
+									</p:column>
+
+
+									<p:column headerText="Pucc Authorised Name" filterBy="#{data.puccAuthorisedName}">
+										<h:outputText value="#{data.puccAuthorisedName}" />
+									</p:column>
+
+
+									<p:column headerText="Pucc Authorised Person" filterBy="#{data.puccAuthorisedPerson}">
+										<h:outputText value="#{data.puccAuthorisedPerson}" />
+									</p:column>
+
+
+
+
+								<!-- 	<p:column headerText="Mobile Number">
+										<h:outputText value="#{data.mobileNumber}" />
+									</p:column>
+									<p:column headerText="Pucc Addresss ">
+										<h:outputText value="#{data.puccAddresss}" />
+									</p:column>
+									 -->
+								</p:dataTable>
+							</p:dialog>
+						</h:panelGroup>
+
+
+					</h:form>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

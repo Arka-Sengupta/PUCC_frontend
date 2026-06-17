@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c ="http://java.sun.com/jsp/jstl/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+		<h:form id="formRechargeReport" style="width: 100%" prependId="false">
+			<p:panel id="panel">
+			<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+											header="Puc Revenue Report Report">
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+												<div class="ui-grid-row" >
+													<h:panelGroup rendered="#{pucRevenueReport.officeRander}"> 	
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel for="rto" value="Office" />
+														</label>
+														<p:selectOneMenu id="rto" required="true"
+															value="#{pucRevenueReport.ofcCode}" filter="true" filterMatchMode="startsWith" >
+															<p:ajax
+																listener="#{pucRevenueReport.onOfficeChange}"
+																update="formRechargeReport" />
+															<f:selectItem itemLabel="Please Select"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems var="item"
+																value="#{pucRevenueReport.officePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+														</div>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{pucRevenueReport.puccCenterRandared}" >
+														<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel
+																for="puccCenter" value="Pucc Center" />
+														</label>
+														<p:selectOneMenu id="puccCenter" required="true"
+															value="#{pucRevenueReport.puccCenterCode}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																
+																update="formRechargeReport" />
+															<f:selectItem itemLabel="Please Select"
+																itemValue="999999" noSelectionOption="true" />
+
+															<f:selectItems var="item"
+																value="#{pucRevenueReport.pucCentrePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+														
+														</div>
+														
+														
+								</h:panelGroup>
+								
+								
+								
+															
+								</div>	
+												
+								<div class="ui-grid-row" >
+								
+							
+								<h:panelGroup>	
+									<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+															</label>
+															<p:calendar id="fromDate" navigator="true" required="true"
+														requiredMessage="from date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{pucRevenueReport.fromMaxDate}"
+														value="#{pucRevenueReport.fromDate}">													
+													</p:calendar>
+
+												
+												
+											</div>	
+											
+												</h:panelGroup>	
+												<h:panelGroup>	
+													<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															for="toDate"
+															value="To Date" />
+															</label>
+													<p:calendar id="toDate" navigator="true" required="true"
+														requiredMessage="To date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{pucRevenueReport.toMaxDate}"
+														value="#{pucRevenueReport.toDate}">
+													</p:calendar>
+
+												
+												</div>
+												</h:panelGroup>
+
+										</div>
+										
+										<div class="ui-grid-col-12">
+
+												<h:panelGroup>
+														<h:panelGroup>
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="Get Details" id="saveBtn"
+																action="#{pucRevenueReport.getDetails}"
+																update="formRechargeReport">
+															</p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																action="#{pucRevenueReport.reset}"
+																update="formRechargeReport">
+															</p:commandButton>
+															
+															<p:commandButton
+														value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{pucRevenueReport.downloadReport}">
+														<p:fileDownload value="#{pucRevenueReport.file}" />
+													</p:commandButton>
+													
+														</div>
+													</div>
+												</h:panelGroup>
+												</h:panelGroup>
+
+											</div>
+											
+											<h:panelGroup>
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+													
+														<p:dataTable id="rechargeReportId" var="p"
+															rendered="true"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															value="#{pucRevenueReport.reportDetails}"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<div align="center">
+																<p:outputLabel value="Puc Revenue Report "  >
+																</p:outputLabel>
+																</div>	
+																<div align="left">
+																<p:outputLabel
+																		value="#{pucRevenueReport.pucCentreName }" />
+																</div>
+																
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="rechargeReportId"
+																		fileName="pucRevenueReport"
+																		preProcessor="#{pucRevenueReport.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+															<!-- <p:columnGroup type="header">
+															<p:row>
+																<p:column colspan="5" style="text-align:Center" headerText="#{pucRevenueReport.pucCentreName}" />
+															</p:row>
+															</p:columnGroup> -->
+															
+															
+															<p:column headerText="Vehicle Type">
+																<h:outputText value="#{p.vchtype}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															<p:column headerText="Vehicle Category">
+																<h:outputText value="#{p.vchCategory}" >
+																
+																</h:outputText>
+															</p:column>
+														
+														
+															<p:column headerText="PuC certificate issued">
+																<h:outputText value="#{p.certificarteCount}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															
+															
+															<p:column headerText="Govt. Revenue Share">
+																<h:outputText value="#{p.govtShare}" >
+																
+																</h:outputText>
+															</p:column>
+															
+																
+															<p:column headerText="Center Revenue Share">
+																<h:outputText value="#{p.centreShare}" >
+																
+																</h:outputText>
+															</p:column>
+														
+															</p:dataTable>
+													</div>
+													</div>
+													</h:panelGroup>
+													
+											
+											
+									</p:panel>
+									
+							</div>
+							</div>
+						    </div>
+						   </div>
+			
+			</p:panel>
+			
+			
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

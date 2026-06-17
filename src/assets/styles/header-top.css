@@ -1,0 +1,172 @@
+.top-header {
+  width: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #6ec4bb,
+    #4e9c95
+  );
+
+  padding: 10px 20px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  position: relative;
+
+  z-index: 1000;
+}
+
+/* =====================
+   LEFT MARQUEE
+===================== */
+
+.marquee-wrapper {
+  overflow: hidden;
+
+  width: 100%;
+}
+
+.marquee-text {
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  animation: marqueeMove 12s linear infinite;
+}
+
+@keyframes marqueeMove {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* =====================
+   RIGHT SIDE
+===================== */
+
+.header-actions {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+
+.header-btn {
+  border: 1px solid rgba(255,255,255,0.7);
+
+  background: transparent;
+
+  color: white;
+
+  padding: 6px 12px;
+
+  border-radius: 6px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.header-btn:hover {
+  background: white;
+
+  color: #4e9c95;
+}
+
+/* =====================
+   DROPDOWN
+===================== */
+
+.lang-wrapper {
+  position: relative;
+}
+
+.lang-dropdown {
+  position: absolute;
+
+  top: 45px;
+
+  right: 0;
+
+  background: white;
+
+  min-width: 150px;
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+
+  z-index: 999;
+}
+
+.lang-dropdown div {
+  padding: 10px 14px;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.lang-dropdown div:hover {
+  background: #4e9c95;
+
+  color: white;
+}
+
+/* =====================
+   MOBILE
+===================== */
+
+@media (max-width: 768px) {
+
+  .top-header {
+    padding: 12px;
+  }
+
+  .header-actions {
+    justify-content: center;
+
+    margin-top: 10px;
+  }
+
+  .marquee-text {
+    text-align: center;
+
+    font-size: 14px;
+  }
+
+  .header-btn {
+    font-size: 12px;
+
+    padding: 5px 10px;
+  }
+}

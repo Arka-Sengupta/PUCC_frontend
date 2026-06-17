@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:body>
+			<div class="container">
+				<h:form id="frmvahanDataCorrection" style="width: 100%"
+					prependId="false">
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="DISPOSE APPLICATION">
+												<div style="padding: 10px;">
+												
+												<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel rendered="false"
+																	for="applicationType" value="Application Type"
+																	 />
+
+															</label>
+															<p:selectOneMenu id="applicationType" rendered="false"
+																
+																value="#{disposeApplication.applicationTypeID}"
+																style="width:150px">
+																<p:ajax listener="#{disposeApplication.onapplicationTypeChange}"
+																	update="checkboxDT" />
+																<f:selectItem itemLabel="Select Application Type"
+																	itemValue="" noSelectionOption="true" />
+																<f:selectItems value="#{disposeApplication.applicationTypeMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+												
+												
+												
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																value="#{disposeApplication.puccCentreToList}"
+																filteredValue="#{disposeApplication.filterPuccCentreToList}"
+																rowKey="#{pucc.application_id}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+																	<p:outputLabel
+																		value="#{disposeApplication.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{disposeApplication.onRowSelect}"
+																	update=":frmvahanDataCorrection:multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{disposeApplication.onRowUnselect}"
+																	update=":frmvahanDataCorrection:multiCarDetail" />
+																<p:column headerText="application_id" sortBy="#{pucc.application_id}"
+																	filterMatchMode="contains" filterBy="#{pucc.application_id}">
+																	<h:outputText value="#{pucc.application_id}" />
+																</p:column>
+																<p:column headerText="pucc_authorised_name"
+																	sortBy="#{pucc.request_typeDesc}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.pucc_authorised_name}">
+																	<h:outputText value="#{pucc.pucc_authorised_name}" />
+																</p:column>
+
+
+																<p:column headerText="Request Date"
+																	sortBy="#{pucc.op_dt}" filterMatchMode="contains"
+																	filterBy="#{pucc.op_dt}">
+																	<h:outputText value="#{pucc.op_dt}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+															</p:dataTable>
+														</div>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<p:dialog
+						header="#{disposeApplication.puccCentreToListSelected.application_id}"
+						widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+						responsive="true" showEffect="fade" hideEffect="fade"
+						resizable="true">
+						<p:panelGrid>
+							<p:messages id="messagesDialog" showDetail="true"
+								showSummary="false" autoUpdate="true" closable="true" />
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Application ID" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel id="applicationId"
+										value="#{disposeApplication.puccCentreToListSelected.application_id}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Application Details" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="pucc authorised name" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.pucc_authorised_name}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Authorised Person" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.pucc_authorised_Person}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Centre Addresss" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.pucc_addresss}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Centre Addresss1" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.pucc_addresss1}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Pin Code" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.pucc_pinCode}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Mobile Number" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.contactDtlsTo.mobileNumber}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="emailId" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.contactDtlsTo.emailId}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							
+
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Application Date" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold; ">
+									<p:outputLabel
+										value="#{disposeApplication.puccCentreToListSelected.op_dt}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton value="Dispose Application"
+										action="#{disposeApplication.disposeApplicationAction}"
+										update=":frmvahanDataCorrection,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+									
+								</p:column>
+							</p:row>
+						</p:panelGrid>
+					</p:dialog>
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

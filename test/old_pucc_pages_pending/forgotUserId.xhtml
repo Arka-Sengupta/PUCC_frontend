@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent"
+	
+	>
+	
+	<script>
+        function enableTimer() {
+            var counter = 20;
+            var interval = setInterval(function () {
+                counter--;
+                if (counter === -1) {
+                    clearInterval(interval);
+                    remoteCommandName();
+                    return;
+                } else {
+                    $('#timer').text(counter);
+                }
+            }, 1000);
+        }
+    </script>
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:body>
+			<h:form id="formResetUser" prependId="false">
+				<div class="container bottom-space top-space">
+					<div class="ui-grid-row">
+					<div class="ui-grid-col-3">
+					&nbsp;
+				
+					</div>
+					
+					<div class="ui-grid-col-6">
+				<p:messages id="messages" autoUpdate="true" showDetail="true"
+												showSummary="true" closable="true" />
+					<p:panel id="registerpucc" header="Forgot UserId" rendered="#{forgotUserId.showUserRequest}">
+					
+					<h:inputHidden id="txtNumber" value="#{forgotUserId.txtNumber}"
+									binding="#{endComponent}" />
+									
+												
+												<div class="row top-space">
+														<div class="col-md-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="userID" value="Enter PUCC Center Code" />
+															</label>
+														</div>
+														
+														<div class="col-md-12">
+															<p:inputText id="userID" autocomplete="off"
+																
+																value="#{forgotUserId.pucCode}" style="width:150px">
+															</p:inputText>
+														</div>
+													</div>
+													
+													
+											<div class="row top-space">
+											<div class="col-md-12">	
+										<h:outputLabel for="txtCaptchaId1"
+											value="Enter text shown in the Image*" />
+										<p:inputText id="txtCaptchaId1" required="true"
+											value="#{forgotUserId.captchaText}" label="Enter Captcha"
+											placeholder="Enter Security Code" autocomplete="false">
+											<f:validator validatorId="captchaValidatorNew" />
+											<f:attribute name="endComponent" value="#{endComponent}" />
+										</p:inputText>
+										<p:graphicImage id="imgCaptchaId1" value="/captcha.jpg" />
+										<h:commandLink
+											onclick="document.getElementById('imgCaptchaId1').src = '/puc/captcha.jpg?' + Math.random();  return false">
+											<p:graphicImage name="cap.png" library="images" alt="puc"
+												width="50" height="50" />
+										</h:commandLink>
+									
+										</div>
+										</div>
+										<div class="row top-space">
+											<div class="col-md-12">	
+											<p:commandButton value="Send OTP " ajax="false"
+												update="formResetUser"
+												onclick="return checkforgotUserId()"
+												action="#{forgotUserId.sendOTP}">
+											</p:commandButton>
+											</div>
+													</div>
+													
+											
+					</p:panel>
+				<p:panel id="registerpucc1" header="Forgot UserId" rendered="#{forgotUserId.showValidateOTP}">
+				
+		
+						<div class="row top-space">
+														<div class="col-md-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="userIDR" value="Pucc Center Code" />
+															</label>
+														</div>
+														
+														<div class="col-md-12">
+															<p:inputText id="userIDR" autocomplete="off"
+																
+																value="#{forgotUserId.pucCode}" style="width:150px" readonly="true">
+															</p:inputText>
+														</div>
+													</div>
+													
+														<div class="row top-space">
+														<div class="col-md-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="OTP" value="Enter OTP" />
+															</label>
+														</div>
+														
+														<div class="col-md-12">
+															<p:inputText id="OTP" autocomplete="off"
+																
+																value="#{forgotUserId.otp}" style="width:150px">
+															</p:inputText>
+														</div>
+													</div>
+													<div class="row top-space">
+											<div class="col-md-12">	
+										<h:outputLabel for="txtCaptchaId2"
+											value="Enter text shown in the Image*" />
+										<p:inputText id="txtCaptchaId2" required="false"
+											value="#{forgotUserId.captchaText}" label="Enter Captcha"
+											placeholder="Enter Security Code" autocomplete="false">
+											<f:validator validatorId="captchaValidatorNew" />
+											<f:attribute name="endComponent" value="#{endComponent}" />
+										</p:inputText>
+										<p:graphicImage id="imgCaptchaId2" value="/captcha.jpg" />
+										<h:commandLink
+											onclick="document.getElementById('imgCaptchaId2').src = '/puc/captcha.jpg?' + Math.random();  return false">
+											<p:graphicImage name="cap.png" library="images" alt="puc"
+												width="50" height="50" />
+										</h:commandLink>
+									
+										</div>
+										</div>
+										
+										
+										<div class="row top-space">
+											<div class="col-md-6">	
+											
+											
+											
+											<p:commandButton value="Validate " ajax="false"
+												update="formResetUser"
+											
+												
+												action="#{forgotUserId.ValidateOTP}">
+											</p:commandButton>
+											</div>
+											<div class="col-md-6">
+												<p:commandLink id="resendOTP"
+															update=":formResetUser"
+															action="#{forgotUserId.ResendOTP}">
+															<h:outputText value="Resend"
+																style="color: blue;" />
+														</p:commandLink>
+											</div>
+													</div>
+																			
+				</p:panel>
+					</div>
+					</div>
+					</div>
+				<div class="ui-grid-row">
+					<div class="ui-grid-col-12">
+						<div id="footer_view">
+							<ui:include src="/footer.xhtml" />
+						</div>
+					</div>
+				</div>
+				
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

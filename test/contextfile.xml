@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context antiJARLocking="true" path="/vahan">
+
+	<!-- Local Server Configuration -->
+	
+	 <Resource auth="Container"  
+ 		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10" 
+ 	    maxWait="20000" name="jdbc/vahanserviceaddon" password="nic@123" 
+ 		removeAbandoned="true" removeAbadonedTimeout="120" 
+		type="javax.sql.DataSource" 
+ 		url="jdbc:postgresql://localhost:5432/pucc" 
+ 		username="postgres" /> 
+
+
+	<Resource auth="Container"
+	driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+	maxWait="20000" name="jdbc/vahanserviceaddon" password="Nic@123"
+	removeAbandoned="true" removeAbandonedTimeout="120"
+	type="javax.sql.DataSource"
+	url="jdbc:postgresql://localhost:5432/vahanserviceaddon"
+	username="postgres" />
+
+	<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/vow4dash" password="Nic@123"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://localhost:5432/srdl_velocis"
+		username="postgres" />	
+	 <Resource auth="Container" 
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/puccdashboard" password="Nic@123"
+ 		removeAbandoned="true" removeAbandonedTimeout="120" 
+		type="javax.sql.DataSource" 
+		url="jdbc:postgresql://localhost:5432/pucc_dashboard"
+ 		username="postgres" />
+		<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/Embassy" password="Nic@123"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://localhost:5432/srdl_velocis"
+		username="postgres" />
+
+
+<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/vow4dash" password="Nic@123"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://10.249.163.102:5433/pucc"
+		username="postgres" />
+
+<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/permit" password="Nic@123"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://localhost:5432/srdl_velocis"
+		username="postgres" />
+
+	<!-- Staging Server Configuration -->
+
+
+<!-- PRODUCTION TEST -->
+	 <Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/vahanserviceaddon" password="nic@123"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://10.249.163.102:5433/pucc"
+		username="postgres" />
+
+
+    <Resource auth="Container"
+	driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+	maxWait="20000" name="jdbc/vahanserviceaddon" password="pucc@123"
+	removeAbandoned="true" removeAbandonedTimeout="120"
+	type="javax.sql.DataSource"
+	url="jdbc:postgresql://10.249.223.200:5433/pucc" username="pucc_readonly" />
+
+	
+
+	<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/vow4dash" password="postgres"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://10.246.82.154:5432/srdl_velocis"
+		username="postgres" />
+
+	<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="500" maxIdle="100"
+		maxWait="20000" name="jdbc/NRPool" removeAbandoned="true"
+		removeAbandonedTimeout="120" type="javax.sql.DataSource"
+		password="nr@vahan" url="jdbc:postgresql://10.249.163.99:5432/nrv"
+		username="nr_readonly" /> 
+		
+		
+		
+		
+		
+		<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/vahanserviceaddon" password="pucc@123"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://10.246.40.200:5433/pucc"
+		username="pucc_readonly" />
+		
+		
+		
+		<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/vahanserviceaddon" password="vahan"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://10.192.88.52:5432/vahanserviceaddon"
+		username="vahan" />
+	 
+	<Resource auth="Container"
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/vow4dash" password="vahan"
+		removeAbandoned="true" removeAbandonedTimeout="120"
+		type="javax.sql.DataSource"
+		url="jdbc:postgresql://10.192.88.52:5432/srdl_velocis"
+		username="vahan" />
+	
+	
+	<Resource auth="Container" 
+		driverClassName="org.postgresql.Driver" maxActive="50" maxIdle="10"
+		maxWait="20000" name="jdbc/puccdashboard" password="vahan"
+ 		removeAbandoned="true" removeAbandonedTimeout="120" 
+		type="javax.sql.DataSource" 
+		url="jdbc:postgresql://10.192.88.52:5432/pucc_dashboard"
+ 		username="vahan" /> 
+	
+	
+
+
+	
+
+</Context>

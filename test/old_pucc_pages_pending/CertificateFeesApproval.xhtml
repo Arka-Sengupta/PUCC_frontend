@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:body>
+			<div class="container">
+				<h:form id="formcertificateFeeApproval" style="width: 100%"
+					prependId="false">
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.certificateFeeApprovalHeading}">
+												<div style="padding: 10px;">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																value="#{certificateFeeApproval.certificateFeesToList}"
+																filteredValue="#{certificateFeeApproval.filterSelectedCertificateFeesToList}"
+																rowKey="#{pucc.puccCentreCode}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+																	<p:outputLabel value="#{certificateFeeApproval.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{certificateFeeApproval.onRowSelect}"
+																	update=":formcertificateFeeApproval:multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{certificateFeeApproval.onRowUnselect}"
+																	update=":formcertificateFeeApproval:multiCarDetail" />
+																<p:column headerText="Fee Request Id"
+																	sortBy="#{pucc.feeRequestId}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.feeRequestId}">
+																	<h:outputText value="#{pucc.feeRequestId}" />
+																</p:column>
+																<p:column headerText="Pucc centre code"
+																	sortBy="#{pucc.puccCentreCode}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreCode}">
+																	<h:outputText value="#{pucc.puccCentreCode}" />
+																</p:column>
+																<p:column headerText="Pucc Centre Name"
+																	sortBy="#{pucc.puccCentreAuthName}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreAuthName}">
+																	<h:outputText value="#{pucc.puccCentreAuthName}" />
+																</p:column>
+																<p:column headerText="Added Amount"
+																	sortBy="#{pucc.addedAmount}">
+																	<h:outputText value="#{pucc.addedAmount}" />
+																</p:column>
+																<p:column headerText="Payment Mode Name"
+																	sortBy="#{pucc.paymentModeName}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.paymentModeName}">
+																	<h:outputText value="#{pucc.paymentModeName}" />
+																</p:column>
+																
+																
+															</p:dataTable>
+														</div>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+						<p:commandButton value="Yes" type="button"
+							styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+						<p:commandButton value="No" type="button"
+							styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+					</p:confirmDialog>
+					<p:dialog header="#{certificateFeeApproval.certificateFeesToSelected.feeRequestId}" widgetVar="multiCarDialog" modal="true"
+						id="multiCarDetail" responsive="true" showEffect="fade"
+						hideEffect="fade" resizable="true">
+						<p:panelGrid>
+							<p:messages id="messagesDialog" showDetail="true"
+								showSummary="false" autoUpdate="true" closable="true" />
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.requestId}"  />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel id="requestId"
+										value="#{certificateFeeApproval.certificateFeesToSelected.feeRequestId}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="addedAmount"
+										value="#{msg.addedAmount}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="addedAmount"
+										value="#{certificateFeeApproval.certificateFeesToSelected.addedAmount}">
+									</p:outputLabel>
+								</p:column>
+								<p:column rendered="#{certificateFeeApproval.demandDraftRandered}" 
+									style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="bankName"
+										value="#{msg.bankName}" />
+								</p:column>
+								<p:column rendered="#{certificateFeeApproval.demandDraftRandered}" 
+									colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="bankName"
+										value="#{certificateFeeApproval.certificateFeesToSelected.bankName}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							<p:row rendered="#{certificateFeeApproval.demandDraftRandered}" >
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Demand Draft Details" />
+								</p:column>
+							</p:row>
+							<p:row rendered="#{certificateFeeApproval.demandDraftRandered}" >
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.demandDraftNo}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{certificateFeeApproval.certificateFeesToSelected.demandDraftNo}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.ddIssueDt}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{certificateFeeApproval.certificateFeesToSelected.ddIssueDt}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton value="#{certificateFeeApproval.approveBtnDesc}"
+										rendered="#{certificateFeeApproval.puccApproveUserBtnRandered}"
+										action="#{certificateFeeApproval.approvePuccUserDtls}"
+										oncomplete="PF('dlg2').show();"
+										update=":formcertificateFeeApproval,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+									<p:commandButton value="#{certificateFeeApproval.rejectBtnDesc}"
+										rendered="#{certificateFeeApproval.puccRejectUserBtnRandered}"
+										action="#{certificateFeeApproval.rejectPuccUserDtlsBulck}"
+										update=":formcertificateFeeApproval,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+								</p:column>
+							</p:row>
+						</p:panelGrid>
+					</p:dialog>
+					
+					
+					
+					<p:dialog header="Payment Status" widgetVar="dlg2" modal="true"
+						height="100">
+						<div class="ui-grid-col-12">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<h:outputText value="#{certificateFeeApproval.paymentStatus}" />
+								</div>
+							</div>
+						</div>
+						<p:commandButton value="Download Receipt"
+							actionListener="#{certificateFeeApproval.downloadFeesCertificate}"
+							ajax="false">
+							<p:fileDownload value="#{certificateFeeApproval.file}" />
+						</p:commandButton>
+
+						<p:commandButton value="Close" onclick="dlg2.hide()" />
+					</p:dialog>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

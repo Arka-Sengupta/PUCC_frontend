@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formeditTypeApprovalDetails" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="checkboxDT" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{editTypeApprovalDetails.reportHeading}">
+
+
+
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="pucMachineType" value="Machine Type" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<p:selectOneMenu id="pucMachineType" filter="true"
+																required="true" filterMatchMode="startsWith"
+																value="#{editTypeApprovalDetails.typeApprovalDetailsTo.puc_machine_type}"
+																style="width:150px">
+																<f:selectItem itemLabel="Select Machine Type"
+																	itemValue="0" noSelectionOption="true" />
+
+																<f:selectItems
+																	value="#{editTypeApprovalDetails.pucMachineMap}" />
+																<p:ajax
+																	listener="#{editTypeApprovalDetails.machineTypeChange}"
+																	update="body" />
+
+															</p:selectOneMenu>
+														</div>
+													</div>
+												</div>
+												<div class="clear"></div>
+
+												<h:panelGroup id="body">
+													<h:panelGroup
+														rendered="#{editTypeApprovalDetails.typeApprovalDetailsTo.manufacture_codeRandered}">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="companyname"
+																			value="Manufacturer Name" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+
+
+																	<p:selectOneMenu id="companyname" filter="true"
+																		title="Manufacturer Name" filterMatchMode="startsWith"
+																		value="#{editTypeApprovalDetails.typeApprovalDetailsTo.manufacture_code}"
+																		required="#{editTypeApprovalDetails.typeApprovalDetailsTo.manufacture_codeRequired}"
+																		disabled="#{editTypeApprovalDetails.typeApprovalDetailsTo.manufacture_codeDisabled}"
+																		style="width:150px">
+																		<p:ajax
+																			listener="#{editTypeApprovalDetails.manufacturerTypeChange}"
+																			update="checkboxDT" />
+																		<f:selectItem itemLabel="Select manufacturer"
+																			itemValue="9999" noSelectionOption="true" />
+																		<f:selectItems
+																			value="#{editTypeApprovalDetails.manufacturerMap}" />
+																	</p:selectOneMenu>
+
+
+																	<p:tooltip id="toolTipcompanyname" for="companyname"
+																		showEvent="focus" hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="car" paginator="true"
+																rows="10"
+																paginatorTemplate="{RowsPerPageDropdown} {FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink}"
+																rowsPerPageTemplate="5,10,15" widgetVar="cellCars"
+																value="#{editTypeApprovalDetails.typeApprovalDetailsToList}"
+																editable="true">
+																<f:facet name="header">
+         															  Edit Type Approval Details
+      															 </f:facet>
+																<p:ajax event="rowEdit"
+																	listener="#{editTypeApprovalDetails.onRowEdit}"
+																	update=":formeditTypeApprovalDetails:messages" />
+
+																<p:column headerText="Puc Machine Type">
+																	<h:outputText value="#{car.puc_machine_type_desc}" />
+																</p:column>
+																
+																<p:column headerText="Manufacturer Name">
+																	<h:outputText value="#{car.manufacture_name}" />
+																</p:column>
+
+																<p:column headerText="Model Name">
+																	<h:outputText value="#{car.machineModel_name}" />
+																</p:column>
+
+																<p:column headerText="Type Approval No">
+																	<h:outputText value="#{car.type_approval_no}" />
+																</p:column>
+																
+																<p:column headerText="Type Approval Agency">
+																	<h:outputText value="#{car.type_approval_Agency_Desc}" />
+																</p:column>
+																
+																<p:column headerText="type approval Valid From">
+																	<p:cellEditor>
+																		<f:facet name="output">
+																			<h:outputText value="#{car.type_approval_valid_from}" />
+																		</f:facet>
+																		<f:facet name="input">
+																			<p:calendar value="#{car.type_approval_valid_from}" autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																						
+																				style="width:96%" label="Year" />
+																		</f:facet>
+																	</p:cellEditor>
+																</p:column>
+																
+																<p:column headerText="type approval Valid Upto">
+																	<p:cellEditor>
+																		<f:facet name="output">
+																			<h:outputText value="#{car.type_approval_valid_upto}" />
+																		</f:facet>
+																		<f:facet name="input">
+																			<p:calendar value="#{car.type_approval_valid_upto}" autocomplete="off" navigator="true"
+																						mindate="#{car.type_approval_valid_from}"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																				style="width:96%" label="Year" />
+																		</f:facet>
+																	</p:cellEditor>
+																</p:column>
+																
+																<p:column headerText="cop valid upto">
+																	<p:cellEditor>
+																		<f:facet name="output">
+																			<h:outputText value="#{car.cop_valid_upto}" />
+																		</f:facet>
+																		<f:facet name="input">
+																			<p:calendar value="#{car.cop_valid_upto}" autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																				style="width:96%" label="Year" />
+																		</f:facet>
+																	</p:cellEditor>
+																</p:column>
+
+
+																<p:column headerText="Status">
+																	<p:cellEditor>
+																		<f:facet name="output">
+																			<h:outputText value="#{car.status}" />
+																		</f:facet>
+																		<f:facet name="input">
+																			<p:selectBooleanCheckbox value="#{car.status}"
+																				style="width:100%">
+																			</p:selectBooleanCheckbox>
+																		</f:facet>
+																	</p:cellEditor>
+																</p:column>
+
+																<p:column headerText="Created By">
+
+
+																	<h:outputText value="#{car.createdByName}" />
+
+
+
+																</p:column>
+																<p:column style="width:32px">
+																	<p:rowEditor />
+																</p:column>
+
+															</p:dataTable>
+
+														</div>
+													</div>
+
+												</h:panelGroup>
+
+
+
+
+
+
+
+
+											</p:panel>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</div>
+
+
+
+
+
+
+		</h:body>
+	</ui:define>
+</ui:composition>

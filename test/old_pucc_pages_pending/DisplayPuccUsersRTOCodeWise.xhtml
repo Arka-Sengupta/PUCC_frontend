@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<h:form id="formDisplayPuccUser" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.pucCenterCodewiseHeading}">
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+
+												<div style="padding: 20px;">
+
+
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{displayPuccUsersRTOCodeWise.editUserTo.officeCodeRandered}"
+																for="office" value="#{msg.office}" />
+
+														</label>
+														<p:selectOneMenu id="office"
+															rendered="#{displayPuccUsersRTOCodeWise.editUserTo.officeCodeRandered}"
+															filter="true" filterMatchMode="startsWith"
+															required="#{displayPuccUsersRTOCodeWise.editUserTo.officeCodeRequired}"
+															disabled="#{displayPuccUsersRTOCodeWise.editUserTo.officeCodeDisabled}"
+															value="#{displayPuccUsersRTOCodeWise.editUserTo.officeCode}"
+															style="width:150px">
+															<p:ajax
+																listener="#{displayPuccUsersRTOCodeWise.onOfficeChane}"
+																update="formDisplayPuccUser" />
+															<f:selectItem itemLabel="Select Office"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems
+																value="#{displayPuccUsersRTOCodeWise.officeMap}" />
+														</p:selectOneMenu>
+													</div>
+
+
+													<p:commandButton value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{displayPuccUsersRTOCodeWise.downloadPucCertificate}">
+														<p:fileDownload
+															value="#{displayPuccUsersRTOCodeWise.file}" />
+													</p:commandButton>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" rowIndexVar="index"
+																value="#{displayPuccUsersRTOCodeWise.puccDetailsList}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+
+																	<h:commandLink id="excel" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Puc_users_list"
+																			postProcessor="#{displayPuccUsersRTOCodeWise.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="PuccRegisterVehicleDtlsReport"
+																			preProcessor="#{displayPuccUsersRTOCodeWise.printPDFFile}" />
+																	</h:commandLink>
+
+																</f:facet>
+
+																<p:column headerText="S. No.">
+																	<h:outputText value="#{index + 1}" />
+																</p:column>
+																<p:column headerText="Name of the Region"
+																	rendered="#{displayPuccUsersRTOCodeWise.editUserTo.officeCodeRandered}">
+																	<h:outputText value="#{pucc.officeName}"
+																		rendered="#{displayPuccUsersRTOCodeWise.editUserTo.officeCodeRandered}" />
+																</p:column>
+
+																<p:column headerText="Name of the PTU">
+																	<h:outputText value="#{pucc.pucc_authorised_name}" />
+																</p:column>
+																<p:column headerText="PUC Check Vehicle Type">
+																	<h:outputText value="#{pucc.puc_machine_desc}" />
+																</p:column>
+																<p:column headerText="Address">
+																	<h:outputText
+																		value="#{pucc.puc_center_compete_address}" />
+																</p:column>
+
+
+																<p:column headerText="Email ID">
+																	<h:outputText value="#{pucc.emailId}" />
+																</p:column>
+																<p:column headerText="Mobile No.">
+																	<h:outputText value="#{pucc.mobileNumber}" />
+																</p:column>
+
+																<f:facet name="footer">
+																	<h:commandLink id="excel1" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Puc_users_list"
+																			postProcessor="#{displayPuccUsersRTOCodeWise.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf1" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="PuccRegisterVehicleDtlsReport"
+																			preProcessor="#{displayPuccUsersRTOCodeWise.printPDFFile}" />
+																	</h:commandLink>
+																</f:facet>
+
+															</p:dataTable>
+														</div>
+													</div>
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.update}" ajax="false"
+																rendered="#{displayPuccUsersRTOCodeWise.puccUserDtlsRandared}"
+																action="#{displayPuccUsersRTOCodeWise.UpdateUserDtls}"
+																update=":formDisplayPuccUser,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																rendered="#{displayPuccUsersRTOCodeWise.puccUserDtlsRandared}"
+																action="#{displayPuccUsersRTOCodeWise.reset}"
+																update=":formDisplayPuccUser,:menuForm"></p:commandButton>
+														</div>
+													</div>
+
+												</div>
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formPolutionCheckedVehicleReport" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="#{msg.auditTrailReportHeading}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+
+										<div class="ui-grid-row">
+											<h:panelGroup
+												rendered="#{auditTrail.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{auditTrail.stateRandared}"
+														value="#{auditTrail.stateCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{auditTrail.onStateChange}"
+															update="formPolutionCheckedVehicleReport" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{auditTrail.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{auditTrail.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{auditTrail.officeCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{auditTrail.onOfficeChange}"
+															update="formPolutionCheckedVehicleReport" />
+														<f:selectItem itemLabel="Select Office" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{auditTrail.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{auditTrail.puccCenterRandared}">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="puccCenter" value="#{msg.pollutionCenter}" />
+													</label>
+													<p:selectOneMenu id="puccCenter"
+														value="#{auditTrail.puccCenterCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{auditTrail.onPollutionCenterChange}"
+															update="formPolutionCheckedVehicleReport" />
+														<f:selectItem itemLabel="Select Pollution Center"
+															itemValue="999" noSelectionOption="true" />
+														<f:selectItems
+															value="#{auditTrail.puccCenterMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+										</div>
+
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{auditTrail.pollutionCheckReportFromDateRandered}"
+														for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+												</label>
+												<p:calendar id="fromDate" navigator="true" required="true"
+													requiredMessage="from date is required"
+													pattern="dd/MMM/yyyy" readonlyInput="true"
+													maxdate="#{auditTrail.puccFromMaxDate}"
+													rendered="#{auditTrail.pollutionCheckReportFromDateRandered}"
+													value="#{auditTrail.accessOnBeteenFromDate}">
+
+													<p:ajax event="dateSelect"
+														listener="#{auditTrail.onDateSelect}"
+														update="uptoDate" />
+												</p:calendar>
+											</div>
+
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{auditTrail.pollutionCheckReportUptoDateRandered}"
+														for="uptoDate" value="#{msg.pollutionCheckReportUptoDate}" />
+												</label>
+												<p:calendar id="uptoDate" navigator="true" required="true"
+													requiredMessage="To date is required" pattern="dd/MMM/yyyy"
+													readonlyInput="true"
+													maxdate="#{auditTrail.puccFromMaxDateOneMonth}"
+													mindate="#{auditTrail.puccFromMinDate}"
+													rendered="#{auditTrail.pollutionCheckReportUptoDateRandered}"
+													value="#{auditTrail.accessOnBeteenToDate}">
+
+												</p:calendar>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="#{auditTrail.dateSelectionHeading}" />
+												</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="Get Details"
+													action="#{auditTrail.getDetails}"
+													update="formPolutionCheckedVehicleReport">
+
+												</p:commandButton>
+												<p:commandButton value="#{msg.resetBtn}" immediate="true"
+													ajax="false" action="#{auditTrail.reset}"
+													update="formPolutionCheckedVehicleReport">
+												</p:commandButton>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<h:panelGroup
+											rendered="#{auditTrail.detailsReportRandered}">
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<p:dataTable id="detailsReportId" var="audit"
+														styleClass="big-font"
+														paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+														paginator="true" rows="10"
+														filteredValue="#{auditTrail.filterAuditTrailToList}"
+														value="#{auditTrail.auditTrailToList}"
+														style="margin-bottom:0">
+														<f:facet name="header">
+															<p:outputLabel
+																value="#{auditTrail.reportHeading}" />
+
+
+
+														</f:facet>
+														<f:facet name="header">
+
+															<h:commandLink id="excel" value="Export to excel" rendered="false">
+																<p:graphicImage name="/images/excel.png" />
+																<p:dataExporter type="xls" target="detailsReportId"
+																	fileName="PuccRegisterVehicleDtlsReport"
+																	postProcessor="#{auditTrail.printExcelFile}" />
+															</h:commandLink>
+
+															<h:commandLink id="pdf" value="Export to pdf">
+																<p:graphicImage name="/images/pdf.png" />
+																<p:dataExporter type="pdf" target="detailsReportId"
+																	fileName="PuccRegisterVehicleDtlsReport"
+																	preProcessor="#{auditTrail.printPDFFile}" />
+															</h:commandLink>
+
+														</f:facet>
+
+
+
+
+
+														
+														<p:column headerText="user id"
+															filterMatchMode="contains" filterBy="#{audit.user_id}">
+															<h:outputText value="#{audit.user_id}" />
+														</p:column>
+														<p:column headerText="user Type"
+															sortBy="#{audit.userType}">
+															<h:outputText value="#{audit.userType}">
+																
+															</h:outputText>
+														</p:column>
+														<p:column headerText="ipaddress"
+															sortBy="#{audit.ipaddress}">
+															<h:outputText value="#{audit.ipaddress}">
+															
+															</h:outputText>
+														</p:column>
+														<p:column headerText="actiontype"
+															sortBy="#{audit.actiontype}"
+															filterMatchMode="contains"
+															filterBy="#{audit.actiontype}">
+															<h:outputText value="#{audit.actiontype}" />
+														</p:column>
+														<p:column headerText="status" sortBy="#{audit.status}"
+															filterMatchMode="contains" filterBy="#{audit.status}">
+															<h:outputText value="#{audit.status}" />
+														</p:column>
+
+														
+														<p:column headerText="Transaction date"
+															sortBy="#{audit.accessOnDate}">
+															<h:outputText value="#{audit.accessOnDate}">
+																<f:convertDateTime pattern="dd/MMM/yyyy HH:mm " />
+															</h:outputText>
+														</p:column>
+
+														<f:facet name="footer">
+															<h:commandLink id="excel1" value="Export to excel" rendered="false">
+																<p:graphicImage name="/images/excel.png" />
+																<p:dataExporter type="xls" target="detailsReportId"
+																	fileName="PuccRegisterVehicleDtlsReport"
+																	postProcessor="#{auditTrail.printExcelFile}" />
+															</h:commandLink>
+
+															<h:commandLink id="pdf1" value="Export to pdf">
+																<p:graphicImage name="/images/pdf.png" />
+																<p:dataExporter type="pdf" target="detailsReportId"
+																	fileName="PuccRegisterVehicleDtlsReport"
+																	preProcessor="#{auditTrail.printPDFFile}" />
+															</h:commandLink>
+														</f:facet>
+
+													</p:dataTable>
+												</div>
+											</div>
+										</h:panelGroup>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+										
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="#{msg.update}"
+													rendered="#{auditTrail.puccUserDtlsRandared}"
+													action="#{auditTrail.UpdateUserDtls}"
+													update=":formPolutionCheckedVehicleReport,:menuForm"></p:commandButton>
+												<p:commandButton value="#{msg.resetBtn}" ajax="false"
+													rendered="#{auditTrail.puccUserDtlsRandared}"
+													action="#{auditTrail.reset}"
+													update=":formPolutionCheckedVehicleReport,:menuForm"></p:commandButton>
+											</div>
+										</div>
+
+
+
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+					
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

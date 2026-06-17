@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+
+				<h:form id="formLogin" prependId="false">
+					<div class="container">
+
+
+						<div class="row">
+							<div class="col-md-12">
+
+								<p:messages id="messages" showDetail="true" showSummary="false"
+									autoUpdate="true" closable="true" />
+								<p:graphicImage name="icon-mail-circle.png" library="images"
+									alt="Vahan" styleClass="left-space right-space float-left" />
+								<p>
+									<h2>Write to Us:</h2>
+								</p>
+								<p>
+									<h3>For any query regarding this website, please contact
+										the Web Information Manager.:-</h3>
+								</p>
+
+							</div>
+
+							<div class="col-md-12">
+								<table class="table" border="1">
+									<tr>
+										<td>Name:</td>
+										<td>Sh. S.K. Geeva</td>
+									</tr>
+
+									<tr>
+										<td>Designation:</td>
+										<td>Under Secretary (MVL)</td>
+									</tr>
+
+									<tr>
+										<td>Email-id:</td>
+										<td>wim[dot]rth[at]nic[dot]in</td>
+									</tr>
+								</table>
+
+							</div>
+							
+							
+							
+							
+							<div class="col-md-12">
+								<table class="table" border="1">
+									<tr>
+										<th>For any Technical Problems related to:</th>
+										<th>Email-id</th>
+										<th>Contact Number</th>
+										<th>Timings</th>
+									</tr>
+
+									<tr>
+										<td>PUCC</td>
+										<td>helpdesk-vahan[at]gov[dot]in</td>
+										<td>+91-120-4925505</td>
+										<td>6:00 AM - 10:00 PM</td>
+									</tr>
+
+									
+								</table>
+
+							</div>
+						</div>
+
+					</div>
+				</h:form>
+
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

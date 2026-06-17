@@ -1,0 +1,952 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Add Machine Details</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="addMachineDetails" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="#{msg.machineDetailsAdd}">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12  center-position">
+															<h:outputText value="#{addMachineDetails.stateHeading}"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 center-position">
+															<h:outputText value="ADD NEW MACHINE DETAILS"
+																styleClass=" dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{addMachineDetails.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{addMachineDetails.puccCentreTo.pucc_addresss}" />
+															</div>
+														</div>
+													</div>
+
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.applicationNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{addMachineDetails.puccCentreTo.application_id}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.certificateNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{addMachineDetails.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{addMachineDetails.puccCentreTo.valid_from}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{addMachineDetails.puccCentreTo.valid_to}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+												<h:panelGroup
+													rendered="#{addMachineDetails.amcDetailsRandered}">
+													<p:panel id="pucCheckMachineDetails"
+														header="Machine Details" style="margin-bottom:10px; ">
+
+
+
+
+
+
+														<div class="ui-grid-col-8 mar-bot">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5"></div>
+																<div class="ui-grid-col-3">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="pucMachineTypeNew"
+																			value="Machine Type" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+																	<p:selectOneMenu id="pucMachineTypeNew" filter="true"
+																		required="#{addMachineDetails.amcDetailsRequired}"
+																		filterMatchMode="startsWith"
+																		disabled="#{addMachineDetails.amcDetailsDisabled}"
+																		value="#{addMachineDetails.tempMachineDetailsTo.pucMachineType}"
+																		style="width:150px">
+																		<f:selectItem itemLabel="Select Machine Type"
+																			itemValue="0" noSelectionOption="true" />
+
+																		<f:selectItems
+																			value="#{addMachineDetails.pucMachineMap}" />
+																		<p:ajax
+																			listener="#{addMachineDetails.machineTypeChange}"
+																			update="amcDtlsMachineBased" />
+
+																	</p:selectOneMenu>
+																</div>
+															</div>
+															<div class="clear"></div>
+														</div>
+
+
+														<h:panelGroup id="amcDtlsMachineBased">
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.manufacturerNameRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="companyname"
+																						value="#{addMachineDetails.machineDetailsConfiguration.manufacturerNameLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+
+																				<p:selectOneMenu id="companyname" filter="true"
+																					title="#{addMachineDetails.machineDetailsConfiguration.manufacturerNameTitle}"
+																					filterMatchMode="startsWith"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.manufacturerNameDisabled or addMachineDetails.amcDetailsDisabled}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.manufacturer_code}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.manufacturerNameRequired}"
+																					style="width:150px">
+																					<p:ajax
+																						listener="#{addMachineDetails.manufacturerTypeChange}"
+																						update="model,nameOfApprovingAgencyPanel,typeApprovalNoPanel" />
+																					<f:selectItem itemLabel="Select manufacturer"
+																						itemValue="999" noSelectionOption="true" />
+																					<f:selectItems
+																						value="#{addMachineDetails.manufacturerMap}" />
+																				</p:selectOneMenu>
+																				<p:tooltip id="toolTipcompanyname" for="companyname"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.modelRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="model"
+																						value="#{addMachineDetails.machineDetailsConfiguration.modelLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+																				<p:selectOneMenu id="model" filter="true"
+																					title="#{addMachineDetails.machineDetailsConfiguration.modelTitle}"
+																					filterMatchMode="startsWith"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.modelDisabled or addMachineDetails.amcDetailsDisabled}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.model_code}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.modelRequired}"
+																					style="width:150px">
+																					<p:ajax
+																						listener="#{addMachineDetails.machineModelTypeChange}"
+																						update="typeApprovalNoPanel,nameOfApprovingAgencyPanel" />
+																					<f:selectItem itemLabel="Select model"
+																						itemValue="999" noSelectionOption="true" />
+																					<f:selectItems
+																						value="#{addMachineDetails.machineModelMap}" />
+																				</p:selectOneMenu>
+
+
+																				<p:tooltip id="toolTipmodel" for="model"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+															</div>
+															
+															
+															
+															
+															
+															
+															
+															<h:panelGroup id="typeApprovalNoPanel">
+															
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+																
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																				<p:outputLabel for="typeApprovalNo"
+																						value="#{addMachineDetails.machineDetailsConfiguration.typeApprovalNoLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+
+																				<p:selectOneMenu id="typeApprovalNo" filter="true"
+																					title="#{addMachineDetails.machineDetailsConfiguration.typeApprovalNoTitle}"
+																					filterMatchMode="startsWith"
+																					value="#{addMachineDetails.tempMachineDetailsTo.typeApprovalNo}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.typeApprovalNoRequired}"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.typeApprovalNoDisabled or addMachineDetails.amcDetailsDisabled}"
+																					style="width:150px">
+																					<p:ajax
+																						listener="#{addMachineDetails.typeApprovalDetailsChange}"
+																						update="nameOfApprovingAgencyPanel" />
+																					<f:selectItem
+																						itemLabel="Select Type Approval Number"
+																						itemValue="999" noSelectionOption="true" />
+																					<f:selectItems
+																						value="#{addMachineDetails.typeApprovalDetailsMap}" />
+																				</p:selectOneMenu>
+																				<p:tooltip id="toolTiptypeApprovalNo"
+																					for="typeApprovalNo" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																						<p:outputLabel for="serialNo"
+																						value="#{addMachineDetails.machineDetailsConfiguration.machineserialNoLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+																				<p:inputText id="serialNo" autocomplete="off"
+																					title="#{addMachineDetails.machineDetailsConfiguration.machineserialNoTitle}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.machineserialNo}"
+																					onkeyup="makeCaps(this)"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.machineserialNoDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					converter="toUpperCaseConverter" maxlength="50"
+																					required="#{addMachineDetails.machineDetailsConfiguration.machineserialNoRequired}" />
+																				<p:tooltip id="toolTipserialNo" for="serialNo"
+																					showEvent="focus" hideEvent="blur" />
+
+
+																				
+																			</div>
+																		</div>
+																	</div>
+																
+															</div>
+															</h:panelGroup>
+															
+															
+															
+															
+															
+															
+
+
+															<h:panelGroup id="nameOfApprovingAgencyPanel"
+																rendered="#{addMachineDetails.machineDetailsConfiguration.nameOfApprovingAgencyRandared}">
+																<div class="ui-grid-col-8 mar-bot">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-5"></div>
+																		<div class="ui-grid-col-3">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="nameOfApprovingAgency"
+																					value="#{addMachineDetails.machineDetailsConfiguration.nameOfApprovingAgencyLabel}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-4">
+
+																			<p:inputText id="nameOfApprovingAgency"
+																				autocomplete="off"
+																				title="#{addMachineDetails.machineDetailsConfiguration.nameOfApprovingAgencyTitle}"
+																				value="#{addMachineDetails.tempMachineDetailsTo.nameOfApprovingAgency}"
+																				onkeyup="makeCaps(this)" disabled="true"
+																				converter="toUpperCaseConverter" maxlength="50"
+																				required="#{addMachineDetails.machineDetailsConfiguration.nameOfApprovingAgencyRequired}" />
+																			<p:tooltip id="toolTipnameOfApprovingAgency"
+																				for="nameOfApprovingAgency" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+																	<div class="clear"></div>
+																</div>
+															
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+
+																
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="approvingDate"
+																						value="#{addMachineDetails.machineDetailsConfiguration.approvingDateLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:calendar id="approvingDate" autocomplete="off"
+																					navigator="true" pattern="dd/MMM/yyyy"
+																					readonlyInput="true" disabled="true"
+																					title="#{addMachineDetails.machineDetailsConfiguration.approvingDateTitle}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.approvingDate}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.approvingDateRequired}" />
+																				<p:tooltip id="toolTipapprovingDate"
+																					for="approvingDate" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																				<p:outputLabel for="typeApprovingUptoDate"
+																					value="#{addMachineDetails.machineDetailsConfiguration.typeApprovingUptoDateLabel}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-4">
+
+																			<p:calendar id="typeApprovingUptoDate"
+																				autocomplete="off" navigator="true"
+																				pattern="dd/MMM/yyyy" readonlyInput="true"
+																				disabled="true"
+																				title="#{addMachineDetails.machineDetailsConfiguration.typeApprovingUptoDateTitle}"
+																				value="#{addMachineDetails.tempMachineDetailsTo.typeApprovingUptoDate}"
+																				required="#{addMachineDetails.machineDetailsConfiguration.typeApprovingUptoDateRequired}" />
+																			<p:tooltip id="toolTiptypeApprovingUptoDate"
+																				for="typeApprovingUptoDate" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+																	</div>
+																
+
+															</div>
+</h:panelGroup>
+
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.manufactureYearRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="manufactureYear"
+																						value="#{addMachineDetails.machineDetailsConfiguration.manufactureYearLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																					<p:calendar id="manufactureYear" autocomplete="off"
+																						navigator="true" pattern="yyyy"
+																						readonlyInput="true" yearRange="c-10:c+0"
+																						title="#{addMachineDetails.machineDetailsConfiguration.manufactureYearTitle}"
+																						value="#{addMachineDetails.tempMachineDetailsTo.manuDate}"
+																						required="#{addMachineDetails.machineDetailsConfiguration.manufactureYearRequired}"
+																						disabled="#{addMachineDetails.machineDetailsConfiguration.manufactureYearDisabled or  addMachineDetails.amcDetailsDisabled}">
+																						<p:ajax event="dateSelect"
+																							listener="#{addMachineDetails.onRegDateSelect}" />
+																					</p:calendar>
+																					<p:tooltip id="toolTipmanufactureYear"
+																						
+																						for="manufactureYear" showEvent="focus"
+																						hideEvent="blur" />
+																						
+																			
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.lamdaTestcapabilityRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="lamdaTestcapability"
+																						value="#{addMachineDetails.machineDetailsConfiguration.lamdaTestcapabilityLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:selectBooleanCheckbox id="lamdaTestcapability"
+																					title="#{addMachineDetails.machineDetailsConfiguration.lamdaTestcapabilityTitle}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.lamdaTestcapability}"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.lamdaTestcapabilityDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.lamdaTestcapabilityRequired}" />
+																				<p:tooltip id="toolTiplamdaTestcapability"
+																					for="lamdaTestcapability" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+															</div>
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.rectoficationDetailsRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="rectoficationDetails"
+																						value="#{addMachineDetails.machineDetailsConfiguration.rectoficationDetailsLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:inputText id="rectoficationDetails"
+																					autocomplete="off"
+																					title="#{addMachineDetails.machineDetailsConfiguration.rectoficationDetailsTitle}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.rectoficationDetails}"
+																					onkeyup="makeCaps(this)"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.rectoficationDetailsDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					converter="toUpperCaseConverter" maxlength="50" />
+																				<p:tooltip id="toolTiprectoficationDetails"
+																					for="rectoficationDetails" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.rectoficationTypeApprovalNoRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="rectoficationTypeApprovalNo"
+																						value="#{addMachineDetails.machineDetailsConfiguration.rectoficationTypeApprovalNoLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:inputText id="rectoficationTypeApprovalNo"
+																					autocomplete="off"
+																					title="#{addMachineDetails.machineDetailsConfiguration.rectoficationTypeApprovalNoTitle}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.rectoficationTypeApprovalNo}"
+																					onkeyup="makeCaps(this)"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.rectoficationTypeApprovalNoDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					converter="toUpperCaseConverter" maxlength="50" />
+																				<p:tooltip id="toolTipRectoficationTypeApprovalNo"
+																					for="rectoficationTypeApprovalNo" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+															</div>
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.bsNormsIdRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="bsNormsId"
+																						value="#{addMachineDetails.machineDetailsConfiguration.bsNormsIdLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:selectOneMenu id="bsNormsId" filter="true"
+																					title="#{addMachineDetails.machineDetailsConfiguration.bsNormsIdTitle}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.bsNormsIdRequired}"
+																					filterMatchMode="startsWith"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.bsNormsIdDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.bsNormsId}"
+																					style="width:150px">
+																					<f:selectItem itemLabel="Select BS Noms"
+																						itemValue="" noSelectionOption="true" />
+
+																					<f:selectItems
+																						value="#{addMachineDetails.bsNomsMap}" />
+
+
+																				</p:selectOneMenu>
+
+																				<p:tooltip id="toolTipbsNormsId" for="bsNormsId"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.bsNormsUptoDateRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="bsNormsUptoDate"
+																						value="#{addMachineDetails.machineDetailsConfiguration.bsNormsUptoDateLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:calendar id="bsNormsUptoDate" autocomplete="off"
+																					navigator="true" pattern="dd/MMM/yyyy"
+																					readonlyInput="true"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.bsNormsUptoDateDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					title="#{addMachineDetails.machineDetailsConfiguration.bsNormsUptoDateTitle}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.bsNormsUptoDate}"
+																					/>
+																				<p:tooltip id="toolTipbsNormsUptoDate"
+																					for="bsNormsUptoDate" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+															</div>
+
+
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.amcDateRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="amcDate"
+																						value="#{addMachineDetails.machineDetailsConfiguration.amcDateLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+
+																				<p:calendar id="amcDate" autocomplete="off"
+																					navigator="true" pattern="dd/MMM/yyyy"
+																					readonlyInput="true"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.amcDateDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					title="#{addMachineDetails.machineDetailsConfiguration.amcDateTitle}"
+																					maxdate="#{addMachineDetails.amcMaxDate}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.amcDate}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.amcDateRequired or addMachineDetails.amcDetailsRequired}">
+																					<p:ajax event="dateSelect"
+																						listener="#{addMachineDetails.onDateSelect}"
+																						update="amcExpiryDate" />
+																				</p:calendar>
+																				<p:tooltip id="toolTipamcDate" for="amcDate"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.amcExpiryDateRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="amcExpiryDate"
+																						value="#{addMachineDetails.machineDetailsConfiguration.amcExpiryDateLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:calendar id="amcExpiryDate" autocomplete="off"
+																					navigator="true" pattern="dd/MMM/yyyy"
+																					readonlyInput="true"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.amcExpiryDateDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					title="#{addMachineDetails.machineDetailsConfiguration.amcExpiryDateTitle}"
+																					maxdate="#{addMachineDetails.amcExpiryMaxDate}"
+																					mindate="#{addMachineDetails.amcExpiryMinDate}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.amcExpiryDate}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.amcExpiryDateRequired or addMachineDetails.amcDetailsRequired}" />
+																				<p:tooltip id="toolTipamcExpiryDate"
+																					for="amcExpiryDate" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+
+															</div>
+
+
+
+
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationFromDateRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="addMachineDetailsFromDate"
+																						value="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationFromDateLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+
+																				<p:calendar id="addMachineDetailsFromDate"
+																					autocomplete="off" navigator="true"
+																					pattern="dd/MMM/yyyy" readonlyInput="true"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationFromDateDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					title="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationFromDateTitle}"
+																					maxdate="#{addMachineDetails.machineCalibrationFromMaxDate}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.machineCalibrationFromDate}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationFromDateRequired}">
+																					<p:ajax event="dateSelect"
+																						listener="#{addMachineDetails.onMachineCalibrationFromDateSelect}"
+																						update="addMachineDetailsToDate" />
+																				</p:calendar>
+																				<p:tooltip id="toolTipaddMachineDetailsFromDate"
+																					for="addMachineDetailsFromDate" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationToDateRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="addMachineDetailsToDate"
+																						value="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationToDateLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-4">
+
+																				<p:calendar id="addMachineDetailsToDate"
+																					autocomplete="off" navigator="true"
+																					pattern="dd/MMM/yyyy" readonlyInput="true"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationToDateDisabled or  addMachineDetails.amcDetailsDisabled}"
+																					title="#{addMachineDetails.machineDetailsConfiguration.machineCalibrationToDateTitle}"
+																					maxdate="#{addMachineDetails.machineCalibrationToMaxDate}"
+																					mindate="#{addMachineDetails.machineCalibrationToMinDate}"
+																					value="#{addMachineDetails.tempMachineDetailsTo.machineCalibrationToDate}"
+																					required="#{addMachineDetails.machineDetailsConfiguration.amcExpiryDateRequired}" />
+																				<p:tooltip id="toolTipaddMachineDetailsToDate"
+																					for="addMachineDetailsToDate" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+															</div>
+
+
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<h:panelGroup
+																	rendered="#{addMachineDetails.machineDetailsConfiguration.machineDetailsDocumentUploadRandared}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="documentUploadApplicationId"
+																						value="#{addMachineDetails.machineDetailsConfiguration.machineDetailsDocumentUploadLabel}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+
+																				<p:fileUpload id="documentUploadApplicationId"
+																					update="uploadedFileName"
+																					disabled="#{addMachineDetails.machineDetailsConfiguration.machineDetailsDocumentUploadDisabled}"
+																					fileUploadListener="#{addMachineDetails.onfileUpload}"
+																					mode="advanced" auto="true" sizeLimit="1000000"
+																					required="#{addMachineDetails.machineDetailsConfiguration.machineDetailsDocumentUploadRequired}"
+																					allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|PDF)$/" />
+																				<p:tooltip id="toolTipdocumentUploadApplicationId"
+																					for="documentUploadApplicationId" showEvent="focus"
+																					hideEvent="blur" />
+																				<h:outputText id="uploadedFileName"
+																					value="#{addMachineDetails.uploadedFileName}" />
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+															</div>
+
+
+
+														</h:panelGroup>
+													</p:panel>
+
+
+
+												</h:panelGroup>
+
+
+
+												<h:panelGroup id="applicationAmount">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.applicationAmt}"
+																			rendered="#{addMachineDetails.applicationAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationAmount1"
+																		rendered="#{addMachineDetails.applicationAmountRandered}"
+																		value="#{addMachineDetails.applicationAmount}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+													
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge}"
+																			rendered="#{addMachineDetails.application_user_charge1_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge1_required"
+																		rendered="#{addMachineDetails.application_user_charge1_required}"
+																		value="#{addMachineDetails.application_user_charge1}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+													
+													
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge1}"
+																			rendered="#{addMachineDetails.application_user_charge2_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge2_required"
+																		rendered="#{addMachineDetails.application_user_charge2_required}"
+																		value="#{addMachineDetails.application_user_charge2}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+													
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.totalAmount}"
+																			rendered="#{addMachineDetails.applicationTotalAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationTotalAmount"
+																		rendered="#{addMachineDetails.applicationTotalAmountRandered}"
+																		value="#{addMachineDetails.applicationTotalAmount}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="paymentType"
+																			rendered="#{addMachineDetails.paymentModeRandered}"
+																			value="Payment Type " />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:selectOneMenu id="paymentType"
+																		rendered="#{addMachineDetails.paymentModeRandered}"
+																		value="#{addMachineDetails.paymentMode}"
+																		required="true" style="width:150px">
+
+
+																		<f:selectItems value="#{addMachineDetails.paymentType}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+												</h:panelGroup>
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.save}" ajax="false"
+															action="#{addMachineDetails.SaveUserDtls}"
+															rendered="#{addMachineDetails.saveBtnRandared}"
+															update=":addMachineDetails,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.deleteRecord}" ajax="false"
+															action="#{addMachineDetails.DeleteRecord}"
+															rendered="#{addMachineDetails.deleteBtnRandered}"
+															update=":addMachineDetails,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{addMachineDetails.reset}"
+															update=":addMachineDetails,:menuForm"></p:commandButton>
+															
+															<p:commandButton value="#{msg.chekfrmbank}" ajax="false"
+															rendered="#{addMachineDetails.checkFailBtnRandered}"
+															actionListener="#{addMachineDetails.checktoBank}" />
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

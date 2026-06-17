@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c ="http://java.sun.com/jsp/jstl/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+		<h:form id="formEpucReport" style="width: 100%" prependId="false">
+			<p:panel id="panel">
+			<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+											header="E pollution Report">
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+												<div class="ui-grid-row" >
+													<h:panelGroup rendered="#{epollutionReport.officeRander}"> 	
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel for="rto" value="Office" />
+														</label>
+														<p:selectOneMenu id="rto" required="false"
+															value="#{epollutionReport.ofcCode}"  filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																listener="#{epollutionReport.onOfficeChange}"
+																update="formEpucReport"  />
+															<f:selectItem itemLabel="All"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems var="item"
+																value="#{epollutionReport.officePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+														</div>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{epollutionReport.puccCenterRandared}" >
+														<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel
+																for="puccCenter" value="Pucc Center" />
+														</label>
+														<p:selectOneMenu id="puccCenter" required="false"
+															value="#{epollutionReport.puccCenterCode}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																
+																update="formEpucReport" />
+															<f:selectItem itemLabel="All"
+																itemValue="999999" noSelectionOption="true" />
+
+															<f:selectItems var="item"
+																value="#{epollutionReport.pucCentrePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+														
+														
+													
+														</div>
+														
+														
+								</h:panelGroup>
+								
+									<h:panelGroup rendered="true" >
+														<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel
+																for="machineType" value="Machine Type" />
+														</label>
+														<p:selectOneMenu id="machineType" required="false"
+															value="#{epollutionReport.machineType}"
+															filter="true" filterMatchMode="startsWith">
+															
+															<f:selectItem itemLabel="All"
+																itemValue="999999" noSelectionOption="true" />
+
+															<f:selectItem itemLabel="Opacity Meter (DIESEL)"
+																itemValue="1" noSelectionOption="true" />
+																
+																<f:selectItem itemLabel="Multi Gas Analyser(Petrol/CNG/LPG)"
+																itemValue="2" noSelectionOption="true" />
+														</p:selectOneMenu>
+														</div>
+														
+														
+								</h:panelGroup>
+								
+															
+								</div>	
+												
+								<div class="ui-grid-row" >
+								
+							
+								<h:panelGroup>	
+									<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+															</label>
+															<p:calendar id="fromDate" navigator="true" required="true"
+														requiredMessage="from date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{epollutionReport.fromMaxDate}"
+														value="#{epollutionReport.fromDate}">													
+													</p:calendar>
+
+												
+												
+											</div>	
+											
+												</h:panelGroup>	
+												<h:panelGroup>	
+													<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															for="toDate"
+															value="To Date" />
+															</label>
+													<p:calendar id="toDate" navigator="true" required="true"
+														requiredMessage="To date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{epollutionReport.toMaxDate}"
+														value="#{epollutionReport.toDate}">
+													</p:calendar>
+
+												
+												</div>
+												</h:panelGroup>
+
+										</div>
+										
+										<div class="ui-grid-col-12">
+
+												<h:panelGroup>
+														<h:panelGroup>
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="Get Details" id="saveBtn"
+																onclick="PF('dlgwait').show(); return true;" oncomplete="PF('dlgwait').hide();"
+																action="#{epollutionReport.getDetails}"
+																update="formEpucReport">
+															</p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																action="#{epollutionReport.reset}"
+																update="formEpucReport">
+															</p:commandButton>
+															
+															<p:commandButton
+														value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{epollutionReport.downloadReport}">
+														<p:fileDownload value="#{epollutionReport.file}" />
+													</p:commandButton>
+													
+														</div>
+													</div>
+												</h:panelGroup>
+												</h:panelGroup>
+
+											</div>
+											
+											<h:panelGroup>
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+													
+														<p:dataTable id="rechargeReportId" var="puccSummeryVar"
+															rendered="true"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															value="#{epollutionReport.reportDetails}"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																
+																<div align="center">
+																<p:outputLabel value="EPucc Pollution Report" />
+																
+																</div>	
+																
+																<div align="left">
+																
+																
+																</div>
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="rechargeReportId"
+																		fileName="epollutionReport"
+																		preProcessor="#{epollutionReport.printPDFFile}" />
+																</h:commandLink>
+																
+															</f:facet>
+															<!-- <p:columnGroup type="header">
+															<p:row>
+																<p:column colspan="5" style="text-align:Center" headerText="#{epollutionReport.pucCentreName}" />
+															</p:row>
+															</p:columnGroup> -->
+															
+															<p:column headerText="S. No.">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+															
+															<p:column headerText="Pucc Centre Code">
+																<h:outputText value="#{puccSummeryVar.pucCentreCode}" />
+															</p:column>
+															
+															<p:column headerText="Pucc Cemtre Name">
+																<h:outputText value="#{puccSummeryVar.puccCentreName}" />
+															</p:column>
+															
+															<p:column headerText="Pucc Cemtre Address">
+																<h:outputText value="#{puccSummeryVar.pucCentreAddress}" />
+															</p:column>
+															
+															<p:column headerText="Office">
+																<h:outputText value="#{puccSummeryVar.office}" />
+															</p:column>
+															
+															<p:column headerText="Vehcile Number">
+																<h:outputText value="#{puccSummeryVar.vchNumber}" />
+															</p:column>
+															
+															<p:column headerText="Contact Number" rendered="#{epollutionReport.randerPuccMobile}">
+																<h:outputText value="#{puccSummeryVar.contactNo}" />
+															</p:column>
+															
+															<p:column headerText="Pucc Certificate No">
+																<h:outputText value="#{puccSummeryVar.certificateNo}" />
+															</p:column>
+															
+															
+															<p:column headerText="Pucc From">
+																<h:outputText value="#{puccSummeryVar.fromDate}" />
+															</p:column>
+															
+															
+															<p:column headerText="Pucc upto">
+																<h:outputText value="#{puccSummeryVar.upDate}" />
+															</p:column>
+															
+																				
+															<p:column headerText="vehcile Type">
+																<h:outputText value="#{puccSummeryVar.vchType}" />
+															</p:column>
+															
+															
+															<p:column headerText="Norm Follows">
+																<h:outputText value="#{puccSummeryVar.vchNorms}" />
+															</p:column>
+															
+															<p:column headerText="Test Result">
+																<h:outputText value="#{puccSummeryVar.testResult}" />
+															</p:column>
+															
+															<p:column headerText="Prescribed Standard CO">
+																<h:outputText value="#{puccSummeryVar.prescribedStandardC0}" >
+																	
+																</h:outputText>
+															</p:column>
+															
+															
+															
+															<p:column headerText="Emission level of CO">
+																<h:outputText value="#{puccSummeryVar.mesuredLvlCO}" >
+																	
+																</h:outputText>
+															</p:column>
+															
+															<p:column headerText="Emission level of CO Corrected">
+																<h:outputText value="#{puccSummeryVar.emmissionLvlCO}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															
+															<p:column headerText="Prescribed Standard  HC">
+																<h:outputText value="#{puccSummeryVar.prescribedHC}">
+																
+																</h:outputText>
+															</p:column>
+															
+															
+															
+															
+															<p:column headerText="Emission level of HC">
+																<h:outputText value="#{puccSummeryVar.emmissionLvlHC}">
+																
+																</h:outputText>
+															</p:column>
+															
+														
+															
+															<p:column headerText="Emission level of O2">
+																<h:outputText value="#{puccSummeryVar.emmissionLvlO2}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															<p:column headerText="Emission level of CO2">
+																<h:outputText value="#{puccSummeryVar.emmissionLvlCO2}" >
+																
+																</h:outputText>
+															</p:column>
+															<p:column headerText="Prescribed Hi idle limit lamda RPM">
+																<h:outputText value="#{puccSummeryVar.prescribed_high_idle_emission_limit_lamdarpm}" >
+															
+																</h:outputText>
+															</p:column>
+															
+															<p:column headerText="Lambda Val">
+																<h:outputText value="#{puccSummeryVar.measured_lambda_value}" >
+																
+																</h:outputText>
+															</p:column>
+														
+																<p:column headerText="Measuredued Hi idle Emmision labda RPM">
+																<h:outputText value="#{puccSummeryVar.emmissionLvlRPM}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															<p:column headerText="Light absorption cofficient">
+																<h:outputText value="#{puccSummeryVar.prescribed_light_absorption_coefficient}" >
+																
+																</h:outputText>
+																
+															</p:column>
+															
+															<p:column headerText="K value">
+																<h:outputText value="#{puccSummeryVar.kval}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															<p:column headerText="Min RPM">
+															<h:outputText value="#{puccSummeryVar.minRpm}" />
+															</p:column>
+															
+															<p:column headerText="Max RPM">
+															<h:outputText value="#{puccSummeryVar.maxRpm}"/>
+															</p:column>
+															
+															<p:column headerText="Transaction Date">
+																<h:outputText value="#{puccSummeryVar.trxDate}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															
+																
+															<p:column headerText="Maker">
+																<h:outputText value="#{puccSummeryVar.maker}" >
+																
+																</h:outputText>
+															</p:column>
+															
+																
+															<p:column headerText="Madel">
+																<h:outputText value="#{puccSummeryVar.model}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															
+															<p:column headerText="Stroke">
+																<h:outputText value="#{puccSummeryVar.stroke}" >
+																
+																</h:outputText>
+															</p:column>
+															
+															</p:dataTable>
+													</div>
+													</div>
+													</h:panelGroup>
+													
+											
+											
+									</p:panel>
+									
+							</div>
+							</div>
+						    </div>
+						   </div>
+			
+			</p:panel>
+			<p:dialog header="Please Wait" widgetVar="dlgwait" modal="true" height="750px;">                  
+ <p:graphicImage name="images/ajax_loader_blue.gif" />
+</p:dialog>
+			
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

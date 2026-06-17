@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/templateDarpan.xhtml"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+	<h:head>
+<script>
+
+$(document).ready(function () {    
+    let url = window.location.href;
+    var splitUrl = url.split('?');
+    if (splitUrl.length > 1) {
+        let params = new URLSearchParams(splitUrl[1]);
+
+        params.delete("cpat");
+        if (params.toString() != "")
+            ChangeUrl('Url', splitUrl[0] + '?' + params);
+        else
+            ChangeUrl('Url', splitUrl[0] + params);
+    }
+
+});
+
+
+function ChangeUrl(title, url) {
+    if (typeof (history.pushState) != "undefined") {
+        var obj = { Title: title, Url: url };
+        history.pushState(obj, obj.Title, obj.Url);
+    } else {
+        alert("Browser does not support HTML5.");
+    }
+}
+setTimeOut(function(){alert('hello')},1000)
+</script>
+</h:head>
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formpucCenterList" style="width: 100%"
+						prependId="false">
+<h4>
+<p:messages id="messages" showDetail="true"
+showSummary="false" autoUpdate="true" closable="true" />
+	
+</h4>
+											
+
+						<h:panelGroup id="amcDtlsMachineBased">
+
+							<h:panelGroup rendered="#{darpan.displayReport}">
+								<div class="ui-grid-col-12">
+									<p:dataTable var="data" id="model"
+										value="#{darpan.puccDarpans}" styleClass="big-font"
+										paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+										paginator="true" rows="50" rowIndexVar="index">
+										<f:facet name="header">
+											<p:outputLabel value="Darpan Summary Report "
+												style="font-weight:bold" />
+
+										
+											
+											<h:commandLink id="pdfc" title="Export to PDF Secure"
+												ajax="false" icon="ui-icon-arrowthick-1-s"
+												actionListener="#{darpan.downloadPDFSummaryReport}">
+												<p:fileDownload value="#{darpan.file}" />
+												<p:graphicImage name="/images/pdf.png" />
+											</h:commandLink> 
+
+											<h:commandLink id="excel" title="Export to excel"
+												ajax="false" icon="ui-icon-arrowthick-1-s"
+												actionListener="#{darpan.printExcelFileTEST}">
+												<p:fileDownload value="#{darpan.file1}" />
+												<p:graphicImage name="/images/excel.png" />
+											</h:commandLink>
+											
+													
+								<p:commandButton 
+    value="Project related Important Information" 
+    ajax="false"
+    actionListener="#{darpan.importantInfo}"
+    oncomplete="PF('myDialogWidget').show()"
+    update="darpanReportPopup1 formpucCenterList myDialogWidget"
+/>
+											
+											
+										
+										</f:facet>
+
+										<p:column headerText="#{msg.slno}">
+											<h:outputText value="#{index + 1}" />
+										</p:column>
+
+										<p:column headerText="Date" style="font-weight:bold">
+											<h:outputText value="#{data.pushedDate}" />
+										</p:column>
+
+										<p:column headerText="District Name" style="font-weight:bold">
+											<h:outputText value="#{data.offcName}" />
+										</p:column>
+
+
+
+										<p:column headerText="Total Applications">
+
+											<p:commandLink action="#{darpan.getDetailReport}"
+												
+												update="darpanReportPopup ,formpucCenterList,dataTable"
+												value="#{data.kpi1}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="T" />
+											</p:commandLink>
+
+
+
+										</p:column>
+
+										<p:column headerText="Approved Application">
+
+
+											<p:commandLink action="#{darpan.getDetailReport}"
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi2}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="A" />
+											</p:commandLink>
+
+										</p:column>
+										<p:column headerText="Rejected Application">
+
+											<p:commandLink action="#{darpan.getDetailReport}"
+												
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi3}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="R" />
+											</p:commandLink>
+
+
+										</p:column>
+
+										<p:column headerText="Pending Application(In Time)">
+
+
+											<p:commandLink action="#{darpan.getDetailReport}"
+												
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi4}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="PI" />
+											</p:commandLink>
+										</p:column>
+
+										<p:column headerText="Pending Application(Out Time)">
+											<p:commandLink action="#{darpan.getDetailReport}"
+												
+												update="darpanReportPopup,formpucCenterList,dataTable"
+												value="#{data.kpi5}">
+												<f:param name="RTOCOde" value="#{data.offcd}" />
+												<f:param name="PushedDate" value="#{data.pushedDate}" />
+												<f:param name="RTOName" value="#{data.offcName}" />
+												<f:param name="requestType" value="PO" />
+											</p:commandLink>
+										</p:column>
+
+									</p:dataTable>
+
+								</div>
+
+							</h:panelGroup>
+
+
+
+						</h:panelGroup>
+						
+						
+							<h:panelGroup id="darpanReportPopup1">
+						
+						 <p:dialog 
+        header="Project (New Test Pollution Scheme) related Important Information  " 
+        widgetVar="myDialogWidget" 
+        modal="true" 
+        width="1000" height="500" id="myDialogWidget"
+        resizable="true"
+    >
+    <div id="dataTable1">
+             
+             <table border="1" width="900px;">
+             <tr>
+             <td colspan="3" style="font-weight:bold">Project (New Test Pollution Scheme) related Important Information</td>
+             </tr>
+             <tr>
+             <th style="font-weight:bold"> S.No
+             </th>
+              <th style="font-weight:bold"> Key Summary
+             </th >
+              <th style="font-weight:bold"> Key Details
+             </th>
+             </tr>
+             <tr>
+             <td>1</td>
+             <td>Project Name</td>
+             <td>New Pollution Test Centre Establishment</td>
+             
+             </tr>
+             
+              <tr>
+              <td>2</td>
+             <td>Project Summary</td>
+             <td><p>Setting up a pollution test centre in India involves compliance with the Central Motor Vehicles Rules (CMVR) and guidelines issued by the State Transport Department. These centres are authorized to conduct Pollution Under Control (PUC) tests for vehicles and issue valid certificates
+               </p>
+             </td>
+           
+             </tr>
+             
+            
+             
+              <tr>
+              <td>3</td>
+             <td>Project StartDate</td>
+             <td> 01-04-2022</td>
+             
+             </tr>
+             <tr>
+              <td>4</td>
+             <td>Approve application count till Last Pushed date</td>
+             <td> #{darpan.approvedApplictaions}</td>
+             
+             </tr>
+			 
+			 <tr>
+			 <td>5</td>
+             <td>Process of Application</td>
+             <td> •Apply on the https://puc.parivahan.gov.in/puc/​ portal <br/> 
+			• Fill out the application form <br/> •Upload the required documents <br/> •Pay the prescribed fee <br/> 
+			 •Submit the application.</td>
+             
+             </tr>
+			 
+			 <tr>
+			  <td>6</td>
+             <td>Important Document</td>
+             <td> • Application form For New/Renew/Address Change Form<br/>
+• Calibaration Certificate <br/>
+• Invoice Bill of Machine <br/>
+• Rent Agreement/Registry <br/>
+• Type Approval of Machine<br/>
+• Operator ID Proof<br/>
+• Owner ID Prroof<br/>
+• Qulification of operator<br/>
+• Firm/Comapany/Garrage/NGO Crtificate</td>
+             
+             </tr>
+			 <tr>
+			  <td>7</td>
+             <td>Project Profitability</td>
+             <td>NA</td>
+             
+             </tr>
+			 
+			 <tr>
+			  <td>8</td>
+             <td>Government Order</td>
+             <td> Rule 115 of CMVR-1989</td>
+             
+             </tr>
+			 
+             </table>
+             </div>
+    </p:dialog>
+    </h:panelGroup>
+								
+						
+						<h:panelGroup id="darpanReportPopup">
+						
+						
+						
+						#{darpan.puccDetailsData.size()}
+							<p:dialog header="#{darpan.dtlReportHeading}" modal="true"
+								width="1200" height="700" widgetVar="helpWidget"
+								scrollable="true" id="dlg">
+								
+								
+								
+								
+								
+									
+									
+									   			    
+									  
+			 
+			 <p:dataTable id="dataTable"
+             var="data"
+             widgetVar="dataTable"
+             value="#{darpan.puccDetailsData}"
+             filteredValue="#{darpan.filteredPuccDetailsData}"
+             paginator="true"
+             rows="14"
+             globalFilter="globalFilter">
+
+
+
+
+
+									    
+									
+									
+									
+									<f:facet name="header">
+									
+									<div class="ui-grid-col-3 ">
+										<label class="">
+															<p:outputLabel
+															
+															
+															value="ApplicationId"/>
+															<p:inputText id="applicationID" value="#{darpan.applicationId}"  ></p:inputText>
+															
+
+												</label>
+												</div>
+									
+									<div class="ui-grid-col-3 ">
+										<label class="">
+															<p:outputLabel
+															
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+															
+															<p:calendar id="fromDate" navigator="true" 
+														
+														pattern="dd/MMM/yyyy"  maxdate="#{darpan.fromMaxDate}"
+														value="#{darpan.fromDate}" >													
+													</p:calendar>
+
+												</label>
+												</div>
+												<div class="ui-grid-col-3 ">
+												<label class="">
+															<p:outputLabel
+															for="toDate"
+															value="To Date" />
+													<p:calendar id="toDate" navigator="true"  pattern="dd/MMM/yyyy"
+														maxdate="#{darpan.toMaxDate}"
+														value="#{darpan.toDate}">
+													</p:calendar>
+
+												</label>
+												</div>
+												<div class="ui-grid-col-3 ">
+												<label class="">
+															<p:commandButton value="Search" id="saveBtn"
+																action="#{darpan.getDetails}"
+																update="dataTable">
+															</p:commandButton>
+															</label>
+												</div>
+										<div class="ui-grid-col-12 ">		
+										<p:outputLabel value="#{darpan.dtlReportHeading}"
+											style="font-weight:bold" />
+											</div>
+
+										
+										<h:commandLink id="pdf2" title="Download pdf file" ajax="false"
+											icon="ui-icon-arrowthick-1-s"
+											actionListener="#{darpan.downloadPDFPOPUPReport}">
+											<p:fileDownload value="#{darpan.file2}" />
+											<p:graphicImage name="/images/pdf.png" />
+										</h:commandLink>
+										
+										
+
+										<h:commandLink id="excel" title="Export to excel" ajax="false"
+											icon="ui-icon-arrowthick-1-s"
+											actionListener="#{darpan.printPOPUPExcelFile}">
+											<p:fileDownload value="#{darpan.file2}" />
+											<p:graphicImage name="/images/excel.png" />
+										</h:commandLink>
+
+									</f:facet>
+									
+									
+									    <f:facet name="header">
+        <p:inputText id="globalFilter"
+                     placeholder="Global Search"
+                     onkeyup="PF('dataTable').filter()"
+                     style="width:250px" />
+    </f:facet>
+
+
+									<p:column headerText="#{msg.slno}">
+										<h:outputText value="#{index + 1}" />
+									</p:column>
+									<p:column headerText="Application Date" filterBy="#{data.applicationDate}">
+										<h:outputText value="#{data.applicationDate}" />
+									</p:column>
+
+									<p:column headerText="Application ID" filterBy="#{data.application_id}">
+										<h:outputText value="#{data.application_id}" />
+									</p:column>
+
+
+
+
+									<p:column headerText="Application Status" filterBy="#{data.appStatus}">
+										<h:outputText value="#{data.appStatus}" />
+									</p:column>
+
+
+									<p:column headerText="Pucc Authorised Name" filterBy="#{data.puccAuthorisedName}">
+										<h:outputText value="#{data.puccAuthorisedName}" />
+									</p:column>
+
+
+									<p:column headerText="Pucc Authorised Person" filterBy="#{data.puccAuthorisedPerson}">
+										<h:outputText value="#{data.puccAuthorisedPerson}" />
+									</p:column>
+
+
+
+
+									<p:column headerText="Mobile Number" filterBy="#{data.mobileNumber}">
+										<h:outputText value="#{data.mobileNumber}" />
+									</p:column>
+									<p:column headerText="Pucc Addresss " filterBy="#{data.puccAddresss}">
+										<h:outputText value="#{data.puccAddresss}" />
+									</p:column>
+								</p:dataTable>
+							</p:dialog>
+						</h:panelGroup>
+
+
+					</h:form>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formsiteVerification" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="OPERATOR APPROVAL">
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccApproveStatus" value="Verification Status " />
+
+														</label>
+														<p:selectOneMenu id="puccApproveStatus"
+															value="#{operatorApproval.puccApprovedStatus}"
+															style="width:150px">
+															<p:ajax
+																listener="#{operatorApproval.onPuccApproveStatusChane}"
+																update="checkboxDT" />
+															<f:selectItem itemLabel="Select Approve Status"
+																itemValue="no" noSelectionOption="true" />
+															<f:selectItems
+																value="#{operatorApproval.puccApprovedStatusMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<p:dataTable id="checkboxDT" var="pucc"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" selectionMode="single"
+															styleClass="big-font"
+															value="#{operatorApproval.operatorDetails}"
+															filteredValue="#{operatorApproval.filterDocumentVerifyList}"
+															rowKey="#{pucc.puccCentreAppId}" style="margin-bottom:0">
+
+															<p:ajax event="rowSelect"
+																oncomplete="PF('multiCarDialog').show()"
+																listener="#{operatorApproval.onRowSelect}"
+																update=":formsiteVerification:multiCarDetail" />
+															<p:ajax event="rowUnselect"
+																listener="#{operatorApproval.onRowUnselect}"
+																update=":formsiteVerification:multiCarDetail" />
+															<f:facet name="header">
+																<p:outputLabel value="Change Operator Details Approval "
+																	style="color:#fff!important;" />
+															</f:facet>
+
+															<p:column headerText="State" rendered="true">
+
+																<h:outputText value="#{pucc.stateCode}" />
+
+															</p:column>
+															<p:column headerText="RTO Code" rendered="true">
+																<h:outputText value="#{pucc.ofcCd}" />
+															</p:column>
+															<p:column headerText="Application ID" rendered="true">
+																<h:outputText value="#{pucc.applicationId}" />
+															</p:column>
+															<p:column headerText="PUC Centre Code" rendered="true">
+																<h:outputText value="#{pucc.puccCentreCode}" />
+															</p:column>
+
+															<p:column headerText="PUC Centre Application ID"
+																rendered="true">
+																<h:outputText value="#{pucc.puccCentreAppId}" />
+															</p:column>
+
+															<p:column headerText="PUC Centre request date"
+																rendered="true">
+																<h:outputText value="#{pucc.requestedDate}" />
+															</p:column>
+
+															<p:column headerText="Operator Name" rendered="true">
+																<h:outputText value="#{pucc.operatorName}" />
+															</p:column>
+
+															
+														</p:dataTable>
+
+													</div>
+												</div>
+
+
+												
+
+
+
+												<p:dialog style="max-height:600px;overflow:auto"
+													header="#{operatorApproval.puccDetails.pucc_authorised_name}"
+													widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+													responsive="true" showEffect="fade" hideEffect="fade"
+													resizable="true">
+
+													<p:panelGrid>
+
+														<p:messages id="messagesDialog" showDetail="true"
+															showSummary="false" autoUpdate="true" closable="true" />
+
+														<p:row>
+															<p:column colspan="3"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel value="#{msg.applicationPurpose}" />
+															</p:column>
+															<p:column colspan="3" style="font-weight: bold;">
+															
+															<p:outputLabel
+																	rendered="true"
+																	value="Change Operator Details">
+																</p:outputLabel>
+															
+																<p:outputLabel
+																	rendered="#{operatorApproval.machineCaliborationToAMCTable.applicationType=='N'}"
+																	value="New Registration">
+																</p:outputLabel>
+
+																<p:outputLabel
+																	rendered="#{operatorApproval.machineCaliborationToAMCTable.applicationType=='R'}"
+																	value="Renewal">
+																</p:outputLabel>
+
+																<p:outputLabel
+																	rendered="#{operatorApproval.machineCaliborationToAMCTable.applicationType=='M'}"
+																	value="Machine Details Altration">
+																</p:outputLabel>
+
+																<p:outputLabel
+																	rendered="#{operatorApproval.machineCaliborationToAMCTable.applicationType=='Z'}"
+																	value="Machine Details Add">
+																</p:outputLabel>
+
+																<p:outputLabel
+																	rendered="#{operatorApproval.machineCaliborationToAMCTable.applicationType=='S'}"
+																	value="Centre Surrender">
+																</p:outputLabel>
+
+															</p:column>
+														</p:row>
+
+														<p:row>
+															<p:column colspan="3"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel value="#{msg.puccApplicationId}" />
+															</p:column>
+															<p:column colspan="3" style="font-weight: bold;">
+																<p:outputLabel
+																	value="#{operatorApproval.appRequestId}">
+																</p:outputLabel>
+
+															</p:column>
+														</p:row>
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel value="#{msg.pucCenterName}" />
+															</p:column>
+															<p:column colspan="2" style="font-weight: bold;">
+																<p:outputLabel
+																	value="#{operatorApproval.puccDetails.pucc_authorised_name}">
+																</p:outputLabel>
+
+															</p:column>
+
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel value="#{msg.applicantName}" />
+															</p:column>
+															<p:column colspan="2" style="font-weight: bold;">
+																<p:outputLabel
+																	value="#{operatorApproval.puccDetails.pucc_authorised_Person}">
+																</p:outputLabel>
+
+															</p:column>
+														</p:row>
+
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="PUC Centre Address" />
+															</p:column>
+														</p:row>
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel value="#{msg.puccCentreAddress}" />
+															</p:column>
+															<p:column style="font-weight: bold;">
+																<p:outputLabel
+																	value="#{operatorApproval.puccDetails.pucc_addresss}">
+																</p:outputLabel>
+
+															</p:column>
+
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel value="#{msg.puccCentreAddress1}" />
+															</p:column>
+															<p:column style="font-weight: bold;">
+																<p:outputLabel
+																	value="#{operatorApproval.puccDetails.pucc_addresss1}">
+																</p:outputLabel>
+
+															</p:column>
+
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel value="#{msg.puccCentrePincode}" />
+															</p:column>
+															<p:column style="font-weight: bold;">
+																<p:outputLabel
+																	value="#{operatorApproval.puccDetails.pucc_pinCode}">
+																</p:outputLabel>
+
+															</p:column>
+														</p:row>
+
+														<h:panelGroup>
+															<p:row>
+																<p:column colspan="6"
+																		style="font-weight: bold; text-align: center;">
+
+																	<p:outputLabel value="#{msg.center_district}:" />
+																	<p:outputLabel
+																		value="#{operatorApproval.puccDetails.center_district_desc}" />
+																</p:column>
+															</p:row>
+														</h:panelGroup>
+
+														<h:panelGroup>
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="Authorised Person Address" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-family:verdana;">
+																	<p:outputLabel
+																		value="#{msg.applicant_permanent_addresss}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.puccDetails.applicant_permanent_addresss}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-family:verdana;">
+																	<p:outputLabel
+																		value="#{msg.applicant_permanent_addresss1}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.puccDetails.applicant_permanent_addresss1}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-family:verdana;">
+																	<p:outputLabel value="#{msg.applicant_pin_code}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.puccDetails.applicant_pin_code}" />
+																</p:column>
+															</p:row>
+														</h:panelGroup>
+
+														<h:panelGroup>
+															<p:row>
+															<p:column colspan="6"
+																		style="font-weight: bold; text-align: center;">
+																	<p:outputLabel
+																		value="#{msg.applicant_permanent_addresss_district}:" />
+																	<p:outputLabel
+																		value="#{operatorApproval.puccDetails.applicant_permanent_addresss_district_desc}" />
+																</p:column>
+															</p:row>
+
+														</h:panelGroup>
+
+														<h:panelGroup>
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="Machine Details" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold;   text-align: center">
+																	<p:outputLabel value="Machine Type:" />
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.pucMachineTypeDesc}" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.manufacturerName}" />
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.manufacturerName}" />
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.modelName}" />
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.model}" />
+
+																</p:column>
+
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.serialNumber}" />
+
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.machineserialNo}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold;   font-family:verdana;">
+																	<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.nameOfApprovingAgency}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.typeApprovalNo}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+
+															<p:row>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.approvingDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.typeApprovingUptoDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.amcDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.amcDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.amcExpiryDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.amcExpiryDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{msg.machineCalibrationFromDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.machineCalibrationValidFrom}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.machineCalibrationValidTo}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+															<p:row>
+
+																<p:column colspan="3"
+																	style="font-weight: bold;   text-align: center;font-family:verdana;">
+																	<p:outputLabel value="#{msg.manufacturingYeay}:" />
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.manufactureYear}">
+
+																	</p:outputLabel>
+																</p:column>
+
+
+															</p:row>
+
+
+
+
+															<p:row>
+
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.lambdaTestCapability}:" />
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana; ">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.lamdaTestcapability}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold;   font-family:verdana;">
+																	<p:outputLabel value="#{msg.rectoficationDetails}:" />
+																</p:column>
+																<p:column style="font-weight: bold;   font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.rectoficationDetails}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold;   font-family:verdana;">
+																	<p:outputLabel
+																		value="#{msg.rectoficationTypeapprovalNo}:" />
+																</p:column>
+																<p:column style="font-weight: bold;   font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.rectoficationTypeApprovalNo}">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel value="#{msg.bsNorms}:" />
+																</p:column>
+																<p:column style="font-weight: bold;   font-family:verdana;">
+
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.bsNormsId}" />
+
+																</p:column>
+
+																<p:column style="font-weight: bold;   font-family:verdana;">
+																	<p:outputLabel value="#{msg.bsNormsUptoDate}:" />
+																</p:column>
+																<p:column style="font-weight: bold;  font-family:verdana;">
+																	<p:outputLabel
+																		value="#{operatorApproval.machineCaliborationToAMCTable.bsNormsUptoDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+														</h:panelGroup>
+														<h:panelGroup>
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="PUCC CENTRE OPERATOR DETAILS" />
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="Operator Name" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:inputText id="operator_name" maxlength="30"
+																		 autocomplete="off"
+																		onkeyup="makeCaps(this)"
+																		title="operator_name should be 30" required="true"
+																		value="#{operatorApproval.puccDetails.operator_name}"
+																		requiredMessage="operator_name can not be empty">
+																	</p:inputText>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="Operator Education" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:selectOneMenu id="operator_education" filter="true"
+																		onchange="" required="true" 
+																		onkeyup="makeCaps(this)"
+																		filterMatchMode="startsWith"
+																		requiredMessage="operator eduction field can not be empty"
+																		value="#{operatorApproval.puccDetails.operator_education_code}"
+																		style="width:150px">
+																		<f:selectItem itemLabel="Select Education"
+																			itemValue="999999" noSelectionOption="true" />
+																		<f:selectItems var="item"
+																			value="#{operatorApproval.educationList}"
+																			itemValue="#{item.value}" itemLabel="#{item.key}" />
+																	</p:selectOneMenu>
+																</p:column>
+
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.operator_trained}"  
+																		value="#{operatorApproval.puccDetails.operator_trained}">
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.computer_hardware}"  
+																		value="#{operatorApproval.puccDetails.computer_hardware}">
+																	</p:selectBooleanCheckbox>
+
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox itemLabel="#{msg.software_os}"
+																		 
+																		value="#{operatorApproval.puccDetails.software_os}">
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.software_office}"  
+																		value="#{operatorApproval.puccDetails.software_office}">
+
+																	</p:selectBooleanCheckbox>
+																</p:column>
+
+															</p:row>
+															
+															
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox itemLabel="#{msg.int_connect}"
+																		 
+																		value="#{operatorApproval.puccDetails.int_connect}">
+
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.complain_register}"  
+																		value="#{operatorApproval.puccDetails.complain_register}">
+
+																	</p:selectBooleanCheckbox>
+
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.perking_space}"  
+																		value="#{operatorApproval.puccDetails.perking_space}">
+
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.authority_latter}"  
+																		value="#{operatorApproval.puccDetails.authority_latter}">
+
+																	</p:selectBooleanCheckbox>
+																</p:column>
+
+															</p:row>
+															
+														</h:panelGroup>
+														<h:panelGroup>
+														
+														<p:row>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel for="documentVerificationRemark"
+																		value="#{msg.documentVerificationRemark}" />
+																</p:column>
+																<p:column colspan="4" style="font-weight: bold;">
+																	<p:inputTextarea id="documentVerificationRemark"
+																		value="#{operatorApproval.remarks}"
+																		vrows="5" cols="30" counter="display" maxlength="150"
+																		counterTemplate="{0} characters remaining."
+																		autoResize="false" />
+																	<h:outputText id="display" />
+																</p:column>
+															</p:row>														
+																																								
+														</h:panelGroup>
+
+															<p:row>
+															<p:column colspan="6" style="text-align: center">
+																
+																<div class="ui-grid-col-12 center-position">														
+																<p:commandButton value="View Document"
+																	rendered="#{operatorApproval.viewDocumentRander}"
+																	action="#{operatorApproval.openIframeFoViewDocument}"
+																	update="test_opnFrame"
+																	 >
+																	
+																	 </p:commandButton>
+																
+																	<p:commandButton value="Approve"
+																	
+																	rendered="#{operatorApproval.approveBtnRandered}"
+																	 
+																		oncomplete="PF('multiCarDialog').hide()"
+																		actionListener="#{operatorApproval.attrListener}"
+																		action="#{operatorApproval.approveDocument}"
+																		update="checkboxDT,:formsiteVerification">
+																		
+																		 <f:attribute name="status" value="AP" />
+																		
+																		</p:commandButton>
+
+																	<p:commandButton value="Reject"   rendered="#{operatorApproval.rejectBtnRandered}"
+																		action="#{operatorApproval.approveDocument}"
+																		actionListener="#{operatorApproval.attrListener}"																		
+																		oncomplete="PF('multiCarDialog').hide()"
+																		update="checkboxDT">
+																		
+																		<f:attribute name="status" value="RJ" />
+																		
+																		</p:commandButton>
+																</div>
+
+
+															</p:column>
+
+
+														</p:row>
+
+													</p:panelGrid>
+												</p:dialog>
+
+
+
+												<p:dialog widgetVar="ifrmDlgView" modal="true"
+													header="View Document">
+													<p:ajax event="close"
+													  />
+													<p:outputPanel id="test_opnFrame">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<iframe id="iframeCenter"
+																	src="#{operatorApproval.url}" height="600"
+																	width="1200" frameborder="0" scrolling="auto"
+																	marginheight="1" marginwidth="1"> </iframe>
+															</div>
+
+														</div>
+
+													</p:outputPanel>
+												</p:dialog>
+
+
+
+											</p:panel>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</div>
+
+
+
+
+
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formPolutionCheckedVehicleReport" style="width: 100%"
+					prependId="false">
+					<p:panel id="panel">
+
+
+
+
+
+
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<div class="containerSection content-bg content-Space">
+										<p:panel id="registerpucc"
+											header="#{msg.pollutionCheckReportHeading}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="ui-grid-row">
+												<h:panelGroup
+													rendered="#{polutionCheckedVehicleReport.stateRandared}">
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="stateCode" value="#{msg.state}" />
+														</label>
+														<p:selectOneMenu id="stateCode"
+															rendered="#{polutionCheckedVehicleReport.stateRandared}"
+															value="#{polutionCheckedVehicleReport.stateCode}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																listener="#{polutionCheckedVehicleReport.onStateChange}"
+																update="formPolutionCheckedVehicleReport" />
+															<f:selectItem itemLabel="All" itemValue="998"
+																noSelectionOption="true" />
+															<f:selectItems
+																value="#{polutionCheckedVehicleReport.stateMap}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+												<h:panelGroup
+													rendered="#{polutionCheckedVehicleReport.officeRandared}">
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="officeCode" value="#{msg.office}" />
+														</label>
+														<p:selectOneMenu id="officeCode"
+															value="#{polutionCheckedVehicleReport.officeCode}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																listener="#{polutionCheckedVehicleReport.onOfficeChange}"
+																update="formPolutionCheckedVehicleReport" />
+															<f:selectItem itemLabel="All" itemValue="999999"
+																noSelectionOption="true" />
+															<f:selectItems
+																value="#{polutionCheckedVehicleReport.officeMap}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+												<h:panelGroup
+													rendered="#{polutionCheckedVehicleReport.puccCenterRandared}">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccCenter" value="#{msg.pucUser}" />
+														</label>
+														<p:selectOneMenu id="puccCenter"
+															value="#{polutionCheckedVehicleReport.puccCenterCode}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																listener="#{polutionCheckedVehicleReport.onPollutionCenterChange}"
+																update="formPolutionCheckedVehicleReport" />
+															<f:selectItem itemLabel="All" itemValue="998"
+																noSelectionOption="true" />
+
+															<f:selectItems var="entry"
+																value="#{polutionCheckedVehicleReport.puccCenterMap.entrySet()}"
+																itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+											</div>
+
+
+
+
+
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															rendered="#{polutionCheckedVehicleReport.pollutionCheckReportFromDateRandered}"
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+													</label>
+													<p:calendar id="fromDate" navigator="true" required="true"
+														requiredMessage="from date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true"
+														maxdate="#{polutionCheckedVehicleReport.puccFromMaxDate}"
+														rendered="#{polutionCheckedVehicleReport.pollutionCheckReportFromDateRandered}"
+														value="#{polutionCheckedVehicleReport.puccFrom}">
+
+														<p:ajax event="dateSelect"
+															listener="#{polutionCheckedVehicleReport.onDateSelect}"
+															update="uptoDate" />
+													</p:calendar>
+												</div>
+
+
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															rendered="#{polutionCheckedVehicleReport.pollutionCheckReportUptoDateRandered}"
+															for="uptoDate"
+															value="#{msg.pollutionCheckReportUptoDate}" />
+													</label>
+													<p:calendar id="uptoDate" navigator="true" required="true"
+														requiredMessage="To date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true"
+														maxdate="#{polutionCheckedVehicleReport.puccFromMaxDateOneMonth}"
+														mindate="#{polutionCheckedVehicleReport.puccFromMinDate}"
+														rendered="#{polutionCheckedVehicleReport.pollutionCheckReportUptoDateRandered}"
+														value="#{polutionCheckedVehicleReport.puccUpto}">
+
+													</p:calendar>
+												</div>
+											</div>
+
+
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															value="#{polutionCheckedVehicleReport.dateSelectionHeading}" />
+													</label>
+												</div>
+											</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+											<div
+												class="ui-grid-row center-position bottom-space top-space">
+												<div class="ui-grid-col-12">
+													<p:commandButton value="Get Details" id="saveBtn"
+														action="#{polutionCheckedVehicleReport.getDetails}"
+														update="formPolutionCheckedVehicleReport">
+
+													</p:commandButton>
+													<p:commandButton value="#{msg.resetBtn}" ajax="false"
+														action="#{polutionCheckedVehicleReport.reset}"
+														update=":formPolutionCheckedVehicleReport">
+													</p:commandButton>
+													<p:commandButton value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{polutionCheckedVehicleReport.downloadPucCertificate}">
+														<p:fileDownload
+															value="#{polutionCheckedVehicleReport.file}" />
+													</p:commandButton>
+												</div>
+											</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+											<h:panelGroup
+												rendered="#{polutionCheckedVehicleReport.detailsReportRandered}">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<p:dataTable id="detailsReportId" var="pucc"
+															styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															filteredValue="#{polutionCheckedVehicleReport.filterPolutionVehicleToList}"
+															value="#{polutionCheckedVehicleReport.polutionVehicleToList}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel
+																	value="#{polutionCheckedVehicleReport.reportHeading}" />
+
+
+
+															</f:facet>
+															<f:facet name="header">
+
+																<h:commandLink id="excel" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="detailsReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{polutionCheckedVehicleReport.printExcelFileTest}" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="detailsReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{polutionCheckedVehicleReport.printPDFFile}" />
+																</h:commandLink>
+
+															</f:facet>
+
+
+
+															<p:column headerText="S. No. ">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+
+															<p:column headerText="state " sortBy="#{pucc.state_cd}"
+																rendered="false" filterMatchMode="contains"
+																filterBy="#{pucc.state_cd}">
+																<h:outputText value="#{pucc.state_Desc}" />
+															</p:column>
+															<p:column headerText="office " sortBy="#{pucc.off_cd}"
+																rendered="false" filterMatchMode="contains"
+																filterBy="#{pucc.off_cd}">
+																<h:outputText value="#{pucc.off_Desc}" />
+															</p:column>
+															<p:column headerText="Registration Number"
+																filterMatchMode="contains" filterBy="#{pucc.regn_no}">
+																<h:outputText value="#{pucc.regn_no}" />
+															</p:column>
+															<p:column headerText="Contact Number"
+																filterMatchMode="contains"
+																filterBy="#{pucc.mobile_number}">
+																<h:outputText value="#{pucc.mobile_number}" />
+															</p:column>
+															<p:column headerText="pucc from"
+																sortBy="#{pucc.pucc_from}">
+																<h:outputText value="#{pucc.pucc_from}">
+																	<f:convertDateTime pattern="dd/MMM/yyyy" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="pucc upto"
+																sortBy="#{pucc.pucc_upto}">
+																<h:outputText value="#{pucc.pucc_upto}">
+																	<f:convertDateTime pattern="dd/MMM/yyyy" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="pucc centre Name"
+																sortBy="#{pucc.pucc_centreDesc}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.pucc_centreDesc}">
+																<h:outputText value="#{pucc.pucc_centreDesc}" />
+															</p:column>
+															<p:column headerText="PUCC no " sortBy="#{pucc.pucc_no}"
+																filterMatchMode="contains" filterBy="#{pucc.pucc_no}">
+																<h:outputText value="#{pucc.pucc_no}" />
+															</p:column>
+
+															<p:column
+																headerText="Prescribed Light Absorption Cofeeicient"
+																rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+																<h:outputText value="#{pucc.lightAbsorptionCofeeicient}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column
+																headerText="Measured Light Absorption Cofeeicient"
+																rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+																<h:outputText
+																	value="#{pucc.measuredlightAbsorptionCofeeicient}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+
+															<p:column headerText="Prescribed Hartidge Unit"
+																rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+																<h:outputText value="#{pucc.hartidgeUnit}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="Measured Hartidge Unit"
+																rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+																<h:outputText value="#{pucc.measuredhartidgeUnit}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+
+															<p:column
+																headerText="Prescribed High Idle Emission Limit CO"
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText value="#{pucc.highIdleEmissionLimitCO}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column
+																headerText="Measured High Idle Emission Limit CO"
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText
+																	value="#{pucc.measuredhighIdleEmissionLimitCO}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+
+
+															<p:column
+																headerText="Prescribed High Idle Emission Limit LamdaRpm "
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText
+																	value="#{pucc.highIdleEmissionLimitLamdaRpmMin} - #{pucc.highIdleEmissionLimitLamdaRpmMax}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column
+																headerText="Measured High Idle Emission Limit LamdaRpm"
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText
+																	value="#{pucc.measuredhighIdleEmissionLimitLamdaRpm}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+
+
+
+															<p:column headerText="Prescribed standard CO"
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText value="#{pucc.idleEmissionLimitCO}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="Measured Value CO"
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText
+																	value="#{pucc.measuredidleEmissionLimitCO}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="Prescribed Standard HC"
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText value="#{pucc.idleEmissionLimitHc}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="Measured Value HC"
+																rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+																<h:outputText
+																	value="#{pucc.measuredidleEmissionLimitHc}">
+																	<f:convertNumber pattern="#0.00000" />
+																</h:outputText>
+															</p:column>
+															<p:column headerText="Pollution Under Control">
+																<h:outputText value="Yes"
+																	rendered="#{pucc.pollutionUnderControl=='0'}" />
+																<h:outputText value="No"
+																	rendered="#{pucc.pollutionUnderControl=='1'}" />
+
+															</p:column>
+															<p:column headerText="Transaction Date"
+																sortBy="#{pucc.op_dt}">
+																<h:outputText value="#{pucc.op_dt}">
+																	<f:convertDateTime pattern="dd/MMM/yyyy HH:mm " />
+																</h:outputText>
+															</p:column>
+
+															<f:facet name="footer">
+																<h:commandLink id="excel1" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="detailsReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{polutionCheckedVehicleReport.printExcelFile}" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="detailsReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{polutionCheckedVehicleReport.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+
+														</p:dataTable>
+													</div>
+												</div>
+											</h:panelGroup>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+											<h:panelGroup
+												rendered="#{polutionCheckedVehicleReport.summeryReportRandered}">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<p:dataTable id="summeryReportId" var="puccSummery"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															filteredValue="#{polutionCheckedVehicleReport.filterpuccSummeryToList}"
+															value="#{polutionCheckedVehicleReport.puccSummeryToList}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel
+																	value="#{polutionCheckedVehicleReport.reportHeading}" />
+
+
+
+															</f:facet>
+															<f:facet name="header">
+
+																<h:commandLink id="excel" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="summeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="summeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{polutionCheckedVehicleReport.printPDFFile}" />
+																</h:commandLink>
+
+															</f:facet>
+
+
+
+															<!-- 														<p:ajax event="rowSelect" oncomplete="PF('helpWidget').show();" update="pucDurationPopup" -->
+															<!-- 															listener="#{polutionCheckedVehicleReport.getSelectedDetail}" -->
+															<!-- 															process="summeryReportId" /> -->
+
+															<p:column headerText="S. No.">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+
+															<p:column headerText="Authorised PUC Centre Code"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.puccCenterCode}">
+																<h:outputText value="#{puccSummery.puccCenterCode}" />
+															</p:column>
+
+
+															<p:column headerText=" PUC Centre Name"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.puccCenterName}">
+																<h:outputText value="#{puccSummery.puccCenterName}" />
+																&nbsp;
+																 <h:outputText value="#{puccSummery.puccCenterCode}" />
+
+															</p:column>
+															<p:column headerText="RTO" filterMatchMode="contains"
+																filterBy="#{puccSummery.rtoDesc}">
+																<h:outputText value="#{puccSummery.rtoDesc}" />
+															</p:column>
+
+															<p:column headerText="PUC Centre Address"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.pucCenterAddress}">
+																<h:outputText value="#{puccSummery.pucCenterAddress}" />
+															</p:column>
+
+
+															<p:column headerText="Number of Vehicles Checked"
+																sortBy="#{puccSummery.totalNumberOfCertificateIssued}">
+																<p:commandLink
+																	action="#{polutionCheckedVehicleReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.totalNumberOfCertificateIssued}">
+																	<f:param name="puccCenterCode"
+																		value="#{puccSummery.puccCenterCode}" />
+																	<f:param name="requestType" value="all" />
+																</p:commandLink>
+															</p:column>
+															<p:column headerText="PUC Test Passed"
+																sortBy="#{puccSummery.numberOfPolutionUnderControledCertificate}">
+
+																<p:commandLink
+																	action="#{polutionCheckedVehicleReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.numberOfPolutionUnderControledCertificate}">
+																	<f:param name="puccCenterCode"
+																		value="#{puccSummery.puccCenterCode}" />
+																	<f:param name="requestType" value="pucIssued" />
+																	<f:param name="machineType"
+																		value="#{puccSummery.pucCheckedMachineTypeDesc}" />
+																</p:commandLink>
+
+
+															</p:column>
+															<p:column headerText="Pass Percentage">
+																<h:outputText value="#{puccSummery.passPercent}" />
+
+															</p:column>
+
+															<p:column headerText="Notice Issued"
+																sortBy="#{puccSummery.numberOfPolutionNotUnderControledCertificate}">
+																<p:commandLink
+																	action="#{polutionCheckedVehicleReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.numberOfPolutionNotUnderControledCertificate}">
+																	<f:param name="puccCenterCode"
+																		value="#{puccSummery.puccCenterCode}" />
+																	<f:param name="requestType" value="noticeIssued" />
+																</p:commandLink>
+
+															</p:column>
+
+															<p:column headerText="Failed Percentage">
+																<h:outputText value="#{puccSummery.failPercent}" />
+
+															</p:column>
+
+															<p:column headerText="PUC Machine Type (Petrol/Diesel)"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.pucCheckedMachineTypeDesc}">
+																<h:outputText
+																	value="#{puccSummery.pucCheckedMachineTypeDesc}" />
+															</p:column>
+
+
+															<f:facet name="footer">
+																<h:commandLink id="excel1" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="summeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{polutionCheckedVehicleReport.printExcelFile}" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="summeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{polutionCheckedVehicleReport.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+
+														</p:dataTable>
+													</div>
+												</div>
+											</h:panelGroup>
+
+
+											<div
+												class="ui-grid-row center-position bottom-space top-space">
+												<div class="ui-grid-col-12">
+													<p:commandButton ajax="false" value="#{msg.update}"
+														rendered="#{polutionCheckedVehicleReport.puccUserDtlsRandared}"
+														action="#{polutionCheckedVehicleReport.UpdateUserDtls}"
+														update=":formPolutionCheckedVehicleReport,:menuForm"></p:commandButton>
+													<p:commandButton value="#{msg.resetBtn}" ajax="false"
+														rendered="#{polutionCheckedVehicleReport.puccUserDtlsRandared}"
+														action="#{polutionCheckedVehicleReport.reset}"
+														update=":formPolutionCheckedVehicleReport,:menuForm"></p:commandButton>
+												</div>
+											</div>
+
+
+
+										</p:panel>
+
+
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+						<h:panelGroup id="pucDurationPopup"
+							rendered="#{polutionCheckedVehicleReport.summeryReportRandered}">
+							<p:dialog header="PUC Duration Info" widgetVar="helpWidget"
+								minHeight="100" width="1050">
+								<p:dataTable id="detailsReportIdDlg" var="pucc"
+									styleClass="big-font"
+									paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+									paginator="true" rows="10" rowIndexVar="index"
+									filteredValue="#{polutionCheckedVehicleReport.filterPolutionVehicleToList}"
+									value="#{polutionCheckedVehicleReport.polutionVehicleToList}"
+									style="margin-bottom:0">
+									<f:facet name="header">
+										<p:outputLabel
+											value="#{polutionCheckedVehicleReport.reportHeading}" />
+
+
+
+									</f:facet>
+									<f:facet name="header">
+
+										<h:commandLink id="excel" value="Export to excel"
+											rendered="false">
+											<p:graphicImage name="/images/excel.png" />
+											<p:dataExporter type="xls" target="detailsReportIdDlg"
+												fileName="PuccRegisterVehicleDtlsReport"
+												postProcessor="#{polutionCheckedVehicleReport.printExcelFile}" />
+										</h:commandLink>
+
+
+										<p:commandButton value="Download Excel" ajax="false"
+											icon="ui-icon-arrowthick-1-s"
+											actionListener="#{polutionCheckedVehicleReport.printExcelFileTestOffice}">
+											<p:fileDownload value="#{polutionCheckedVehicleReport.file1}" />
+										</p:commandButton>
+
+
+
+										<h:commandLink id="pdf" value="Export to pdf">
+											<p:graphicImage name="/images/pdf.png" />
+											<p:dataExporter type="pdf" target="detailsReportIdDlg"
+												fileName="PuccRegisterVehicleDtlsReport"
+												preProcessor="#{polutionCheckedVehicleReport.printPDFFile}" />
+										</h:commandLink>
+
+									</f:facet>
+
+
+									<p:column headerText="S. No.">
+										<h:outputText value="#{index + 1}" />
+									</p:column>
+
+
+									<p:column headerText="state " sortBy="#{pucc.state_cd}"
+										filterMatchMode="contains" filterBy="#{pucc.state_cd}">
+										<h:outputText value="#{pucc.state_Desc}" />
+									</p:column>
+									<p:column headerText="office " sortBy="#{pucc.off_cd}"
+										filterMatchMode="contains" filterBy="#{pucc.off_cd}">
+										<h:outputText value="#{pucc.off_Desc}" />
+									</p:column>
+									<p:column headerText="registration Number"
+										filterMatchMode="contains" filterBy="#{pucc.regn_no}">
+										<h:outputText value="#{pucc.regn_no}" />
+									</p:column>
+
+									<p:column headerText="Contact Number"
+										filterMatchMode="contains" filterBy="#{pucc.mobileNumber}">
+										<h:outputText value="#{pucc.mobileNumber}" />
+									</p:column>
+									<p:column headerText="pucc from" sortBy="#{pucc.pucc_from}">
+										<h:outputText value="#{pucc.pucc_from}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="pucc upto" sortBy="#{pucc.pucc_upto}">
+										<h:outputText value="#{pucc.pucc_upto}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="pucc centre name"
+										sortBy="#{pucc.pucc_centreDesc}" filterMatchMode="contains"
+										filterBy="#{pucc.pucc_centreDesc}">
+										<h:outputText value="#{pucc.pucc_centreDesc}" />
+									</p:column>
+									<p:column headerText="pucc no" sortBy="#{pucc.pucc_no}"
+										filterMatchMode="contains" filterBy="#{pucc.pucc_no}">
+										<h:outputText value="#{pucc.pucc_no}" />
+									</p:column>
+
+									<p:column headerText="prescribed light Absorption Cofeeicient"
+										rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.lightAbsorptionCofeeicient}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="measured light Absorption Cofeeicient"
+										rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+										<h:outputText
+											value="#{pucc.measuredlightAbsorptionCofeeicient}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+
+									<p:column headerText="prescribed hartidge Unit"
+										rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.hartidgeUnit}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="measured hartidge Unit"
+										rendered="#{polutionCheckedVehicleReport.dieselVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.measuredhartidgeUnit}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+
+									<p:column headerText="prescribed high Idle Emission Limit CO"
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.highIdleEmissionLimitCO}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="measured high Idle Emission Limit CO"
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.measuredhighIdleEmissionLimitCO}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+
+
+									<p:column
+										headerText="prescribed high Idle Emission Limit LamdaRpm "
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText
+											value="#{pucc.highIdleEmissionLimitLamdaRpmMin} - #{pucc.highIdleEmissionLimitLamdaRpmMax}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column
+										headerText="measured high Idle Emission Limit LamdaRpm"
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText
+											value="#{pucc.measuredhighIdleEmissionLimitLamdaRpm}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+
+
+
+									<p:column headerText="prescribed standard CO"
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.idleEmissionLimitCO}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Measured Value CO"
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.measuredidleEmissionLimitCO}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="prescribed standard HC"
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.idleEmissionLimitHc}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Measured Value HC"
+										rendered="#{polutionCheckedVehicleReport.petrolVehicleDtlsRandered}">
+										<h:outputText value="#{pucc.measuredidleEmissionLimitHc}">
+											<f:convertNumber pattern="#0.00000" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="pollution under control">
+										<h:outputText value="Yes"
+											rendered="#{pucc.pollutionUnderControl=='0'}" />
+										<h:outputText value="No"
+											rendered="#{pucc.pollutionUnderControl=='1'}" />
+
+									</p:column>
+									<p:column headerText="Transaction date" sortBy="#{pucc.op_dt}">
+										<h:outputText value="#{pucc.op_dt}">
+											<f:convertDateTime pattern="dd/MMM/yyyy HH:mm " />
+										</h:outputText>
+									</p:column>
+
+									<f:facet name="footer">
+										<h:commandLink id="excel1" value="Export to excel"
+											rendered="false">
+											<p:graphicImage name="/images/excel.png" />
+											<p:dataExporter type="xls" target="detailsReportIdDlg"
+												fileName="PuccRegisterVehicleDtlsReport"
+												postProcessor="#{polutionCheckedVehicleReport.printExcelFile}" />
+										</h:commandLink>
+
+										<h:commandLink id="pdf1" value="Export to pdf">
+											<p:graphicImage name="/images/pdf.png" />
+											<p:dataExporter type="pdf" target="detailsReportIdDlg"
+												fileName="PuccRegisterVehicleDtlsReport"
+												preProcessor="#{polutionCheckedVehicleReport.printPDFFile}" />
+										</h:commandLink>
+									</f:facet>
+
+								</p:dataTable>
+							</p:dialog>
+						</h:panelGroup>
+					</p:panel>
+					<p:blockUI block="panel" trigger="saveBtn">
+
+
+						<h:graphicImage library="resources"
+							name="images/ajax_loader_blue.gif" />
+					</p:blockUI>
+				</h:form>
+
+
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

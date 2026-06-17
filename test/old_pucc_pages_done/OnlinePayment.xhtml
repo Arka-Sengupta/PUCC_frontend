@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formonlinePayment" style="width: 100%"
+						prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+									<p:focus for="applicationId" />
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc" header="#{msg.onlinePayment}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<h:inputHidden id="pass" value="#{onlinePayment.pass}" />
+												<h:inputHidden id="txtNumber" binding="#{endComponent}"
+													value="#{onlinePayment.txtNumber}" />
+
+
+
+
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<p:outputLabel value="#{msg.applicationId}"
+																	for="applicationId" />
+
+															</div>
+															<div class="ui-grid-col-4">
+
+																<p:inputText id="applicationId" autocomplete="off"
+																	title="#{msg.appealertsmg}"
+																	value="#{onlinePayment.applicationId}"
+																	onkeyup="makeCaps(this)"
+																	disabled="#{onlinePayment.applicationIdDisabled}"
+																	converter="toUpperCaseConverter" maxlength="30"
+																	required="true" />
+																<p:tooltip id="applicationIdToolTip" for="applicationId"
+																	showEvent="focus" hideEvent="blur" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<p:outputLabel value="#{msg.mobileNumber}"
+																	for="mobileNumber" />
+
+															</div>
+															<div class="ui-grid-col-4">
+
+																<p:inputText id="mobileNumber" maxlength="10"
+																	autocomplete="off" converter="toUpperCaseConverter"
+																	title="#{msg.mobilenolimt}" required="true"
+																	value="#{onlinePayment.mobileNumber}"
+																	requiredMessage="#{msg.mobilenovald}" size="10">
+																	<f:validateLength minimum="9" maximum="10" />
+																	<p:keyFilter mask="num" />
+																</p:inputText>
+																<p:tooltip id="toolTipmobileNumber" for="mobileNumber"
+																	showEvent="focus" hideEvent="blur" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+
+
+
+												<p:outputPanel
+													rendered="#{onlinePayment.displayDetailsRandered}">
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.puccCentreName}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8" align="left">
+
+																	<p:outputLabel id="puccCentreName"
+																		value="#{onlinePayment.puccCentreTo.pucc_authorised_name}" />
+
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.pucCenterAddress}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8" align="left">
+
+																	<p:outputLabel id="puccCentreAddress"
+																		value="#{onlinePayment.puccCentreTo.pucc_addresss},#{onlinePayment.puccCentreTo.pucc_addresss1},#{onlinePayment.puccCentreTo.pucc_pinCode}" />
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.state}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8" align="left">
+
+																	<p:outputLabel id="state"
+																		value="#{onlinePayment.stateOfficeTo.state_name}" />
+
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.office}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8" align="left">
+
+																	<p:outputLabel id="office"
+																		value="#{onlinePayment.stateOfficeTo.office_name}" />
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<h:panelGroup
+														rendered="#{onlinePayment.paymentAmtRandered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.feesCollect}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8" align="left">
+
+																		<p:outputLabel
+																			value="#{onlinePayment.paymentTo.paymentAmt}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-8" align="left"></div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+
+													<h:panelGroup rendered="#{onlinePayment.penaltyRandered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.fineAmount}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8" align="left">
+
+																		<p:outputLabel
+																			value="#{onlinePayment.paymentTo.penalty}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-8" align="left"></div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+
+													<h:panelGroup
+														rendered="#{onlinePayment.userCharge1Randered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				value="#{onlinePayment.application_user_charge1Heading}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8" align="left">
+
+																		<p:outputLabel
+																			value="#{onlinePayment.paymentTo.userCharge1}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-8" align="left"></div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+
+
+													<h:panelGroup
+														rendered="#{onlinePayment.userCharge2Randered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				value="#{onlinePayment.application_user_charge2Heading}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8" align="left">
+
+																		<p:outputLabel
+																			value="#{onlinePayment.paymentTo.userCharge2}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-8" align="left"></div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+
+
+													<h:panelGroup
+														rendered="#{onlinePayment.security_feesRandered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.security_fees}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8" align="left">
+
+																		<p:outputLabel
+																			value="#{onlinePayment.paymentTo.security_fees}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-8" align="left"></div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+													
+													
+													<h:panelGroup
+														rendered="#{onlinePayment.cgstRandered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.cgstApplicationPage}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8" align="left">
+
+																		<p:outputLabel
+																			value="#{onlinePayment.paymentTo.cGST}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-8" align="left"></div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+													
+													
+															<h:panelGroup
+														rendered="#{onlinePayment.sgstRandered}">
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.sgstApplicationPage}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8" align="left">
+
+																		<p:outputLabel
+																			value="#{onlinePayment.paymentTo.sGST}" />
+
+																	</div>
+																</div>
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-8" align="left"></div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+													
+													
+													
+													
+													
+													
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.payableAmt}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8" align="left">
+
+																	<p:outputLabel id="payableAmt"
+																		value="#{onlinePayment.paymentTo.paymentAmt+onlinePayment.paymentTo.penalty+onlinePayment.paymentTo.userCharge1+onlinePayment.paymentTo.userCharge2+onlinePayment.paymentTo.security_fees+onlinePayment.paymentTo.cGST+onlinePayment.paymentTo.sGST}" />
+
+																</div>
+															</div>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4"></div>
+																<div class="ui-grid-col-8" align="left"></div>
+															</div>
+														</div>
+
+
+													</div>
+
+
+												</p:outputPanel>
+
+												<h:panelGroup id="ShowDetails"
+													rendered="#{onlinePayment.imgDtlsRandered}">
+													<div class="ui-grid-row">
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<h:outputLabel for="txtCaptchaId"
+																		value="#{msg.otpImg}*" />
+																</div>
+																<div class="ui-grid-col-4">
+																	<p:inputText id="txtCaptchaId" required="true"
+																		value="#{onlinePayment.captchaText}"
+																		label="Enter Captcha"
+																		placeholder="Enter Security Code" autocomplete="off">
+																		<f:validator validatorId="captchaValidatorNew" />
+																		<f:attribute name="endComponent"
+																			value="#{endComponent}" />
+																	</p:inputText>
+																	<p:graphicImage id="imgCaptchaId" value="/captcha.jpg" />
+																	<h:commandLink
+																		onclick="document.getElementById('imgCaptchaId').src = '/puc/captcha.jpg?' + Math.random();  return false">
+																		<p:graphicImage name="cap.png" library="images"
+																			alt="puc" width="50" height="50" />
+																	</h:commandLink>
+																</div>
+															</div>
+														</div>
+
+													</div>
+
+												</h:panelGroup>
+
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.viewApplicationDtls}"
+															ajax="false"
+															rendered="#{onlinePayment.viewDtlsBtnRandered}"
+															action="#{onlinePayment.viewApplicationDtls}"
+															update=":formonlinePayment,:menuForm,:dialog"></p:commandButton>
+														<p:commandButton value="Check to Bank" ajax="false"
+															rendered="#{onlinePayment.checkFailBtnRandered}"
+															actionListener="#{onlinePayment.checktoBank}">
+
+														</p:commandButton>
+														<p:commandButton value="#{msg.payAmount}" ajax="false"
+															rendered="#{onlinePayment.payAmountBtnRandered}"
+															actionListener="#{onlinePayment.payFeesToBank}">
+														</p:commandButton>
+
+
+														<p:commandButton value="#{msg.downloadappfeercpt}"
+															rendered="#{onlinePayment.downloadNewCenterRegistrationCertificateBtnRandered}"
+															actionListener="#{onlinePayment.downloadFeesCertificateRegistrationFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlinePayment.file}" />
+														</p:commandButton>
+
+														<p:commandButton value="#{msg.downloadcertfeercpt}"
+															rendered="#{onlinePayment.downloadNewCenterCertificateCertificateBtnRandered}"
+															actionListener="#{onlinePayment.downloadFeesCertificateCertificateFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlinePayment.file}" />
+														</p:commandButton>
+
+														<p:commandButton
+															value="#{msg.downloadappcertfeercptrenlw}"
+															rendered="#{onlinePayment.downloadRenewalCenterRegistrationCertificateBtnRandered}"
+															actionListener="#{onlinePayment.downloadFeesCertificateRenewalFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlinePayment.file}" />
+														</p:commandButton>
+
+														<p:commandButton
+															value="#{msg.downloadrnwalcertfeercptrenlw}"
+															rendered="#{onlinePayment.downloadRenewalCenterCertificateCertificateBtnRandered}"
+															actionListener="#{onlinePayment.downloadFeesCertificateRenewalCertificateFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlinePayment.file}" />
+														</p:commandButton>
+
+
+
+														<p:commandButton
+															value="#{msg.downloadWorkplaceChangeCenterRegistrationCertificateBtnRandered}"
+															rendered="#{onlinePayment.downloadWorkplaceChangeCenterRegistrationCertificateBtnRandered}"
+															actionListener="#{onlinePayment.downloadFeesCertificateWorkplaceChangeApplicationFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlinePayment.file}" />
+														</p:commandButton>
+
+														<p:commandButton
+															value="#{msg.downloadWorkplaceChangeCenterRegistrationCertificateBtnRandered}"
+															rendered="#{onlinePayment.downloadWorkplaceChangeCertificateCertificateBtnRandered}"
+															actionListener="#{onlinePayment.downloadFeesCertificateWorkplaceChangeCertificateFees}"
+															ajax="false">
+															<p:fileDownload value="#{onlinePayment.file}" />
+														</p:commandButton>
+
+														<p:commandButton
+															value="#{msg.downloadCertificateFeeReceipt}"
+															rendered="#{onlinePayment.downloadCertificateFeesBtnRandered}"
+															actionListener="#{onlinePayment.downloadAdvancePaymentFeesCertificate}"
+															ajax="false">
+															<p:fileDownload value="#{onlinePayment.file}" />
+														</p:commandButton>
+
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{onlinePayment.reset}"
+															rendered="#{onlinePayment.resetBtnRandered}"
+															update=":formonlinePayment,:menuForm,:dialog">
+														</p:commandButton>
+													</div>
+												</div>
+
+
+
+
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

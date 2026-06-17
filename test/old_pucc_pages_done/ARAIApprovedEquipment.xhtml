@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formARAIApprovedEquipment" style="width: 100%"
+						prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+									<p:focus for="pucMachineType" />
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+
+												<div class="ui-grid-col-8 mar-bot">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-5"></div>
+														<div class="ui-grid-col-3">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="pucMachineType" value="#{msg.machineType}" />
+															</label>
+														</div>
+														<div class="ui-grid-col-4">
+															<p:selectOneMenu id="pucMachineType" filter="true"
+																required="true" filterMatchMode="startsWith"
+																value="#{araiApprovedEquipment.pucMachineType}"
+																style="width:150px">
+																<f:selectItem itemLabel="#{msg.selectmachineType}"
+																	itemValue="" noSelectionOption="true" />
+
+																<f:selectItems
+																	value="#{araiApprovedEquipment.pucMachineMap}" />
+																<p:ajax
+																	listener="#{araiApprovedEquipment.machineTypeChange}"
+																	update="amcDtlsMachineBased" />
+
+															</p:selectOneMenu>
+														</div>
+													</div>
+													<div class="clear"></div>
+												</div>
+
+
+
+
+												<h:panelGroup id="amcDtlsMachineBased">
+
+
+													<h:panelGroup
+														rendered="#{araiApprovedEquipment.manufacturerNameRandared}">
+														<div class="ui-grid-col-8 mar-bot">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5"></div>
+																<div class="ui-grid-col-3">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="companyname"
+																			value="#{msg.manufacturerName}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+
+
+																	<p:selectOneMenu id="companyname" filter="true"
+																		title="#{msg.manufacturerName}" filterMatchMode="startsWith"
+																		value="#{araiApprovedEquipment.manufacturer_code}"
+																		required="true" style="width:150px">
+																		<p:ajax
+																			listener="#{araiApprovedEquipment.manufacturerTypeChange}"
+																			update="model" />
+																		<f:selectItem itemLabel="#{msg.selectmanufacturer}"
+																			itemValue="999" noSelectionOption="true" />
+																		<f:selectItems
+																			value="#{araiApprovedEquipment.manufacturerMap}" />
+																	</p:selectOneMenu>
+
+
+
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+
+
+
+
+
+
+
+
+													<h:panelGroup
+														rendered="#{araiApprovedEquipment.modelRandared}">
+														<div class="ui-grid-col-12">
+															<p:dataTable var="car" id="model"
+																value="#{araiApprovedEquipment.machineModelList}"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10">
+																 <f:facet name="header">
+                   													 <p:outputLabel value="#{msg.araiapprov}" style="font-weight:bold" />
+               													 </f:facet>
+																<p:column headerText="#{msg.manufacturerName}" style="font-weight:bold">
+																	<h:outputText value="#{car.manufacture_name}" />
+																</p:column>
+
+																<p:column headerText="#{msg.pucmachintyp}" >
+																	<h:outputText value="#{car.puc_machine_type_desc}" />
+																</p:column>
+
+																<p:column headerText="#{msg.machinmodalname}">
+																	<h:outputText value="#{car.machineModel_name}" />
+																</p:column>
+																
+																
+
+
+															</p:dataTable>
+
+														</div>
+
+													</h:panelGroup>
+
+
+
+												</h:panelGroup>
+
+											
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

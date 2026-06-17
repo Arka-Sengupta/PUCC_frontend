@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formEditPuccUser" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc"
+											header="#{msg.editUserDetailsHeading}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="center-position" style="padding: 20px;">
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccUserDtls.editUserTo.stateCodeRandered}"
+																for="state" value="#{msg.state}" />
+
+														</label>
+														<p:selectOneMenu id="state"
+															rendered="#{editPuccUserDtls.editUserTo.stateCodeRandered}"
+															required="#{editPuccUserDtls.editUserTo.stateCodeRequired}"
+															disabled="#{editPuccUserDtls.editUserTo.stateCodeDisabled}"
+															value="#{editPuccUserDtls.editUserTo.stateCode}"
+															filter="true" filterMatchMode="startsWith"
+															style="width:150px">
+															<p:ajax listener="#{editPuccUserDtls.onStateChane}"
+																update="formEditPuccUser" />
+															<f:selectItem itemLabel="Select State" itemValue=""
+																noSelectionOption="true" />
+															<f:selectItems value="#{editPuccUserDtls.stateMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccUserDtls.editUserTo.officeCodeRandered}"
+																for="office" value="#{msg.office}" />
+
+														</label>
+														<p:selectOneMenu id="office"
+															rendered="#{editPuccUserDtls.editUserTo.officeCodeRandered}"
+															filter="true" filterMatchMode="startsWith"
+															required="#{editPuccUserDtls.editUserTo.officeCodeRequired}"
+															disabled="#{editPuccUserDtls.editUserTo.officeCodeDisabled}"
+															value="#{editPuccUserDtls.editUserTo.officeCode}"
+															style="width:150px">
+															<p:ajax listener="#{editPuccUserDtls.onOfficeChane}"
+																update="formEditPuccUser" />
+															<f:selectItem itemLabel="Select Office"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems value="#{editPuccUserDtls.officeMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="userNameList" value="#{msg.userName}" />
+
+														</label>
+														<p:selectOneMenu id="userNameList" filter="true"
+															filterMatchMode="startsWith"
+															disabled="#{editPuccUserDtls.userNameDisabled}"
+															required="true" value="#{editPuccUserDtls.userName}"
+															style="width:150px">
+															<p:ajax
+																listener="#{editPuccUserDtls.onPuccUserDtlsChane}"
+																update="formEditPuccUser" />
+															<f:selectItem itemLabel="Select Pollution checking Centre" itemValue=""
+																noSelectionOption="true" />
+															<f:selectItems value="#{editPuccUserDtls.puccMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="username" value="#{msg.userName}"
+																rendered="#{editPuccUserDtls.editUserTo.userNameRandered  and editPuccUserDtls.puccUserDtlsRandared}" />
+
+														</label>
+														<p:inputText id="username" autocomplete="off"
+															rendered="#{editPuccUserDtls.editUserTo.userNameRandered and editPuccUserDtls.puccUserDtlsRandared}"
+															disabled="#{editPuccUserDtls.editUserTo.userNameDisabled}"
+															value="#{editPuccUserDtls.editUserTo.userName}"
+															required="#{editPuccUserDtls.editUserTo.userNameRequired}" />
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="name" value="#{msg.puccCentreName}"
+																rendered="#{editPuccUserDtls.editUserTo.nameRandered and editPuccUserDtls.puccUserDtlsRandared}" />
+
+														</label>
+														<p:inputText id="name" autocomplete="off"
+															onkeyup="makeCaps(this)"
+															rendered="#{editPuccUserDtls.editUserTo.nameRandered and editPuccUserDtls.puccUserDtlsRandared}"
+															disabled="#{editPuccUserDtls.editUserTo.nameDisabled}"
+															value="#{editPuccUserDtls.editUserTo.name}"
+															required="#{editPuccUserDtls.editUserTo.nameDisabled}" />
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="address" value="Current Address1"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared}" />
+
+														</label>
+														<p:inputText id="address" maxlength="50"
+															autocomplete="off" onkeyup="makeCaps(this)"
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared}"
+															disabled="#{editPuccUserDtls.editUserTo.addressDisabled}"
+															value="#{editPuccUserDtls.editUserTo.address}"
+															required="#{editPuccUserDtls.editUserTo.addressRequired}" />
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccCentreAddress1" value="Current Address2"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared}" />
+
+														</label>
+														<p:inputText id="puccCentreAddress1" maxlength="50"
+															autocomplete="off" onkeyup="makeCaps(this)"
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared}"
+															disabled="#{editPuccUserDtls.editUserTo.addressDisabled}"
+															value="#{editPuccUserDtls.editUserTo.pucc_addresss1}"
+															required="#{editPuccUserDtls.editUserTo.addressRequired}" />
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccCentrePincode" value="Current Address Pin Code"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared}" />
+
+														</label>
+
+
+														<p:inputText id="puccCentrePincode" maxlength="6"
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared}"
+															disabled="#{editPuccUserDtls.editUserTo.addressDisabled}"
+															autocomplete="off" title="Pin Code maximum character 6 "
+															onkeyup="makeCaps(this)" converter="toUpperCaseConverter"
+															value="#{editPuccUserDtls.editUserTo.pucc_pinCode}"
+															required="#{editPuccUserDtls.editUserTo.addressRequired}">
+															<f:validateLength minimum="6" maximum="6" />
+															<p:keyFilter mask="num" />
+
+
+														</p:inputText>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="center_district" value="Current Address District"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and  editPuccUserDtls.stateWiseConfigurationDtlsTo.center_district}" />
+														</label>
+
+														<p:selectOneMenu id="center_district" filter="true"
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and  editPuccUserDtls.stateWiseConfigurationDtlsTo.center_district}"
+															required="true" filterMatchMode="startsWith"
+															value="#{editPuccUserDtls.editUserTo.center_district}"
+															style="width:150px">
+															<p:ajax listener="#{editPuccUserDtls.onDistrictChane}" />
+															<f:selectItem itemLabel="Select District"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems value="#{editPuccUserDtls.districtMap}" />
+														</p:selectOneMenu>
+
+
+													</div>
+
+												</div>
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="applicant_permanent_addresss"
+																value="Permanent Address1"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required}" />
+
+														</label>
+														<p:inputText id="applicant_permanent_addresss"
+															onkeyup="makeCaps(this)" maxlength="50"
+															autocomplete="off"
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required}"
+															disabled="#{editPuccUserDtls.editUserTo.addressDisabled}"
+															value="#{editPuccUserDtls.editUserTo.applicant_permanent_addresss}"
+															required="#{editPuccUserDtls.editUserTo.addressRequired}" />
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="applicant_permanent_addresss1"
+																value="Permanent Address2"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required}" />
+
+														</label>
+														<p:inputText id="applicant_permanent_addresss1"
+															maxlength="50" autocomplete="off"
+															onkeyup="makeCaps(this)"
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required}"
+															disabled="#{editPuccUserDtls.editUserTo.addressDisabled}"
+															value="#{editPuccUserDtls.editUserTo.applicant_permanent_addresss1}"
+															required="#{editPuccUserDtls.editUserTo.addressRequired}" />
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="applicant_pin_code"
+																value="Permanent Address Pin Code"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required}" />
+
+														</label>
+
+
+														<p:inputText id="applicant_pin_code" maxlength="6"
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required}"
+															disabled="#{editPuccUserDtls.editUserTo.addressDisabled}"
+															autocomplete="off" title="Pin Code maximum character 6 "
+															onkeyup="makeCaps(this)" converter="toUpperCaseConverter"
+															value="#{editPuccUserDtls.editUserTo.applicant_pin_code}"
+															required="#{editPuccUserDtls.editUserTo.addressRequired}">
+															<f:validateLength minimum="6" maximum="6" />
+															<p:keyFilter mask="num" />
+
+
+														</p:inputText>
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="applicant_permanent_addresss_district"
+																rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_district_required}"
+																value="Permanemt Address District" />
+														</label>
+
+														<p:selectOneMenu
+															rendered="#{editPuccUserDtls.editUserTo.addressRandered  and editPuccUserDtls.puccUserDtlsRandared and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_required and editPuccUserDtls.stateWiseConfigurationDtlsTo.applicant_permanent_address_district_required}"
+															id="applicant_permanent_addresss_district" filter="true"
+															required="true" filterMatchMode="startsWith"
+															value="#{editPuccUserDtls.editUserTo.applicant_permanent_addresss_district}"
+															style="width:150px">
+															<p:ajax listener="#{editPuccUserDtls.onDistrictChane}" />
+															<f:selectItem itemLabel="Select District"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems value="#{editPuccUserDtls.districtMapAll}" />
+														</p:selectOneMenu>
+
+
+													</div>
+
+												</div>
+
+
+
+
+												<div class="ui-grid-row">
+
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccUserDtls.editUserTo.pucc_authorised_PersonRandered}"
+																value="#{msg.puccAuthorisedPerson}" />
+														</label>
+
+														<p:inputText id="puccAuthorisedPerson" maxlength="30"
+															autocomplete="off"
+															title="puc Authorised Person maximum character 30 "
+															onkeyup="makeCaps(this)"
+															rendered="#{editPuccUserDtls.editUserTo.pucc_authorised_PersonRandered}"
+															disabled="#{editPuccUserDtls.editUserTo.pucc_authorised_PersonDisabled}"
+															converter="toUpperCaseConverter"
+															value="#{editPuccUserDtls.editUserTo.pucc_authorised_Person}"
+															required="#{editPuccUserDtls.editUserTo.pucc_authorised_PersonsRequired}" />
+														<p:tooltip id="toolTippuccAuthorisedPerson"
+															for="puccAuthorisedPerson" showEvent="focus"
+															hideEvent="blur" />
+													</div>
+												</div>
+
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccUserDtls.editUserTo.nameRandered and editPuccUserDtls.editUserTo.mobileNumberRandered}"
+																for="mobileNumber" value="#{msg.mobileNo}" />
+														</label>
+
+
+														<p:inputText id="mobileNumber" autocomplete="off"
+															rendered="#{editPuccUserDtls.editUserTo.nameRandered and editPuccUserDtls.editUserTo.mobileNumberRandered}"
+															required="#{editPuccUserDtls.editUserTo.mobileNumberRequired}"
+															disabled="#{editPuccUserDtls.editUserTo.mobileNumberDisabled}"
+															value="#{editPuccUserDtls.editUserTo.mobileNumber}"
+															maxlength="10" style="width:150px">
+															<f:validateLength minimum="9" maximum="10" />
+															<p:keyFilter mask="num" />
+														</p:inputText>
+
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccUserDtls.editUserTo.contactNumberRandered}"
+																for="contactNumber" value="#{msg.officeNumber}" />
+														</label>
+
+
+														<p:inputText id="contactNumber" autocomplete="off"
+															rendered="#{editPuccUserDtls.editUserTo.contactNumberRandered}"
+															required="#{editPuccUserDtls.editUserTo.contactNumberRequired}"
+															disabled="#{editPuccUserDtls.editUserTo.contactNumberDisabled}"
+															value="#{editPuccUserDtls.editUserTo.contactNumber}"
+															maxlength="10" style="width:150px">
+															<f:validateLength minimum="9" maximum="10" />
+															<p:keyFilter mask="num" />
+														</p:inputText>
+
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccUserDtls.editUserTo.nameRandered and editPuccUserDtls.editUserTo.emailIdRandered}"
+																for="mailId" value="#{msg.mailId}" />
+														</label>
+
+
+														<p:inputText id="mailId" autocomplete="off"
+															rendered="#{editPuccUserDtls.editUserTo.nameRandered and editPuccUserDtls.editUserTo.emailIdRandered}"
+															required="#{editPuccUserDtls.editUserTo.emailIdRequired}"
+															disabled="#{editPuccUserDtls.editUserTo.emailIdDisabled}"
+															label="email" size="40"
+															requiredMessage="Please enter your email address."
+															validatorMessage="Invalid email format"
+															value="#{editPuccUserDtls.editUserTo.emailId}"
+															style="width:150px">
+															<f:validateRegex
+																pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+														</p:inputText>
+
+													</div>
+												</div>
+
+
+												<div
+													class="ui-grid-row center-position bottom-space top-space">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.update}" 
+															rendered="#{editPuccUserDtls.puccUserDtlsRandared}"
+															action="#{editPuccUserDtls.UpdateUserDtls}"
+															update=":formEditPuccUser,:menuForm">
+															<p:confirm header="Confirmation" message="Are you sure?"
+																icon="ui-icon-alert" />
+														</p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															rendered="#{editPuccUserDtls.puccUserDtlsRandared}"
+															action="#{editPuccUserDtls.reset}"
+															update=":formEditPuccUser,:menuForm"></p:commandButton>
+													</div>
+												</div>
+
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

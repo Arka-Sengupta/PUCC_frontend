@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	  xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+				<script type="">
+
+
+
+            var formSubmitted = false;
+            function onSubmitButton() {
+                if (!formSubmitted) {
+                    formSubmitted = true;
+                } else {
+                    // disable event propagation if form is already submitted
+                    event.preventDefault();
+                }
+            }
+            
+            function onPortalReq()
+            {
+
+                var timer = setTimeout(function() {
+
+
+                    var element1 = document.getElementById("urlId").value;
+                   // alert("out of if : "+element1);
+                    if (element1 !== '' || element1 !== null)
+
+                    {
+                    	//alert("element1== : :"+element1);
+                        window.location = element1;
+                    }
+                }, 10000);
+            }
+            
+     
+
+
+</script>
+<h:head>
+
+	<h:outputStylesheet library="css" name="grid-css.css" />
+	<h:outputStylesheet library="css" name="layout.css" />
+	</h:head>
+	
+		      <h:form id="formOnlinePayment" style="width: 100%" prependId="false">
+		<p:panel id="centerDetails" header="Online Payment Details"
+			style="margin-bottom:20px">
+			<div class="ui-grid-row" style="margin-top: 15px;">
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="#{msg.puccCentreName}" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.puccCentreTo.pucc_authorised_name}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="#{msg.puccApplicationId}" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.paymentCartTo.application_id}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="ui-grid-row" style="margin-top: 15px;">
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="#{msg.puccAuthorisedPerson}" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.puccCentreTo.pucc_authorised_Person}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="#{msg.puccCentreAddress}" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.puccCentreTo.pucc_addresss}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="ui-grid-row" style="margin-top: 15px;">
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="#{msg.puccCentreAddress1}" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.puccCentreTo.pucc_addresss1}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="#{msg.puccCentrePincode}" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.puccCentreTo.pucc_pinCode}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			
+			
+			<div class="ui-grid-row" style="margin-top: 15px;">
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="Bank Transaction Id" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.paymentCartTo.bank_ref_id}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+				<div class="ui-grid-col-12">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-4">
+							<label class="field-label resp-label-section"> <p:outputLabel
+									value="Payment Status" />
+							</label>
+						</div>
+						<div class="ui-grid-col-8">
+
+							<h:outputLabel
+								value="#{paymentverification.paymentStatusDesc}"></h:outputLabel>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+		</p:panel>
+
+<p
+										style="color: #ff0000 !important; text-align: left; font-weight: bold; font-size: 16px;">Please download Receipt from https://puc.parivahan.gov.in/puc/. Click 'Online Payment'</p>
+	</h:form>
+
+</div>
+</div>
+</h:body>
+</ui:define>
+</ui:composition>
+

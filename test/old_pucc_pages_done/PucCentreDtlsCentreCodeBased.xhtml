@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container">
+				<h:form id="frmPucCentreDtlsCentreCodeBased" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="puccCentreCode" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{pucCentreDtlsCentreCodeBased.header}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<div style="padding: 10px;">
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-3"></div>
+																<div class="ui-grid-col-6">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="puccCentreCode"
+																			value="#{msg.puccCentreCode}" />
+
+																	</label>
+																	<p:inputText id="puccCentreCode"
+																		value="#{pucCentreDtlsCentreCodeBased.centreCode}"
+																		autocomplete="off" onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter"
+																		disabled="#{!pucCentreDtlsCentreCodeBased.centreCodeRandered}"
+																		required="true">
+
+																	</p:inputText>
+																</div>
+
+
+															</div>
+
+
+														</div>
+													</div>
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.pucDtlsBtn}" ajax="false"
+																id="showDetails"
+																update="frmPucCentreDtlsCentreCodeBased"
+																rendered="#{pucCentreDtlsCentreCodeBased.centreCodeRandered}"
+																action="#{pucCentreDtlsCentreCodeBased.getDetails}">
+
+															</p:commandButton>
+
+
+														</div>
+													</div>
+
+
+													<h:panelGroup
+														rendered="#{pucCentreDtlsCentreCodeBased.centreDetailsRandered}">
+
+														<p:panelGrid>
+															<p:row>
+																<p:column colspan="1" style="font-weight: bold;">
+																	<p:outputLabel value="#{msg.puccApplicationId}" />
+																</p:column>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel id="ApplicationId"
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.application_id}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column colspan="1" style="font-weight: bold;">
+																	<p:outputLabel value="#{msg.centrecode}" />
+																</p:column>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.pucc_centre_code}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+
+
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="pucc_authorised_name"
+																		value="#{msg.pucCenterName}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel id="pucc_authorised_name"
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.pucc_authorised_name}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="pucc_authorised_Person"
+																		value="#{msg.applicantName}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel id="pucc_authorised_Person"
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.pucc_authorised_Person}">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.pucValidityFrom}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.valid_from}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.pucValidityUpto}" />
+
+
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.valid_to}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy" />
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="#{msg.pucCenterAddress}" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentreAddress}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.pucc_addresss}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentreAddress1}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.pucc_addresss1}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentrePincode}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.pucc_pinCode}" />
+																</p:column>
+															</p:row>
+
+
+
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:11px;text-align: center;">
+																	<p:outputLabel value="#{msg.center_district}:" />
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.center_district_desc}" />
+																</p:column>
+															</p:row>
+
+
+
+
+
+
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="#{msg.AuthorisedPersonAddress}" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{msg.applicant_permanent_addresss}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.applicant_permanent_addresss}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{msg.applicant_permanent_addresss1}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.applicant_permanent_addresss1}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.applicant_pin_code}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.applicant_pin_code}" />
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:11px;text-align: center;">
+																	<p:outputLabel
+																		value="#{msg.applicant_permanent_addresss_district}:" />
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.applicant_permanent_addresss_district_desc}" />
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="#{msg.otherDetails}" />
+																</p:column>
+															</p:row>
+
+															<p:row>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{msg.center_applicant_educationR}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.center_applicant_education}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{msg.center_applicant_experienceR}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.center_applicant_experience}">
+																	</p:outputLabel>
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.center_categoryR}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.center_category_desc}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+															<p:row>
+
+
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:11px;text-align: center;">
+																	<p:outputLabel value="#{msg.center_working_placeR}:" />
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.center_working_place_desc}">
+																	</p:outputLabel>
+																</p:column>
+
+
+
+															</p:row>
+
+
+
+															<p:row>
+
+
+																<p:column colspan="6"
+																	style="font-weight: bold; font-size:11px;text-align: center;">
+																	<p:outputLabel value="#{msg.gstNumber}:" />
+																	<p:outputLabel value="gstNumber">
+																	</p:outputLabel>
+																</p:column>
+
+
+
+															</p:row>
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="#{msg.ContactDetails}" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mobileNo}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.contactDtlsTo.mobileNumber}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mailId}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.contactDtlsTo.emailId}">
+																	</p:outputLabel>
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.applicant_mobile_number}" />
+
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																	</p:outputLabel>
+																</p:column>
+
+															</p:row>
+
+
+
+
+															<ui:repeat value="#{pucCentreDtlsCentreCodeBased.puccCentreTo.deviceAmcDetailsToList}"
+																var="deviceAmcDetailsTo">
+																<p:row>
+																	<p:column 
+																		colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																		<p:outputLabel value="#{msg.machineType}:" />
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.pucMachineTypeDesc}">
+																		</p:outputLabel>
+																	</p:column>
+
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.manufacturerName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.manufacturerName}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.modelName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.model}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.serialNumber}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineserialNo}" />
+																	</p:column>
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.nameOfApprovingAgency}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovalNo}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.approvingDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovingUptoDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.amcDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcExpiryDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.amcExpiryDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																		
+																			<p:commandButton value="AMC Documents" 
+																	action="#{pucCentreDtlsCentreCodeBased.openIframeForModifyDocument(deviceAmcDetailsTo.amcDMSUplodId)}"
+																	update="test_opnFrame1"></p:commandButton>
+					
+																	</p:column>
+																	
+																
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.machineCalibrationFromDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationFromDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationToDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																		
+																				<p:commandButton value="Calibration Documents" 
+																	action="#{pucCentreDtlsCentreCodeBased.openIframeForModifyDocument(deviceAmcDetailsTo.calibDMDSUploadId)}"
+																	update="test_opnFrame1"></p:commandButton>
+					
+																	</p:column>
+
+																</p:row>
+																
+																	<p:row>
+																		<p:column colspan="6"
+																			style="font-weight: bold; font-size:12px; text-align: center;">
+																			<p:outputLabel
+																				value="#{msg.center_machine_purchase_dt}:" />
+																			<p:outputLabel
+																				value="#{deviceAmcDetailsTo.center_machine_purchase_dt}">
+																				<f:convertDateTime pattern="dd-MMM-yyyy" />
+																			</p:outputLabel>
+																		</p:column>
+
+
+																	</p:row>
+																
+																<p:dialog widgetVar="ifrmDlgMod" modal="true"
+															header="View Document">
+														
+															<p:outputPanel id="test_opnFrame1">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-12">
+																		<iframe id="iframeCenter"
+																			src="#{pucCentreDtlsCentreCodeBased.url}" height="600"
+																			width="1200" frameborder="0" scrolling="auto"
+																			marginheight="1" marginwidth="1"> </iframe>
+																	</div>
+
+																</div>
+
+															</p:outputPanel>
+														</p:dialog>
+																
+																
+															</ui:repeat>
+														</p:panelGrid>
+													</h:panelGroup>
+												</div>
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+
+		</h:body>
+	</ui:define>
+</ui:composition>

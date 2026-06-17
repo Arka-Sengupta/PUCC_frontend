@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		
+		<h:body>
+<div class="container"  >
+		<h:form prependId="false" id="ownerDisclaimerId">
+
+			
+			<div class="ui-grid">
+
+				<div class="ui-grid-row">
+
+					<div class="ui-grid-col-12  center-position">
+						<h:outputText value="#{pucCenterCertificate.stateHeading}"
+							styleClass="dialogTitle-text" escape="false" />
+
+					</div>
+				</div>
+
+				<div class="ui-grid-row">
+					<div class="ui-grid-col-12 center-position">
+						<h:outputText value="#{msg.AUTHORIZATIONMSG}"
+							styleClass=" dialogTitle-text" escape="false" />
+					</div>
+				</div>
+
+				
+	
+
+			</div>
+
+
+
+			<table>
+				
+					
+					<tr>
+						<td>
+							<table border="1" width="1000 px">
+								
+									<tr>
+										<td>#{msg.applicationNO}:</td>
+										<td><p:outputLabel
+												value="#{pucCenterCertificate.puccCentreTo.application_id}" /></td>
+									
+										<td>#{msg.certificateNumber}</td>
+										<td><p:outputLabel
+												value="#{pucCenterCertificate.puccCentreTo.pucc_centre_code}" /></td>
+									</tr>
+									
+								
+							</table>
+						</td>
+					</tr>
+			</table>
+			
+			<div class="ui-grid-row">
+					<div class="ui-grid-col-12 center-position">
+						<h:outputText value="This is to certify that: #{pucCenterCertificate.puccCentreTo.pucc_authorised_name}"
+							styleClass="dialogTitle-text" escape="false" />
+					</div>
+				</div>
+				<div class="ui-grid-row">
+					<div class="ui-grid-col-12 center-position">
+						<h:outputText value="Address: #{pucCenterCertificate.puccCentreTo.pucc_addresss}"
+							styleClass=" dialogTitle-text" escape="false" />
+					</div>
+				</div>
+				
+				
+				
+				<div class="ui-grid-row">
+					<div class="ui-grid-col-12 center-position">
+						<h:outputText value="Validity Period:  from #{pucCenterCertificate.puccCentreTo.strValid_from}  to #{pucCenterCertificate.puccCentreTo.strValid_to}"
+							styleClass=" dialogTitle-text" escape="false" />
+					</div>
+				</div>
+				
+				
+				<div class="center-position bottom-space">
+
+
+			<p:commandButton value="#{msg.download}" ajax="false"  icon="ui-icon-arrowthick-1-s" actionListener="#{pucCenterCertificate.downloadPucCertificate}">
+				<p:fileDownload
+					value="#{pucCenterCertificate.file}" />
+			</p:commandButton>
+			
+			<p:commandButton value="#{msg.sendMail}" action="#{pucCenterCertificate.senemail}" ajax="false"  icon="ui-icon-arrowthick-1-s">
+				
+			</p:commandButton>
+			
+			</div>
+
+		</h:form>
+	</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,1178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formVerifyDocument" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="checkboxDT" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{downloadInspectionReport.documentVerifyHeading}">
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccApproveStatus" value="Verification Status " />
+
+														</label>
+														<p:selectOneMenu id="puccApproveStatus"
+															value="#{downloadInspectionReport.puccApprovedStatus}"
+															style="width:150px">
+															<p:ajax
+																listener="#{downloadInspectionReport.onPuccApproveStatusChane}"
+																update="refreshDtls" />
+															<f:selectItem itemLabel="Select Approve Status"
+																itemValue="no" noSelectionOption="true" />
+															<f:selectItems
+																value="#{downloadInspectionReport.puccApprovedStatusMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+												<h:panelGroup id="refreshDtls">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																styleClass="big-font"
+																value="#{downloadInspectionReport.documentVerifyList}"
+																filteredValue="#{downloadInspectionReport.filterDocumentVerifyList}"
+																rowKey="#{pucc.applicationId}" style="margin-bottom:0">
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{downloadInspectionReport.onRowSelect}"
+																	update=":formVerifyDocument:multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{downloadInspectionReport.onRowUnselect}"
+																	update=":formVerifyDocument:multiCarDetail" />
+																<f:facet name="header">
+																	<p:outputLabel
+																		value="#{downloadInspectionReport.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+
+																<p:column headerText="#{msg.puccApplicationId}"
+																	sortBy="#{pucc.applicationId}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.applicationId}">
+																	<h:outputText value="#{pucc.applicationId}" />
+																</p:column>
+																<p:column headerText="#{msg.puccCentreName}"
+																	sortBy="#{pucc.puccCentreTo.pucc_authorised_name}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreTo.pucc_authorised_name}">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText="#{msg.puccCentreAddress}">
+																	<h:outputText
+																		value="#{pucc.puccCentreTo.pucc_addresss},#{pucc.puccCentreTo.pucc_addresss1},Pin: #{pucc.puccCentreTo.pucc_pinCode}" />
+																</p:column>
+																<p:column headerText="#{msg.applicationDate}"
+																	sortBy="#{pucc.op_dt}" filterMatchMode="contains"
+																	filterBy="#{pucc.op_dt}">
+																	<h:outputText value="#{pucc.op_dt}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+																<p:column headerText="#{msg.applicationPurpose}">
+																	<h:outputText value="New Registration"
+																		rendered="#{pucc.applicationType=='N'}" />
+																	<h:outputText value="Renewal"
+																		rendered="#{pucc.applicationType=='R'}" />
+
+																	<h:outputText value="Add New Machine"
+																		rendered="#{pucc.applicationType=='Z'}" />
+																		
+																		<h:outputText value="Work Place Change"
+																		rendered="#{pucc.applicationType=='W'}" />
+																		
+																	<h:outputText value="Centre Surrender"
+																		rendered="#{pucc.applicationType=='S'}" />
+																</p:column>
+
+																<p:column headerText="Old Puc Centre"
+																	rendered="#{downloadInspectionReport.oldPucCenterDtlsRandered}">
+
+																	<h:outputText
+																		rendered="#{pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="Yes" />
+																	<h:outputText
+																		rendered="#{!pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="No" />
+																</p:column>
+
+																<p:column headerText="#{msg.oldPucCenterCode}"
+																	rendered="#{downloadInspectionReport.oldPucCenterDtlsRandered}"
+																	sortBy="#{pucc.puccCentreTo.oldPuccCentreCode}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreTo.oldPuccCentreCode}">
+																	<h:outputText
+																		rendered="#{pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="#{pucc.puccCentreTo.oldPuccCentreCode}" />
+																</p:column>
+
+															</p:dataTable>
+
+														</div>
+													</div>
+
+
+													<p:dialog dynamic="true"
+														header="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.pucc_authorised_name}"
+														widgetVar="multiCarDialog" modal="true"
+														id="multiCarDetail" responsive="true" showEffect="fade"
+														style="overflow: scroll; max-height: 85%;"
+														hideEffect="fade" resizable="true">
+														<p:messages id="messagesDialog" showDetail="true"
+															showSummary="false" autoUpdate="true" closable="true" />
+
+														<p:panelGrid>
+
+															<p:row>
+																<p:column colspan="1" style="font-weight: bold;">
+																	<p:outputLabel value="#{msg.puccApplicationId}" />
+																</p:column>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel id="ApplicationId"
+																		value="#{downloadInspectionReport.documentVerifySelected.applicationId}">
+																	</p:outputLabel>
+																</p:column>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.pucCenterCodeRandered}">
+																	<p:column colspan="1" style="font-weight: bold;">
+																		<p:outputLabel value="#{msg.centrecode}" />
+																	</p:column>
+																	<p:column colspan="2" style="font-weight: bold;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.pucCenterCode}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+															</p:row>
+
+
+
+
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="pucc_authorised_name"
+																		value="#{msg.pucCenterName}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel id="pucc_authorised_name"
+																		value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.pucc_authorised_name}">
+																	</p:outputLabel>
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel for="pucc_authorised_Person"
+																		value="#{msg.applicantName}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel id="pucc_authorised_Person"
+																		value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.pucc_authorised_Person}">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.applicationPurpose}" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.documentVerifySelected.applicationType=='N'}"
+																		value="New Registration">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.documentVerifySelected.applicationType=='R'}"
+																		value="Renewal">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.documentVerifySelected.applicationType=='Z'}"
+																		value="New Machine Details Add">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.documentVerifySelected.applicationType=='S'}"
+																		value="Centre Surrender">
+																	</p:outputLabel>
+																	
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.documentVerifySelected.applicationType=='W'}"
+																		value="Work Place Change">
+																	</p:outputLabel>
+
+
+																</p:column>
+
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.oldPucCenterDtlsRandered}"
+																		value="puc center Application type" />
+																</p:column>
+																<p:column colspan="2"
+																	style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.oldPucCenterDtlsRandered==true and downloadInspectionReport.documentVerifySelected.puccCentreTo.oldPucCenterDetails==true}"
+																		value="Old">
+																	</p:outputLabel>
+
+																	<p:outputLabel
+																		rendered="#{downloadInspectionReport.oldPucCenterDtlsRandered==true and downloadInspectionReport.documentVerifySelected.puccCentreTo.oldPucCenterDetails==false}"
+																		value="New">
+																	</p:outputLabel>
+																</p:column>
+															</p:row>
+
+															<p:row>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.oldPucCenterDtlsRandered and downloadInspectionReport.documentVerifySelected.puccCentreTo.oldPucCenterDetails==true}">
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel for="oldPucCenterCode"
+																			value="#{msg.oldPucCenterCode}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel id="oldPucCenterCode"
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.oldPuccCentreCode}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+
+
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.oldPucCenterDtlsRandered and downloadInspectionReport.documentVerifySelected.puccCentreTo.oldPucCenterDetails==true}">
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel for="exitingPucCenterValidity"
+																			value="#{msg.exitingPucCenterValidity}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel id="exitingPucCenterValidity"
+																			value="From: #{downloadInspectionReport.documentVerifySelected.puccCentreTo.old_puc_center_valid_from} Upto: #{downloadInspectionReport.documentVerifySelected.puccCentreTo.old_puc_center_valid_to}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="PUC Centre Address" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentreAddress}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.pucc_addresss}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentreAddress1}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.pucc_addresss1}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.puccCentrePincode}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.pucc_pinCode}" />
+																</p:column>
+															</p:row>
+
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.center_districtRandered}">
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel value="#{msg.center_district}:" />
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.center_district_desc}" />
+																	</p:column>
+																</p:row>
+
+															</h:panelGroup>
+
+
+
+
+
+
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.applicant_permanent_address_requiredRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="Authorised Person Address" />
+																	</p:column>
+																</p:row>
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.applicant_permanent_addresss}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.applicant_permanent_addresss}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.applicant_permanent_addresss1}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.applicant_permanent_addresss1}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.applicant_pin_code}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.applicant_pin_code}" />
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.applicant_permanent_address_district_requiredRandered}">
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel
+																			value="#{msg.applicant_permanent_addresss_district}:" />
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.applicant_permanent_addresss_district_desc}" />
+																	</p:column>
+																</p:row>
+
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.otherDetailsRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="Other Details" />
+																	</p:column>
+																</p:row>
+															</h:panelGroup>
+															<p:row>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.center_applicant_educationRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.center_applicant_educationR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.center_applicant_education}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.center_applicant_experienceRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.center_applicant_experienceR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.center_applicant_experience}">
+																		</p:outputLabel>
+
+																	</p:column>
+																</h:panelGroup>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.center_categoryRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.center_categoryR}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.center_category_desc}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+															</p:row>
+															<p:row>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.center_working_placeRandered}">
+
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel value="#{msg.center_working_placeR}:" />
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.center_working_place_desc}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+
+															</p:row>
+
+
+
+															<p:row>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.gstApplicable}">
+
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:11px;text-align: center;">
+																		<p:outputLabel value="#{msg.gstNumber}:" />
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.gstNumber}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</h:panelGroup>
+
+															</p:row>
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center"
+																	styleClass="ui-widget-header">
+																	<p:outputLabel value="Contact Details" />
+																</p:column>
+															</p:row>
+															<p:row>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mobileNo}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.contactDtlsTo.mobileNumber}">
+																	</p:outputLabel>
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel value="#{msg.mailId}" />
+																</p:column>
+																<p:column style="font-weight: bold; font-size:11px;">
+																	<p:outputLabel
+																		value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.contactDtlsTo.emailId}">
+																	</p:outputLabel>
+
+																</p:column>
+																<h:panelGroup
+																	rendered="#{downloadInspectionReport.applicant_mobile_number_requiredRandered}">
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.applicant_mobile_number}" />
+
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																		</p:outputLabel>
+																	</p:column>
+																</h:panelGroup>
+															</p:row>
+
+
+
+
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.otherDetails_pnlRandered}">
+
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="Other Details" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.operator_name}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.operator_name}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.operator_name}">
+																			</p:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.operator_education}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.operator_education}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.educationDesc}">
+																			</p:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+
+																</p:row>
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.operator_trained}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.operator_trained}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.operator_trained}">
+																			</p:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.driver_license}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.driver_license}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.driver_license}">
+																			</p:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.computer_hardware}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.computer_hardware}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.computer_hardware}">
+																			</p:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																</p:row>
+
+
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.software_os}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.software_os}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.software_os}">
+																			</p:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.software_office}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.software_office}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.software_office}">
+																			</p:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.int_connect}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.int_connect}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.int_connect}">
+																			</p:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																</p:row>
+
+																<p:row>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.perking_space}">
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.perking_space}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.perking_space}">
+																			</p:outputLabel>
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.authority_latter}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.authority_latter}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.authority_latter}">
+																			</p:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.stateWiseConfigurationDtlsTo.complain_register}">
+
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel value="#{msg.complain_register}" />
+																		</p:column>
+																		<p:column style="font-weight: bold; font-size:11px;">
+																			<p:outputLabel
+																				value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.complain_register}">
+																			</p:outputLabel>
+
+																		</p:column>
+																	</h:panelGroup>
+																</p:row>
+															</h:panelGroup>
+
+
+
+
+
+
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.owcatgRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="#{msg.owcatg}" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.owcatg}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.ownerCategortTo.descr}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+															</h:panelGroup>
+
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.ngoRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="NGO Registration" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="NGO Registration Number" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.ngo_regn_no}" />
+																	</p:column>
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="NGO Registration From" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.ngo_regn_no_valid_from}" />
+																	</p:column>
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="NGO Registration Upto" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.documentVerifySelected.puccCentreTo.ngo_regn_no_valid_to}" />
+																	</p:column>
+
+																</p:row>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{downloadInspectionReport.person_address_other_stateRandered}">
+																<p:row>
+																	<p:column colspan="6" style="text-align: center"
+																		styleClass="ui-widget-header">
+																		<p:outputLabel value="Person Address Other State" />
+																	</p:column>
+																</p:row>
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value=" State Name" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.otherStateName}" />
+																	</p:column>
+
+
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="Office" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+
+																		<p:outputLabel
+																			value="#{downloadInspectionReport.otherStateOfficeName}" />
+																	</p:column>
+
+																</p:row>
+															</h:panelGroup>
+
+
+
+
+
+
+
+															<p:row>
+																<p:column style="font-weight: bold;">
+																	<p:outputLabel for="emp_name_inspection_time"
+																		value="#{msg.emp_name_inspection_time}" />
+																</p:column>
+																<p:column colspan="3" style="font-weight: bold;">
+																	<p:inputText id="emp_name_inspection_time" disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		autocomplete="off" title="emp_name_inspection_time"
+																		style="text-transform: uppercase"
+																		value="#{downloadInspectionReport.emp_name_inspection_time}"
+																		maxlength="50" required="true"  />
+																</p:column>
+
+																<p:column style="font-weight: bold;">
+																	<p:outputLabel for="date_of_inspection"
+																		value="#{msg.date_of_inspection}" />
+																</p:column>
+																<p:column style="font-weight: bold;">
+																	<p:calendar id="date_of_inspection" navigator="true" disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		required="true" requiredMessage="date_of_inspection"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		maxdate="#{downloadInspectionReport.currentDate}"
+																		value="#{downloadInspectionReport.date_of_inspection}">
+																	</p:calendar>
+																</p:column>
+
+
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:selectBooleanCheckbox disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		itemLabel="#{msg.equipment_working_properly}"
+																		value="#{downloadInspectionReport.equipment_working_properly}">
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:selectBooleanCheckbox disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		itemLabel="#{msg.annual_maintenance_contract}"
+																		value="#{downloadInspectionReport.annual_maintenance_contract}">
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:selectBooleanCheckbox disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		itemLabel="#{msg.fees_charged_display}"
+																		value="#{downloadInspectionReport.fees_charged_display}">
+																	</p:selectBooleanCheckbox>
+																</p:column>
+
+
+
+
+															</p:row>
+															
+															
+															<p:row>
+																<p:column colspan="3" style="font-weight: bold;">
+																	<p:selectBooleanCheckbox disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		itemLabel="#{msg.center_workplace_properly}"
+																		value="#{downloadInspectionReport.center_workplace_properly}">
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																
+																<p:column colspan="3" style="font-weight: bold;">
+																	<p:selectBooleanCheckbox disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		itemLabel="#{msg.are_staff_deployed}"
+																		value="#{downloadInspectionReport.are_staff_deployed}">
+																	</p:selectBooleanCheckbox>
+																</p:column>
+																
+																
+
+
+
+
+															</p:row>
+
+
+															<p:row>
+																<p:column colspan="2" style="font-weight: bold;">
+																	<p:outputLabel for="ins_rpt_remark"
+																		value="#{msg.ins_rpt_remark}" />
+																</p:column>
+																<p:column colspan="4" style="font-weight: bold;">
+																	<p:inputTextarea id="ins_rpt_remark" 
+																		value="#{downloadInspectionReport.ins_rpt_remark}" disabled="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		vrows="5" cols="30" counter="display" maxlength="150"
+																		counterTemplate="{0} characters remaining."
+																		autoResize="false" />
+																	<h:outputText id="display" />
+																</p:column>
+															</p:row>
+
+
+
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center">
+																	<p:commandButton value="View Document"
+																		action="#{downloadInspectionReport.modifyDocs}"
+																		update="test_opnFrame"></p:commandButton>
+																	<h:panelGroup
+																		rendered="#{downloadInspectionReport.deviceAMCDetailsRandered}">
+
+
+																		<p:commandButton value="Machine Details"
+																			action="#{downloadInspectionReport.openMachineDetails}"
+																			update="machineDtls_Frame"></p:commandButton>
+
+
+																	</h:panelGroup>
+																</p:column>
+															</p:row>
+
+
+
+
+
+
+
+															<p:row>
+																<p:column colspan="6" style="text-align: center">
+																	<p:commandButton value="Approve"
+																		rendered="#{downloadInspectionReport.approveBtnRandered}"
+																		oncomplete="PF('multiCarDialog').hide()"
+																		action="#{downloadInspectionReport.approveDocument}"
+																		update="checkboxDT,:formVerifyDocument">
+																		<p:fileDownload value="#{downloadInspectionReport.file}" />
+																		</p:commandButton>
+
+																	<p:commandButton value="Reject"
+																		rendered="false"
+																		action="#{downloadInspectionReport.rejectDocument}"
+																		oncomplete="PF('multiCarDialog').hide()"
+																		update="checkboxDT"></p:commandButton>
+																		
+																		<p:commandButton value="Download" ajax="false"
+																		rendered="#{downloadInspectionReport.downloadFileBtnRandered}"
+																		actionListener="#{downloadInspectionReport.downloadDocument}"
+																		
+																		update="checkboxDT">
+																		<p:fileDownload value="#{downloadInspectionReport.file}" />
+																		</p:commandButton>
+
+
+																</p:column>
+															</p:row>
+														</p:panelGrid>
+
+
+													</p:dialog>
+
+
+
+
+
+													<p:dialog header="MACHINE DETAILS"
+														style="max-height:600px;overflow:auto"
+														widgetVar="multiCarDialog1" modal="true"
+														id="multiCarDetail1" responsive="true" showEffect="fade"
+														hideEffect="fade" resizable="true">
+														<p:messages id="messagesDialog1" showDetail="true"
+															showSummary="false" autoUpdate="true" closable="true" />
+														<p:panelGrid id="machineDtls_Frame">
+															<ui:repeat
+																value="#{downloadInspectionReport.deviceAmcDetailsToList}"
+																var="deviceAmcDetailsTo">
+
+
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:12px; text-align: center;">
+																		<p:outputLabel value="Machine Type:" />
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.pucMachineTypeDesc}">
+																		</p:outputLabel>
+																	</p:column>
+
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.manufacturerName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.manufacturerName}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.modelName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.model}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.serialNumber}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineserialNo}" />
+																	</p:column>
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.nameOfApprovingAgency}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovalNo}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.approvingDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovingUptoDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.amcDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcExpiryDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.amcExpiryDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.machineCalibrationFromDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationFromDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationToDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+																<h:panelGroup
+																	rendered="#{center_machine_purchase_dtRandered}">
+
+																	<p:row>
+																		<p:column colspan="6"
+																			style="font-weight: bold; font-size:12px; text-align: center;">
+																			<p:outputLabel
+																				value="#{msg.center_machine_purchase_dt}:" />
+																			<p:outputLabel
+																				value="#{deviceAmcDetailsTo.center_machine_purchase_dt}">
+																				<f:convertDateTime pattern="dd-MMM-yyyy" />
+																			</p:outputLabel>
+																		</p:column>
+
+
+																	</p:row>
+																</h:panelGroup>
+
+
+
+															</ui:repeat>
+														</p:panelGrid>
+													</p:dialog>
+
+
+
+
+													<p:dialog widgetVar="ifrmDlg" modal="true" dynamic="true"
+														header="Upload Document">
+														<p:ajax event="close" />
+														<p:outputPanel id="test_opnFrame">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<iframe id="iframeCenter"
+																		src="#{downloadInspectionReport.url}" height="600"
+																		width="1200" frameborder="0" scrolling="auto"
+																		marginheight="1" marginwidth="1"> </iframe>
+																</div>
+
+															</div>
+
+														</p:outputPanel>
+													</p:dialog>
+
+
+												</h:panelGroup>
+
+
+
+
+
+											</p:panel>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</div>
+
+
+
+
+
+
+		</h:body>
+	</ui:define>
+</ui:composition>

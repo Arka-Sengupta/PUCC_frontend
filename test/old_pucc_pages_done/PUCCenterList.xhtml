@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formpucCenterList" style="width: 100%"
+						prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+									<p:focus for="state" />
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="ui-grid-col-8 mar-bot">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-5"></div>
+													<div class="ui-grid-col-3">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="state" value="#{msg.state}" />
+														</label>
+													</div>
+													<div class="ui-grid-col-4">
+														<p:selectOneMenu id="state" filter="true" required="true"
+															filterMatchMode="startsWith"
+															value="#{pucCenterList.state_cd}" style="width:150px">
+															<p:ajax listener="#{pucCenterList.onStateChange}"
+																update="formpucCenterList,office" />
+															<f:selectItem itemLabel="Select State" itemValue=""
+																noSelectionOption="true" />
+															<f:selectItems value="#{pucCenterList.stateMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+												<div class="clear"></div>
+											</div>
+											<div class="ui-grid-col-8 mar-bot">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-5"></div>
+													<div class="ui-grid-col-3">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="office" value="#{msg.office}" />
+														</label>
+													</div>
+													<div class="ui-grid-col-4">
+														<p:selectOneMenu id="office" filter="true"
+															filterMatchMode="startsWith"
+															value="#{pucCenterList.office_cd}" style="width:150px">
+															<p:ajax listener="#{pucCenterList.onOfficeChane}"
+																update="amcDtlsMachineBased" />
+															<f:selectItem itemLabel="Select Office"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems value="#{pucCenterList.officeMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+												<div class="clear"></div>
+											</div>
+
+
+
+
+
+											<h:panelGroup id="amcDtlsMachineBased">
+
+
+
+
+
+
+
+
+
+
+												<h:panelGroup rendered="#{pucCenterList.modelRandared}">
+													<div class="ui-grid-col-12">
+														<p:dataTable var="car" id="model"
+															value="#{pucCenterList.puccCentreToList}"
+															styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index">
+															<f:facet name="header">
+																<p:outputLabel value="#{msg.activepuclist}"
+																	style="font-weight:bold" />
+																	
+															<h:commandLink id="pdf1" value="Export to pdf">
+																<p:graphicImage name="/images/pdf.png" />
+																<p:dataExporter type="pdf" target="model"
+																	fileName="pucccenterlistreport"
+																	preProcessor="#{pucCenterList.printPDFFile}" />
+															</h:commandLink>
+															</f:facet>
+
+															<p:column headerText="#{msg.slno}">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+															
+															<p:column headerText="#{msg.centrecode}"
+																style="font-weight:bold">
+																<h:outputText value="#{car.pucc_centre_code}" />
+															</p:column>
+
+															<p:column headerText="#{msg.pucauthnam}"
+																style="font-weight:bold">
+																<h:outputText value="#{car.pucc_authorised_name}" />
+															</p:column>
+
+															<p:column headerText="#{msg.puccentrcmtadd}">
+																<h:outputText value="#{car.puc_center_compete_address}" />
+															</p:column>
+
+															<p:column headerText="#{msg.pucchk}">
+																<h:outputText value="#{car.pucCheckMachineType}" />
+															</p:column>
+															<p:column headerText="#{msg.mobileNumber}" rendered="false">
+																<h:outputText value="#{car.contactDtlsTo.mobileNumber}" />
+															</p:column>
+
+															<p:column headerText="#{msg.mailId}" rendered="false">
+																<h:outputText value="#{car.contactDtlsTo.emailId}" />
+															</p:column>
+
+
+														</p:dataTable>
+
+													</div>
+
+												</h:panelGroup>
+
+
+
+											</h:panelGroup>
+
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

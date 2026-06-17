@@ -1,0 +1,156 @@
+/* src/assets/styles/login.css */
+
+.puc-modal {
+  border-radius: 18px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: scaleIn 0.25s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* HEADER */
+
+.puc-modal-header {
+  background: linear-gradient(
+    135deg,
+    #4e9c95,
+    #2d756f
+  );
+
+  color: #fff;
+  border-bottom: none;
+  padding: 16px 22px;
+}
+
+.puc-modal-header .modal-title {
+  font-weight: 600;
+  font-size: 20px;
+}
+
+/* BODY */
+
+.modal-body {
+  padding: 25px;
+  background: #f9fbfc;
+}
+
+/* LABELS */
+
+.puc-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1d1d1d;
+  margin-bottom: 6px;
+}
+
+/* INPUTS */
+
+.puc-input {
+  border-radius: 10px;
+  padding: 11px 14px;
+  border: 1px solid #d7d7d7;
+  font-size: 14px;
+}
+
+.puc-input:focus {
+  border-color: #4e9c95;
+  box-shadow: 0 0 0 0.2rem rgba(78, 156, 149, 0.2);
+}
+
+/* RADIO */
+
+.custom-radio-box {
+  background: #ffffff;
+  border: 1px solid #dfe9e8;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.custom-radio-box:hover {
+  background: #eef7f6;
+}
+
+/* CAPTCHA */
+
+.captcha-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.captcha-text {
+  background: #000;
+  color: #fff;
+  text-decoration: line-through;
+  border-radius: 8px;
+  width: 120px;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+  user-select: none;
+}
+
+/* BUTTONS */
+
+.puc-login-btn {
+  background: #2d756f !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 26px !important;
+  font-weight: 600 !important;
+}
+
+.puc-login-btn:hover {
+  background: #245f5a !important;
+}
+
+.puc-reset-btn {
+  background: #f0c040 !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 26px !important;
+  font-weight: 600 !important;
+}
+
+.puc-reset-btn:hover {
+  background: #ddb034 !important;
+}
+
+/* CLOSE BUTTON */
+
+.btn-close {
+  filter: invert(1);
+  opacity: 0.9;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .modal-body {
+    padding: 18px;
+  }
+
+  .captcha-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .captcha-text {
+    width: 100%;
+  }
+}

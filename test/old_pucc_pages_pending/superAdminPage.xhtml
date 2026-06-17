@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+
+			<div class="container main-mar-top">
+				<h:form id="AdminHomeForm" style="width: 100%" prependId="false">
+					<div class="ui-grid ui-grid-responsive center-position">
+						<div class="ui-grid-row  ">
+							<div class="ui-grid-col-4">&nbsp;</div>
+
+							<div class="ui-grid-col-6">
+								<div class="panel panel-primary">
+									<div class="panel-heading">User Details</div>
+									<div class="panel-body">
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-1">&nbsp;</div>
+											<div class="ui-grid-col-10">
+												<div class="ui-grid-col-12">
+													<p:messages id="messages" showDetail="true"
+														showSummary="false" autoUpdate="true" closable="true" />
+												</div>
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															value="#{msg.welcome} : #{superAdminPage.loggedUserDtlsTo.userName}" />
+													</label>
+												</div>
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															value="User Type : #{superAdminPage.loggedUserDtlsTo.usertype}" />
+													</label>
+												</div>
+												<h:panelGroup rendered="#{superAdminPage.loggedUserDtlsTo.stateNameRandered}">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															value="#{msg.state} :#{superAdminPage.loggedUserDtlsTo.stateName}" />
+
+													</label>
+												</div>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{superAdminPage.loggedUserDtlsTo.officeNameRandered}">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															value="#{msg.office}:#{superAdminPage.loggedUserDtlsTo.officeName}" />
+													</label>
+												</div>
+												</h:panelGroup>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

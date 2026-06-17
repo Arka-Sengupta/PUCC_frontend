@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formcreateManufacturer" style="width: 100%"
+				prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc" header="#{msg.createUser}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="#{msg.manufacturerCode}" for="manufacturerCode"
+																	rendered="#{createManufacturer.manufacturerDetailsTo.manufacture_codeRandered}" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="manufacturerCode" autocomplete="off"
+																	rendered="#{createManufacturer.manufacturerDetailsTo.manufacture_codeRandered}"
+																	disabled="#{createManufacturer.manufacturerDetailsTo.manufacture_codeDisabled}"
+																	required="#{createManufacturer.manufacturerDetailsTo.manufacture_codeRequired}"
+																	onkeyup="makeCaps(this)"
+																	value="#{createManufacturer.manufacturerDetailsTo.manufacture_code}" maxlength="4">
+																	<p:ajax event="blur" update="out2, messages, manufacturerCode"
+																		listener="#{createManufacturer.checkManufacturerCode}" />
+																</p:inputText>
+																<p:tooltip id="toolTipmanufacturerCode" for="manufacturerCode"
+																	showEvent="focus" hideEvent="blur" />
+																<h:outputText id="out2"
+																	value="#{createManufacturer.userName}" />
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+											
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	value="#{msg.manufacturerName}" for="manufacturerName"
+																	rendered="#{createManufacturer.manufacturerDetailsTo.manufacture_nameRandered}" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<h:panelGroup>
+																<p:inputText id="manufacturerName" autocomplete="off"
+																	rendered="#{createManufacturer.manufacturerDetailsTo.manufacture_nameRandered}"
+																	disabled="#{createManufacturer.manufacturerDetailsTo.manufacture_nameDisabled}"
+																	required="#{createManufacturer.manufacturerDetailsTo.manufacture_nameDisabled}"
+																	
+																	value="#{createManufacturer.manufacturerDetailsTo.manufacture_name}" maxlength="60">
+																
+																</p:inputText>
+																<p:tooltip id="toolTipmanufacturerName" for="manufacturerName"
+																	showEvent="focus" hideEvent="blur" />
+																
+															</h:panelGroup>
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<div class="ui-grid-row center-position ">
+												<div class="ui-grid-col-12">
+													<p:commandButton value="#{msg.register}" ajax="false"
+														onclick="return checkPasswordPucc();"
+														action="#{createManufacturer.SaveManufacturerDtls}"
+														update=":formcreateManufacturer,:menuForm"></p:commandButton>
+													<p:commandButton value="#{msg.resetBtn}" ajax="false"
+														action="#{createManufacturer.reset}"
+														update=":formcreateManufacturer,:menuForm"></p:commandButton>
+												</div>
+											</div>
+
+										</p:panel>
+
+									</div>
+
+									
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

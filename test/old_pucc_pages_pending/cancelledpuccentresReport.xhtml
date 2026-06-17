@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+		<h:body>
+			<h:form id="canlcentRpt" style="width: 100%" prependId="false">
+				<p:panel id="panel">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="Cancelled PUC Centres Report">
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+										<div class="ui-grid-row">
+											<h:panelGroup rendered="#{canlcentRpt.officeRander}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="rto" value="RTO Office" />
+													</label>
+													<p:selectOneMenu id="rto" value="#{canlcentRpt.ofcCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax listener="#{canlcentRpt.onOfficeChange}"
+															update="canlcentRpt" />
+															
+														<c:if test="#{sessionScope.userDtls.adminUserTo.user_catg eq 'S' || sessionScope.userDtls.adminUserTo.user_catg eq'R'}">	
+														
+														<f:selectItem itemLabel="All" itemValue="999999"
+															noSelectionOption="true" />
+															</c:if>
+														<f:selectItems var="item"
+															value="#{canlcentRpt.officePojos}"
+															itemValue="#{item.value}" itemLabel="#{item.key}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											
+										</div>
+
+										<div class="ui-grid-row">
+											<h:panelGroup>
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+													</label>
+													<p:calendar id="fromDate" navigator="true" required="true"
+														requiredMessage="from date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true"
+														maxdate="#{canlcentRpt.fromMaxDate}"
+														value="#{canlcentRpt.fromDate}">
+													</p:calendar>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup>
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="toDate" value="To Date" />
+													</label>
+													<p:calendar id="toDate" navigator="true" required="true"
+														requiredMessage="To date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true"
+														
+														value="#{canlcentRpt.toDate}">
+													</p:calendar>
+												</div>
+											</h:panelGroup>
+										</div>
+
+										<div class="ui-grid-col-12">
+											<h:panelGroup>
+												<div
+													class="ui-grid-row center-position bottom-space top-space">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="Get Details" id="saveBtn"
+															onclick="PF('dlgwait').show(); return true;"
+															oncomplete="PF('dlgwait').hide();"
+															action="#{canlcentRpt.getDetails}" update=":canlcentRpt,ZoneCancelledPUCReportId">
+														</p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{canlcentRpt.reset}" update=":canlcentRpt,ZoneCancelledPUCReportId">
+														</p:commandButton>
+
+														<p:commandButton value="Download Excel" ajax="false"
+															icon="ui-icon-arrowthick-1-s"
+															actionListener="#{canlcentRpt.downloadReport}">
+															<p:fileDownload value="#{canlcentRpt.file}" />
+														</p:commandButton>
+													</div>
+												</div>
+											</h:panelGroup>
+										</div>
+
+										<h:panelGroup>
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<p:dataTable id="ZoneCancelledPUCReportId" var="pucc"
+														rendered="true" widgetVar="puccSummeryVar"
+														styleClass="big-font" value="#{canlcentRpt.list}"
+														paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+														paginator="true" rows="10" rowIndexVar="index"
+														style="margin-bottom:0">
+														<f:facet name="header">
+															<p:outputLabel
+																value="RTO Wise Cancelled PUC centres Report from:#{canlcentRpt.fromDate}  to #{canlcentRpt.toDate}" />
+															<h:commandLink id="pdf1" value="Export to pdf">
+																<p:graphicImage name="/images/pdf.png" />
+																<p:dataExporter type="pdf"
+																	target="ZoneCancelledPUCReportId"
+																	fileName="PuccCatwiseReport"
+																	preProcessor="#{canlcentRpt.printPDFFile}" />
+															</h:commandLink>
+														</f:facet>
+														<p:column headerText="S. No.">
+
+															<h:outputText value="#{pucc.sno}" />
+
+														</p:column>
+														
+														<p:column headerText="Application ID">
+
+															<h:outputText value="#{pucc.requestId}" />
+
+														</p:column>
+														
+
+
+														<p:column headerText="Office Name">
+															<h:outputText value="#{pucc.officeName}" />
+														</p:column>
+
+														<p:column headerText="PUC Center Name">
+															<h:outputText value="#{pucc.pucCentreName}" />
+														</p:column>
+														<p:column headerText="PUC Center code">
+															<h:outputText value="#{pucc.pucCentreCode}" />
+														</p:column>
+															
+														
+														<p:column headerText="Cancellation Processed on">
+															<h:outputText value="#{pucc.dateofCancellation}">
+																<f:convertDateTime pattern="dd-MM-yyyy" />
+															</h:outputText>
+														</p:column>
+														
+														<p:column headerText="Order Date of Cancellation">
+															<h:outputText value="#{pucc.orderDateofCancellation}">
+																 <f:convertDateTime pattern="dd-MM-yyyy" />
+															</h:outputText>
+														</p:column>
+														
+														<p:column headerText="Remarks">
+															<h:outputText value="#{pucc.remarks}">
+															</h:outputText>
+														</p:column>
+														
+														<p:column headerText="Status">
+															<h:outputText value="#{pucc.status}">
+															</h:outputText>
+														</p:column>
+														
+														
+
+														<p:column headerText="Order of cancellation (downable)" exportable="false">
+															<p:commandButton value="View Documents" 
+																	action="#{canlcentRpt.apprCanPucc.openIframeForModifyDocument(pucc.requestId)}"
+																	update="test_opnFrame1"></p:commandButton>
+														</p:column>
+
+
+													</p:dataTable>
+												</div>
+											</div>
+										</h:panelGroup>
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+				</p:panel>
+					<p:dialog widgetVar="ifrmDlgMod" modal="true"
+															header="View Document">
+														
+															<p:outputPanel id="test_opnFrame1">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-12">
+																		<iframe id="iframeCenter"
+																			src="#{canlcentRpt.apprCanPucc.url}" height="600"
+																			width="1200" frameborder="0" scrolling="auto"
+																			marginheight="1" marginwidth="1"> </iframe>
+																	</div>
+
+																</div>
+
+															</p:outputPanel>
+														</p:dialog>
+				<p:dialog header="Please Wait" widgetVar="dlgwait" modal="true"
+					height="750px;">
+					<p:graphicImage name="images/ajax_loader_blue.gif" />
+				</p:dialog>
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

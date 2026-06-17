@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Workplace Change</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="workPlaceChange" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="WORK PLACE CHANGE">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12  center-position">
+															<h:outputText value="#{workPlaceChange.stateHeading}"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 center-position">
+															<h:outputText value="WORK PLACE CHANGE"
+																styleClass=" dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{workPlaceChange.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{workPlaceChange.puccCentreCompleteAddress}" />
+															</div>
+														</div>
+													</div>
+
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccCentreCode}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{workPlaceChange.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+													
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																
+															</div>
+															<div class="ui-grid-col-8">
+																
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{workPlaceChange.puccCentreTo.valid_from}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{workPlaceChange.puccCentreTo.valid_to}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+												<h:panelGroup id="officePnl">
+													<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="office" value="#{msg.office}" rendered="#{workPlaceChange.officeDtlsRander}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:selectOneMenu id="office" filter="true" rendered="#{workPlaceChange.officeDtlsRander}"
+																		onchange="" required="true"  disabled="#{workPlaceChange.officeDtlsDisabled}"
+																		filterMatchMode="startsWith"
+																		value="#{workPlaceChange.off_cd}"
+																		style="width:150px">
+																		<p:ajax listener="#{workPlaceChange.onOfficeChane}"
+																			update="puccCentreAddress_pnl" />
+																		<f:selectItem itemLabel="Select Office"
+																			itemValue="999999" noSelectionOption="true" />
+																		<f:selectItems value="#{workPlaceChange.officeMap}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+												</h:panelGroup>
+												
+												
+												
+												
+												<h:panelGroup id="puccCentreAddress_pnl">
+														<h:panelGroup
+															rendered="#{workPlaceChange.puccCentreAddressRandered}">
+															<p:panel header="#{msg.pucCenterAddressNew}"
+																style="margin-top: 40px;">
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="puccCentreAddress"
+																						value="#{workPlaceChange.puccCentreAddress}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="puccCentreAddress" maxlength="50" 
+																					onkeyup="makeCaps(this)" disabled="#{workPlaceChange.puccCentreAddressDisabled}"
+																					converter="toUpperCaseConverter" autocomplete="off"
+																					title="puc center Address maximum character 50"
+																					value="#{workPlaceChange.pucc_addresss}"
+																					required="true">
+																					<p:ajax event="blur" update=""
+																						listener="#{workPlaceChange.updateValue}" />
+																				</p:inputText>
+																				
+																			</div>
+																		</div>
+																	</div>
+
+
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="puccCentreAddress1"
+																						value="#{workPlaceChange.puccCentreAddress1}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="puccCentreAddress1" maxlength="50"
+																					onkeyup="makeCaps(this)" disabled="#{workPlaceChange.puccCentreAddressDisabled}"
+																					converter="toUpperCaseConverter" autocomplete="off"
+																					title="puc center Address maximum character 50"
+																					value="#{workPlaceChange.pucc_addresss1}"
+																					required="true">
+																					<p:ajax event="blur" update=""
+																						listener="#{workPlaceChange.updateValue}" />
+																				</p:inputText>
+																				
+																			</div>
+																		</div>
+																	</div>
+
+																</div>
+
+
+
+
+																<h:panelGroup id="districtGroup">
+																	<h:panelGroup
+																		rendered="#{workPlaceChange.center_districtRandered}">
+																		<div class="ui-grid-row" style="margin-top: 15px;">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="center_district"
+																								value="#{msg.center_district}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+																						<p:selectOneMenu id="center_district"
+																							filter="true" required="true" disabled="#{workPlaceChange.puccCentreAddressDisabled}"
+																							filterMatchMode="startsWith"
+																							value="#{workPlaceChange.center_district}"
+																							style="width:150px">
+																							<p:ajax
+																								listener="#{workPlaceChange.onDistrictChane}" />
+																							<f:selectItem itemLabel="Select District"
+																								itemValue="999999" noSelectionOption="true" />
+																							<f:selectItems
+																								value="#{workPlaceChange.districtMap}" />
+																						</p:selectOneMenu>
+																						
+																					</div>
+																				</div>
+
+																			</div>
+
+
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pucc_picCode"
+																								value="#{msg.puccCentrePincode}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+																						<p:inputText id="pucc_picCode" maxlength="6" disabled="#{workPlaceChange.puccCentreAddressDisabled}"
+																							autocomplete="off"
+																							title="Pin Code maximum character 6 "
+																							onkeyup="makeCaps(this)"
+																							converter="toUpperCaseConverter"
+																							value="#{workPlaceChange.pucc_pinCode}"
+																							required="true">
+																							<f:validateLength minimum="6" maximum="6" />
+																							<p:keyFilter mask="num" />
+
+																							<p:ajax
+																								listener="#{workPlaceChange.updateValue}" />
+																						</p:inputText>
+																						
+																					</div>
+																				</div>
+																			</div>
+
+																		</div>
+																	</h:panelGroup>
+
+
+																	<h:panelGroup
+																		rendered="#{!workPlaceChange.center_districtRandered}">
+
+																		<div class="ui-grid-row" style="margin-top: 15px;">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pucc_picCode1"
+																								value="#{msg.puccCentrePincode}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+																						<p:inputText id="pucc_picCode1" maxlength="6"
+																							autocomplete="off"
+																							title="Pin Code maximum character 6 "
+																							onkeyup="makeCaps(this)"
+																							converter="toUpperCaseConverter" disabled="#{workPlaceChange.puccCentreAddressDisabled}"
+																							value="#{workPlaceChange.pucc_pinCode}"
+																							required="true">
+																							<f:validateLength minimum="6" maximum="6" />
+																							<p:keyFilter mask="num" />
+																							<p:ajax
+																								listener="#{workPlaceChange.updateValue}" />
+																						</p:inputText>
+																						
+																					</div>
+																				</div>
+																			</div>
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4"></div>
+																					<div class="ui-grid-col-8"></div>
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</h:panelGroup>
+
+
+															</p:panel>
+														</h:panelGroup>
+													</h:panelGroup>
+
+
+
+
+
+
+																
+
+
+
+
+												<p:row>
+													<p:column colspan="2"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:outputLabel for="workplaceChangeRemark"
+															value="#{msg.workplaceChangeRemark}" />
+													</p:column>
+													<p:column colspan="4"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:inputTextarea id="workplaceChangeRemark" disabled="#{workPlaceChange.puccCentreAddressDisabled}"
+															value="#{workPlaceChange.application_remark}" converter="toUpperCaseConverter" onkeyup="makeCaps(this)"
+															vrows="5" cols="30" counter="display" maxlength="250"
+															counterTemplate="{0} characters remaining."
+															autoResize="false" />
+														<h:outputText id="display" />
+													</p:column>
+												</p:row>
+
+
+
+
+												<h:panelGroup id="applicationAmount">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.applicationAmt}"
+																			rendered="#{workPlaceChange.applicationamountPaymentRequired and workPlaceChange.saveBtnRandared}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationAmount1"
+																		rendered="#{workPlaceChange.applicationamountPaymentRequired and workPlaceChange.saveBtnRandared}"
+																		value="#{workPlaceChange.work_place_change_application_amount}"></p:outputLabel>
+
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+													
+
+													
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.totalAmount}"
+																			rendered="#{workPlaceChange.applicationamountPaymentRequired and workPlaceChange.saveBtnRandared}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationTotalAmount"
+																		rendered="#{workPlaceChange.applicationamountPaymentRequired and workPlaceChange.saveBtnRandared}"
+																		value="#{workPlaceChange.work_place_change_application_amount}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="paymentType"
+																			rendered="#{workPlaceChange.paymentModeRandered and workPlaceChange.saveBtnRandared}"
+																			value="Payment Type " />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:selectOneMenu id="paymentType"
+																		rendered="#{workPlaceChange.paymentModeRandered and workPlaceChange.saveBtnRandared}"
+																		value="#{workPlaceChange.paymentMode}"
+																		required="true" style="width:150px">
+
+
+																		<f:selectItems
+																			value="#{workPlaceChange.paymentType}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+													</div>
+												</h:panelGroup>
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.workplaceChange}"
+															ajax="false" action="#{workPlaceChange.SaveUserDtls}"
+															rendered="#{workPlaceChange.saveBtnRandared}"
+															update=":workPlaceChange,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.deleteRecord}" ajax="false"
+															action="#{workPlaceChange.DeleteRecord}"
+															rendered="#{workPlaceChange.deleteBtnRandered}"
+															update=":workPlaceChange,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{workPlaceChange.reset}"
+															update=":workPlaceChange,:menuForm"></p:commandButton>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

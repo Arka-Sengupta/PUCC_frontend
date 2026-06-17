@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formpucCenterApplicationReport" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="#{msg.pucCenterApplicationReportLabel}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-row">
+											<h:panelGroup
+												rendered="#{pucCenterApplicationReport.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{pucCenterApplicationReport.stateRandared}"
+														value="#{pucCenterApplicationReport.stateCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pucCenterApplicationReport.onStateChange}"
+															update="formpucCenterApplicationReport" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{pucCenterApplicationReport.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{pucCenterApplicationReport.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{pucCenterApplicationReport.officeCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pucCenterApplicationReport.onOfficeChange}"
+															update="formpucCenterApplicationReport" />
+														<f:selectItem itemLabel="Select Office"
+															itemValue="9999999" noSelectionOption="true" />
+														<f:selectItems
+															value="#{pucCenterApplicationReport.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+
+										</div>
+
+
+
+
+										<div class="ui-grid-row">
+
+											<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														for="pucMachineType" value="Machine Type" />
+												</label>
+												<p:selectOneMenu id="pucMachineType" required="true"
+													value="#{pucCenterApplicationReport.pucMachineType}"
+													style="width:150px">
+													<f:selectItem itemLabel="Select Machine Type" itemValue=""
+														noSelectionOption="true" />
+
+													<f:selectItems
+														value="#{pucCenterApplicationReport.pucMachineMap}" />
+
+
+												</p:selectOneMenu>
+											</div>
+
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{pucCenterApplicationReport.pollutionCheckReportFromDateRandered}"
+														for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+												</label>
+												<p:calendar id="fromDate" navigator="true" required="true"
+													requiredMessage="from date is required"
+													pattern="dd/MMM/yyyy" readonlyInput="true"
+													maxdate="#{pucCenterApplicationReport.puccFromMaxDate}"
+													rendered="#{pucCenterApplicationReport.pollutionCheckReportFromDateRandered}"
+													value="#{pucCenterApplicationReport.puccFrom}">
+
+													<p:ajax event="dateSelect"
+														listener="#{pucCenterApplicationReport.onDateSelect}"
+														update="uptoDate" />
+												</p:calendar>
+											</div>
+
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{pucCenterApplicationReport.pollutionCheckReportUptoDateRandered}"
+														for="uptoDate" value="#{msg.pollutionCheckReportUptoDate}" />
+												</label>
+												<p:calendar id="uptoDate" navigator="true" required="true"
+													requiredMessage="To date is required" pattern="dd/MMM/yyyy"
+													readonlyInput="true"
+													maxdate="#{pucCenterApplicationReport.puccFromMaxDateOneMonth}"
+													mindate="#{pucCenterApplicationReport.puccFromMinDate}"
+													rendered="#{pucCenterApplicationReport.pollutionCheckReportUptoDateRandered}"
+													value="#{pucCenterApplicationReport.puccUpto}">
+
+												</p:calendar>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="#{pucCenterApplicationReport.dateSelectionHeading}" />
+												</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="Get Details"
+													action="#{pucCenterApplicationReport.getDetails}"
+													update="formpucCenterApplicationReport">
+
+												</p:commandButton>
+												
+												
+												
+												<p:commandButton value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{pucCenterApplicationReport.downloadCenterApprovalDetails}">
+														<p:fileDownload
+															value="#{pucCenterApplicationReport.file}" />
+													</p:commandButton>
+											</div>
+										</div>
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<p:dataTable id="detailsReportId" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{pucCenterApplicationReport.filterCentreApplicationStatusToList}"
+													value="#{pucCenterApplicationReport.centreApplicationStatusToList}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel
+															value="#{pucCenterApplicationReport.reportHeading}" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{pucCenterApplicationReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{pucCenterApplicationReport.printPDFFile}" />
+														</h:commandLink>
+
+													</f:facet>
+
+
+
+													<p:column headerText="S. No.">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+													<p:column headerText="District name "
+														sortBy="#{pucc.district_name}" filterMatchMode="contains"
+														filterBy="#{pucc.district_name}">
+														<h:outputText value="#{pucc.district_name}" />
+													</p:column>
+
+													<p:column
+														headerText="Pending Application Starting Of The Month"
+														sortBy="#{pucc.pending_application_starting_of_month_1}">
+
+
+														<p:commandLink
+															action="#{pucCenterApplicationReport.getSelectedDetailPending_application_starting_of_month_1}"
+															oncomplete="PF('multiCarDialog').show();" update="multiCarDetail"
+															value="#{pucc.pending_application_starting_of_month_1}">
+															<f:param name="off_cd" value="#{pucc.off_cd}" />
+															<f:param name="dist_cd" value="#{pucc.dist_cd}" />
+															<f:param name="requestType"
+																value="pending_application_starting_of_month_1" />
+														</p:commandLink>
+
+
+													</p:column>
+
+													<p:column headerText="Receive Application During The Month"
+														sortBy="#{pucc.receive_application_during_the_month_1}">
+														<h:outputText
+															value="#{pucc.receive_application_during_the_month_1}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column
+														headerText="Total Pending Application Of The Month"
+														sortBy="#{pucc.total_pending_application_month_1}">
+														<h:outputText
+															value="#{pucc.total_pending_application_month_1}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="Disposed Application In The Month"
+														sortBy="#{pucc.disposed_application_in_month_1}">
+														<h:outputText
+															value="#{pucc.disposed_application_in_month_1}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column
+														headerText="Pending Application In End Of The Month"
+														sortBy="#{pucc.pending_application_in_end_of_the_month_1}">
+														<h:outputText
+															value="#{pucc.pending_application_in_end_of_the_month_1}">
+
+														</h:outputText>
+													</p:column>
+
+													<p:column
+														headerText="Pending Application More Than 07 Days In End Of The Month"
+														sortBy="#{pucc.pending_application_more_than_07_days_in_end_of_the_month_1}">
+														<h:outputText
+															value="#{pucc.pending_application_more_than_07_days_in_end_of_the_month_1}">
+
+														</h:outputText>
+													</p:column>
+
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{pucCenterApplicationReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{pucCenterApplicationReport.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+										<p:dialog 
+											header="#{pucCenterApplicationReport.subHeading}"
+											widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+											responsive="true" showEffect="fade"
+											style="overflow: scroll; max-height: 85%;" hideEffect="fade"
+											resizable="true">
+											<p:messages id="messagesDialog" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+											<p:panelGrid id="detailsReportIdPanel">
+
+												
+														<p:dataTable id="detailsReportId1" var="pucc1"
+															styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															filteredValue="#{pucCenterApplicationReport.filterCencentreApplicationStatusDetailsToList}"
+															value="#{pucCenterApplicationReport.centreApplicationStatusDetailsToList}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel
+																	value="#{pucCenterApplicationReport.reportHeading}" />
+
+
+
+															</f:facet>
+															<f:facet name="header">
+
+																<h:commandLink id="excel" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="detailsReportId1"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{pucCenterApplicationReport.printExcelFile}" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="detailsReportId1"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{pucCenterApplicationReport.printPDFFile}" />
+																</h:commandLink>
+
+															</f:facet>
+
+
+
+															<p:column headerText="S. No.">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+
+															<p:column headerText="district name"
+																sortBy="#{pucc1.district_name}"
+																filterMatchMode="contains"
+																filterBy="#{pucc1.district_name}">
+																<h:outputText value="#{pucc1.district_name}" />
+															</p:column>
+
+															
+
+															<p:column
+																headerText="application_id"
+																sortBy="#{pucc1.application_id}">
+																<h:outputText
+																	value="#{pucc1.application_id}">
+
+																</h:outputText>
+															</p:column>
+
+															<p:column
+																headerText="application_Date"
+																sortBy="#{pucc1.application_Date}">
+																<h:outputText
+																	value="#{pucc1.application_Date}">
+
+																</h:outputText>
+															</p:column>
+
+															
+
+															<p:column
+																headerText="pendingStageDesc"
+																sortBy="#{pucc1.pendingStageDesc}">
+																<h:outputText
+																	value="#{pucc1.pendingStageDesc}">
+
+																</h:outputText>
+															</p:column>
+
+															
+
+
+															<f:facet name="footer">
+																<h:commandLink id="excel1" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="detailsReportId1"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{pucCenterApplicationReport.printExcelFile}" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="detailsReportId1"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{pucCenterApplicationReport.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+
+														</p:dataTable>
+												
+
+
+
+
+
+
+
+											</p:panelGrid>
+
+
+										</p:dialog>
+
+
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

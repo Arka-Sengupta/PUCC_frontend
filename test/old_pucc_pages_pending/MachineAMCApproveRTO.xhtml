@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formfeesCollect" style="width: 100%" prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="checkboxDT" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{machineAMCApproveRTO.documentVerifyHeading}">
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<p:dataTable id="checkboxDT" var="pucc"
+															selectionMode="single" styleClass="big-font"
+															value="#{machineAMCApproveRTO.machineAMCToList}"
+															filteredValue="#{machineAMCApproveRTO.filterMachineAMCToList}"
+															rowKey="#{pucc.applicationId}" style="margin-bottom:0">
+															<p:ajax event="rowSelect"
+																oncomplete="PF('multiCarDialog').show()"
+																listener="#{machineAMCApproveRTO.onRowSelect}"
+																update=":formfeesCollect:multiCarDetail" />
+															<p:ajax event="rowUnselect"
+																listener="#{machineAMCApproveRTO.onRowUnselect}"
+																update=":formfeesCollect:multiCarDetail" />
+															<f:facet name="header">
+																<p:outputLabel
+																	value="#{machineAMCApproveRTO.reportHeading}"
+																	style="color:#fff!important;" />
+															</f:facet>
+
+															<p:column headerText="#{msg.puccApplicationId}"
+																sortBy="#{pucc.applicationId}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.applicationId}">
+																<h:outputText value="#{pucc.applicationId}" />
+															</p:column>
+															<p:column headerText="#{msg.puccCentreName}"
+																sortBy="#{pucc.puccCentreTo.pucc_authorised_name}"
+																filterMatchMode="contains"
+																filterBy="#{pucc.puccCentreTo.pucc_authorised_name}">
+																<h:outputText
+																	value="#{pucc.puccCentreTo.pucc_authorised_name}" />
+															</p:column>
+
+															<p:column headerText="#{msg.puccCentreAddress}">
+																<h:outputText value="#{pucc.puccCentreTo.pucc_addresss}" />
+															</p:column>
+															<p:column headerText="#{msg.applicationDate}"
+																sortBy="#{pucc.opDate}" filterMatchMode="contains"
+																filterBy="#{pucc.opDate}">
+																<h:outputText value="#{pucc.opDate}" />
+															</p:column>
+
+
+
+
+														</p:dataTable>
+
+													</div>
+												</div>
+
+
+												<p:dialog style="max-height:600px;overflow:auto"
+													header="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.pucc_authorised_name} --Approve AMC"
+													widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+													responsive="true" showEffect="fade" hideEffect="fade"
+													resizable="true">
+													<p:panelGrid>
+														<p:messages id="messagesDialog" showDetail="true"
+															showSummary="false" autoUpdate="true" closable="true" />
+
+														<p:row>
+															<p:column colspan="3"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="ApplicationId"
+																	value="#{msg.puccApplicationId}" />
+															</p:column>
+															<p:column colspan="3" style="font-weight: bold;">
+																<p:outputLabel id="ApplicationId"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.applicationId}">
+																</p:outputLabel>
+															</p:column>
+														</p:row>
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="#{msg.centre_dtls}" />
+
+															</p:column>
+														</p:row>
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="pucc_centre_code"
+																	value="#{msg.centrecode}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="pucc_centre_code"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.pucc_centre_code}">
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="pucc_authorised_name"
+																	value="#{msg.pucCenterName}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="pucc_authorised_name"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.pucc_authorised_name}">
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="pucc_authorised_Person"
+																	value="#{msg.applicantName}" />
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="pucc_authorised_Person"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.pucc_authorised_Person}">
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="pucc_addresss"
+																	value="#{msg.pucCenterAddress}" />
+															</p:column>
+															<p:column colspan="3"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="pucc_addresss"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.puc_center_compete_address}">
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="Contact Details" />
+															</p:column>
+														</p:row>
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="mobileNumber"
+																	value="#{msg.mobileNo}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="mobileNumber"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.mobileNumber}">
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="mailId" value="#{msg.mailId}" />
+
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="mailId"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.emailId}">
+																</p:outputLabel>
+															</p:column>
+														</p:row>
+
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="#{msg.exitingPucCenterValidity}" />
+
+															</p:column>
+														</p:row>
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="valid_from"
+																	value="#{msg.valid_from}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="valid_from"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.valid_from}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="valid_to" value="#{msg.valid_upto}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="valid_to"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.puccCentreTo.valid_to}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="Caliboration Details" />
+															</p:column>
+														</p:row>
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="machineCalibrationFromDate1"
+																	value="#{msg.machineCalibrationFromDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="machineCalibrationFromDate1"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.machineCalibrationFromDate}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="machineCalibrationToDate1"
+																	value="#{msg.machineCalibrationToDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="machineCalibrationToDate1"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.machineCalibrationToDate}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="Machine Details" />
+															</p:column>
+														</p:row>
+
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="companyname"
+																	value="#{msg.manufacturerName}" />
+
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="companyname"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.manufacturerName}" />
+
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="model" value="#{msg.modelName}" />
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="model"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.model}" />
+
+															</p:column>
+														</p:row>
+
+
+
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="typeApprovalNo"
+																	value="#{msg.typeApprovalNumber}" />
+
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="typeApprovalNo"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.typeApprovalNo}" />
+
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="serialNo"
+																	value="#{msg.serialNumber}" />
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="serialNo"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.machineserialNo}" />
+
+															</p:column>
+														</p:row>
+
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+
+																<p:outputLabel for="nameOfApprovingAgency"
+																	value="#{msg.typeApprovalAgencyDesc}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="nameOfApprovingAgency"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.nameOfApprovingAgency}" />
+
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="approvingDate"
+																	value="#{msg.type_approval_valid_from}" />
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="approvingDate"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.approvingDate}" />
+
+															</p:column>
+														</p:row>
+
+
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+
+																<p:outputLabel for="typeApprovingUptoDate"
+																	value="#{msg.type_approval_valid_upto}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="typeApprovingUptoDate"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.typeApprovingUptoDate}" />
+
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="manufactureYear"
+																	value="#{msg.manufacturingYeay}" />
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="manufactureYear"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.manufactureYear}" />
+
+															</p:column>
+														</p:row>
+
+
+
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="lamdaTestcapability"
+																	value="#{msg.lambdaTestCapability}" />
+
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="lamdaTestcapability"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.lamdaTestcapability}" />
+
+
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+
+															</p:column>
+														</p:row>
+
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+
+																<p:outputLabel for="rectoficationDetails"
+																	value="#{msg.rectoficationDetails}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="rectoficationDetails"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.rectoficationDetails}" />
+
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="rectoficationTypeApprovalNo"
+																	value="#{msg.rectoficationTypeapprovalNo}" />
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="rectoficationTypeApprovalNo"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.rectoficationTypeApprovalNo}" />
+															</p:column>
+														</p:row>
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+
+																<p:outputLabel for="bsNormsId" value="#{msg.bsNorms}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="bsNormsId"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.bsNormsDesc}" />
+
+
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="bsNormsUptoDate"
+																	value="#{msg.bsNormsUptoDate}" />
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="bsNormsUptoDate"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.bsNormsUptoDate}" />
+
+															</p:column>
+														</p:row>
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="Existing AMC Validity" />
+															</p:column>
+														</p:row>
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="amcDate" value="#{msg.amcDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="amcDate"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.amcDate}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="amcExpiryDate"
+																	value="#{msg.amcExpiryDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="amcExpiryDate"
+																	value="#{machineAMCApproveRTO.deviceAmcDetailsToOld.amcExpiryDate}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center"
+																styleClass="ui-widget-header">
+																<p:outputLabel value="New AMC Details" />
+															</p:column>
+														</p:row>
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="machineCalibrationFromDate"
+																	value="#{msg.amcDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="machineCalibrationFromDate"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.machineAMCFromDate}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="machineCalibrationToDate"
+																	value="#{msg.amcExpiryDate}" />
+															</p:column>
+															<p:column colspan="2"
+																style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel id="machineCalibrationToDate"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.machineAMCToDate}">
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</p:outputLabel>
+															</p:column>
+
+														</p:row>
+
+
+
+
+
+														<p:row>
+															<p:column style="font-weight: bold;font-family:verdana;">
+																<p:outputLabel for="documentVerificationRemark"
+																	value="#{msg.documentVerificationRemark}" />
+															</p:column>
+															<p:column colspan="5"
+																style="font-weight: bold;font-family:verdana;">
+																<p:inputTextarea id="documentVerificationRemark"
+																	value="#{machineAMCApproveRTO.machineAMCToSelected.rtoVerificationRemark}"
+																	vrows="5" cols="30" counter="display" maxlength="150"
+																	counterTemplate="{0} characters remaining."
+																	autoResize="false" />
+																<h:outputText id="display" />
+															</p:column>
+
+
+														</p:row>
+
+
+
+
+
+
+
+
+														<p:row>
+															<p:column colspan="6" style="text-align: center">
+																<p:commandButton value="View Document"
+																	action="#{machineAMCApproveRTO.modifyDocs}"
+																	update="test_opnFrame"></p:commandButton>
+
+																<p:commandButton value="Approve"
+																	oncomplete="PF('multiCarDialog').hide()"
+																	action="#{machineAMCApproveRTO.approveDocument}"
+																	update="checkboxDT,:formfeesCollect"></p:commandButton>
+
+																<p:commandButton value="Reject"
+																	action="#{machineAMCApproveRTO.rejectDocument}"
+																	oncomplete="PF('multiCarDialog').hide()"
+																	update="checkboxDT"></p:commandButton>
+
+
+															</p:column>
+
+
+														</p:row>
+
+													</p:panelGrid>
+
+												</p:dialog>
+
+
+												<p:dialog widgetVar="ifrmDlg" modal="true"
+													header="Upload Document">
+													<p:ajax event="close" />
+													<p:outputPanel id="test_opnFrame">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<iframe id="iframeCenter"
+																	src="#{machineAMCApproveRTO.url}" height="600"
+																	width="1200" frameborder="0" scrolling="auto"
+																	marginheight="1" marginwidth="1"> </iframe>
+															</div>
+
+														</div>
+
+													</p:outputPanel>
+												</p:dialog>
+
+
+
+
+
+
+
+
+											</p:panel>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+			</div>
+
+
+
+
+
+
+		</h:body>
+	</ui:define>
+</ui:composition>

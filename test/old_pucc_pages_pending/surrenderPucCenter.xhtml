@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Surrender PUC Center</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="surrenderPucCenter" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="SURRENDER PUCC CENTRE">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12  center-position">
+															<h:outputText value="#{surrenderPucCenter.stateHeading}"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 center-position">
+															<h:outputText value="SURRENDER PUCC CENTRE"
+																styleClass=" dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{surrenderPucCenter.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{surrenderPucCenter.puccCentreTo.pucc_addresss}" />
+															</div>
+														</div>
+													</div>
+
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.applicationNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{surrenderPucCenter.puccCentreTo.application_id}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.certificateNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{surrenderPucCenter.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{surrenderPucCenter.puccCentreTo.valid_from}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{surrenderPucCenter.puccCentreTo.valid_to}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+												<h:panelGroup id="amcDtlsMachineBased">
+													<h:panelGroup
+														rendered="#{surrenderPucCenter.amcDetailsRandered}">
+														<p:panel id="pucCheckMachineDetails"
+															header="Machine Details" style="margin-bottom:10px; ">
+
+															<ui:repeat
+																value="#{surrenderPucCenter.deviceAmcDetailsToList}"
+																var="deviceAmcDetailsTo">
+																<p:row>
+																	<p:column colspan="6"
+																		style="font-weight: bold; font-size:12px; text-align: center;">
+																		<p:outputLabel value="Machine Type:" />
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.pucMachineTypeDesc}">
+																		</p:outputLabel>
+																	</p:column>
+
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.manufacturerName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.manufacturerName}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.modelName}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.model}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.serialNumber}" />
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineserialNo}" />
+																	</p:column>
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.nameOfApprovingAgency}">
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.typeApprovalNumber}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovalNo}">
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_from}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.approvingDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.typeApprovingUptoDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{deviceAmcDetailsTo.amcDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.amcExpiryDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.amcExpiryDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+
+
+																<p:row>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{msg.machineCalibrationFromDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationFromDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+																	<p:column style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+																	</p:column>
+																	<p:column colspan="2"
+																		style="font-weight: bold; font-size:11px;">
+																		<p:outputLabel
+																			value="#{deviceAmcDetailsTo.machineCalibrationToDate}">
+																			<f:convertDateTime pattern="dd-MMM-yyyy" />
+																		</p:outputLabel>
+																	</p:column>
+
+																</p:row>
+																<h:panelGroup
+																	rendered="#{surrenderPucCenter.center_machine_purchase_dtRandered}">
+
+																	<p:row>
+																		<p:column colspan="6"
+																			style="font-weight: bold; font-size:12px; text-align: center;">
+																			<p:outputLabel
+																				value="#{msg.center_machine_purchase_dt}:" />
+																			<p:outputLabel
+																				value="#{deviceAmcDetailsTo.center_machine_purchase_dt}">
+																				<f:convertDateTime pattern="dd-MMM-yyyy" />
+																			</p:outputLabel>
+																		</p:column>
+
+
+																	</p:row>
+																</h:panelGroup>
+															</ui:repeat>
+														</p:panel>
+													</h:panelGroup>
+
+												</h:panelGroup>
+
+
+
+
+												<p:row>
+													<p:column colspan="2"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:outputLabel for="surrenderPUCCentreRemark"
+															value="#{msg.surrenderPUCCentreRemark}" />
+													</p:column>
+													<p:column colspan="4"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:inputTextarea id="surrenderPUCCentreRemark"
+															value="#{surrenderPucCenter.application_remark}"
+															vrows="5" cols="30" counter="display" maxlength="250"
+															counterTemplate="{0} characters remaining."
+															autoResize="false" />
+														<h:outputText id="display" />
+													</p:column>
+												</p:row>
+
+
+
+
+												<h:panelGroup id="applicationAmount">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.applicationAmt}"
+																			rendered="#{surrenderPucCenter.applicationAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationAmount1"
+																		rendered="#{surrenderPucCenter.applicationAmountRandered}"
+																		value="#{surrenderPucCenter.applicationAmount}"></p:outputLabel>
+
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.fineAmount}"
+																			rendered="#{surrenderPucCenter.applicationAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="fineAmount1"
+																		rendered="#{surrenderPucCenter.applicationAmountRandered}"
+																		value="#{surrenderPucCenter.fineAmount}"></p:outputLabel>
+
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge}"
+																			rendered="#{surrenderPucCenter.application_user_charge1_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge1_required"
+																		rendered="#{surrenderPucCenter.application_user_charge1_required}"
+																		value="#{surrenderPucCenter.application_user_charge1}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge1}"
+																			rendered="#{surrenderPucCenter.application_user_charge2_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge2_required"
+																		rendered="#{surrenderPucCenter.application_user_charge2_required}"
+																		value="#{surrenderPucCenter.application_user_charge2}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.totalAmount}"
+																			rendered="#{surrenderPucCenter.applicationTotalAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationTotalAmount"
+																		rendered="#{surrenderPucCenter.applicationTotalAmountRandered}"
+																		value="#{surrenderPucCenter.applicationTotalAmount}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="paymentType"
+																			rendered="#{surrenderPucCenter.paymentModeRandered}"
+																			value="Payment Type " />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:selectOneMenu id="paymentType"
+																		rendered="#{surrenderPucCenter.paymentModeRandered}"
+																		value="#{surrenderPucCenter.paymentMode}"
+																		required="true" style="width:150px">
+
+
+																		<f:selectItems
+																			value="#{surrenderPucCenter.paymentType}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+													</div>
+												</h:panelGroup>
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.surrenderPucCentre}"
+															ajax="false" action="#{surrenderPucCenter.SaveUserDtls}"
+															rendered="#{surrenderPucCenter.saveBtnRandared}"
+															update=":surrenderPucCenter,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.deleteRecord}" ajax="false"
+															action="#{surrenderPucCenter.DeleteRecord}"
+															rendered="#{surrenderPucCenter.deleteBtnRandered}"
+															update=":surrenderPucCenter,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{surrenderPucCenter.reset}"
+															update=":surrenderPucCenter,:menuForm"></p:commandButton>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

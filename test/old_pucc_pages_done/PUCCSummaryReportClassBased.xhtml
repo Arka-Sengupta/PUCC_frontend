@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formpUCCSummeryReportClassBased" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="#{msg.pUCCSummeryReportClassBasedLabel}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-row">
+											<h:panelGroup
+												rendered="#{pUCCSummeryReportClassBased.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{pUCCSummeryReportClassBased.stateRandared}"
+														value="#{pUCCSummeryReportClassBased.stateCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pUCCSummeryReportClassBased.onStateChange}"
+															update="formpUCCSummeryReportClassBased" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems
+															value="#{pUCCSummeryReportClassBased.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{pUCCSummeryReportClassBased.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{pUCCSummeryReportClassBased.officeCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pUCCSummeryReportClassBased.onOfficeChange}"
+															update="formpUCCSummeryReportClassBased" />
+														<f:selectItem itemLabel="Select Office"
+															itemValue="9999999" noSelectionOption="true" />
+														<f:selectItems
+															value="#{pUCCSummeryReportClassBased.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{pUCCSummeryReportClassBased.puccCenterRandared}">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="puccCenter" value="#{msg.pollutionCenter}" />
+													</label>
+													<p:selectOneMenu id="puccCenter"
+														value="#{pUCCSummeryReportClassBased.puccCenterCode}"
+														filter="true" filterMatchMode="startsWith">
+														<p:ajax
+															listener="#{pUCCSummeryReportClassBased.onPollutionCenterChange}"
+															update="formpUCCSummeryReportClassBased" />
+														<f:selectItem itemLabel="Select Pollution Center"
+															itemValue="999999" noSelectionOption="true" />
+
+														<f:selectItems var="entry"
+															value="#{pUCCSummeryReportClassBased.puccCenterMap.entrySet()}"
+															itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+										</div>
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{pUCCSummeryReportClassBased.pollutionCheckReportFromDateRandered}"
+														for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+												</label>
+												<p:calendar id="fromDate" navigator="true" required="true"
+													requiredMessage="from date is required"
+													pattern="dd/MMM/yyyy" readonlyInput="true"
+													maxdate="#{pUCCSummeryReportClassBased.puccFromMaxDate}"
+													rendered="#{pUCCSummeryReportClassBased.pollutionCheckReportFromDateRandered}"
+													value="#{pUCCSummeryReportClassBased.puccFrom}">
+
+													<p:ajax event="dateSelect"
+														listener="#{pUCCSummeryReportClassBased.onDateSelect}"
+														update="uptoDate" />
+												</p:calendar>
+											</div>
+
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{pUCCSummeryReportClassBased.pollutionCheckReportUptoDateRandered}"
+														for="uptoDate" value="#{msg.pollutionCheckReportUptoDate}" />
+												</label>
+												<p:calendar id="uptoDate" navigator="true" required="true"
+													requiredMessage="To date is required" pattern="dd/MMM/yyyy"
+													readonlyInput="true"
+													maxdate="#{pUCCSummeryReportClassBased.puccFromMaxDateOneMonth}"
+													mindate="#{pUCCSummeryReportClassBased.puccFromMinDate}"
+													rendered="#{pUCCSummeryReportClassBased.pollutionCheckReportUptoDateRandered}"
+													value="#{pUCCSummeryReportClassBased.puccUpto}">
+
+												</p:calendar>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="#{pUCCSummeryReportClassBased.dateSelectionHeading}" />
+												</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="#{msg.showDtlsBtn}"
+													action="#{pUCCSummeryReportClassBased.getDetails}"
+													update="formpUCCSummeryReportClassBased">
+
+												</p:commandButton>
+												
+												<p:commandButton value="#{msg.download}" ajax="false"
+															icon="ui-icon-arrowthick-1-s"
+															
+															actionListener="#{pUCCSummeryReportClassBased.downloadPucCertificate}">
+															<p:fileDownload value="#{pUCCSummeryReportClassBased.file}" />
+														</p:commandButton>
+												<p:commandButton value="#{msg.resetBtn}" ajax="false"
+													action="#{pUCCSummeryReportClassBased.reset}"
+													update=":formpUCCSummeryReportClassBased">
+												</p:commandButton>
+											</div>
+										</div>
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<p:dataTable id="detailsReportId" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{pUCCSummeryReportClassBased.filterPUCCSummaryVchCatgBasedToList}"
+													value="#{pUCCSummeryReportClassBased.pUCCSummaryVchCatgBasedToList}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel
+															value="#{pUCCSummeryReportClassBased.reportHeading}" />
+
+
+
+													</f:facet>
+
+
+													<p:columnGroup type="header">
+														<p:row>
+															<p:column rowspan="3" headerText="#{msg.VehicleCatgegory}" />
+															<p:column colspan="6" headerText="#{msg.details}" />
+														</p:row>
+														<p:row>
+															<p:column colspan="2" headerText="#{msg.TotalVehiclesChecked}" />
+															<p:column colspan="2" headerText="#{msg.VehicleRejected}" />
+															<p:column colspan="2" headerText="#{msg.PUCCIssued}" />
+														</p:row>
+														<p:row>
+															<p:column headerText="#{msg.PreBSIV}" />
+															<p:column headerText="#{msg.BSIV}" />
+															<p:column headerText="#{msg.PreBSIV}" />
+															<p:column headerText="#{msg.BSIV}" />
+															<p:column headerText="#{msg.PreBSIV}" />
+															<p:column headerText="#{msg.BSIV}" />
+														</p:row>
+													</p:columnGroup>
+
+
+
+
+
+
+													<p:column 
+														sortBy="#{pucc.vch_catgDesc}" filterMatchMode="contains"
+														filterBy="#{pucc.vch_catgDesc}">
+														<h:outputText value="#{pucc.vch_catgDesc}" />
+													</p:column>
+
+													<p:column>
+
+														<h:outputText value="#{pucc.pucTotalPreBs4}" />
+													</p:column>
+
+													<p:column >
+
+														<h:outputText value="#{pucc.pucTotalBs4}" />
+													</p:column>
+
+													<p:column >
+														<h:outputText value="#{pucc.pucRejectedPreBs4}" />
+													</p:column>
+
+
+
+													<p:column >
+														<h:outputText value="#{pucc.pucRejectedBs4}" />
+													</p:column>
+
+													<p:column>
+
+														<h:outputText value="#{pucc.pucIssuedPreBs4}" />
+													</p:column>
+
+													<p:column>
+														<h:outputText value="#{pucc.pucIssuedBs4}" />
+													</p:column>
+
+
+
+
+
+
+													
+
+												</p:dataTable>
+											</div>
+										</div>
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,14 @@
+button .btn .page-link{
+    color: #5fa9a2;
+}
+button .btn .page-item.active .page-link {
+  background-color: #5fa9a2;
+  border-color: #5fa9a2;
+  color: white;
+}
+button .btn .page-item.active .page-link:hover{
+    color: #5fa9a2;
+    background-color: #5fa9a2;
+    border-color: #5fa9a2;
+    color: white;   
+}

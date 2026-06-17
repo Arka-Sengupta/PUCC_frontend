@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formGstEntry" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc"
+											header="#{msg.gstRequest}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="center-position" style="padding: 20px;">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="name" value="#{msg.puccCentreName}"
+																rendered="#{gSTEntry.editUserTo.nameRandered}" />
+
+														</label>
+														<p:inputText id="name" autocomplete="off"
+															rendered="#{gSTEntry.editUserTo.nameRandered}"
+															disabled="#{gSTEntry.editUserTo.nameDisabled}"
+															value="#{gSTEntry.editUserTo.name}"
+															required="#{gSTEntry.editUserTo.nameDisabled}" />
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="address" value="#{msg.puccCentreAddress}"
+																rendered="#{gSTEntry.editUserTo.addressRandered}" />
+
+														</label>
+														<p:inputText id="address" maxlength="50"
+															autocomplete="off"
+															rendered="#{gSTEntry.editUserTo.addressRandered}"
+															disabled="#{gSTEntry.editUserTo.addressDisabled}"
+															value="#{gSTEntry.editUserTo.address}"
+															required="#{gSTEntry.editUserTo.addressRequired}" />
+													</div>
+												</div>
+
+
+
+
+
+
+												<div class="ui-grid-row">
+
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																value="#{msg.puccAuthorisedPerson}" />
+														</label>
+
+														<p:inputText id="puccAuthorisedPerson" maxlength="30"
+															autocomplete="off"
+															title="puc Authorised Person maximum character 30 "
+															onkeyup="makeCaps(this)"
+															rendered="#{gSTEntry.editUserTo.pucc_authorised_PersonRandered}"
+															disabled="#{gSTEntry.editUserTo.pucc_authorised_PersonDisabled}"
+															converter="toUpperCaseConverter"
+															value="#{gSTEntry.editUserTo.pucc_authorised_Person}"
+															required="#{gSTEntry.editUserTo.pucc_authorised_PersonsRequired}" />
+														<p:tooltip id="toolTippuccAuthorisedPerson"
+															for="puccAuthorisedPerson" showEvent="focus"
+															hideEvent="blur" />
+													</div>
+												</div>
+
+
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{gSTEntry.editUserTo.nameRandered}"
+																for="mobileNumber" value="#{msg.mobileNo}" />
+														</label>
+
+
+														<p:inputText id="mobileNumber" autocomplete="off"
+															rendered="#{gSTEntry.editUserTo.nameRandered}"
+															required="#{gSTEntry.editUserTo.mobileNumberRequired}"
+															disabled="#{gSTEntry.editUserTo.mobileNumberDisabled}"
+															value="#{gSTEntry.editUserTo.mobileNumber}"
+															maxlength="10" style="width:150px">
+															<f:validateLength minimum="9" maximum="10" />
+															<p:keyFilter mask="num" />
+														</p:inputText>
+
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{gSTEntry.editUserTo.contactNumberRandered}"
+																for="contactNumber" value="#{msg.officeNumber}" />
+														</label>
+
+
+														<p:inputText id="contactNumber" autocomplete="off"
+															rendered="#{gSTEntry.editUserTo.contactNumberRandered}"
+															required="#{gSTEntry.editUserTo.contactNumberRequired}"
+															disabled="#{gSTEntry.editUserTo.contactNumberDisabled}"
+															value="#{gSTEntry.editUserTo.contactNumber}"
+															maxlength="10" style="width:150px">
+															<f:validateLength minimum="9" maximum="10" />
+															<p:keyFilter mask="num" />
+														</p:inputText>
+
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{gSTEntry.editUserTo.nameRandered}"
+																for="mailId" value="#{msg.mailId}" />
+														</label>
+
+
+														<p:inputText id="mailId" autocomplete="off"
+															rendered="#{gSTEntry.editUserTo.nameRandered}"
+															required="#{gSTEntry.editUserTo.emailIdRequired}"
+															disabled="#{gSTEntry.editUserTo.emailIdDisabled}"
+															label="email" size="40"
+															requiredMessage="Please enter your email address."
+															validatorMessage="Invalid email format"
+															value="#{gSTEntry.editUserTo.emailId}"
+															style="width:150px">
+															<f:validateRegex
+																pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+														</p:inputText>
+
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row">
+
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																value="#{msg.gstNumber}"
+																rendered="#{gSTEntry.editUserTo.nameRandered}" />
+														</label>
+
+														<p:inputText id="gstNumber" maxlength="15"
+															rendered="#{gSTEntry.editUserTo.nameRandered}"
+															autocomplete="off" 
+															title="puc gst Number maximum character 15 "
+															onkeyup="makeCaps(this)" disabled="#{!gSTEntry.puccUserDtlsSaveRandared}"
+															converter="toUpperCaseConverter"
+															value="#{gSTEntry.editUserTo.gstNumber}" required="true" />
+														<p:tooltip id="toolTipgstNumber" for="gstNumber"
+															showEvent="focus" hideEvent="blur" />
+													</div>
+												</div>
+
+
+												<div
+													class="ui-grid-row center-position bottom-space top-space">
+													<div class="ui-grid-col-12">
+														<p:commandButton style="margin-left:45%;"
+															value="#{gSTEntry.btn_Name}" rendered="#{gSTEntry.puccUserDtlsSaveRandared}"
+															action="#{gSTEntry.openIframeForUploadDocument_OldGST}"
+															update="test_opnFrame_OldGST"
+															styleClass="display-none font-bold" />
+															
+															
+															
+															
+														
+													</div>
+												</div>
+
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<p:outputPanel id="test_opnFrame_OldGST">
+					<p:dialog widgetVar="ifrmDlg_OldGST" modal="true"
+						id="dialog_OldGST" header="Upload GST Document">
+						<p:ajax event="close" listener="#{gSTEntry.onCloseDialog_OldGST}" />
+
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<iframe id="iframeCenter" src="#{gSTEntry.url}" height="600"
+									width="1200" frameborder="0" scrolling="auto" marginheight="1"
+									marginwidth="1"> </iframe>
+							</div>
+
+						</div>
+
+
+					</p:dialog>
+				</p:outputPanel>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

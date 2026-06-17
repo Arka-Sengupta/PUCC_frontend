@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition template="/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+
+
+	<ui:define name="content">
+		<h:head>
+			<style>
+.featureList, .featureList ul {
+	margin-top: 0;
+	padding-left: 2em;
+	list-style-type: none;
+}
+
+.featureList li:before {
+	position: absolute;
+	margin-left: -1.3em;
+	font-weight: bold;
+}
+
+.featureList li.tick:before {
+	content: "\2713";
+	color: #fff;
+}
+
+.featureList li.cross:before {
+	content: "\2717";
+	color: crimson;
+}
+
+.ui-tabs .ui-tabs-nav li.ui-tabs-selected a, .ui-tabs .ui-tabs-nav li.ui-state-disabled a,
+	.ui-tabs .ui-tabs-nav li.ui-state-processing a {
+	cursor: text;
+	background-color: #36877f;
+	border-radius: 5px;
+}
+
+.ui-panel .ui-panel-titlebar {
+	padding: 2em 1em 1em;
+	margin-top: -25px;
+	border-bottom-left-radius: 0px;
+	border-bottom-right-radius: 0px;
+	text-align: center;
+	font-size: 16px;
+	width: auto;
+	margin-left: -4px;
+	margin-right: -4px;
+}
+
+img {
+	vertical-align: middle;
+	border-bottom-left-radius: 16px;
+	border-bottom-right-radius: 16px;
+	border-top-right-radius: 16px;
+	border-top-left-radius: 16px;
+}
+
+.ui-icon-bullet {
+	background-position: -81px -145px !important;
+}
+
+/* Scoped modern styles for login.xhtml */
+#formLogin .containerSection {
+	background: transparent !important;
+	padding: 0 !important;
+}
+
+#formLogin .ui-panel.modern-login-panel {
+	border: none !important;
+	background: #ffffff !important;
+	border-radius: 16px !important;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15) !important;
+	overflow: hidden !important;
+	border: 1px solid rgba(226, 232, 240, 0.8) !important;
+}
+
+#formLogin .modern-login-panel .ui-panel-titlebar {
+	background: linear-gradient(135deg, #1b5e53 0%, #0d3831 100%) !important;
+	color: #ffffff !important;
+	padding: 24px 24px !important;
+	font-weight: 800 !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+	font-size: 24px !important;
+	letter-spacing: 1px !important;
+	text-transform: uppercase !important;
+	border: none !important;
+	border-radius: 0 !important;
+	text-align: center !important;
+	margin: 0 !important;
+	text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+#formLogin .modern-login-panel .ui-panel-content {
+	padding: 24px 24px !important;
+	background: #ffffff !important;
+	border: none !important;
+}
+
+#formLogin .modern-field-label,
+#formLogin .modern-field-label label,
+#formLogin .ui-outputlabel {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #1A202C !important;
+	margin-bottom: 6px !important;
+	display: block !important;
+	text-align: left !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+#formLogin .ui-outputlabel-rdr {
+	color: #E53E3E !important;
+	font-weight: bold !important;
+	margin-left: 3px !important;
+	font-size: 14px !important;
+}
+
+#formLogin .modern-login-input {
+	width: 100% !important;
+	height: 48px !important;
+	padding: 10px 16px !important;
+	border-radius: 8px !important;
+	border: 1.5px solid #CBD5E0 !important;
+	background: #F8FAFC !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+	font-size: 16px !important;
+	font-weight: 500 !important;
+	transition: all 0.3s ease-in-out !important;
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+	margin-bottom: 0px !important;
+	color: #2D3748 !important;
+}
+
+#formLogin .modern-login-input:focus {
+	border-color: #1b5e53 !important;
+	box-shadow: 0 0 0 4px rgba(27, 94, 83, 0.15) !important;
+	background: #FFFFFF !important;
+	transform: translateY(-1px) !important;
+}
+
+/* Premium Segmented Radio Cards Line Alignment */
+#formLogin .modern-radio-container .ui-selectoneradio {
+	width: 100% !important;
+	margin: 8px 0 16px 0 !important;
+	border: none !important;
+	background: transparent !important;
+}
+
+#formLogin .modern-radio-container .ui-selectoneradio grid {
+    width: 100% !important;
+}
+
+#formLogin .modern-radio-container .ui-selectoneradio td {
+	background: #FFFFFF !important;
+	border: 1px solid #E2E8F0 !important;
+	border-radius: 8px !important;
+	padding: 10px 8px !important;
+	cursor: pointer !important;
+	transition: all 0.2s ease-in-out !important;
+	box-sizing: border-box !important;
+	position: relative !important;
+	text-align: center !important;
+}
+
+#formLogin .modern-radio-container .ui-selectoneradio td:hover {
+	background: #F8FAFC !important;
+	border-color: #1b5e53 !important;
+}
+
+/* Beautiful Radio Circles Styling */
+#formLogin .modern-radio-container .ui-radiobutton {
+	margin-right: 6px !important;
+	vertical-align: middle !important;
+	display: inline-flex !important;
+	align-items: center !important;
+}
+
+#formLogin .modern-radio-container .ui-radiobutton-box {
+	width: 16px !important;
+	height: 16px !important;
+	border-radius: 50% !important;
+	border: 1.5px solid #CBD5E0 !important;
+	background: #FFFFFF !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	transition: all 0.2s ease !important;
+	box-shadow: none !important;
+}
+
+#formLogin .modern-radio-container .ui-radiobutton-box.ui-state-hover {
+	border-color: #1b5e53 !important;
+}
+
+#formLogin .modern-radio-container .ui-radiobutton-box.ui-state-active {
+	border-color: #1b5e53 !important;
+	background: #FFFFFF !important;
+}
+
+/* Fixed Inner Green Selection Indicator Point */
+#formLogin .modern-radio-container .ui-radiobutton-icon {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    display: block !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    transform: scale(0) !important;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+#formLogin .modern-radio-container .ui-radiobutton-box.ui-state-active .ui-radiobutton-icon {
+    background: #1b5e53 !important;
+    background-color: #1b5e53 !important;
+    transform: scale(1) !important;
+}
+
+/* Override PrimeFaces sprite for radio icon - only for non-active state */
+#formLogin .modern-radio-container .ui-icon-bullet:not(.ui-state-active) {
+    background-image: none !important;
+    background-position: 0 0 !important;
+    text-indent: 0 !important;
+}
+
+/* Ensure sprite is always removed for the icon element itself */
+#formLogin .modern-radio-container .ui-radiobutton-box .ui-radiobutton-icon.ui-icon-bullet {
+    background-image: none !important;
+    background-position: 0 0 !important;
+    text-indent: 0 !important;
+}
+
+/* Label Styling */
+#formLogin .modern-radio-container .ui-selectoneradio label {
+	font-size: 12px !important;
+	color: #4A5568 !important;
+	font-weight: 600 !important;
+	cursor: pointer !important;
+	margin: 0 !important;
+	vertical-align: middle !important;
+	display: inline-block !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Progressive active card selection states */
+#formLogin .modern-radio-container .ui-selectoneradio td:has(.ui-state-active) {
+	background: #F0FDF4 !important;
+	border-color: #1b5e53 !important;
+	box-shadow: 0 2px 8px rgba(27, 94, 83, 0.05) !important;
+}
+
+#formLogin .modern-radio-container .ui-selectoneradio td:has(.ui-state-active) label {
+	color: #1b5e53 !important;
+}
+
+/* Captcha container and layout */
+#formLogin .captcha-container {
+	margin-top: 14px !important;
+}
+
+#formLogin .captcha-layout {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	margin-top: 8px !important;
+	width: 100% !important;
+}
+
+#formLogin .captcha-input-wrapper {
+	flex: 1 !important;
+}
+
+#formLogin .captcha-img-wrapper {
+	flex: 0 0 auto !important;
+	height: 40px !important;
+	max-width: 130px !important;
+	border-radius: 6px !important;
+	overflow: hidden !important;
+	border: 1px solid #CBD5E0 !important;
+	display: inline-flex !important;
+}
+
+#formLogin .captcha-img-wrapper img {
+	height: 100% !important;
+	width: auto !important;
+	border-radius: 0 !important;
+}
+
+/* Captcha Reload Button */
+#formLogin .captcha-refresh-btn {
+	flex: 0 0 auto !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 40px !important;
+	height: 40px !important;
+	border-radius: 6px !important;
+	background: #EDF2F7 !important;
+	border: 1px solid #CBD5E0 !important;
+	cursor: pointer !important;
+	transition: all 0.2s ease-in-out !important;
+	box-sizing: border-box !important;
+}
+
+#formLogin .captcha-refresh-btn:hover {
+	background: #E2E8F0 !important;
+	border-color: #A0AEC0 !important;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+#formLogin .captcha-refresh-btn img {
+	border-radius: 0 !important;
+	transition: transform 0.2s ease-in-out !important;
+	margin-top: 0 !important;
+	vertical-align: middle !important;
+}
+
+#formLogin .captcha-refresh-btn:hover img {
+	transform: rotate(60deg) !important;
+}
+
+/* Buttons section */
+#formLogin .buttons-container {
+	display: flex !important;
+	gap: 12px !important;
+	margin-top: 20px !important;
+	width: 100% !important;
+}
+
+#formLogin .buttons-container > * {
+	flex: 1 !important;
+}
+
+#formLogin .modern-login-btn,
+#formLogin .modern-reset-btn {
+	width: 100% !important;
+	height: 50px !important;
+	background: linear-gradient(135deg, #1b5e53 0%, #0d3831 100%) !important;
+	color: #FFFFFF !important;
+	border: none !important;
+	border-radius: 8px !important;
+	font-weight: 800 !important;
+	font-size: 18px !important;
+	letter-spacing: 1px !important;
+	text-transform: uppercase !important;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	box-shadow: 0 6px 12px rgba(27, 94, 83, 0.2) !important;
+	cursor: pointer !important;
+	margin: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+#formLogin .modern-login-btn:hover {
+	background: linear-gradient(135deg, #247c6e 0%, #154c43 100%) !important;
+	box-shadow: 0 10px 20px rgba(27, 94, 83, 0.35) !important;
+	transform: translateY(-3px) !important;
+	color: #FFFFFF !important;
+}
+
+#formLogin .modern-reset-btn {
+	background: #F1F5F9 !important;
+	color: #4A5568 !important;
+	border: 1px solid #E2E8F0 !important;
+	box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
+}
+
+#formLogin .modern-reset-btn:hover {
+	background: #E2E8F0 !important;
+	color: #1A202C !important;
+	border-color: #CBD5E0 !important;
+	transform: translateY(-3px) !important;
+	box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
+}
+
+#formLogin .forgot-links-container {
+	display: flex !important;
+	justify-content: space-between !important;
+	margin-top: 18px !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+	font-size: 12px !important;
+	border-top: 1px solid #EDF2F7 !important;
+	padding-top: 12px !important;
+}
+
+#formLogin .forgot-link-item {
+	color: #718096 !important;
+	text-decoration: none !important;
+	transition: color 0.2s !important;
+	font-weight: 500 !important;
+}
+
+#formLogin .forgot-link-item:hover {
+	color: #1b5e53 !important;
+	text-decoration: underline !important;
+}
+</style>
+		</h:head>
+		<script type="text/javascript">
+		//<![CDATA[
+			// Ensure default selected radio button is visually active after PrimeFaces loads
+			$(document).ready(function() {
+				setTimeout(function() {
+					try {
+						// Find the checked radio input and apply active class to its box
+						var inputs = document.querySelectorAll('#formLogin input[type="radio"]');
+						for (var i = 0; i < inputs.length; i++) {
+							var inp = inputs[i];
+							var box = inp.closest('.ui-radiobutton') ? inp.closest('.ui-radiobutton').querySelector('.ui-radiobutton-box') : null;
+							if (!box) {
+								// fallback: look at sibling/parent structure
+								var parent = inp.parentNode;
+								if (parent) box = parent.querySelector('.ui-radiobutton-box');
+							}
+							if (box) {
+								if (inp.checked) {
+									box.classList.add('ui-state-active');
+								} else {
+									box.classList.remove('ui-state-active');
+								}
+							}
+						}
+					} catch(e) {}
+				}, 100);
+			});
+		//]]>
+		</script>
+		<div class="container-fluid mar-all">
+			<div class="container1">
+
+				<h:form id="formLogin" prependId="false" autocomplete="off">
+
+					<div class="ui-grid-row ui-grid-responsive">
+						<div class="ui-grid-col-8 content-welcome content-Space">
+							<div style="width: 100%; background: #18453f !important; border: 2px solid #074577; border-radius: 25px; color: #fff !important; margin-top: 6px">
+								<a style="text-decoration: none" href="#{login.sancharSaathiLink}">
+									<p:graphicImage library="images" name="Sanchar_Banner_en.jpg" class="img-responsive sanchar-Banner-india" alt="Parivahan Sewa" />
+								</a>
+							</div>
+							
+							<a style="text-decoration: none" href="#{login.dashboardLink}">
+								<div class="flex-container">
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #40826D; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 14px; color: white; height: 30px; border: 1px solid #40826D; border-radius: 15px;">Certificate Issued</h2>
+												<p class="card-text">
+													<h:outputLabel value="#{login.puccDashboardData.issueCertificate}" style="background-color:#EEFFD1;padding:20px 10px 25px 15px;font-size:22px;font-weight:600;height:110px;border:1px solid #40826D;border-radius:5px;"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #60C534; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 15px; height: 30px; color: #ffffff; border: 1px solid #60C534; border-radius: 15px;">Revenue Collected</h2>
+												<p class="card-text">
+													<h:outputLabel value="#{login.puccDashboardData.revenueCollected}" style="background-color:#E2FBD7;padding:20px 10px 25px 15px;font-size:22px;font-weight:600;height:110px;border:1px solid #60C534;border-radius:5px;"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #088F8F; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 14px; height: 30px; color: #ffffff; border: 1px solid #088F8F; border-radius: 15px;">PUCC Center Registered</h2>
+												<p class="card-text">
+													<h:outputLabel value="#{login.puccDashboardData.registerPucc}" style="background-color:#F6FFF2;padding:20px 10px 25px 15px;font-size:22px;font-weight:600;height:110px;border:1px solid #088F8F;border-radius:5px;"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #50C878; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 14px; height: 30px; color: #ffffff; border: 1px solid #50C878; border-radius: 15px;">PUCC Defaulter</h2>
+												<p class="card-text">
+													<h:outputLabel value="#{login.puccDashboardData.defaulter}" style="background-color:#E2FBD7;padding:20px 10px 25px 15px;font-size:22px;font-weight:600;height:110px;border:1px solid #50C878;border-radius:5px;"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="flex-container">
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #00A36C; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 14px; color: white; height: 30px; border: 1px solid #00A36C; border-radius: 15px;">Revenue</h2>
+												<p class="card-text" style="background-color: #EEFFD1; padding: 5px 10px 25px 15px; font-size: 16px; font-weight: 600; height: 110px; border: 1px solid #00A36C; border-radius: 5px;">
+													<h:outputLabel value="Cash:#{login.puccDashboardData.cashCollection}"></h:outputLabel>
+													<h:outputLabel value=" Online:#{login.puccDashboardData.onlineCollection}"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #808000; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 14px; height: 30px; color: #ffffff; border: 1px solid #808000; border-radius: 15px;">Certificate by Norms</h2>
+												<p class="card-text" style="background-color: #E2FBD7; padding: 5px 10px 25px 15px; font-size: 16px; font-weight: 600; height: 110px; border: 1px solid #808000; border-radius: 5px;">
+													<h:outputLabel value="BSIV:#{login.puccDashboardData.bS4Count}"></h:outputLabel>
+													<h:outputLabel value="BSVI:#{login.puccDashboardData.bS6Count}"></h:outputLabel>
+													<h:outputLabel value="Others:#{login.puccDashboardData.othersNormCount}"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #009E60; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 14px; height: 30px; color: #ffffff; border: 1px solid #009E60; border-radius: 15px;">Certificate by category</h2>
+												<p class="card-text" style="background-color: #F6FFF2; padding: 5px 10px 25px 15px; font-size: 16px; font-weight: 600; height: 110px; border: 1px solid #009E60; border-radius: 5px;">
+													<h:outputLabel value="2WN:#{login.puccDashboardData.tWNCatCount}"></h:outputLabel>
+													<h:outputLabel value="3WN:#{login.puccDashboardData.thWNCatCount}"></h:outputLabel>
+													<h:outputLabel value="Others:#{login.puccDashboardData.othersCatCount}"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="flex-item">
+										<div class="card h-100" style="border-radius: 15px;">
+											<div class="card-body" style="background-color: #69B220; border-radius: 15px;">
+												<h2 class="card-title" style="padding: 10px; font-size: 14px; height: 30px; color: #ffffff; border: 1px solid #69B220; border-radius: 15px;">Certificate by Fuel</h2>
+												<p class="card-text" style="background-color: #E2FBD7; padding: 5px 10px 25px 15px; font-size: 16px; font-weight: 600; height: 110px; border: 1px solid #69B220; border-radius: 5px;">
+													<h:outputLabel value="Petrol:#{login.puccDashboardData.petrolCount}"></h:outputLabel>
+													<h:outputLabel value="Diesel:#{login.puccDashboardData.dieselCount}"></h:outputLabel>
+													<h:outputLabel value="Others:#{login.puccDashboardData.othersFuelCount}"></h:outputLabel>
+												</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</a>
+
+							<p:dialog header="Integrated Solution" widgetVar="dlg2" modal="true" width="50%" height="550" style="z-index: 999999 !important;">
+								<div class="ui-grid-row center-position">
+									<div class="ui-grid-col-12">
+										<h1 class="header-main top-space">The Integrated Solution for Vehicle Registration</h1>
+									</div>
+								</div>
+								<div class="ui-grid-row ui-grid-responsive ">
+									<div id="main-content" class="ui-grid-col-12">
+										<a href="https://vahan.nic.in/nrservices/" target="_blank">
+											<p:graphicImage name="vahan_logo-tri-color.png" library="images" alt="Vahan" styleClass="left-space right-space float-left" />
+										</a>
+										<p>VAHAN is the flagship e-Governance application under National Transport Project, a Mission Mode Project initiated in year 2006...</p>
+									</div>
+								</div>
+							</p:dialog>
+						</div>
+
+						<div class="ui-grid-col-4">
+							<p:focus for="userType" />
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row" style="margin-top: 20px; border-radius: 16px;">
+									<div class="ui-grid-col-12 card ">
+										<p:panel id="loginPanel" header="#{msg.Login}" styleClass="modern-login-panel">
+											<p:messages id="messages" autoUpdate="true" showDetail="true" showSummary="true" closable="true" />
+											<h:inputHidden id="txtNumber" binding="#{endComponent}" value="#{login.txtNumber}" />
+
+											<div>
+												<div class="ui-grid-row" style="margin-top: 16px;">
+													<div class="ui-grid-col-12 modern-radio-container">
+														<p:selectOneRadio id="userType" widgetVar="widgetUserType"
+															value="#{login.userType}" required="true"
+															layout="lineDirection"
+															rendered="#{!login.otpDetailsRandered}"
+															style="font-size:15px;">
+															<f:selectItems value="#{login.userTypeList}" />
+															<p:ajax event="valueChange"
+																listener="#{login.onUserTypeChange}"
+																update="user_id,userpassword,txtCaptchaId" />
+														</p:selectOneRadio>
+													</div>
+												</div>
+
+												<h:panelGroup rendered="#{!login.otpDetailsRandered}">
+													<div class="ui-grid-row" style="margin-top: 20px;">
+														<div class="ui-grid-col-12">
+															<label class="modern-field-label">
+																<p:outputLabel for="user_id" value="#{msg.userName}" />
+															</label>
+															<p:inputText styleClass="modern-login-input" id="user_id" value="#{login.username}" required="true" maxlength="25" autocomplete="off" disabled="#{login.loginDtlsDisabled}" requiredMessage="User ID can't be Blank" size="28" />
+														</div>
+													</div>
+													
+													<div class="ui-grid-row" style="margin-top: 10px;">
+														<div class="ui-grid-col-12">
+															<label class="modern-field-label">
+																<p:outputLabel for="userpassword" value="#{msg.password}" />
+															</label>
+															<p:password styleClass="modern-login-input" id="userpassword" disabled="#{login.loginDtlsDisabled}" value="#{login.password}" autocomplete="off" required="true" feedback="false" requiredMessage="Password Field Can't be Blank" size="28" />
+														</div>
+													</div>
+
+													<div class="ui-grid-row captcha-container">
+														<div class="ui-grid-col-12">
+															<label class="modern-field-label">
+																<p:outputLabel for="txtCaptchaId" value="#{msg.Captcha}" />
+															</label>
+															<div class="captcha-layout">
+																<div class="captcha-input-wrapper">
+																	<p:inputText styleClass="modern-login-input" id="txtCaptchaId" required="true" value="#{login.captchaText}" label="Enter Captcha" placeholder="Enter Security Code" autocomplete="off">
+																		<f:validator validatorId="captchaValidatorNew" />
+																		<f:attribute name="endComponent" value="#{endComponent}" />
+																	</p:inputText>
+																</div>
+																<div class="captcha-img-wrapper">
+																	<p:graphicImage id="imgCaptchaId" value="/captcha.jpg" />
+																</div>
+																<h:commandLink styleClass="captcha-refresh-btn" onclick="document.getElementById('imgCaptchaId').src = '/puc/captcha.jpg?' + Math.random(); return false">
+																	<p:graphicImage name="cap.png" library="images" alt="puc" width="22" height="22" />
+																</h:commandLink>
+															</div>
+														</div>
+													</div>
+													
+													<div class="ui-grid-row" style="margin-top: 12px;">
+														<p:selectBooleanCheckbox itemLabel="Force Login" id="flogin" rendered="#{login.forceLoggedInStatus}" value="#{login.forceLogin}" />
+													</div>
+												</h:panelGroup>
+
+												<h:panelGroup rendered="#{login.otpDetailsRandered}">
+													<div class="ui-grid-row">
+														<label class="modern-field-label">
+															<p:outputLabel for="otp" value="#{msg.OTP}" rendered="#{login.otpStringDisplay}" />
+														</label>
+														<p:outputLabel rendered="#{login.otpStringDisplay}" value="#{login.otp}" style="font-weight:bold; font-size:16px; color:#1b5e53;" />
+													</div>
+													
+													<div class="ui-grid-row" style="margin-top: 10px;">
+														<div class="ui-grid-col-12">
+															<label class="modern-field-label">
+																<p:outputLabel for="otp" value="OTP" rendered="#{login.otpDetailsRandered}" />
+															</label>
+															<p:inputText styleClass="modern-login-input" style="width: 100% !important;" id="otp" rendered="#{login.otpDetailsRandered}" value="#{login.userOtp}" required="true" maxlength="6" autocomplete="off" disabled="#{login.loginDtlsDisabled}" requiredMessage="OTP can't be Blank" size="6" />
+															<p:commandButton value="#{msg.resendOtpBtn}" ajax="false" styleClass="modern-reset-btn" style="margin-top: 10px;" rendered="#{login.otpDetailsRandered}" disabled="#{login.otpBtnDisabled}" onclick="return checkLogin();" action="#{login.generateOtpAction}" />
+														</div>
+													</div>
+												</h:panelGroup>
+
+												<div class="buttons-container">
+													<h:panelGroup rendered="#{!login.otpDetailsRandered}">
+														<p:commandButton value="#{msg.Login}" ajax="false" id="login" onclick="return checkLogin();" action="#{login.login}" update=":formLogin,:menuForm" styleClass="modern-login-btn" />
+													</h:panelGroup>
+													<h:panelGroup rendered="#{login.otpDetailsRandered}">
+														<p:commandButton value="#{msg.validateOtp}" ajax="false" id="validateOtp" onclick="return checkLogin();" action="#{login.validateOtp}" update=":formLogin,:menuForm" styleClass="modern-login-btn" />
+													</h:panelGroup>
+													<p:commandButton value="#{msg.Reset}" onclick="checkLoginReset(); document.getElementById('imgCaptchaId').src = '/puc/captcha.jpg?' + Math.random(); return false;" styleClass="modern-reset-btn" />
+												</div>
+
+												<div class="forgot-links-container">
+													<p:commandLink id="resetPassword" update=":formLogin,:menuForm" immediate="true" action="#{login.callResetPassword}" styleClass="forgot-link-item">
+														<h:outputText value="#{msg.forgotPassword}" />
+													</p:commandLink>
+													<p:commandLink id="forgotUserId" update=":formLogin,:menuForm" immediate="true" action="#{login.callResetUserId}" styleClass="forgot-link-item">
+														<h:outputText value="#{msg.forgotUserId}" />
+													</p:commandLink>
+												</div>
+											</div>
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+
+			<div class="ui-grid-row">
+				<div class="ui-grid-col-12">
+					<div id="footer_view">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</ui:define>
+</ui:composition>

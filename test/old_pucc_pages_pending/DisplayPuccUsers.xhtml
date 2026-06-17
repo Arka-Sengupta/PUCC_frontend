@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<h:form id="formDisplayPuccUser" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.displayUserDetailsHeading}">
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+
+												<div style="padding: 20px;">
+
+
+													<div class="ui-grid-row mar-bot">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{displayPuccUsers.editUserTo.stateCodeRandered}"
+																	for="state" value="#{msg.state}" />
+
+															</label>
+															<p:selectOneMenu id="state"
+																rendered="#{displayPuccUsers.editUserTo.stateCodeRandered}"
+																required="#{displayPuccUsers.editUserTo.stateCodeRequired}"
+																disabled="#{displayPuccUsers.editUserTo.stateCodeDisabled}"
+																value="#{displayPuccUsers.editUserTo.stateCode}"
+																filter="true" filterMatchMode="startsWith"
+																style="width:150px">
+																<p:ajax listener="#{displayPuccUsers.onStateChane}"
+																	update="formDisplayPuccUser" />
+																<f:selectItem itemLabel="Select State" itemValue="998"
+																	noSelectionOption="true" />
+																<f:selectItems value="#{displayPuccUsers.stateMap}" />
+															</p:selectOneMenu>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{displayPuccUsers.editUserTo.officeCodeRandered}"
+																	for="office" value="#{msg.office}" />
+
+															</label>
+															<p:selectOneMenu id="office"
+																rendered="#{displayPuccUsers.editUserTo.officeCodeRandered}"
+																filter="true" filterMatchMode="startsWith"
+																disabled="#{displayPuccUsers.editUserTo.officeCodeDisabled}"
+																value="#{displayPuccUsers.editUserTo.officeCode}"
+																style="width:150px">
+																<p:ajax listener="#{displayPuccUsers.onOfficeChane}"
+																	update="checkboxDT" />
+																<f:selectItem itemLabel="All Office" itemValue="998"
+																	noSelectionOption="true" />
+																<f:selectItems value="#{displayPuccUsers.officeMap}" />
+															</p:selectOneMenu>
+														</div>
+
+
+													</div>
+
+
+													<p:commandButton value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{displayPuccUsers.downloadPucCertificate}">
+														<p:fileDownload value="#{displayPuccUsers.file}" />
+													</p:commandButton>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" scrollable="true"
+																rowIndexVar="index"
+																value="#{displayPuccUsers.puccDetailsList}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+
+																	<h:commandLink id="excel" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Puc_users_list"
+																			postProcessor="#{displayPuccUsers.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="PuccRegisterVehicleDtlsReport"
+																			preProcessor="#{displayPuccUsers.printPDFFile}" />
+																	</h:commandLink>
+
+																</f:facet>
+
+																<p:column headerText="S. No.">
+																	<h:outputText value="#{index + 1}" />
+																</p:column>
+
+																<p:column headerText="Authorised PUC Centre Code">
+																	<h:outputText value="#{pucc.pucc_centre_code}" />
+																</p:column>
+																<p:column headerText=" PUC Centre Name">
+																	<h:outputText value="#{pucc.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText=" Owner Name">
+																	<h:outputText value="#{pucc.pucc_authorised_Person}" />
+																</p:column>
+
+
+																<p:column headerText=" Latitude ">
+																	<h:outputText value="#{pucc.latitude}" />
+																</p:column>
+
+																<p:column headerText="Longitude ">
+																	<h:outputText value="#{pucc.longitude}" />
+																</p:column>
+
+
+																<p:column headerText="  Mobile Number ">
+																	<h:outputText value="#{pucc.mobileNumber}" />
+																</p:column>
+
+																<p:column headerText=" Email Id ">
+																	<h:outputText value="#{pucc.emailId}" />
+																</p:column>
+
+																<p:column headerText="Centre valid from ">
+																	<h:outputText value="#{pucc.strValid_from}" />
+																</p:column>
+
+																<p:column headerText=" Centre valid Upto ">
+																	<h:outputText value="#{pucc.strValid_to}" />
+																</p:column>
+
+
+
+																<p:column headerText="Machine Type">
+																	<h:outputText value="#{pucc.pucCentreMachineType}" />
+																</p:column>
+
+
+																<p:column headerText="RTO">
+																	<h:outputText value="#{pucc.officeName}" />
+																</p:column>
+																<p:column headerText="PUC Centre Address">
+																	<h:outputText
+																		value="#{pucc.puc_center_compete_address}" />
+																</p:column>
+																<p:column headerText="PUC Centre Approval Status">
+																	<h:outputText value="Active"
+																		rendered="#{pucc.pucc_approval_status=='A'}" />
+																	<h:outputText value="Rejected"
+																		rendered="#{pucc.pucc_approval_status=='R'}" />
+																	<h:outputText value="Pending"
+																		rendered="#{pucc.pucc_approval_status=='P'}" />																	
+																	 
+																	<h:outputText value="Cancelled"
+																		rendered="#{pucc.pucc_approval_status=='C'}" />
+																	<h:outputText value="Inactive"
+																		rendered="#{pucc.pucc_approval_status=='I'}" />
+																		<h:outputText value="Merged"
+																		rendered="#{pucc.pucc_approval_status=='M'}" />	
+																			<h:outputText value="Deactivate"
+																		rendered="#{pucc.pucc_approval_status=='D'}" />
+																		<h:outputText value="Suspended"
+																		rendered="#{pucc.pucc_approval_status=='S'}" />	
+																		
+																</p:column>
+																<p:column headerText="Pucc Centre Current Status">
+																	<h:outputText value="Active"
+																		rendered="#{pucc.pucc_centre_status_Dy=='A'}" />
+																	<h:outputText value="Suspended"
+																		rendered="#{pucc.pucc_centre_status_Dy=='I'}" />
+																		<h:outputText value="Inactive"
+																		rendered="#{pucc.pucc_centre_status_Dy=='CI'}" />				
+																					
+																	 
+																	<h:outputText value="Cancelled"
+																		rendered="#{pucc.pucc_centre_status_Dy=='C'}" />
+																		
+																		<h:outputText value="Rejected"
+																		rendered="#{pucc.pucc_centre_status_Dy=='R'}" />
+																	<h:outputText value="Pending"
+																		rendered="#{pucc.pucc_centre_status_Dy=='P'}" />
+																		<h:outputText value="Merged"
+																		rendered="#{pucc.pucc_centre_status_Dy=='M'}" />	
+																			<h:outputText value="Deactivate"
+																		rendered="#{pucc.pucc_centre_status_Dy=='D'}" />
+																		<h:outputText value="Suspended"
+																		rendered="#{pucc.pucc_centre_status_Dy=='S'}" />	
+
+																</p:column>
+																<p:column headerText="Account created on">
+																	<h:outputText value="#{pucc.op_dt}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+
+
+
+																<p:column headerText="manufacture name"
+																	rendered="#{displayPuccUsers.dis_puc_user_rpt_machine_dtls}">
+																	<h:outputText
+																		value="#{pucc.deviceAmcDetailsTo.manufacturerName}" />
+																</p:column>
+
+																<p:column headerText="model"
+																	rendered="#{displayPuccUsers.dis_puc_user_rpt_machine_dtls}">
+																	<h:outputText value="#{pucc.deviceAmcDetailsTo.model}" />
+																</p:column>
+
+																<p:column headerText="serial No"
+																	rendered="#{displayPuccUsers.dis_puc_user_rpt_machine_dtls}">
+																	<h:outputText
+																		value="#{pucc.deviceAmcDetailsTo.machineserialNo}" />
+																</p:column>
+
+																<p:column headerText="AMC Valid from Date"
+																	rendered="#{displayPuccUsers.dis_puc_user_rpt_machine_dtls}">
+																	<h:outputText
+																		value="#{pucc.deviceAmcDetailsTo.amcDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+
+																<p:column headerText="AMC Valid Upto Date">
+																	<h:outputText
+																		value="#{pucc.deviceAmcDetailsTo.amcExpiryDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+
+																<p:column headerText="Calibration Valid from Date"
+																	rendered="#{displayPuccUsers.dis_puc_user_rpt_machine_dtls}">
+																	<h:outputText
+																		value="#{pucc.deviceAmcDetailsTo.machineCalibrationFromDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+
+																<p:column headerText="Calibration Valid Upto Date">
+																	<h:outputText
+																		value="#{pucc.deviceAmcDetailsTo.machineCalibrationToDate}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+
+
+																<f:facet name="footer">
+																	<h:commandLink id="excel1" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Puc_users_list"
+																			postProcessor="#{displayPuccUsers.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf1" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="PuccRegisterVehicleDtlsReport"
+																			preProcessor="#{displayPuccUsers.printPDFFile}" />
+																	</h:commandLink>
+																</f:facet>
+
+															</p:dataTable>
+														</div>
+													</div>
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.update}" ajax="false"
+																rendered="#{displayPuccUsers.puccUserDtlsRandared}"
+																action="#{displayPuccUsers.UpdateUserDtls}"
+																update=":formDisplayPuccUser,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																rendered="#{displayPuccUsers.puccUserDtlsRandared}"
+																action="#{displayPuccUsers.reset}"
+																update=":formDisplayPuccUser,:menuForm"></p:commandButton>
+														</div>
+													</div>
+
+												</div>
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

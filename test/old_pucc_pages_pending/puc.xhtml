@@ -1,0 +1,1082 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this template, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+
+<h:head>
+	<h:outputStylesheet library="css" name="layout.css" />
+	<h:outputStylesheet library="bootstrap-3.3.1" name="css/bootstrap.css" />
+</h:head>
+
+
+<h:body>
+	<h:panelGroup rendered="#{printPuccDtls.imageUrlRandered}">
+		<div class="watermark">
+			<p:graphicImage library="images" name="#{printPuccDtls.imageUrl}"
+				alt="Parivahan Sewa" class="img-responsive p-bg" />
+		</div>
+	</h:panelGroup>
+	<div class="container main-print-bg">
+		<h:form prependId="false" id="ownerDisclaimerId">
+
+			<div class="center-position bottom-space">
+
+
+				<p:commandButton id="back" value="Back" ajax="false"
+					action="#{printPuccDtls.forwordHome}"
+					icon="ui-icon-arrowreturnthick-1-w" styleClass="display-none" />
+				<p:commandButton onclick="window.print();" value="Print"
+					ajax="false" styleClass="display-none" />
+			</div>
+			<div class="ui-grid">
+
+				<div class="ui-grid-row">
+					<div class="ui-grid-col-12  ">
+
+						<div class="ui-grid-col-10 pad-left-15 ">
+
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12  center-position">
+									<h:outputText value="POLLUTION UNDER CONTROL CERTIFICATE"
+										styleClass="print-heading2" escape="false" />
+									<h:outputText value="#{printPuccDtls.applicationHeading}"
+										styleClass="font-bold  dialogTitle-text " escape="false" />
+								</div>
+
+
+							</div>
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12  center-position">
+									<h:outputText value="#{printPuccDtls.authorisedByHeading}"
+										styleClass="font-bold  dialogTitle-text " escape="false" />
+
+								</div>
+
+							</div>
+
+
+
+
+
+
+
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12 center-position">
+									<h:outputText value="Authorised By: " rendered="false"
+										styleClass="font-bold  dialogTitle-text" escape="false" />
+									<h:outputText value="#{printPuccDtls.stateHeading}"
+										styleClass="font-bold  dialogTitle-text " />
+								</div>
+
+
+							</div>
+
+
+						</div>
+						
+						
+						<div class="ui-grid-col-2  left-position ">
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12 p-bar ">
+									<pe:qrCode id="qrCodeElem"
+										renderMethod="#{printPuccDtls.renderMethod}"
+										renderMode="#{printPuccDtls.mode}"
+										label="#{printPuccDtls.label}" text="#{printPuccDtls.text}"
+										size="#{printPuccDtls.size}"
+										fillColor="#{printPuccDtls.fillColor}" fontName="Ubuntu"
+										fontColor="#000000" ecLevel="H" radius="0.5" />
+
+								</div>
+							</div>
+
+						</div>
+
+
+
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<!-- */Test*/-->
+
+
+			<div class="ui-grid-row">
+
+
+				<div class="ui-grid-col-12">
+
+					<div class="ui-grid-col-6">
+						<h:outputText value="&#160;" />
+					</div>
+					<div class="ui-grid-col-6">
+						<div class="center-position">
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								value="TEST RESULT : " />
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								value="#{printPuccDtls.issuePuccTo.pollutionUnderControlDesc}"></h:outputText>
+						</div>
+						<div class="center-position">
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								value="VALID TILL: " />
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								rendered="true" value="#{printPuccDtls.issuePuccTo.pucc_upto}">
+								<f:convertDateTime pattern="dd/MMM/yyyy" />
+							</h:outputText>
+
+
+
+						</div>
+
+						
+					</div>
+
+
+				</div>
+
+
+			</div>
+
+			<div class="ui-grid-row"></div>
+
+			<table border="0">
+				<tbody>
+
+					<!-- */Test*/-->
+					<tr>
+						<td width="653" height="332"><table border="0">
+								<tbody>
+									<tr class="p-line">
+										<td width="180">Certificate Sl. No.:</td>
+										<td width="170"><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.pucc_certificate_no}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Registration No.:</td>
+										<td><p:outputLabel styleClass="font-bold  regnTitle-text"
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.regn_no}" /></td>
+									</tr>
+
+
+
+									<h:panelGroup rendered="#{printPuccDtls.ownerNameRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="ownerName"
+													value="#{msg.ownerName}" /></td>
+											<td><p:outputLabel id="ownerName"
+													value="#{printPuccDtls.ownerName}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+
+
+
+
+
+
+
+
+									<tr class="p-line">
+										<td>Chassis No.:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.chasi_no_last_character}" /></td>
+									</tr>
+
+
+									<tr class="p-line">
+										<td>Engine No.:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.engineNo_last_character}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Class of Vehicle:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.vehicleClassDesc}" /></td>
+									</tr>
+									<h:panelGroup rendered="false">
+										<tr class="p-line">
+											<td>Owner Name</td>
+											<td><p:outputLabel
+													value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.ownerName}" /></td>
+										</tr>
+									</h:panelGroup>
+									<tr class="p-line">
+										<td>Make:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.maker_descr}" /></td>
+									</tr>
+
+									<tr class="p-line">
+										<td>Model:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.maker_model_desc}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Vehicle Category:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.catg_desc}" /></td>
+									</tr>
+									<h:panelGroup
+										rendered="#{printPuccDtls.issuePuccTo.engineStrokeDetails}">
+										<tr class="p-line">
+											<td>Engine Stroke(2/4):</td>
+											<td><p:outputLabel
+													rendered="#{printPuccDtls.issuePuccTo.engineStroke==1}"
+													value="2 Stroke" /> <p:outputLabel
+													rendered="#{printPuccDtls.issuePuccTo.engineStroke==2}"
+													value="4 Stroke" /></td>
+										</tr>
+									</h:panelGroup>
+									<tr class="p-line">
+										<td>Date of Registration:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.registrationDate}">
+												<f:convertDateTime pattern="dd/MMM/yyyy" />
+											</p:outputLabel></td>
+									</tr>
+									<tr class="p-line">
+										<td>Emission Norms:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.norms_desc}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Fuel:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.ownerDetailsTo.fuel_desc}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Date of Testing:</td>
+										<td><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.opDate}">
+												<f:convertDateTime pattern="dd/MMM/yyyy" />
+											</p:outputLabel></td>
+									</tr>
+
+
+
+
+									<h:panelGroup
+										rendered="#{printPuccDtls.pucManufacturerNameRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="pucManufacturerName"
+													value="#{printPuccDtls.pucManufacturerNameLabel}" /></td>
+											<td><p:outputLabel id="pucManufacturerName"
+													value="#{printPuccDtls.pucManufacturerName}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+									<h:panelGroup
+										rendered="#{printPuccDtls.pucManufacturerModelNameRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="pucManufacturerModelName"
+													value="#{printPuccDtls.pucManufacturerModelNameLabel}" /></td>
+											<td><p:outputLabel id="pucManufacturerModelName"
+													value="#{printPuccDtls.pucManufacturerModelName}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+									<h:panelGroup
+										rendered="#{printPuccDtls.pucSerialNumberRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="pucSerialNumber"
+													value="#{printPuccDtls.pucSerialNumberLabel}" /></td>
+											<td><p:outputLabel id="pucSerialNumber"
+													value="#{printPuccDtls.pucSerialNumber}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+
+
+
+								</tbody>
+							</table></td>
+						
+						<td width="600" valign="top">
+							<div class="mar-top-15"></div>
+							<table>
+								<tbody>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.printCertificateMachineTypeDesc}" />
+										</td>
+									</tr>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.printCertificateruleDesc}" />
+										</td>
+									</tr>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.printCertificatelabel1}" /></td>
+									</tr>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{printPuccDtls.issuePuccTo.printCertificatelabel2}" /></td>
+									</tr>
+
+									<tr>
+										<td align="center">
+											<table class="td-s">
+												<tbody>
+													<tr>
+														<td height="75" class="td-s">FUEL</td>
+														<td class="td-s"><p:outputLabel
+																value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValueheading1}" />
+														</td>
+														<td class="td-s">Measured Value</td>
+														<h:panelGroup
+															rendered="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValueheading2Randered}">
+															<td class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValueheading2}" /></td>
+															<td class="td-s">Measured Value</td>
+														</h:panelGroup>
+													</tr>
+													<tr>
+														<td height="23" class="td-s"><p:outputLabel
+																value="#{printPuccDtls.issuePuccTo.printCertificateFuelValueheading}" /></td>
+														<td class="td-s"><p:outputLabel
+																value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue1Prescribed}">
+
+															</p:outputLabel></td>
+														<td class="td-s"><p:outputLabel
+																value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue1Measured}">
+
+															</p:outputLabel></td>
+														<h:panelGroup
+															rendered="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValueheading2Randered}">
+															<td class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue2Prescribed}">
+
+																</p:outputLabel></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue2Measured}">
+
+																</p:outputLabel></td>
+														</h:panelGroup>
+													</tr>
+
+												</tbody>
+											</table>
+											<p></p>
+										</td>
+									</tr>
+
+									<h:panelGroup
+										rendered="#{printPuccDtls.issuePuccTo.lamdaRpmRandered}">
+
+										<tr>
+											<td class="print-s-head"><p:outputLabel
+													value="#{printPuccDtls.issuePuccTo.printCertificateLamdaHeading}">
+												</p:outputLabel></td>
+										</tr>
+										<tr>
+											<td><table width="100%" border="1">
+													<tbody>
+														<tr>
+															<td height="23" colspan="2" class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValueheading3}" /></td>
+															<td colspan="2" class="td-s"><p>
+																	<p:outputLabel
+																		value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValueheading4}" />
+																</p></td>
+														</tr>
+														<tr>
+															<td width="101" class="td-s">Prescribed</td>
+															<td width="99" class="td-s">Actual</td>
+															<td width="92" class="td-s">Prescribed</td>
+															<td width="94" class="td-s">Actual</td>
+														</tr>
+														<tr>
+															<td class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue3Prescribed}" /></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue3Measured}" /></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue4Prescribed}" /></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{printPuccDtls.issuePuccTo.printCertificateMeasuredValue4Measured}" /></td>
+														</tr>
+													</tbody>
+												</table></td>
+										</tr>
+									</h:panelGroup>
+
+								</tbody>
+							</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<table>
+				<tbody>
+					<tr>
+						<td height="270" colspan="3"><table border="0">
+								<tbody>
+									<tr>
+										<td><table width="357" border="0">
+												<tbody>
+													<tr>
+														<td width="168">Time of Testing:</td>
+														<td width="183"><p:outputLabel
+																value="#{printPuccDtls.issuePuccTo.opDate}">
+																<f:convertDateTime pattern="HH:mm:ss" />
+															</p:outputLabel></td>
+													</tr>
+
+													<tr>
+
+														<td width="168"><p:outputLabel
+																value="#{printPuccDtls.gstLabel}"
+																rendered="#{printPuccDtls.gstApplicable and printPuccDtls.feesWithoutGstRandered}" /></td>
+														<td width="183"><p:outputLabel
+																rendered="#{printPuccDtls.gstApplicable and printPuccDtls.feesWithoutGstRandered}"
+																value="#{printPuccDtls.issuePuccTo.fee_without_gst}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+
+														<td width="168"><p:outputLabel value="CGST"
+																rendered="#{printPuccDtls.gstApplicable and printPuccDtls.cGSTLabelRandered}" /></td>
+														<td width="183"><p:outputLabel
+																rendered="#{printPuccDtls.gstApplicable and printPuccDtls.cGSTLabelRandered}"
+																value="#{printPuccDtls.issuePuccTo.cGST}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td width="168"><p:outputLabel value="SGST"
+																rendered="#{printPuccDtls.gstApplicable and printPuccDtls.sGSTLabelRandered}" /></td>
+														<td width="183"><p:outputLabel
+																rendered="#{printPuccDtls.gstApplicable and printPuccDtls.sGSTLabelRandered}"
+																value="#{printPuccDtls.issuePuccTo.sGST}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td width="168"><p:outputLabel value="Govt Fees"
+																rendered="#{printPuccDtls.prepaidFee_applicableRandered}" />
+														</td>
+														<td width="183"><p:outputLabel decimalPlaces="2"
+																rendered="#{printPuccDtls.prepaidFee_applicableRandered}"
+																value="#{printPuccDtls.issuePuccTo.govtFees}">
+
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td width="168"><label
+															class="field-label resp-label-section"> <p:outputLabel
+																	value="Center Fees"
+																	rendered="#{printPuccDtls.prepaidFee_applicableRandered}" />
+														</label></td>
+														<td width="183"><p:outputLabel decimalPlaces="2"
+																rendered="#{printPuccDtls.prepaidFee_applicableRandered}"
+																value="#{printPuccDtls.issuePuccTo.centerFees}">
+
+															</p:outputLabel></td>
+													</tr>
+
+
+
+
+
+
+													<tr>
+														<td colspan="2">
+															<table width="357" border="0">
+
+																<tr>
+																	<td width="168"><p:outputLabel
+																			value="#{printPuccDtls.feesHeading}" /></td>
+																	<td width="183"><p:outputLabel rendered="true" decimalPlaces="2"
+																			value="Rs.#{printPuccDtls.issuePuccTo.fees}">
+																			<f:convertNumber pattern="#0.00" />
+																		</p:outputLabel></td>
+
+																</tr>
+
+
+															</table>
+														</td>
+													</tr>
+
+
+
+													<tr>
+														<td colspan="2">
+															<table width="357" border="0">
+
+																<tr>
+																	<td width="168"><p:outputLabel value="" /></td>
+																	<td width="183"><p:outputLabel
+																			value="(#{printPuccDtls.totalAmountInWord} rupees only)">
+
+																		</p:outputLabel></td>
+
+																</tr>
+
+
+															</table>
+														</td>
+													</tr>
+
+
+
+
+													<h:panelGroup
+														rendered="#{printPuccDtls.statefooterRandered==true}">
+														<tr>
+															<td colspan="2"><h:outputText
+																	value="#{printPuccDtls.statefooter}" /></td>
+														</tr>
+													</h:panelGroup>
+												</tbody>
+											</table></td>
+										<td width="306"><table width="309" border="0">
+												<tbody>
+													<tr>
+														<td width="299"><p:outputLabel rendered="false"
+																value="Authorised Signatory :" /></td>
+													</tr>
+													<tr>
+														<td><p:outputLabel
+																value="Auto Emission Testing Centre Code: #{printPuccDtls.issuePuccTo.pucc_centre_code}" />
+
+														</td>
+													</tr>
+
+													<tr>
+														<td><p:outputLabel
+																value="GST No:  #{printPuccDtls.puccCentreTo.gstNo}"
+																rendered="#{printPuccDtls.gstApplicable}" /></td>
+													</tr>
+													<tr>
+														<td><p:outputLabel
+																value="Testing Centre Name: #{printPuccDtls.puccCentreTo.pucc_authorised_name}">
+															</p:outputLabel></td>
+													</tr>
+
+
+
+
+
+
+													<tr>
+														<td><p:outputLabel
+																value="Centre Address: #{printPuccDtls.puccCentreTo.puc_center_compete_address}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td><p:outputLabel
+																value="Test Conducted By: #{printPuccDtls.puccCentreTo.pucc_authorised_Person}" />
+														</td>
+													</tr>
+
+
+
+												</tbody>
+											</table></td>
+
+
+
+										<td width="600" align="center">
+											<div class="ui-grid-col-12">
+												<p:graphicImage id="img" stream="false"
+													value="#{printPuccDtls.issuePuccTo.uploadedPictureStream}"
+													style="width:400px!important; height:150px!important;" />
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table></td>
+					</tr>
+
+				</tbody>
+			</table>
+
+			<table style="margin-bottom: 10px;">
+				<tbody>
+					<h:panelGroup
+						rendered="#{printPuccDtls.issuePuccTo.extenedDetails}">
+						<tr>
+							<td class="print-s-head"><p:outputLabel
+									value="#{printPuccDtls.issuePuccTo.pucDetailsTo.detailssummeryHeading}">
+								</p:outputLabel></td>
+						</tr>
+						<tr>
+							<h:panelGroup
+								rendered="#{printPuccDtls.issuePuccTo.pucDetailsTo.dieselVehicle}">
+								<td width="900" align="center">
+									<table width="100%" border="1">
+										<tbody>
+											<tr>
+												<td colspan="2" class="td-s"><h:outputText value="" /></td>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.idleRPMHeading}" />
+												</td>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.maxRPMHeading}" />
+												</td>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.kValHeading}" />
+												</td>
+												<h:panelGroup
+													rendered="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal3Randared}">
+													<td colspan="2" class="td-s"><h:outputText
+															value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuValHeading}" />
+													</td>
+												</h:panelGroup>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTempHeading}" />
+												</td>
+											</tr>
+
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.measumentHeading1}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.idleRPM1}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.maxRPM1}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.kVal1}" />
+
+												</td>
+												<h:panelGroup
+													rendered="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal1Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal1}" />
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTemp1}" />
+												</td>
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.measumentHeading2}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.idleRPM2}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.maxRPM2}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.kVal2}" />
+
+
+												</td>
+												<h:panelGroup
+													rendered="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal2Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal2}" />
+
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTemp2}" />
+												</td>
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.measumentHeading3}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.idleRPM3}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.maxRPM3}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.kVal3}" />
+
+
+												</td>
+												<h:panelGroup
+													rendered="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal3Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal3}" />
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTemp3}" />
+												</td>
+											</tr>
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.measumentHeadingAvg}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.idleRPMAvg}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.maxRPMAvg}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.kValAvg}" />
+
+												</td>
+												<h:panelGroup
+													rendered="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuVal3Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hsuValAvg}" />
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTempAvg}" />
+												</td>
+											</tr>
+
+										</tbody>
+									</table>
+								</td>
+
+							</h:panelGroup>
+							<h:panelGroup
+								rendered="#{printPuccDtls.issuePuccTo.pucDetailsTo.petrolVehicle}">
+								<td>
+									<table width="100%" border="1">
+										<tbody>
+											<tr>
+												<td height="23" width="200" colspan="2" class="td-s"><h:outputText
+														value="" /></td>
+
+												<td height="23" colspan="2" class="td-s"><h:outputText
+														value="MEASURED VALUE" /></td>
+												<td height="23" colspan="2" class="td-s"><h:outputText
+														value="UNIT" /></td>
+
+											</tr>
+
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.coHeading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.co}" /></td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.coMeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.coCorrectedHeading}" />
+
+
+												</td>
+
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.coCorrected}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.coCorrectedMeasurmentUnitHeading}" />
+
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hcHeading}" />
+
+												</td>
+
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hc}" /></td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.hcMeasurmentUnitHeading}" />
+
+												</td>
+											</tr>
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.co2Heading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.co2}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.co2MeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.o2Heading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.o2}" /></td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.o2MeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.rpmHeading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.rpm}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.rpmMeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTempHeadingPetrol}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTemp}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{printPuccDtls.issuePuccTo.pucDetailsTo.oilTempMeasurmentUnitHeadingPetrol}" />
+
+												</td>
+
+											</tr>
+
+										</tbody>
+									</table>
+								</td>
+
+							</h:panelGroup>
+						</tr>
+					</h:panelGroup>
+
+				</tbody>
+			</table>
+			<table border="0" width="100%">
+				<tr>
+				</tr>
+				<tr>
+				</tr>
+				<br></br>
+				<br></br>
+				<h:panelGroup rendered="#{printPuccDtls.statefooterRandered==false}">
+					<tr>
+						<td align="center"><h:outputText
+								value="#{printPuccDtls.statefooter}" /></td>
+					</tr>
+				</h:panelGroup>
+
+				<h:panelGroup
+					rendered="#{printPuccDtls.computerGeneratedMsgRandered}">
+
+					<tr>
+						<td align="center"><h:outputText
+								value="#{printPuccDtls.computerGeneratedMsg}" /></td>
+					</tr>
+				</h:panelGroup>
+
+				<h:panelGroup
+					rendered="#{printPuccDtls.issuePuccTo.norms_from_vahan==false}">
+					<tr>
+						<td align="center"><h:outputText
+								value="#{printPuccDtls.normsWarnMsg}" /></td>
+					</tr>
+				</h:panelGroup>
+
+
+			</table>
+
+			<h:panelGroup rendered="#{printPuccDtls.centerSealSignMsgRandered}">
+				<br></br>
+				<br></br>
+				<br></br>
+				<br></br>
+				<div align="right">
+					<h:outputText value="#{printPuccDtls.centerSealSignMsg}" />
+				</div>
+
+			</h:panelGroup>
+
+
+			<h:panelGroup rendered="#{printPuccDtls.taxInvoiceDtlsRandered}">
+
+				 <p:separator/>
+				<table border="0" width="100%">
+
+					<tr>
+						<td colspan="5" align="center"><h:outputText
+								value="Tax Invoice" /></td>
+					</tr>
+
+					<tr>
+						<td colspan="5" align="center"><h:outputText
+								value="Name of Testing Station: #{printPuccDtls.puccCentreTo.pucc_authorised_name}" />
+						</td>
+					</tr>
+
+					<tr>
+					<td>
+					</td>
+					<td>
+					</td>
+						<td  align="center">
+						<p:outputLabel
+								value="GSTN:  #{printPuccDtls.puccCentreTo.gstNo}"
+								rendered="#{printPuccDtls.gstApplicable}" />
+								 </td>
+								 <td>
+					</td>
+								<td align="right">
+								<p:outputLabel
+								value="Date: #{printPuccDtls.issuePuccTo.opDate}">
+								<f:convertDateTime pattern="HH:mm:ss" />
+							</p:outputLabel>
+								</td>
+					</tr>
+
+
+					<tr>
+						<td align="left"><p:outputLabel value="Testing Charge:  Rs. " />
+						</td>
+						<td align="right"><p:outputLabel
+								value="#{printPuccDtls.issuePuccTo.fee_without_gst}" /></td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+
+
+					<tr>
+						<td align="left"><p:outputLabel value="CGST (9%) : Rs. " />
+						</td>
+						<td align="right"><p:outputLabel
+								value="#{printPuccDtls.issuePuccTo.cGST}" /></td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+
+
+					<tr>
+						<td align="left"><p:outputLabel value="SGST (9%) :  Rs. " />
+						</td>
+						<td align="right"><p:outputLabel
+								value="#{printPuccDtls.issuePuccTo.sGST}" /></td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+
+					<tr>
+						<td align="left"><p:outputLabel value="Total: " /></td>
+						<td align="right"><p:outputLabel decimalPlaces="2"
+								value="#{printPuccDtls.taxInvoicefees}" /></td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+
+					<tr>
+						<td align="left"><p:outputLabel value="In Words: " /></td>
+						<td align="right">
+								<p:outputLabel value="(#{printPuccDtls.totalAmountInWordTaxInvoice} rupees only)">
+
+																		</p:outputLabel>
+								
+								</td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+
+					<tr>
+						
+						<td colspan="5" align="right"><p:outputLabel
+								value="This is a computer generated receipt and does not require Signature " />
+						</td>
+
+					</tr>
+
+				</table>
+			</h:panelGroup>
+		</h:form>
+	</div>
+</h:body>
+</html>

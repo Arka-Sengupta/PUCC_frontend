@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+		<h:body>
+			<div class="container">
+				<h:form prependId="false" id="pucCenterCertificateFrm">
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row top-space">
+							<div class="ui-grid-col-12">
+
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-12 center-position">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-col-12">
+											<p:dataTable var="car" id="model" widgetVar="carsTable"
+												value="#{pucCenterCertificateByRTO.puccDetailsList}"
+												selectionMode="single"
+												selection="#{pucCenterCertificateByRTO.puccCentreTo}"
+												rowKey="#{car.pucc_centre_code}"
+												filteredValue="#{pucCenterCertificateByRTO.filterPuccDetailsList}"
+												styleClass="big-font"
+												paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+												paginator="true" rows="10">
+
+
+												<p:ajax event="rowSelect"
+													oncomplete="PF('multiCarDialog').show()"
+													listener="#{pucCenterCertificateByRTO.onRowSelect}"
+													update=":pucCenterCertificateFrm:multiCarDetail" />
+												<p:ajax event="rowUnselect"
+													listener="#{pucCenterCertificateByRTO.onRowUnselect}"
+													update=":pucCenterCertificateFrm:multiCarDetail" />
+
+												<p:column headerText="pucc_centre_code"
+													sortBy="#{car.pucc_centre_code}"
+													filterBy="#{car.pucc_centre_code}"
+													filterMatchMode="contains" style="font-weight:bold">
+													<h:outputText value="#{car.pucc_centre_code}" />
+												</p:column>
+
+												<p:column headerText="pucc_authorised_name"
+													sortBy="#{car.pucc_authorised_name}"
+													filterBy="#{car.pucc_authorised_name}"
+													filterMatchMode="contains">
+													<h:outputText value="#{car.pucc_authorised_name}" />
+												</p:column>
+
+												<p:column headerText="user_name" sortBy="#{car.user_name}"
+													filterBy="#{car.user_name}" filterMatchMode="contains">
+													<h:outputText value="#{car.user_name}" />
+												</p:column>
+
+												<p:column headerText="pucc_addresss">
+													<h:outputText value="#{car.pucc_addresss}" />
+												</p:column>
+
+
+											</p:dataTable>
+
+										</div>
+
+										<p:dialog header="Puc Center Certificate"
+											widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+											showEffect="fade" hideEffect="fade" resizable="true">
+											<p:messages id="messagesDialog" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+											<div class="ui-grid">
+
+												<div class="ui-grid-row">
+
+													<div class="ui-grid-col-12  center-position">
+														<h:outputText
+															value="#{pucCenterCertificateByRTO.stateHeading}"
+															styleClass="dialogTitle-text" escape="false" />
+
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12 center-position">
+														<h:outputText
+															value="AUTHORIZATION TO ISSUE PUC CERTIFICATE"
+															styleClass=" dialogTitle-text" escape="false" />
+													</div>
+												</div>
+
+
+
+
+											</div>
+											<table>
+
+
+												<tr>
+													<td>
+														<table border="1" width="1000 px">
+
+															<tr>
+																<td>Application No:</td>
+																<td><p:outputLabel
+																		value="#{pucCenterCertificateByRTO.puccCentreTo.application_id}" /></td>
+
+																<td>Certificate No</td>
+																<td><p:outputLabel
+																		value="#{pucCenterCertificateByRTO.puccCentreTo.pucc_centre_code}" /></td>
+															</tr>
+
+
+														</table>
+													</td>
+												</tr>
+											</table>
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12 center-position">
+													<h:outputText
+														value="This is to certify that: #{pucCenterCertificateByRTO.puccCentreTo.pucc_authorised_name}"
+														styleClass="dialogTitle-text" escape="false" />
+												</div>
+											</div>
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12 center-position">
+													<h:outputText
+														value="Address: #{pucCenterCertificateByRTO.puccCentreTo.pucc_addresss}"
+														styleClass=" dialogTitle-text" escape="false" />
+												</div>
+											</div>
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12 center-position">
+													<h:outputText
+														value="Center Validity Period:  from #{pucCenterCertificateByRTO.puccCentreTo.strValid_from}  to #{pucCenterCertificateByRTO.puccCentreTo.strValid_to}"
+														styleClass=" dialogTitle-text" escape="false" />
+												</div>
+											</div>
+											
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12 center-position">
+													<h:outputText
+														value="AMC Validity Period:  from #{pucCenterCertificateByRTO.puccCentreTo.deviceAmcDetailsTo.amcDate}  to #{pucCenterCertificateByRTO.puccCentreTo.deviceAmcDetailsTo.amcExpiryDate}"
+														styleClass=" dialogTitle-text" escape="false" />
+												</div>
+											</div>
+											
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12 center-position">
+													<h:outputText
+														value="Calibration Validity Period:  from #{pucCenterCertificateByRTO.puccCentreTo.deviceAmcDetailsTo.machineCalibrationFromDate}  to #{pucCenterCertificateByRTO.puccCentreTo.deviceAmcDetailsTo.machineCalibrationToDate}"
+														styleClass=" dialogTitle-text" escape="false" />
+												</div>
+											</div>
+											<div class="center-position bottom-space">
+
+
+												<p:commandButton value="Download" ajax="false"
+													icon="ui-icon-arrowthick-1-s"
+													actionListener="#{pucCenterCertificateByRTO.downloadPucCertificate}">
+													<p:fileDownload value="#{pucCenterCertificateByRTO.file}" />
+												</p:commandButton>
+
+
+
+											</div>
+
+
+										</p:dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

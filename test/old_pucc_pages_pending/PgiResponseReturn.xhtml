@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+				
+				
+				<script type="">
+
+ jQuery(document).ready(function() {
+
+var e=document.getElementById("redicetPay:enc").value;
+document.getElementById("endata").value=e;
+var e1=document.getElementById("redicetPay:actionURLId").value;
+if(e1 != null){
+document.getElementById("redicetPay").action=e1;
+document.getElementById("redicetPay").submit();
+}
+});
+
+
+
+
+
+</script>
+
+
+<h:head>
+
+	<h:outputStylesheet library="css" name="grid-css.css" />
+	<h:outputStylesheet library="css" name="layout.css" />
+	</h:head>
+		<h:form method="POST"  id="redicetPay" >
+			<table>
+				<tr><td> 
+					
+					<h:inputHidden id="enc" value="#{paymentresponse.pgiResponse}"/>
+					<input type="hidden" id="endata" name="encdata"/>
+					<h:inputHidden id="actionURLId" value="#{paymentresponse.actionURL}"/>
+					</td>
+					<td>
+				</td>
+				</tr>
+			</table>
+			
+		<p:dialog header="Please Wait" widgetVar="dlgwait" modal="true" height="750px;" id="loader">                  
+ 			<p:graphicImage name="images/ajax_loader_blue.gif" />
+			</p:dialog> 
+		</h:form>
+		
+		 
+		
+		  
+		
+	</div>
+	</div>
+	</h:body>
+	</ui:define>
+	</ui:composition>
+	

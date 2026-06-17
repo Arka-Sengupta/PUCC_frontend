@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formEditPuccUser" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc"
+											header="#{msg.IssueOfPUCCMobileDataCentreConfigurationHeading}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="center-position" style="padding: 20px;">
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{issueOfPUCCMobileDataCentreConfiguration.stateCodeRandered}"
+																for="state" value="#{msg.state}" />
+
+														</label>
+														<p:selectOneMenu id="state"
+															rendered="#{issueOfPUCCMobileDataCentreConfiguration.stateCodeRandered}"
+															required="#{issueOfPUCCMobileDataCentreConfiguration.stateCodeRequired}"
+															disabled="#{issueOfPUCCMobileDataCentreConfiguration.stateCodeDisabled}"
+															value="#{issueOfPUCCMobileDataCentreConfiguration.stateCode}" filter="true"
+															filterMatchMode="startsWith" style="width:150px">
+															<p:ajax listener="#{issueOfPUCCMobileDataCentreConfiguration.onStateChane}"
+																update="formEditPuccUser" />
+															<f:selectItem itemLabel="Select State" itemValue=""
+																noSelectionOption="true" />
+															<f:selectItems value="#{issueOfPUCCMobileDataCentreConfiguration.stateMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{issueOfPUCCMobileDataCentreConfiguration.officeCodeRandered}"
+																for="office" value="#{msg.office}" />
+
+														</label>
+														<p:selectOneMenu id="office"
+															rendered="#{issueOfPUCCMobileDataCentreConfiguration.officeCodeRandered}"
+															filter="true" filterMatchMode="startsWith"
+															required="#{issueOfPUCCMobileDataCentreConfiguration.officeCodeRequired}"
+															disabled="#{issueOfPUCCMobileDataCentreConfiguration.officeCodeDisabled}"
+															value="#{issueOfPUCCMobileDataCentreConfiguration.officeCode}"
+															style="width:150px">
+															<p:ajax
+																listener="#{issueOfPUCCMobileDataCentreConfiguration.onOfficeChane}"
+																update="formEditPuccUser" />
+															<f:selectItem itemLabel="Select Office"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems
+																value="#{issueOfPUCCMobileDataCentreConfiguration.officeMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="userNameList"  rendered="#{issueOfPUCCMobileDataCentreConfiguration.centreDtlsRandered}" value="pucc centre code" />
+
+														</label>
+														<p:selectOneMenu id="userNameList" rendered="#{issueOfPUCCMobileDataCentreConfiguration.centreDtlsRandered}"
+															filter="true" filterMatchMode="startsWith"
+															required="#{issueOfPUCCMobileDataCentreConfiguration.centreDtlsRequired}"
+															disabled="#{issueOfPUCCMobileDataCentreConfiguration.centreDtlsDisabled}"
+															
+															value="#{issueOfPUCCMobileDataCentreConfiguration.userName}"
+															style="width:150px">
+															<p:ajax
+																listener="#{issueOfPUCCMobileDataCentreConfiguration.onPuccUserDtlsChane}"
+																update="details" />
+															<f:selectItem itemLabel="Select PUC Centre"
+																itemValue="xxx" noSelectionOption="true" />
+															<f:selectItems value="#{issueOfPUCCMobileDataCentreConfiguration.puccMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+
+												
+
+
+
+
+
+												<h:panelGroup id="details">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="pucc centre code"
+																		rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}"
+																	value="#{issueOfPUCCMobileDataCentreConfiguration.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="pucc authorised name"
+																		rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}"
+																	value="#{issueOfPUCCMobileDataCentreConfiguration.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+													
+													
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="address" value="#{msg.puccCentreAddress}"
+																		rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="address"
+																	rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}"
+																	value="#{issueOfPUCCMobileDataCentreConfiguration.puccCentreTo.puc_center_compete_address}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="oldPucCenterRegistrationFromDate"
+																		value="Existing Center Valid From"
+																		rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:calendar id="oldPucCenterRegistrationFromDate"
+																	autocomplete="off" navigator="true"
+																	rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}"
+																	pattern="dd/MMM/yyyy" readonlyInput="true"
+																	disabled="true" title=""
+																	value="#{issueOfPUCCMobileDataCentreConfiguration.puccCentreTo.valid_from}"
+																	required="true">
+
+																</p:calendar>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="oldPucCenterRegistrationFromTo"
+																		value="Existing Center Valid To"
+																		rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:calendar id="oldPucCenterRegistrationFromTo"
+																	autocomplete="off" navigator="true"
+																	rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}"
+																	pattern="dd/MMM/yyyy" readonlyInput="true"
+																	disabled="true" title=""
+																	value="#{issueOfPUCCMobileDataCentreConfiguration.puccCentreTo.valid_to}"
+																	required="true">
+
+																</p:calendar>
+															</div>
+														</div>
+													</div>
+
+													
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="reason" value="Reason"
+																		rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:inputTextarea rows="5" id="reason" cols="30"
+																	counter="display"
+																	rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}"
+																	maxlength="50"
+																	value="#{issueOfPUCCMobileDataCentreConfiguration.puccCentreTo.reasonOfChange}"
+																	counterTemplate="{0} characters remaining."
+																	autoResize="false" />
+																<br />
+																<h:outputText id="display" />
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.Activate}" ajax="false"
+																rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared and issueOfPUCCMobileDataCentreConfiguration.activateBtnRandered}"
+																action="#{issueOfPUCCMobileDataCentreConfiguration.ApproveUserDtls}"
+																update=":formEditPuccUser,:menuForm"></p:commandButton>
+																
+																<p:commandButton value="#{msg.Deactivate}" ajax="false"
+																rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared and issueOfPUCCMobileDataCentreConfiguration.deActivateBtnRandered}"
+																action="#{issueOfPUCCMobileDataCentreConfiguration.DeactivateUserDtls}"
+																update=":formEditPuccUser,:menuForm"></p:commandButton>
+																
+																
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																rendered="#{issueOfPUCCMobileDataCentreConfiguration.puccUserDtlsRandared}"
+																action="#{issueOfPUCCMobileDataCentreConfiguration.reset}"
+																update=":formEditPuccUser,:menuForm"></p:commandButton>
+														</div>
+													</div>
+												</h:panelGroup>
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

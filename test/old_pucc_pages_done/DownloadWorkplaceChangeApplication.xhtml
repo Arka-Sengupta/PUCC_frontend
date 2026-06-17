@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Download Work Place change Application</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="editOperator" style="width: 100%" prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc"
+												header="#{msg.downloadWorkplaceChangeApplication}">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 "></div>
+
+													</div>
+												</div>
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position   ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE  DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.centrecode}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccAuthorisedPerson}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.pucc_authorised_Person}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.puc_center_compete_address}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.valid_from}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</h:outputText>
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.valid_to}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobileNo}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.contactDtlsTo.mobileNumber}">
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mailId}" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.contactDtlsTo.emailId}">
+																</p:outputLabel>
+
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.applicant_mobile_number}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row"></div>
+													</div>
+												</div>
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position   ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE MACHINE DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Manufacturer Details" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="companyname"
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.manufacturerName}" />
+															</div>
+
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Model Name" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.model}" />
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Certification Number" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.typeApprovalNo}" />
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Serial Number" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.machineserialNo}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Valid From" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.approvingDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Valid to" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.typeApprovingUptoDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Manufactrer Year" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.manufactureYear}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Lamba Test Capability" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.lamdaTestcapability}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Rectofication Details" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.rectoficationDetails}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Rectofication Type Approval No" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.rectoficationTypeApprovalNo}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="BS NORM" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.bsNormsDesc}" />
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="bsNormsUptoDate" value="#{msg.bsNormsUptoDate}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-4">
+																<p:outputLabel id="bsNormsUptoDate"
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.bsNormsUptoDate}" />
+
+
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="existingmachineAMCFrom"
+																		value="#{msg.existingmachineAMCFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:outputLabel id="existingmachineAMCFrom"
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.amcDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+
+
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="existingmachineAMCTo"
+																		value="#{msg.existingmachineAMCTo}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="existingmachineAMCTo"
+																	value="#{downloadWorkplaceChangeApplication.machineCaliborationToAMCTable.amcExpiryDate}">
+																	<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</p:outputLabel>
+
+
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position  ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="Workplace Change Details"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+												<h:panelGroup
+													rendered="#{downloadWorkplaceChangeApplication.workplaceCHangeDtlsRandered}">
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<p:outputLabel value="#{msg.add1}" />
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{downloadWorkplaceChangeApplication.workPlaceChangeTo.center_addresss}" />
+																</div>
+															</div>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.add2}" />
+																	</label>
+																</div>
+
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{downloadWorkplaceChangeApplication.workPlaceChangeTo.center_addresss1}" />
+																</div>
+
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<p:outputLabel value="#{msg.pincode}" />
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{downloadWorkplaceChangeApplication.workPlaceChangeTo.center_pin_code}" />
+																</div>
+															</div>
+														</div>
+														<h:panelGroup
+															rendered="#{downloadWorkplaceChangeApplication.center_district_Randered}">
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.center_district}" />
+																		</label>
+																	</div>
+
+																	<div class="ui-grid-col-8">
+																		<p:outputLabel
+																			value="#{downloadWorkplaceChangeApplication.workPlaceChangeTo.center_district_desc}" />
+																	</div>
+
+																</div>
+															</div>
+														</h:panelGroup>
+													</div>
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<p:outputLabel value="#{msg.workplaceChangeUserRemark}" />
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:outputLabel
+																		value="#{downloadWorkplaceChangeApplication.workPlaceChangeTo.work_place_change_remark}" />
+																</div>
+															</div>
+														</div>
+														
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	
+																</div>
+																<div class="ui-grid-col-8">
+																	</div>
+															</div>
+														</div>
+
+
+													</div>
+
+
+
+
+
+												</h:panelGroup>
+
+
+
+
+
+												<div class="ui-grid-row center-position "
+													style="margin-top: 15px;">
+													<div class="ui-grid-col-12  ">
+														<p:commandButton value="Download" ajax="false"
+															actionListener="#{downloadWorkplaceChangeApplication.downloadApplication}"
+															rendered="true" update=":editOperator,:menuForm">
+															<p:fileDownload
+																value="#{downloadWorkplaceChangeApplication.file}" />
+														</p:commandButton>
+
+
+
+														<p:commandButton value="#{msg.resetBtn}" rendered="false"
+															ajax="false"
+															action="#{downloadWorkplaceChangeApplication.reset}"
+															update=":editOperator,:menuForm"></p:commandButton>
+													</div>
+												</div>
+												<p:commandButton value="(Upload Document)" immediate="true"
+													action="#{downloadWorkplaceChangeApplication.openIframeForUploadDocument}"
+													styleClass="display-none font-bold" update="test_opnFrame"
+													rendered="false" />
+											</p:panel>
+											<p:dialog widgetVar="ifrmDlg" modal="true" id="dialog"
+												header="Upload Document">
+												<p:ajax event="close"
+													listener="#{downloadWorkplaceChangeApplication.onCloseDialog}" />
+												<p:outputPanel id="test_opnFrame">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<iframe id="iframeCenter"
+																src="#{downloadWorkplaceChangeApplication.url}"
+																height="600" width="1200" frameborder="0"
+																scrolling="auto" marginheight="1" marginwidth="1">
+															</iframe>
+														</div>
+
+													</div>
+
+												</p:outputPanel>
+											</p:dialog>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Transfer Of Ownership</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="transferOfOwnership" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="Transfer Of Ownership">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12  center-position">
+															<h:outputText value="#{transferOfOwnership.stateHeading}"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 center-position">
+															<h:outputText value="TRANSFER OF OWNERSHIP"
+																styleClass=" dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{transferOfOwnership.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.puc_center_compete_address}" />
+															</div>
+														</div>
+													</div>
+
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccCentreCode}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> </label>
+															</div>
+															<div class="ui-grid-col-8"></div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.valid_from}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.valid_to}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccAuthorisedPerson}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.pucc_authorised_Person}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> </label>
+															</div>
+															<div class="ui-grid-col-8"></div>
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobileNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.contactDtlsTo.mobileNumber}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.officeNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.contactDtlsTo.officeNumber}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mailId}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{transferOfOwnership.puccCentreTo.contactDtlsTo.emailId}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> </label>
+															</div>
+															<div class="ui-grid-col-8"></div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="puccAuthorisedPerson1"
+																		value="#{msg.newPuccAuthorisedPerson}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+
+																<p:inputText id="puccAuthorisedPerson1" maxlength="60"
+																	autocomplete="off" disabled="#{transferOfOwnership.fieldDisabled}"
+																	title="puc Authorised Person maximum character 60 "
+																	onkeyup="makeCaps(this)"
+																	converter="toUpperCaseConverter"
+																	value="#{transferOfOwnership.transferOfOwnershipTo.new_pucc_authorised_person}"
+																	required="true" />
+																<p:tooltip id="toolTippuccAuthorisedPerson1"
+																	for="puccAuthorisedPerson1" showEvent="focus"
+																	hideEvent="blur" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> </label>
+															</div>
+															<div class="ui-grid-col-8"></div>
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobileNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+
+																<p:inputText id="mobileNumber" maxlength="10" disabled="#{transferOfOwnership.fieldDisabled}"
+																	autocomplete="off" converter="toUpperCaseConverter" 
+																	title="mobile number should be 10" required="true"
+																	value="#{transferOfOwnership.transferOfOwnershipTo.new_mobilenumber}"
+																	requiredMessage="Mobile Number can not be empty"
+																	size="10">
+																	<p:ajax event="blur" update="messages, mobileNumber"
+																		listener="#{transferOfOwnership.checkMobileNumber}" />
+																	<f:validateLength minimum="9" maximum="10" />
+																	<p:keyFilter mask="num" />
+																</p:inputText>
+																<p:tooltip id="toolTipmobileNumber" for="mobileNumber"
+																	rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																	showEvent="focus" hideEvent="blur" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="officeNumber" value="#{msg.officeNumber}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+
+																<p:inputText id="officeNumber" maxlength="10" disabled="#{transferOfOwnership.fieldDisabled}"
+																	autocomplete="off" converter="toUpperCaseConverter" required="true"
+																	title="Office number should be 10"
+																	value="#{transferOfOwnership.transferOfOwnershipTo.new_officenumber}"
+																	requiredMessage="Office Number can not be empty"
+																	size="10">
+																	<f:validateLength minimum="9" maximum="10" />
+																	<p:keyFilter mask="num" />
+																</p:inputText>
+																<p:tooltip id="toolTipOfficeNumber" for="officeNumber"
+																	showEvent="focus" hideEvent="blur" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="mailId" value="#{msg.mailId}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:inputText id="mailId" label="email" size="40" 
+																	autocomplete="off" disabled="#{transferOfOwnership.fieldDisabled}"
+																	title="should be in the format abc@domain.aaa"
+																	requiredMessage="Please enter your email address."
+																	validatorMessage="Invalid email format" required="true"
+																	value="#{transferOfOwnership.transferOfOwnershipTo.new_emailid}">
+																	<f:validateRegex
+																		pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+																</p:inputText>
+																<p:tooltip id="toolTipmailId" for="mailId"
+																	showEvent="focus" hideEvent="blur" />
+
+
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> </label>
+															</div>
+															<div class="ui-grid-col-8"></div>
+														</div>
+													</div>
+												</div>
+
+
+												<p:row>
+													<p:column colspan="2"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:outputLabel for="transferOfOwnershipRemark"
+															value="#{msg.transferOfOwnershipRemark}" />
+													</p:column>
+													<p:column colspan="4"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:inputTextarea id="transferOfOwnershipRemark" disabled="#{transferOfOwnership.fieldDisabled}"
+															value="#{transferOfOwnership.application_remark}"
+															vrows="5" cols="30" counter="display" maxlength="250"
+															counterTemplate="{0} characters remaining."
+															autoResize="false" />
+														<h:outputText id="display" />
+													</p:column>
+												</p:row>
+
+
+
+
+												<h:panelGroup id="applicationAmount">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.applicationAmt}"
+																			rendered="#{transferOfOwnership.applicationAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationAmount1"
+																		rendered="#{transferOfOwnership.applicationAmountRandered}"
+																		value="#{transferOfOwnership.applicationAmount}"></p:outputLabel>
+
+
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge}"
+																			rendered="#{transferOfOwnership.application_user_charge1_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge1_required"
+																		rendered="#{transferOfOwnership.application_user_charge1_required}"
+																		value="#{transferOfOwnership.application_user_charge1}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge1}"
+																			rendered="#{transferOfOwnership.application_user_charge2_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge2_required"
+																		rendered="#{transferOfOwnership.application_user_charge2_required}"
+																		value="#{transferOfOwnership.application_user_charge2}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.totalAmount}"
+																			rendered="#{transferOfOwnership.applicationTotalAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationTotalAmount"
+																		rendered="#{transferOfOwnership.applicationTotalAmountRandered}"
+																		value="#{transferOfOwnership.totalPaymentAmount}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="paymentType"
+																			rendered="#{transferOfOwnership.paymentModeRandered}"
+																			value="Payment Type " />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:selectOneMenu id="paymentType"
+																		rendered="#{transferOfOwnership.paymentModeRandered}"
+																		value="#{transferOfOwnership.paymentMode}"
+																		required="true" style="width:150px">
+
+
+																		<f:selectItems
+																			value="#{transferOfOwnership.paymentType}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+													</div>
+												</h:panelGroup>
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.save}" ajax="false"
+															action="#{transferOfOwnership.SaveUserDtls}"
+															rendered="#{transferOfOwnership.saveBtnRandared}"
+															update=":transferOfOwnership,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.deleteRecord}" ajax="false"
+															action="#{transferOfOwnership.DeleteRecord}"
+															rendered="#{transferOfOwnership.deleteBtnRandered}"
+															update=":transferOfOwnership,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{transferOfOwnership.reset}"
+															update=":transferOfOwnership,:menuForm"></p:commandButton>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="frmmobileAppUpload" style="width: 100%"
+				prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc" header="#{msg.createNotificationLabel}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="center-position" style="padding: 20px;">
+
+
+
+												
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobile_app_key}" for="mobile_app_key" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:panelGroup>
+																	<p:inputText id="mobile_app_key" autocomplete="off"
+																		maxlength="50" required="true"
+																		title="notification_no maximum character 50"
+																		value="#{mobileAppUpload.mobileAppDtlsTo.mobile_app_key}">
+
+																	</p:inputText>
+																	<p:tooltip id="toolTipnotification_no"
+																		for="mobile_app_key" showEvent="focus"
+																		hideEvent="blur" />
+
+																</h:panelGroup>
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobile_app_version}"
+																		for="mobile_app_version" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:panelGroup>
+																	<p:inputTextarea id="mobile_app_version"
+																		autocomplete="off" maxlength="200" required="true"
+																		title="mobile_app_version"
+																		value="#{mobileAppUpload.mobileAppDtlsTo.mobile_app_version}">
+
+																	</p:inputTextarea>
+																	<p:tooltip id="toolTipnotification_desc"
+																		for="mobile_app_version" showEvent="focus"
+																		hideEvent="blur" />
+
+																</h:panelGroup>
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.fileUpload}" for="fileUpload" />
+																</label>
+															</div>
+															<div class="ui-grid-col-6">
+																<p:fileUpload id="fileUpload"
+																	value="#{mobileAppUpload.file}"
+																	fileUploadListener="#{mobileAppUpload.handleFileUpload}"
+																	mode="advanced" />
+
+															</div>
+															<div class="ui-grid-col-2">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Maximum file size will be 1 MB" />
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="Save Mobile App" ajax="false"
+															onclick="return checkPasswordPucc();"
+															action="#{mobileAppUpload.SaveUserDtls}"
+															update=":frmmobileAppUpload,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{mobileAppUpload.reset}"
+															update=":frmmobileAppUpload,:menuForm"></p:commandButton>
+													</div>
+												</div>
+
+
+
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

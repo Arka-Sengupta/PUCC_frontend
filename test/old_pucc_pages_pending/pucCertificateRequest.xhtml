@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container">
+				<h:form id="formpucCertificateRequest" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-3"></div>
+							<div class="ui-grid-col-6">
+								<p:focus for="puccCentreCode" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.pucCertificateRequestDetailsHeading}">
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+
+												<div style="padding: 10px;">
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="puccCentreCode" value="#{msg.puccCentreCode}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="puccCentreCode" autocomplete="off"
+																	value="#{pucCertificateRequest.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="puccCentreName" value="#{msg.puccCentreName}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="puccCentreName" autocomplete="off"
+																	value="#{pucCertificateRequest.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="certificate_issue_total_count"
+																		value="#{msg.certificate_issue_total_count}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="certificate_issue_total_count"
+																	autocomplete="off"
+																	value="#{pucCertificateRequest.puccCentreCertificateIssueDetailsTo.certificate_issue_total_count}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="certificate_issue_count_remaining"
+																		value="#{msg.certificate_issue_count_remaining}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="certificate_issue_count_remaining"
+																	autocomplete="off"
+																	value="#{pucCertificateRequest.puccCentreCertificateIssueDetailsTo.certificate_issue_count_remaining}" />
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="certificateCount"
+																		value="#{msg.certificateCount}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:inputText id="certificateCount" maxlength="6"
+																	autocomplete="off"
+																	title="certificate Count maximum character 6 "
+																	onkeyup="makeCaps(this)"
+																	converter="toUpperCaseConverter"
+																	value="#{pucCertificateRequest.certificateCount}"
+																	required="true">
+																	<f:validateLength minimum="0" maximum="6" />
+																	<p:keyFilter mask="num" />
+
+																	
+																</p:inputText>
+															</div>
+														</div>
+													</div>
+
+
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.saveDetailsBtn}"
+																ajax="false" action="#{pucCertificateRequest.SaveDtls}"
+																rendered="#{pucCertificateRequest.saveBtnRandered}"
+																update=":formpucCertificateRequest,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.update}" ajax="false"
+																action="#{pucCertificateRequest.UpdateDtls}"
+																rendered="#{pucCertificateRequest.updateBtnRandered}"
+																update=":formpucCertificateRequest,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.cancel}" ajax="false"
+																action="#{pucCertificateRequest.reset}"
+																update=":formpucCertificateRequest,:menuForm"></p:commandButton>
+														</div>
+													</div>
+
+												</div>
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

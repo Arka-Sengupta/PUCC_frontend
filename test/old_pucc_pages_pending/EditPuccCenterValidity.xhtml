@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="formEditPuccUser" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc"
+											header="#{msg.editUserDetailsHeading}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="center-position" style="padding: 20px;">
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccCenterValidity.stateCodeRandered}"
+																for="state" value="#{msg.state}" />
+
+														</label>
+														<p:selectOneMenu id="state"
+															rendered="#{editPuccCenterValidity.stateCodeRandered}"
+															required="#{editPuccCenterValidity.stateCodeRequired}"
+															disabled="#{editPuccCenterValidity.stateCodeDisabled}"
+															value="#{editPuccCenterValidity.stateCode}" filter="true"
+															filterMatchMode="startsWith" style="width:150px">
+															<p:ajax listener="#{editPuccCenterValidity.onStateChane}"
+																update="formEditPuccUser" />
+															<f:selectItem itemLabel="Select State" itemValue=""
+																noSelectionOption="true" />
+															<f:selectItems value="#{editPuccCenterValidity.stateMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																rendered="#{editPuccCenterValidity.officeCodeRandered}"
+																for="office" value="#{msg.office}" />
+
+														</label>
+														<p:selectOneMenu id="office"
+															rendered="#{editPuccCenterValidity.officeCodeRandered}"
+															filter="true" filterMatchMode="startsWith"
+															required="#{editPuccCenterValidity.officeCodeRequired}"
+															disabled="#{editPuccCenterValidity.officeCodeDisabled}"
+															value="#{editPuccCenterValidity.officeCode}"
+															style="width:150px">
+															<p:ajax
+																listener="#{editPuccCenterValidity.onOfficeChane}"
+																update="formEditPuccUser" />
+															<f:selectItem itemLabel="Select Office"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems
+																value="#{editPuccCenterValidity.officeMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="userNameList" value="pucc centre code" />
+
+														</label>
+														<p:selectOneMenu id="userNameList" filter="true"
+															filterMatchMode="startsWith"
+															disabled="#{editPuccCenterValidity.userNameDisabled}"
+															required="true"
+															value="#{editPuccCenterValidity.userName}"
+															style="width:150px">
+															<p:ajax
+																listener="#{editPuccCenterValidity.onPuccUserDtlsChane}"
+																update="pucMachineTypeList,details" />
+															<f:selectItem itemLabel="Select PUC Centre"
+																itemValue="xxx" noSelectionOption="true" />
+															<f:selectItems value="#{editPuccCenterValidity.puccMap}" />
+														</p:selectOneMenu>
+													</div>
+												</div>
+
+
+												<h:panelGroup id="pucMachineTypeList">
+													<h:panelGroup
+														rendered="#{editPuccCenterValidity.pucMachineListRandered}">
+														<div class="ui-grid-row  bottom-space">
+															<div class="ui-grid-col-12">
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-5">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="pucMachineList"
+																				value="#{msg.pucMachineList}" />
+																		</label>
+
+
+																		<p:selectOneMenu id="pucMachineList" filter="true"
+																			required="true" filterMatchMode="startsWith"
+																			disabled="#{editPuccCenterValidity.pucMachineListDisabled}"
+																			value="#{editPuccCenterValidity.deviceApplicationId}"
+																			style="width:150px">
+																			<p:ajax
+																				listener="#{editPuccCenterValidity.onMachineChange}"
+																				update="details" />
+																			<f:selectItem itemLabel="Select Device" itemValue=""
+																				noSelectionOption="true" />
+																			<f:selectItems
+																				value="#{editPuccCenterValidity.deviceMap.entrySet()}"
+																				var="entry" itemValue="#{entry.key}"
+																				itemLabel="#{entry.value}" />
+																		</p:selectOneMenu>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+												</h:panelGroup>
+
+
+
+
+
+												<h:panelGroup id="details">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="pucc centre code"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	value="#{editPuccCenterValidity.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="pucc authorised name"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	value="#{editPuccCenterValidity.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+													
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="pucc Machine Type"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	value="#{editPuccCenterValidity.pucMachineType}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="address" value="#{msg.puccCentreAddress}"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="address"
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	value="#{editPuccCenterValidity.puccCentreTo.puc_center_compete_address}" />
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="oldPucCenterRegistrationFromDate"
+																		value="Existing Center Valid From"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:calendar id="oldPucCenterRegistrationFromDate"
+																	autocomplete="off" navigator="true"
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	pattern="dd/MMM/yyyy" readonlyInput="true"
+																	disabled="true" title=""
+																	value="#{editPuccCenterValidity.puccCentreTo.valid_from}"
+																	required="true">
+
+																</p:calendar>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="oldPucCenterRegistrationFromTo"
+																		value="Existing Center Valid To"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:calendar id="oldPucCenterRegistrationFromTo"
+																	autocomplete="off" navigator="true"
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	pattern="dd/MMM/yyyy" readonlyInput="true"
+																	disabled="true" title=""
+																	value="#{editPuccCenterValidity.puccCentreTo.valid_to}"
+																	required="true">
+
+																</p:calendar>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="PucCenterRegistrationFromDate"
+																		value="New Center Valid From"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:calendar id="PucCenterRegistrationFromDate"
+																	autocomplete="off" navigator="true"
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	pattern="dd/MMM/yyyy" disabled="false" title=""
+																	value="#{editPuccCenterValidity.puccCentreTo.newValid_from}"
+																	required="true">
+																	<p:ajax event="dateSelect"
+																		listener="#{editPuccCenterValidity.onDateSelect}"
+																		update="PucCenterRegistrationFromTo" />
+																</p:calendar>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="PucCenterRegistrationFromTo"
+																		value="New Center Valid To"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:calendar id="PucCenterRegistrationFromTo"
+																	autocomplete="off" navigator="true"
+																	maxdate="#{editPuccCenterValidity.amcExpiryMaxDate}"
+																	mindate="#{editPuccCenterValidity.amcExpiryMinDate}"
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	pattern="dd/MMM/yyyy" disabled="false" title=""
+																	value="#{editPuccCenterValidity.puccCentreTo.newValid_to}"
+																	required="true">
+
+																</p:calendar>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="reason" value="Reason"
+																		rendered="#{editPuccCenterValidity.puccUserDtlsRandared}" />
+
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:inputTextarea rows="5" id="reason" cols="30"
+																	counter="display"
+																	rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																	maxlength="50"
+																	value="#{editPuccCenterValidity.puccCentreTo.reasonOfChange}"
+																	counterTemplate="{0} characters remaining."
+																	autoResize="false" />
+																<br />
+																<h:outputText id="display" />
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.update}" ajax="false"
+																rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																action="#{editPuccCenterValidity.UpdateUserDtls}"
+																update=":formEditPuccUser,:menuForm"></p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																rendered="#{editPuccCenterValidity.puccUserDtlsRandared}"
+																action="#{editPuccCenterValidity.reset}"
+																update=":formEditPuccUser,:menuForm"></p:commandButton>
+														</div>
+													</div>
+												</h:panelGroup>
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

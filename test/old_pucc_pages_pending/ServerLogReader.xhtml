@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+		<h:body>
+			<h:form id="formServerLogReader" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-12">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-12">
+										<p:panel id="serverLogReaderPanel" header="#{msg.serverLogReaderLabel}">
+
+											<p:messages id="messages" showDetail="true" showSummary="false" autoUpdate="true" closable="true" />
+
+											<div class="center-position" style="padding: 10px;">
+												<h:panelGrid columns="6" cellpadding="5">
+													<p:outputLabel for="logType" value="Log Type:" />
+													<p:selectOneMenu id="logType" value="#{serverLogReaderBean.logType}" style="width:150px">
+														<f:selectItem itemLabel="Error Log" itemValue="ERROR" />
+														<f:selectItem itemLabel="Trace Log" itemValue="TRACE" />
+													</p:selectOneMenu>
+
+													<p:outputLabel for="numLines" value="Lines to Fetch:" />
+													<p:selectOneMenu id="numLines" value="#{serverLogReaderBean.numLines}" style="width:150px">
+														<f:selectItem itemLabel="100 Lines" itemValue="100" />
+														<f:selectItem itemLabel="500 Lines" itemValue="500" />
+														<f:selectItem itemLabel="1000 Lines" itemValue="1000" />
+														<f:selectItem itemLabel="5000 Lines" itemValue="5000" />
+													</p:selectOneMenu>
+
+													<p:commandButton value="Load Logs" actionListener="#{serverLogReaderBean.loadLogs}" update="logDisplay" icon="ui-icon-refresh" styleClass="btn-primary" />
+												</h:panelGrid>
+												
+												<br/>
+
+												<p:inputTextarea id="logDisplay" value="#{serverLogReaderBean.logContent}" 
+													readonly="true" style="width: 100%; height: 75vh; font-family: monospace; font-size: 13px; white-space: pre; background-color: #f4f4f4; overflow: auto; line-height: 1.4;" autoResize="false" />
+
+											</div>
+										</p:panel>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

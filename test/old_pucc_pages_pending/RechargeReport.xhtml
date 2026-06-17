@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c ="http://java.sun.com/jsp/jstl/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+		<h:form id="formRechargeReport" style="width: 100%" prependId="false">
+			<p:panel id="panel">
+			<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+											header="Recharge Report">
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+												<div class="ui-grid-row" >
+													<h:panelGroup rendered="#{rechargeReport.officeRander}"> 	
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel for="rto" value="Office" />
+														</label>
+														<p:selectOneMenu id="rto" required="true"
+															value="#{rechargeReport.ofcCode}"  filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																listener="#{rechargeReport.onOfficeChange}"
+																update="formRechargeReport"  />
+															<f:selectItem itemLabel="Please Select"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems var="item"
+																value="#{rechargeReport.officePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+														</div>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{rechargeReport.puccCenterRandared}" >
+														<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel
+																for="puccCenter" value="Pucc Center" />
+														</label>
+														<p:selectOneMenu id="puccCenter" required="true"
+															value="#{rechargeReport.puccCenterCode}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax
+																
+																update="formRechargeReport" />
+															<f:selectItem itemLabel="Please Select"
+																itemValue="999999" noSelectionOption="true" />
+
+															<f:selectItems var="item"
+																value="#{rechargeReport.pucCentrePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+														
+														</div>
+														
+														
+								</h:panelGroup>
+								
+								
+								
+															
+								</div>	
+												
+								<div class="ui-grid-row" >
+								
+							
+								<h:panelGroup>	
+									<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+															</label>
+															<p:calendar id="fromDate" navigator="true" required="true"
+														requiredMessage="from date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{rechargeReport.fromMaxDate}"
+														value="#{rechargeReport.fromDate}">													
+													</p:calendar>
+
+												
+												
+											</div>	
+											
+												</h:panelGroup>	
+												<h:panelGroup>	
+													<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															for="toDate"
+															value="To Date" />
+															</label>
+													<p:calendar id="toDate" navigator="true" required="true"
+														requiredMessage="To date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{rechargeReport.toMaxDate}"
+														value="#{rechargeReport.toDate}">
+													</p:calendar>
+
+												
+												</div>
+												</h:panelGroup>
+
+										</div>
+										
+										<div class="ui-grid-col-12">
+
+												<h:panelGroup>
+														<h:panelGroup>
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="Get Details" id="saveBtn"
+																action="#{rechargeReport.getDetails}"
+																update="formRechargeReport">
+															</p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																action="#{rechargeReport.reset}"
+																update="formRechargeReport">
+															</p:commandButton>
+															
+															<p:commandButton
+														value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{rechargeReport.downloadReport}">
+														<p:fileDownload value="#{rechargeReport.file}" />
+													</p:commandButton>
+													
+														</div>
+													</div>
+												</h:panelGroup>
+												</h:panelGroup>
+
+											</div>
+											
+											<h:panelGroup>
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+													
+														<p:dataTable id="rechargeReportId" var="p"
+															rendered="true"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															value="#{rechargeReport.reportDetails}"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																
+																<div align="center">
+																<p:outputLabel value="Recharge Report" />
+																
+																</div>	
+																
+																<div align="left">
+																<p:outputLabel
+																		value="#{rechargeReport.pucCentreName }" />
+																
+																</div>
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="rechargeReportId"
+																		fileName="RechargeReport"
+																		preProcessor="#{rechargeReport.printPDFFile}" />
+																</h:commandLink>
+																
+																
+																
+																
+															</f:facet>
+															<!-- <p:columnGroup type="header">
+															<p:row>
+																<p:column colspan="5" style="text-align:Center" headerText="#{rechargeReport.pucCentreName}" />
+															</p:row>
+															</p:columnGroup> -->
+															
+															<p:column headerText="S. No.">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+															<p:column headerText="Date">
+																<h:outputText value="#{p.rechargeDate}" >
+																<f:convertDateTime pattern="dd-MMM-yyyy" />
+																</h:outputText>
+															</p:column>
+															
+															<p:column headerText="Action">
+																<h:outputText value="#{p.action}" />
+															</p:column>
+															
+															<p:column headerText="Credit">
+																<h:outputText value="#{p.creditAmount}" />
+															</p:column>
+															
+															<p:column headerText="Debit">
+																<h:outputText value="#{p.debitAmount}" />
+															</p:column>
+															
+															<!-- <p:columnGroup type="footer">
+															<p:row>
+															<p:column>&nnsp;</p:column>
+															<p:column>&nnsp;</p:column>
+															
+																<p:column style="text-align:right" footerText="Balance:" />
+																<p:column style="text-align:right" footerText="#{rechargeReport.balance}" />
+																<p:column>&nnsp;</p:column>
+															
+															</p:row>
+															</p:columnGroup> -->
+															</p:dataTable>
+													</div>
+													</div>
+													</h:panelGroup>
+													
+											
+											
+									</p:panel>
+									
+							</div>
+							</div>
+						    </div>
+						   </div>
+			
+			</p:panel>
+			
+			
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

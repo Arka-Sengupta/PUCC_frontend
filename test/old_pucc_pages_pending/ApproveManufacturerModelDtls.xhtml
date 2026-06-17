@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formapproveManufacturerModelDtls" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="checkboxDT" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{approveManufacturerModelDtls.reportHeading}">
+
+
+
+												<div class="ui-grid-col-12">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-4">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="pucMachineType" value="Machine Type" />
+															</label>
+														</div>
+														<div class="ui-grid-col-8">
+															<p:selectOneMenu id="pucMachineType" filter="true"
+																required="true" filterMatchMode="startsWith"
+																value="#{approveManufacturerModelDtls.manufacturerModelTo.puc_machine_type}"
+																style="width:150px">
+																<f:selectItem itemLabel="Select Machine Type"
+																	itemValue="0" noSelectionOption="true" />
+
+																<f:selectItems
+																	value="#{approveManufacturerModelDtls.pucMachineMap}" />
+																<p:ajax
+																	listener="#{approveManufacturerModelDtls.machineTypeChange}"
+																	update="body" />
+
+															</p:selectOneMenu>
+														</div>
+													</div>
+												</div>
+												<div class="clear"></div>
+
+												<h:panelGroup id="body">
+													<h:panelGroup
+														rendered="#{approveManufacturerModelDtls.manufacturerModelTo.manufacture_codeRandered}">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="companyname"
+																			value="Manufacturer Name" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+
+
+																	<p:selectOneMenu id="companyname" filter="true"
+																		title="Manufacturer Name" filterMatchMode="startsWith"
+																		value="#{approveManufacturerModelDtls.manufacturerModelTo.manufacture_code}"
+																		required="#{approveManufacturerModelDtls.manufacturerModelTo.manufacture_codeRequired}"
+																		disabled="#{approveManufacturerModelDtls.manufacturerModelTo.manufacture_codeDisabled}"
+																		style="width:150px">
+																		<p:ajax
+																			listener="#{approveManufacturerModelDtls.manufacturerTypeChange}"
+																			update="checkboxDT" />
+																		<f:selectItem itemLabel="Select manufacturer"
+																			itemValue="9999" noSelectionOption="true" />
+																		<f:selectItems
+																			value="#{approveManufacturerModelDtls.manufacturerMap}" />
+																	</p:selectOneMenu>
+
+
+																	<p:tooltip id="toolTipcompanyname" for="companyname"
+																		showEvent="focus" hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+													</h:panelGroup>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																styleClass="big-font"
+																value="#{approveManufacturerModelDtls.manufacturerModelToList}"
+																filteredValue="#{approveManufacturerModelDtls.selectedManufacturerModelToList}"
+																rowKey="#{pucc.manufacture_code} #{pucc.machineModel_code}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+         															  Machine Model Details
+      															 </f:facet>
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{approveManufacturerModelDtls.onRowSelect}"
+																	update="multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{approveManufacturerModelDtls.onRowUnselect}"
+																	update="multiCarDetail" />
+
+																<p:column headerText="Manufacturer Name">
+
+
+																	<h:outputText value="#{pucc.manufacture_name}" />
+
+
+
+																</p:column>
+
+																<p:column headerText="Puc Machine Type">
+
+
+																	<h:outputText value="#{pucc.puc_machine_type_desc}" />
+
+
+
+																</p:column>
+																<p:column headerText="Model Code">
+
+
+																	<h:outputText value="#{pucc.machineModel_code}" />
+
+
+
+																</p:column>
+																<p:column headerText="Machine Model Name">
+
+																	<h:outputText value="#{pucc.machineModel_name}" />
+
+																</p:column>
+
+
+																<p:column headerText="Status">
+
+																	<h:outputText value="#{pucc.status}" />
+
+																</p:column>
+
+
+																<p:column headerText="production stop">
+
+																	<h:outputText value="#{pucc.production_stop}" />
+
+																</p:column>
+
+																<p:column headerText="production stop remark">
+
+																	<h:outputText value="#{pucc.production_stop_remark}" />
+
+																</p:column>
+
+																<p:column headerText="production stop Date">
+
+																	<h:outputText value="#{pucc.production_stop_Date}" />
+
+																</p:column>
+
+																<p:column headerText="Created By">
+
+
+																	<h:outputText value="#{pucc.createdByName}" />
+
+
+
+																</p:column>
+
+															</p:dataTable>
+
+														</div>
+													</div>
+
+												</h:panelGroup>
+
+
+
+
+
+
+
+
+											</p:panel>
+
+
+
+
+
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</h:form>
+
+				<p:dialog header="Model Details" widgetVar="multiCarDialog"
+					modal="true" showEffect="fade" hideEffect="fade" closable="false"
+					resizable="true" style="width:1200px;">
+
+					<h:form id="multiCarDetail" style="width: 100%" prependId="false">
+
+						<b><h:outputText
+								value="#{approveManufacturerModelDtls.manufacturerModelToSelected.manufacture_name}  Model is .#{approveManufacturerModelDtls.manufacturerModelToSelected.machineModel_name}" />
+						</b>
+						<p:messages id="messagesDialog" showDetail="true"
+							showSummary="false" autoUpdate="true" closable="true" />
+
+						<p:panelGrid>
+
+							<p:row>
+								<p:column style="font-weight: bold;font-family:verdana;">
+									<p:outputLabel value="manufacture code" />
+								</p:column>
+								<p:column style="font-weight: bold;">
+									<p:outputLabel id="manufacture_code"
+										value="#{approveManufacturerModelDtls.manufacturerModelToSelected.manufacture_code}" />
+
+								</p:column>
+
+								<p:column style="font-weight: bold;font-family:verdana;">
+									<p:outputLabel value="manufacture name" />
+								</p:column>
+								<p:column style="font-weight: bold;">
+									<p:outputLabel id="manufacture_name"
+										value="#{approveManufacturerModelDtls.manufacturerModelToSelected.manufacture_name}" />
+
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column style="font-weight: bold;font-family:verdana;">
+									<p:outputLabel value="machineModel_code" />
+								</p:column>
+								<p:column style="font-weight: bold;">
+									<p:outputLabel id="machineModel_code"
+										value="#{approveManufacturerModelDtls.manufacturerModelToSelected.machineModel_code}" />
+
+								</p:column>
+
+								<p:column style="font-weight: bold;font-family:verdana;">
+									<p:outputLabel value="machineModel_name" />
+								</p:column>
+								<p:column style="font-weight: bold;">
+									<p:outputLabel id="machineModel_name"
+										value="#{approveManufacturerModelDtls.manufacturerModelToSelected.machineModel_name}" />
+
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column colspan="2"
+									style="font-weight: bold;font-family:verdana;">
+									<p:outputLabel value="puc_machine_type_desc" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel id="puc_machine_type_desc"
+										value="#{approveManufacturerModelDtls.manufacturerModelToSelected.puc_machine_type_desc}" />
+
+								</p:column>
+
+
+							</p:row>
+
+
+
+
+
+							<p:row>
+								<p:column colspan="4" style="text-align: center">
+
+									<p:commandButton value="Approve"
+										action="#{approveManufacturerModelDtls.approveManufcaturer}"
+										rendered="#{approveManufacturerModelDtls.approveManufcaturerBtnRandered}"
+										update="formapproveManufacturerModelDtls" oncomplete="PF('multiCarDialog').hide()">
+										
+									</p:commandButton>
+
+									<p:commandButton value="Reject"
+										action="#{approveManufacturerModelDtls.rejectManufcaturer}"
+										rendered="#{approveManufacturerModelDtls.rejectManufcaturerBtnRandered}"
+										update="formapproveManufacturerModelDtls" oncomplete="PF('multiCarDialog').hide()">
+										
+									</p:commandButton>
+
+
+
+
+									<p:commandButton value="Close" immediate="true"
+										onclick="PF('multiCarDialog').hide()" />
+
+
+								</p:column>
+							</p:row>
+
+
+						</p:panelGrid>
+
+
+					</h:form>
+
+
+				</p:dialog>
+			</div>
+
+
+
+
+
+
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		
+
+		<h:body>
+
+<div class="container"  >
+			<h:form id="formEditUser" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-3"></div>
+						<div class="ui-grid-col-6">
+							<p:focus for="userName" />
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc"
+											header="#{msg.editUserDetailsHeading}">
+
+											<p:messages id="messages" showDetail="true" showSummary="false" autoUpdate="true"
+												closable="true" />
+
+
+											<div style="padding: 10px;">
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="userName" value="#{msg.userName}"
+																rendered="#{editUserLatLong.editUserTo.userNameRandered}" />
+
+														</label>
+														<p:inputText id="userName" autocomplete="off"
+															rendered="#{editUserLatLong.editUserTo.userNameRandered}"
+															disabled="#{editUserLatLong.editUserTo.userNameDisabled}"
+															value="#{editUserLatLong.editUserTo.userName}"
+															required="#{editUserLatLong.editUserTo.userNameRequired}" />
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="name" value="#{msg.puccCentreName}"
+																rendered="#{editUserLatLong.editUserTo.nameRandered}" />
+
+														</label>
+														<p:inputText id="name" autocomplete="off"
+														title="puc center Name maximum character 30"
+														onkeyup="makeCaps(this)" 
+																	converter="toUpperCaseConverter" maxlength="30"
+															rendered="#{editUserLatLong.editUserTo.nameRandered}"
+															disabled="#{editUserLatLong.editUserTo.nameDisabled}"
+															value="#{editUserLatLong.editUserTo.name}"
+															required="true" />
+															<p:tooltip id="toolTipPuccCentreName"
+																	for="name" showEvent="focus" hideEvent="blur" />
+													</div>
+												</div>
+												
+												
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="address" value="#{msg.puccCentreAddress}"
+																rendered="#{editUserLatLong.editUserTo.addressRandered}" />
+
+														</label>
+														<p:inputText id="address" maxlength="50" autocomplete="off"
+														onkeyup="makeCaps(this)"
+																	converter="toUpperCaseConverter"
+																	title="puc center Address maximum character 50"
+															rendered="#{editUserLatLong.editUserTo.addressRandered}"
+															disabled="#{editUserLatLong.editUserTo.addressDisabled}"
+															value="#{editUserLatLong.editUserTo.address}"
+															required="true" />
+															<p:tooltip id="toolTippuccCentreAddress"
+																	for="address" showEvent="focus"
+																	hideEvent="blur" />
+													</div>
+												</div>
+												
+												
+														<div class="ui-grid-row">
+
+														<div class="ui-grid-col-12">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccAuthorisedPerson}" />
+																</label>
+															
+																<p:inputText id="puccAuthorisedPerson" maxlength="30" autocomplete="off"
+																	title="puc Authorised Person maximum character 30 "
+																	onkeyup="makeCaps(this)"
+																		rendered="#{editUserLatLong.editUserTo.pucc_authorised_PersonRandered}"
+																			disabled="#{editUserLatLong.editUserTo.pucc_authorised_PersonDisabled}"
+																	converter="toUpperCaseConverter"
+																	value="#{editUserLatLong.editUserTo.pucc_authorised_Person}"
+																	required="#{editUserLatLong.editUserTo.pucc_authorised_PersonsRequired}" />
+																<p:tooltip id="toolTippuccAuthorisedPerson"
+																	for="puccAuthorisedPerson" showEvent="focus"
+																	hideEvent="blur" />
+															</div>
+														</div>
+													
+												
+												
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel rendered="true"
+																for="latitude" value="#{msg.latitude}" />
+														</label>
+														
+														
+														<div class="ui-grid-col-8">
+																		<p:inputText id="latitude" maxlength="10"
+																			rendered="true"
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter" autocomplete="off"
+																			title="latitude maximum character 10"
+																			value="#{editUserLatLong.latitude}" />
+																		<p:tooltip id="toolTiplatitude"
+																			rendered="true"
+																			for="latitude" showEvent="focus" hideEvent="blur" />
+																	</div>
+
+
+														
+
+													</div>
+												</div>
+												
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel rendered="true"
+																for="longitude" value="#{msg.longitude}" />
+														</label>
+														
+														
+														<div class="ui-grid-col-8">
+																		<p:inputText id="longitude" maxlength="10"
+																			rendered="true"
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter" autocomplete="off"
+																			title="latitude maximum character 10"
+																			value="#{editUserLatLong.longitude}" />
+																		<p:tooltip id="toolTiplongitude"
+																			rendered="true"
+																			for="latitude" showEvent="focus" hideEvent="blur" />
+																	</div>
+
+													</div>
+												</div>
+												
+												
+												
+												<div
+													class="ui-grid-row center-position bottom-space top-space">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.update}" ajax="false"
+															action="#{editUserLatLong.UpdateUserDtls}"
+															update=":formEditUser,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.cancel}" ajax="false"
+															action="#{editUserLatLong.reset}"
+															update=":formEditUser,:menuForm"></p:commandButton>
+													</div>
+												</div>
+
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				
+			</h:form></div>
+		</h:body>
+	</ui:define>
+</ui:composition>

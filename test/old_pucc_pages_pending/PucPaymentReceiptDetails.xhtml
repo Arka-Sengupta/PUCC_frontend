@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html">
+
+<h:head>
+	<title>Vehicle Details</title>
+</h:head>
+<h:body>
+	<h2>Payment Receipt Details</h2>
+	<h3>Please check response is coming from</h3>
+	<h2>https://puc.parivahan.gov.in/...</h2>
+	<div class="container-fluid">
+		<h:form>
+			<div class="ui-grid ui-grid-responsive">
+				<div class="ui-grid-row">
+
+					<div class="ui-grid-col-12">
+
+						<div class="containerSection content-bg content-Space">
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12">
+
+
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="pucc Transaction Id :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.transactionId}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="pucc authorised name :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.puccCentreTo.pucc_authorised_name}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="pucc addresss :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.puccCentreTo.pucc_addresss}"></p:outputLabel>
+										</div>
+									</div>
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Amount :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.paymentAmt}"></p:outputLabel>
+										</div>
+									</div>
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Amount :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.penalty}"></p:outputLabel>
+										</div>
+									</div>
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Amount :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.userCharge1}"></p:outputLabel>
+										</div>
+									</div>
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Amount :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.userCharge2}"></p:outputLabel>
+										</div>
+									</div>
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Amount :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.security_fees}"></p:outputLabel>
+										</div>
+									</div>
+
+
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Payment Status :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.paymentStatusDesc}"></p:outputLabel>
+										</div>
+									</div>
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> <p:outputLabel
+													value="Transaction Date :" />
+											</label>
+											<p:outputLabel
+												value="#{pucPaymentReceiptDetails.paymentTo.transactionDate}"></p:outputLabel>
+										</div>
+									</div>
+
+
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</h:form>
+	</div>
+</h:body>
+</html>

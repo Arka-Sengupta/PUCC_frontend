@@ -1,0 +1,1499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Issue Of Pucc</ui:insert></title>
+
+		</h:head>
+
+		<h:body>
+
+			<div class="container-fluid">
+				<h:form id="formIssuOfPUC" style="width: 100%" prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="regn_noID" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc" header="#{msg.issuePuc}">
+												<f:facet name="actions">
+													<h:outputLink
+														styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default"
+														onclick="PF('helpWidget').show();">
+														<p:graphicImage name="info2.png" library="images"
+															alt="puc" width="30" height="30" class="img-responsive">
+														</p:graphicImage>
+
+													</h:outputLink>
+												</f:facet>
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+												<div>
+
+													<div class="ui-grid-col-12">
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4"></div>
+															<div class="ui-grid-col-5">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="regn_noID" value="#{msg.vehicleNumber}" />
+
+																</label>
+
+																<p:inputText id="regn_noID" autocomplete="off"
+																	value="#{issueOfPuccRegister.regn_no}"
+																	onkeyup="makeCaps(this)" maxlength="10"
+																	converter="toUpperCaseConverter"
+																	disabled="#{issueOfPuccRegister.regn_noDisabled}"
+																	required="true">
+
+																</p:inputText>
+
+															</div>
+
+
+														</div>
+
+
+													</div>
+
+
+
+
+
+
+
+
+
+
+
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+
+														<div class="ui-grid-col-12">
+															<p:commandButton value="#{msg.showDtlsBtn}" ajax="false"
+																id="showDetails" update="formIssuOfPUC,pucDetsils"
+																rendered="#{issueOfPuccRegister.showBtnRandered}"
+																action="#{issueOfPuccRegister.getDetails}">
+
+															</p:commandButton>
+															<p:commandButton value="#{msg.registerNewBtn}"
+																ajax="false" id="redirect"
+																rendered="#{issueOfPuccRegister.createNewVehicleRandered}"
+																action="#{issueOfPuccRegister.createNewVehicle}">
+
+															</p:commandButton>
+
+															<p:commandButton value="#{msg.backBtn}" ajax="false"
+																update="formIssuOfPUC"
+																rendered="#{issueOfPuccRegister.createNewVehicleRandered}"
+																action="#{issueOfPuccRegister.resetDtls}">
+
+															</p:commandButton>
+
+														</div>
+													</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+													<div class="ui-grid ui-grid-responsive">
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered and issueOfPuccRegister.showOwnerNameRandered}"
+																				for="ownerName" value="#{msg.ownerName}" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="ownerName" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered and issueOfPuccRegister.showOwnerNameRandered}"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.ownerName}"
+																			disabled="true">
+																		</p:inputText>
+
+																	</div>
+
+
+																</div>
+
+
+															</div>
+
+															<div class="ui-grid-col-12">
+
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.mobileNumberRandered and issueOfPuccRegister.issueOfNocPanelRandered and issueOfPuccRegister.showOwnerMobileNumberRandered}"
+																				for="mobileNumber" value="#{msg.mobileNumber}" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="mobileNumber" autocomplete="off"
+																			requiredMessage="Mobile Number can not be empty"
+																			maxlength="10"
+																			rendered="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.mobileNumberRandered and issueOfPuccRegister.issueOfNocPanelRandered and issueOfPuccRegister.showOwnerMobileNumberRandered}"
+																			required="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.mobileNumberRequired}"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.mobileNumber}"
+																			disabled="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.mobileNumberDisabled}">
+																			<f:validateLength minimum="10" maximum="10" />
+																			<p:keyFilter mask="num" />
+																		</p:inputText>
+
+																	</div>
+
+
+																</div>
+
+
+															</div>
+
+														</div>
+
+
+
+
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+
+
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="category" value="#{msg.category}" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="category" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.catg_desc}"
+																			disabled="true">
+																		</p:inputText>
+
+																	</div>
+
+
+																</div>
+
+
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="make" value="#{msg.make}" />
+
+																		</label>
+
+																	</div>
+																	<div class="ui-grid-col-8">
+
+																		<p:inputText id="make" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			style="font-size: 16px; width:300px;"
+																			value="#{issueOfPuccRegister.ownerDetailsTo.maker_descr}"
+																			disabled="true">
+																		</p:inputText>
+																	</div>
+																</div>
+															</div>
+
+
+
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="model" value="#{msg.model}" />
+
+																		</label>
+
+																	</div>
+																	<div class="ui-grid-col-8">
+
+																		<p:inputText id="model" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			style="font-size: 16px; width:300px;"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.maker_model_desc}"
+																			disabled="true">
+																		</p:inputText>
+																	</div>
+																</div>
+															</div>
+
+
+
+
+
+
+
+
+
+
+
+
+														</div>
+
+
+
+														<div class="ui-grid-row">
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="noms" value="#{msg.noms}" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="noms" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.norms_desc}"
+																			disabled="true">
+																		</p:inputText>
+
+																	</div>
+
+
+																</div>
+
+															</div>
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="dateOfManufacturing"
+																				value="#{msg.dateOfRegistration}" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="dateOfManufacturing"
+																			autocomplete="off"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.registrationDate}"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			disabled="true">
+																			<f:convertDateTime pattern="dd/MMM/yyyy" />
+																		</p:inputText>
+																	</div>
+
+
+																</div>
+
+
+															</div>
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="fuel" value="#{msg.fuel}" />
+
+																		</label>
+
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="fuel" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.fuel_desc}"
+																			disabled="true">
+																		</p:inputText>
+
+																	</div>
+
+
+																</div>
+
+															</div>
+
+
+
+														</div>
+														
+														
+														<div class="ui-grid-row">
+
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="manufacturingYeay" value="#{msg.manufacturingYeay}" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="manufacturingYeay" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.manu_yr}"
+																			disabled="true">
+																		</p:inputText>
+																	</div>
+																</div>
+															</div>
+															
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel
+																				rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																				for="manufacturingMonth" value="#{msg.manufacturingMonth}" />
+
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="manufacturingMonth" autocomplete="off"
+																			rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}"
+																			value="#{issueOfPuccRegister.issuePuccTo.ownerDetailsTo.manu_mon}"
+																			disabled="true">
+																		</p:inputText>
+																	</div>
+																</div>
+															</div>
+
+
+
+															
+														</div>
+
+
+
+														<h:panelGroup id="engineStockDtls">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-5">
+																			<label class="field-label resp-label-section"><p:outputLabel
+																					for="stroke" value="#{msg.engineStroke}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.engineStrokeRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-4">
+																			<p:selectOneMenu id="stroke"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.engineStrokeRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.engineStrokeRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.engineStrokeDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.engineStroke}"
+																				style="width:150px">
+																				<p:ajax
+																					listener="#{issueOfPuccRegister.onStockChange}"
+																					update="previousPucDetails, currentPucDetails, pucDetsils ,feesmenuId,camControlId, btncontrolId,engineStockDtls" />
+																				<f:selectItem itemLabel="Select Strokes"
+																					itemValue="0" noSelectionOption="true" />
+																				<f:selectItems
+																					value="#{issueOfPuccRegister.engineStrokesMap}" />
+																			</p:selectOneMenu>
+																		</div>
+
+
+																	</div>
+																</div>
+															</div>
+														</h:panelGroup>
+
+														<h:panelGroup id="previousPucDetails">
+															<div class="ui-grid-row">
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-8">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{issueOfPuccRegister.issuePuccTo.pucc_fromPreRandared}"
+																					value="Existing PUC Details:"
+																					styleClass="font-bold" />
+
+																			</label>
+																		</div>
+																	</div>
+																</div>
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{issueOfPuccRegister.issuePuccTo.pucc_fromPreRandared}"
+																					for="pucc_fromPre" value="From:" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="pucc_fromPre" autocomplete="off"
+																				value="#{issueOfPuccRegister.issuePuccTo.pucc_fromPre}"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.pucc_fromPreRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.pucc_fromPreRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.pucc_fromPreDisabled}">
+																				<f:convertDateTime pattern="dd/MMM/yyyy" />
+																			</p:inputText>
+
+																		</div>
+
+
+																	</div>
+
+																</div>
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{issueOfPuccRegister.issuePuccTo.pucc_uptoPreRandared}"
+																					for="pucc_uptoPre" value="To" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="pucc_uptoPre" autocomplete="off"
+																				value="#{issueOfPuccRegister.issuePuccTo.pucc_uptoPre}"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.pucc_uptoPreRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.pucc_uptoPreRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.pucc_uptoPreDisabled}">
+																				<f:convertDateTime pattern="dd/MMM/yyyy" />
+																			</p:inputText>
+																		</div>
+
+
+																	</div>
+
+
+																</div>
+															</div>
+
+
+
+
+
+
+														</h:panelGroup>
+
+
+
+
+
+
+
+														<h:panelGroup id="currentPucDetails">
+
+															<div class="ui-grid-row">
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{issueOfPuccRegister.issuePuccTo.pucc_fromRandared}"
+																					value="PUC Details:" />
+
+																			</label>
+																		</div>
+																	</div>
+																</div>
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{issueOfPuccRegister.issuePuccTo.pucc_fromRandared}"
+																					for="pucc_from" value="From:" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+
+																			<p:calendar id="pucc_from" navigator="true"
+																				requiredMessage="from date is required"
+																				pattern="dd/MMM/yyyy" readonlyInput="true"
+																				maxdate="#{issueOfPuccRegister.puccFromMaxDate}"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.pucc_fromRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.pucc_fromRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.pucc_fromDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.pucc_from}">
+																				<p:ajax event="dateSelect"
+																					listener="#{issueOfPuccRegister.onDateSelect}"
+																					update="pucc_upto" />
+
+																			</p:calendar>
+
+																		</div>
+
+
+																	</div>
+
+																</div>
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					rendered="#{issueOfPuccRegister.issuePuccTo.pucc_uptoRandared}"
+																					for="pucc_upto" value="To" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+
+
+
+																			<p:calendar id="pucc_upto" navigator="true"
+																				requiredMessage="Upto date is required"
+																				pattern="dd/MMM/yyyy" readonlyInput="true"
+																				mindate="#{issueOfPuccRegister.puccUptoMinDate}"
+																				required="#{issueOfPuccRegister.issuePuccTo.pucc_uptoRequired}"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.pucc_uptoRandared}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.pucc_uptoDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.pucc_upto}">
+
+
+																			</p:calendar>
+																		</div>
+
+
+																	</div>
+
+
+																</div>
+															</div>
+
+
+
+
+
+														</h:panelGroup>
+
+
+
+
+
+
+
+
+
+
+
+														<h:panelGroup id="pucDetsils"
+															rendered="#{issueOfPuccRegister.issueOfNocPanelRandered}">
+
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="PrescLightAbsorptionCoefficient"
+																					value="#{msg.prescLightAbsorptionCoefficient}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicientRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="PrescLightAbsorptionCoefficient"
+																				minValue="0"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicientDisabled}"
+																				decimalPlaces="5" maxValue="99999.99999"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicientRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicientRequired}"
+																				value="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicient}">
+																				<f:validateLongRange minimum="0" />
+																				
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					for="measuredLightAbsorptionCoefficient"
+																					value="#{msg.measuredLightAbsorptionCoefficient}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.measuredlightAbsorptionCofeeicientRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber
+																				id="measuredLightAbsorptionCoefficient"
+																				decimalPlaces="5" minValue="0"
+																				maxValue="99999.99999"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.measuredlightAbsorptionCofeeicientDisabled}"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.measuredlightAbsorptionCofeeicientRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.measuredlightAbsorptionCofeeicientRequired}"
+																				value="#{issueOfPuccRegister.issuePuccTo.measuredlightAbsorptionCofeeicient}">
+																				<f:validateLongRange minimum="0" />
+																				<p:ajax event="blur"
+																					update="feesmenuId"
+																					listener="#{issueOfPuccRegister.refresh}" />
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="prescribedHartidgeUnit"
+																					value="#{msg.prescribedHartidgeUnit}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.hartidgeUnitRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="prescribedHartidgeUnit"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.hartidgeUnitDisabled}"
+																				decimalPlaces="5" maxValue="99999.99999"
+																				minValue="0"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.hartidgeUnitRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.hartidgeUnitRequired}"
+																				value="#{issueOfPuccRegister.issuePuccTo.hartidgeUnit}">
+																				<f:validateLongRange minimum="0" />
+																			
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="measuredhartidgeUnit"
+																					value="#{msg.measuredhartidgeUnit}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.measuredhartidgeUnitRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="measuredhartidgeUnit"
+																				decimalPlaces="5" minValue="0"
+																				maxValue="99999.99999"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.measuredhartidgeUnitRandared}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.measuredhartidgeUnitDisabled}"
+																				required="#{issueOfPuccRegister.issuePuccTo.measuredhartidgeUnitRequired}"
+																				value="#{issueOfPuccRegister.issuePuccTo.measuredhartidgeUnit}">
+																				<f:validateLongRange minimum="0" />
+																				<p:ajax event="blur"
+																					update="feesmenuId"
+																					listener="#{issueOfPuccRegister.refresh}" />
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+
+
+
+
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="highIdleEmissionLimitCO"
+																					value="#{msg.highIdleEmissionLimitCO}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCORandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="highIdleEmissionLimitCO"
+																				decimalPlaces="5" maxValue="99999.99999"
+																				minValue="0"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCORandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCORequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCODisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCO}">
+																				<f:validateLongRange minimum="0" />
+																				
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="measuredhighIdleEmissionLimitCO"
+																					value="#{msg.measuredhighIdleEmissionLimitCO}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitCORandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="measuredhighIdleEmissionLimitCO"
+																				decimalPlaces="5" minValue="0"
+																				maxValue="99999.99999"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitCORandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitCORequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitCODisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitCO}">
+																				<f:validateLongRange minimum="0" />
+																				<p:ajax event="blur"
+																					update="feesmenuId"
+																					listener="#{issueOfPuccRegister.refresh}" />
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="highIdleEmissionLimitLamdaRpm"
+																					value="#{msg.highIdleEmissionLimitLamdaRpm}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpmRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="highIdleEmissionLimitLamdaRpm"
+																				minValue="0"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpmRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpmRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpmDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpm}">
+
+
+																			</p:inputText>
+																		</div>
+																	</div>
+																</div>
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					for="measuredhighIdleEmissionLimitLamdaRpm"
+																					value="#{msg.measuredhighIdleEmissionLimitLamdaRpm}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitLamdaRpmRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber
+																				id="measuredhighIdleEmissionLimitLamdaRpm"
+																				decimalPlaces="5" minValue="0"
+																				maxValue="99999.99999"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitLamdaRpmRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitLamdaRpmRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitLamdaRpmDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitLamdaRpm}">
+																				<f:validateLongRange minimum="0" />
+																				<p:ajax event="blur"
+																					update="feesmenuId"
+																					listener="#{issueOfPuccRegister.refresh}" />
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="idleEmissionLimitCO"
+																					value="#{msg.idleEmissionLimitCO}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCORandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="idleEmissionLimitCO"
+																				decimalPlaces="5" maxValue="99999.99999"
+																				minValue="0"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCORandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCORequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCODisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCO}">
+																				<f:validateLongRange minimum="0" />
+																				
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="measuredidleEmissionLimitCO"
+																					value="#{msg.measuredidleEmissionLimitCO}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitCORandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="measuredidleEmissionLimitCO"
+																				decimalPlaces="5" minValue="0"
+																				maxValue="99999.99999"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitCORandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitCORequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitCODisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitCO}">
+																				<f:validateLongRange minimum="0" />
+																				<p:ajax event="blur"
+																					update="feesmenuId"
+																					listener="#{issueOfPuccRegister.refresh}" />
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+
+
+
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="idleEmissionLimitHc"
+																					value="#{msg.idleEmissionLimitHc}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHcRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="idleEmissionLimitHc"
+																				decimalPlaces="5" maxValue="99999.99999"
+																				minValue="0"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHcRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHcRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHcDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHc}">
+																				<f:validateLongRange minimum="0" />
+																				
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="measuredidleEmissionLimitHc"
+																					value="#{msg.measuredidleEmissionLimitHc}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitHcRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="measuredidleEmissionLimitHc"
+																				decimalPlaces="5" minValue="0"
+																				maxValue="99999.99999"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitHcRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitHcRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitHcDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitHc}">
+																				<f:validateLongRange minimum="0" />
+																				<p:ajax event="blur"
+																					update="feesmenuId"
+																					listener="#{issueOfPuccRegister.refresh}" />
+																			</p:inputNumber>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+
+
+
+
+
+
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4"></div>
+																	</div>
+																</div>
+																<div class="ui-grid-col-8">
+
+
+																	<p:commandButton value="#{msg.refresh}"
+																		rendered="#{issueOfPuccRegister.issuePuccTo.refreshRandared==true and issueOfPuccRegister.polutionCentreDataEditable==false}"
+																		update="pucDetsils ,feesmenuId,camControlId,btncontrolId,mobileNumber"
+																		disabled="#{issueOfPuccRegister.issuePuccTo.refreshDisabled}"
+																		action="#{issueOfPuccRegister.refresh}">
+
+																	</p:commandButton>
+																</div>
+															</div>
+
+
+
+
+														</h:panelGroup>
+
+
+
+
+
+														<h:panelGroup id="feesmenuId">
+
+															<div class="ui-grid-row line-bot">
+
+
+																<div class="ui-grid-col-12">
+
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="feesId" value="#{msg.fees}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.feesRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputNumber id="feesId" decimalPlaces="0"
+																				minValue="0" maxValue="999"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.feesRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.feesRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.feesDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.fees}">
+																				<f:validateLongRange minimum="0" />
+																			</p:inputNumber>
+
+																		</div>
+
+
+																	</div>
+																</div>
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-5">
+																			<label class="field-label resp-label-section"><p:outputLabel
+																					for="pollutionUnderControl"
+																					value="#{msg.pollutionUnderControl}"
+																					rendered="#{issueOfPuccRegister.issuePuccTo.pollutionUnderRandared}" />
+
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-4">
+																			<p:selectOneMenu id="pollutionUnderControl"
+																				rendered="#{issueOfPuccRegister.issuePuccTo.pollutionUnderRandared}"
+																				required="#{issueOfPuccRegister.issuePuccTo.pollutionUnderRequired}"
+																				disabled="#{issueOfPuccRegister.issuePuccTo.pollutionUnderDisabled}"
+																				value="#{issueOfPuccRegister.issuePuccTo.pollutionUnderControl}"
+																				style="width:150px">
+
+																				<f:selectItem
+																					itemLabel="Select pollution under control"
+																					itemValue="10" noSelectionOption="true" />
+																				<f:selectItems
+																					value="#{issueOfPuccRegister.polutionUnderControlMap}" />
+																			</p:selectOneMenu>
+																		</div>
+
+
+																	</div>
+																</div>
+															</div>
+														</h:panelGroup>
+
+														<h:panelGroup id="camControlId">
+															<p:outputPanel id="photoPanel">
+																<p:panelGrid columns="3" cellpadding="5"
+																	rendered="#{issueOfPuccRegister.issuePuccTo.photoCaptureRandered}">
+																	<p:photoCam widgetVar="pc"
+																		listener="#{issueOfPuccRegister.oncapture}"
+																		update="photo" />
+																	<p:commandButton type="button" value="Capture"
+																		update="photo" onclick="PF('pc').capture()" />
+																	<p:outputPanel id="photo">
+																		<p:graphicImage
+																			name="capturePic/photocam/#{issueOfPuccRegister.filename}.jpeg"
+																			rendered="#{not empty issueOfPuccRegister.filename}" />
+																	</p:outputPanel>
+																</p:panelGrid>
+															</p:outputPanel>
+
+														</h:panelGroup>
+													</div>
+
+													<h:panelGroup id="btncontrolId">
+														<div
+															class="ui-grid-row center-position bottom-space top-space">
+															<div class="ui-grid-col-12">
+																<h:panelGroup id="subBtn">
+																	<p:commandButton value="#{msg.submit}"
+																		rendered="#{issueOfPuccRegister.issuePuccTo.submitBtnRandared}"
+																		disabled="#{issueOfPuccRegister.issuePuccTo.submitBtnDisabled}"
+																		action="#{issueOfPuccRegister.showDtlsDialog}"
+																		update="confirmationSave"
+																		oncomplete="PF('confirmationWidget').show()">
+
+																	</p:commandButton>
+
+																</h:panelGroup>
+
+
+																<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																	immediate="true"
+																	rendered="#{issueOfPuccRegister.issuePuccTo.resetBtnRandared}"
+																	disabled="#{issueOfPuccRegister.issuePuccTo.resetBtnDisabled}"
+																	action="#{issueOfPuccRegister.reset}"
+																	update="formIssuOfPUC, confDialog">
+																</p:commandButton>
+
+
+															</div>
+														</div>
+													</h:panelGroup>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+
+					<p:dialog header="Please verify Data"
+						widgetVar="confirmationWidget" id="confirmationSave"
+						minHeight="40" width="750">
+
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-col-12">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-4">
+										<label class="field-label resp-label-section"> <p:outputLabel
+												for="regnNo1" value="#{msg.vehicleNumber}" />
+										</label>
+									</div>
+									<div class="ui-grid-col-8">
+										<p:outputLabel id="regnNo1"
+											value="#{issueOfPuccRegister.regn_no}"></p:outputLabel>
+									</div>
+								</div>
+							</div>
+
+
+
+							<div class="ui-grid-col-12">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-4">
+										<label class="field-label resp-label-section"> <p:outputLabel
+												for="pucc_fromId" value="PUC From" />
+										</label>
+									</div>
+									<div class="ui-grid-col-8">
+										<p:outputLabel id="pucc_fromId"
+											value="#{issueOfPuccRegister.issuePuccTo.pucc_from}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</p:outputLabel>
+									</div>
+								</div>
+							</div>
+
+
+
+							<div class="ui-grid-col-12">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-4">
+										<label class="field-label resp-label-section"> <p:outputLabel
+												for="pucc_uptoId" value="PUC Upto" />
+										</label>
+									</div>
+									<div class="ui-grid-col-8">
+										<p:outputLabel id="pucc_uptoId"
+											value="#{issueOfPuccRegister.issuePuccTo.pucc_upto}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</p:outputLabel>
+									</div>
+								</div>
+							</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+							<p:panelGrid columns="3" layout="grid">
+								<h:outputText value="" />
+								<h:outputText value="Prescribed Value" />
+								<h:outputText value="Measured Value" />
+								<p:outputLabel value="#{msg.prescLightAbsorptionCoefficient}"
+									rendered="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicientRandared}" />
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicientRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.lightAbsorptionCofeeicient}" />
+
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.measuredlightAbsorptionCofeeicientRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.measuredlightAbsorptionCofeeicient}" />
+
+
+								<p:outputLabel value="#{msg.prescribedHartidgeUnit}"
+									rendered="#{issueOfPuccRegister.issuePuccTo.hartidgeUnitRandared}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.hartidgeUnitRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.hartidgeUnit}" />
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.measuredhartidgeUnitRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.measuredhartidgeUnit}" />
+
+
+
+								<p:outputLabel value="#{msg.highIdleEmissionLimitCO}"
+									rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCORandared}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCORandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitCO}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitCORandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitCO}">
+								</p:outputLabel>
+
+
+								<p:outputLabel value="#{msg.highIdleEmissionLimitLamdaRpm}"
+									rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpmRandared}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpmRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.highIdleEmissionLimitLamdaRpm}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitLamdaRpmRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.measuredhighIdleEmissionLimitLamdaRpm}" />
+
+
+								<p:outputLabel value="#{msg.idleEmissionLimitCO}"
+									rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCORandared}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCORandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitCO}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitCORandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitCO}" />
+
+
+								<p:outputLabel value="#{msg.idleEmissionLimitHc}"
+									rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHcRandared}" />
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHcRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.idleEmissionLimitHc}" />
+
+
+								<p:outputLabel
+									rendered="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitHcRandared}"
+									value="#{issueOfPuccRegister.issuePuccTo.measuredidleEmissionLimitHc}" />
+							</p:panelGrid>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+							<div class="ui-grid-col-12">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-4">
+										<label class="field-label resp-label-section"> <p:outputLabel
+												for="feesId1" value="#{msg.fees}" />
+										</label>
+									</div>
+									<div class="ui-grid-col-8">
+										<p:outputLabel id="feesId1"
+											value="#{issueOfPuccRegister.issuePuccTo.fees}"></p:outputLabel>
+									</div>
+								</div>
+							</div>
+
+
+							<div class="ui-grid-col-12">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-4">
+										<label class="field-label resp-label-section"> <p:outputLabel
+												for="feesId1" value="#{msg.pollutionUnderControl}" />
+										</label>
+									</div>
+									<div class="ui-grid-col-8">
+										<h:outputText value="Yes"
+											rendered="#{issueOfPuccRegister.issuePuccTo.pollutionUnderControl=='0'}" />
+										<h:outputText value="No"
+											rendered="#{issueOfPuccRegister.issuePuccTo.pollutionUnderControl=='1'}" />
+
+									</div>
+								</div>
+							</div>
+							<div class="ui-grid-col-6">
+								<div class="ui-grid-row">
+
+									<p:outputPanel id="photoDisplay">
+										<p:graphicImage width="150" height="150"
+											name="capturePic/photocam/#{issueOfPuccRegister.filename}.jpeg"
+											rendered="#{not empty issueOfPuccRegister.filename}" />
+									</p:outputPanel>
+
+								</div>
+							</div>
+
+						</div>
+
+						<div class="ui-grid-row center-position bottom-space top-space">
+							<div class="ui-grid-col-12">
+								<div class="ui-grid-row">
+									<h:panelGroup id="subBtn1">
+										<p:commandButton value="#{msg.save}"
+											rendered="#{issueOfPuccRegister.issueOfNocPanelRandered }"
+											action="#{issueOfPuccRegister.savePuccDetails}"
+											update="formIssuOfPUC,photoPanel">
+
+										</p:commandButton>
+									</h:panelGroup>
+									<p:commandButton value="Cancel"
+										onclick="PF('confirmationWidget').hide();" />
+								</div>
+							</div>
+						</div>
+
+					</p:dialog>
+
+
+
+
+
+					<p:dialog header="PUC Duration Info" widgetVar="helpWidget"
+						minHeight="40" width="750">
+						<p:dataTable id="checkboxDT" var="pucc" styleClass="big-font"
+							paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+							paginator="true" rows="10"
+							value="#{issueOfPuccRegister.puccValidityDtlsList}"
+							style="margin-bottom:0">
+							<f:facet name="header">
+								<p:outputLabel value="#{issueOfPuccRegister.reportHeading}" />
+
+
+
+							</f:facet>
+							<f:facet name="header">
+
+								<h:commandLink id="excel" value="Export to excel" rendered="false"
+									immediate="true">
+									<p:graphicImage name="/images/excel.png" />
+									<p:dataExporter type="xls" target="checkboxDT"
+										fileName="PuccDurationInfo"
+										postProcessor="#{issueOfPuccRegister.printExcelFile}" />
+								</h:commandLink>
+
+								<h:commandLink id="pdf" value="Export to pdf" immediate="true">
+									<p:graphicImage name="/images/pdf.png" />
+									<p:dataExporter type="pdf" target="checkboxDT"
+										fileName="PuccDurationInfo"
+										preProcessor="#{issueOfPuccRegister.printPDFFile}" />
+								</h:commandLink>
+
+							</f:facet>
+
+
+
+
+
+							<p:column headerText="Vehicle Catgegory"
+								sortBy="#{pucc.vchCatgDesc}" filterMatchMode="contains"
+								filterBy="#{pucc.vchCatgDesc}">
+								<h:outputText value="#{pucc.vchCatgDesc}" />
+							</p:column>
+							<p:column headerText="fuel" sortBy="#{pucc.fuelDesc}"
+								filterMatchMode="contains" filterBy="#{pucc.fuelDesc}">
+								<h:outputText value="#{pucc.fuelDesc}" />
+							</p:column>
+							<p:column headerText="puc Validity (month)"
+								filterMatchMode="contains" filterBy="#{pucc.validityMonth}">
+								<h:outputText value="#{pucc.validityMonth}" />
+							</p:column>
+							<p:column headerText="puc Fees" filterMatchMode="contains"
+								filterBy="#{pucc.pucFees}">
+								<h:outputText value="#{pucc.pucFees}" />
+							</p:column>
+
+							<f:facet name="footer">
+								<h:commandLink id="excel1" value="Export to excel" rendered="false"
+									immediate="true">
+									<p:graphicImage name="/images/excel.png" />
+									<p:dataExporter type="xls" target="checkboxDT"
+										fileName="PuccDurationInfo"
+										postProcessor="#{issueOfPuccRegister.printExcelFile}" />
+								</h:commandLink>
+
+								<h:commandLink id="pdf1" value="Export to pdf" immediate="true">
+									<p:graphicImage name="/images/pdf.png" />
+									<p:dataExporter type="pdf" target="checkboxDT"
+										fileName="PuccDurationInfo"
+										preProcessor="#{issueOfPuccRegister.printPDFFile}" />
+								</h:commandLink>
+							</f:facet>
+
+						</p:dataTable>
+					</p:dialog>
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

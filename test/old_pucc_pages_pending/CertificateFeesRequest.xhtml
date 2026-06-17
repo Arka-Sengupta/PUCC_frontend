@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formCertificateFeesCollect" style="width: 100%" prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false" globalOnly="true"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-2"></div>
+							<div class="ui-grid-col-8">
+								<!-- <p:focus for="paymentStatus" /> -->
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{certificateFeesRequest.feesRequestHeading}">
+												<div style="padding: 10px;">
+												<ui:remove>	<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	 value="Center Name &amp; Center Code"
+																	rendered="#{certificateFeesRequest.paymentStatusRandard}" />
+															</label>
+															<p:selectOneMenu id="puccCenter" value="#{certificateFeesRequest.puccCenterCode}"
+																			filter="true" filterMatchMode="contains">
+															<p:ajax listener="#{certificateFeesRequest.onPollutionCenterChange}"  />
+															<f:selectItems var="entry" value="#{certificateFeesRequest.puccCenterMap.entrySet()}"
+																			itemValue="#{entry.key}" itemLabel="#{entry.value} - (#{entry.key})" />
+														</p:selectOneMenu>
+														</div>
+													</div> </ui:remove>
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section">
+															 <p:outputLabel value="#{msg.CurrentBalance}"
+																	 />
+															</label>
+															<p:outputLabel id="cashAmount" 
+																 value="#{certificateFeesRequest.certificateFeesCurrentBalance}"
+																 />
+														</div>
+													</div>
+													<h:panelGroup rendered="#{!certificateFeesRequest.checkFailBtnRandered}">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:row>
+																<p:column colspan="8" style="text-align: center">
+																	<p:outputLabel for="certificatePaymentMode" value="#{msg.paymentType}" />
+																	<p:selectOneMenu id="certificatePaymentMode" filter="true" required="true"
+																		filterMatchMode="startsWith"
+																		value="#{certificateFeesRequest.certificateFeesTo.paymentMode}" style="width:150px">
+																		<f:selectItem itemLabel="Select Payment Mode" itemValue="0" />
+																		<p:ajax listener="#{certificateFeesRequest.onPaymentModeChange}"
+																			update="@form" event="change" />
+																		<f:selectItems var="entry" value="#{certificateFeesRequest.paymentModeMap.entrySet()}"
+																			itemValue="#{entry.value}" itemLabel="#{entry.key}" />
+																	</p:selectOneMenu>
+																</p:column>
+															</p:row>
+														</div>
+													</div>
+	 <ui:remove>==============================================================================================================================================</ui:remove>
+										<ui:remove>			<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section">
+															 <p:outputLabel value="#{msg.amount}"
+																	rendered="#{certificateFeesRequest.cashRandard}" />
+															</label>
+															<p:inputText id="cashAmount" 
+																required="true" value="#{certificateFeesRequest.certificateFeesTo.addedAmount}"
+																rendered="#{certificateFeesRequest.cashRandard}" />
+														</div>
+													</div>
+											</ui:remove>		
+													
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section">
+															 <p:outputLabel value="#{msg.bankName}"
+																	rendered="#{certificateFeesRequest.demandDraftRandard}" />
+															</label>
+															<p:selectOneMenu id="bankName" filter="true" required="true" filterMatchMode="contains"
+																value="#{certificateFeesRequest.certificateFeesTo.bankName}" 
+																rendered="#{certificateFeesRequest.demandDraftRandard}" > 
+																<f:selectItem itemLabel="Select Bank Name" itemValue="1" />
+																<f:selectItems var="entry" value="#{certificateFeesRequest.bankNameMap.entrySet()}"
+																			itemValue="#{entry.value}" itemLabel="#{entry.key}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section">
+															 <p:outputLabel value="Demand Draft No."
+																	rendered="#{certificateFeesRequest.demandDraftRandard}" />
+															</label>
+															<p:inputText id="demandDraftNo" 
+																required="true" value="#{certificateFeesRequest.certificateFeesTo.demandDraftNo}"
+																rendered="#{certificateFeesRequest.demandDraftRandard}" />
+														</div>
+													</div>
+													
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section">
+															<p:outputLabel value="Issued Date"
+																	rendered="#{certificateFeesRequest.demandDraftRandard}" />
+															</label>
+															<p:calendar id="issuedDate" navigator="true" required="true"
+																		requiredMessage="issued date is required"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		maxdate="today()"
+																		rendered="#{certificateFeesRequest.demandDraftRandard}"
+																		value="#{certificateFeesRequest.certificateFeesTo.ddIssueDt}">
+															</p:calendar>
+														</div>
+													</div>
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section">
+															 <p:outputLabel value="#{msg.amount}"
+																	rendered="#{certificateFeesRequest.demandDraftRandard or certificateFeesRequest.cashRandard}" />
+															</label>
+															<p:inputText id="demandDraftAmount"
+																required="true" value="#{certificateFeesRequest.certificateFeesTo.addedAmount}" 
+																rendered="#{certificateFeesRequest.demandDraftRandard or certificateFeesRequest.cashRandard}"/>
+														</div>
+													</div>
+													</h:panelGroup>
+													
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+														&nbsp;
+														</div>
+													</div>
+													<div class="ui-grid-row">
+													<div class="ui-grid-col-5"></div>
+														<div class="ui-grid-col-6">
+															<p:commandButton value="Submit" id="saveBtn" rendered="#{!certificateFeesRequest.checkFailBtnRandered}"
+																action="#{certificateFeesRequest.savePaymentDetails}"
+																update="formCertificateFeesCollect" />
+																<p:commandButton value="#{msg.chekfrmbank}" ajax="false"
+															rendered="#{certificateFeesRequest.checkFailBtnRandered}"
+															actionListener="#{certificateFeesRequest.checktoBank}" />
+
+														</div>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+
+
+
+
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

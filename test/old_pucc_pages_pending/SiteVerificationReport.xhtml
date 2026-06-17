@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<h:form id="formSiteVerificationReport" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="siteVerificationRpt"
+												header="Site Verification Report">
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+
+												<div style="padding: 20px;">
+
+
+													<div class="ui-grid-row mar-bot">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{siteVerificationReport.editUserTo.stateCodeRandered}"
+																	for="state" value="#{msg.state}" />
+
+															</label>
+															<p:selectOneMenu id="state"
+																rendered="#{siteVerificationReport.editUserTo.stateCodeRandered}"
+																required="#{siteVerificationReport.editUserTo.stateCodeRequired}"
+																disabled="#{siteVerificationReport.editUserTo.stateCodeDisabled}"
+																value="#{siteVerificationReport.stateCode}"
+																filter="true" filterMatchMode="startsWith"
+																style="width:150px">
+																<p:ajax listener="#{siteVerificationReport.onStateChange}"
+																	update="formSiteVerificationReport" />
+																<f:selectItem itemLabel="Select State" itemValue="999"
+																	noSelectionOption="true" />
+																<f:selectItems value="#{siteVerificationReport.stateMap}" />
+															</p:selectOneMenu>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{siteVerificationReport.editUserTo.officeCodeRandered}"
+																	for="office" value="#{msg.office}" />
+
+															</label>
+															<p:selectOneMenu id="office"
+																rendered="#{siteVerificationReport.editUserTo.officeCodeRandered}"
+																required="#{siteVerificationReport.editUserTo.officeCodeRequired}"
+																disabled="#{siteVerificationReport.editUserTo.officeCodeDisabled}"
+																value="#{siteVerificationReport.officeCode}"
+																filter="true" filterMatchMode="startsWith"
+																style="width:150px">
+																<p:ajax listener="#{siteVerificationReport.onOfficeChange}"
+																	update="formSiteVerificationReport" />
+																<f:selectItems value="#{siteVerificationReport.officeMap}" />
+															</p:selectOneMenu>
+														</div>
+														
+														
+														
+														
+														<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																	for="docVerificationStat" value="Document Verification Status" />
+
+															</label>
+															<p:selectOneMenu id="docVerificationStat"
+																filter="true" filterMatchMode="startsWith"
+																value="#{siteVerificationReport.docVerificationStatus}"
+																style="width:150px">
+																<p:ajax listener="#{siteVerificationReport.onDocVerifyStatChange}"
+																	update="formSiteVerificationReport" />
+																	<f:selectItem itemLabel="Select Document Verification Status" noSelectionOption="true" />
+																<f:selectItems var="entry"
+																	value="#{siteVerificationReport.docVerificationStatMap.entrySet()}"
+																	itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+															</p:selectOneMenu>
+															
+														</div>
+														
+														
+														
+														
+														<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																	for="docUploadStat" value="Document Upload Status" />
+
+															</label>
+															<p:selectOneMenu id="docUploadStat"
+																filter="true" filterMatchMode="startsWith"
+																value="#{siteVerificationReport.docUploadStatus}"
+																style="width:150px">
+																<p:ajax listener="#{siteVerificationReport.onDocUploadStatChange}"
+																	update="formSiteVerificationReport" />
+																	<f:selectItem itemLabel="Select Document Upload Status" noSelectionOption="true" />
+																<f:selectItems var="entry"
+																	value="#{siteVerificationReport.docUploadStatMap.entrySet()}"
+																	itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+															</p:selectOneMenu>
+															
+														</div>
+														
+														<div class="ui-grid-col-12">
+																	<label class="field-label resp-label-section"> <p:outputLabel
+																		for="fromDate"
+																		value="Select From Date" />
+																	</label>
+																	<p:calendar id="fromDate" navigator="true" required="true"
+																		requiredMessage="From date is required"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		maxdate="#{siteVerificationReport.rptFromMaxDate}"
+																		value="#{siteVerificationReport.rptFrom}">
+
+																		<p:ajax event="dateSelect"
+																			listener="#{siteVerificationReport.onDateSelect}"
+																			update="uptoDate" />
+																	</p:calendar>
+														</div>
+														<div class="ui-grid-col-12">
+																	<label class="field-label resp-label-section"> <p:outputLabel
+																		for="uptoDate"
+																		value="Select To Date" />
+																	</label>
+																	<p:calendar id="uptoDate" navigator="true" required="true"
+																		requiredMessage="To date is required"
+																		pattern="dd/MMM/yyyy" readonlyInput="true"
+																		maxdate="#{siteVerificationReport.rptFromMaxDateOneMonth}"
+																		mindate="#{siteVerificationReport.rptFromMinDate}"
+																		value="#{siteVerificationReport.rptUpto}">
+																		
+																		<p:ajax event="dateSelect"
+																			listener="#{siteVerificationReport.onDateSelect}"/>
+																	</p:calendar>
+																</div>
+														
+														
+														
+
+
+													</div>
+
+												<p:commandButton  value="Get Details"
+													id="show"
+													action="#{siteVerificationReport.getDetails}"
+													update="formSiteVerificationReport">
+												</p:commandButton>
+												<p:commandButton value="Download Excel" ajax="false"
+													icon="ui-icon-arrowthick-1-s"
+													actionListener="#{siteVerificationReport.downloadSiteVerificationReport}">
+													<p:fileDownload value="#{siteVerificationReport.file}" />
+												</p:commandButton>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" rowIndexVar="index"
+																value="#{siteVerificationReport.siteVerificationRptList}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+
+																	<h:commandLink id="excel" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Site_Verification_Excel_Report"
+																			postProcessor="#{siteVerificationReport.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="Site_Verification_PDF_Report"
+																			preProcessor="#{siteVerificationReport.printPDFFile}" />
+																	</h:commandLink>
+
+																</f:facet>
+
+																<p:column headerText="S. No.">
+																	<h:outputText value="#{index + 1}" />
+																</p:column>
+
+																<p:column headerText="PUC Application ID">
+																	<h:outputText value="#{pucc.applicationId}" />
+																</p:column>
+																<p:column headerText=" PUC Centre Name">
+																	<h:outputText value="#{pucc.puccCentreTo.pucc_authorised_name}" />
+																</p:column>
+																<p:column headerText="Station Address">
+																	<h:outputText value="#{pucc.puccCentreTo.pucc_addresss},#{pucc.puccCentreTo.pucc_addresss1},Pin: #{pucc.puccCentreTo.pucc_pinCode}" />
+																</p:column>
+																<p:column headerText="Application Date">
+																	<h:outputText value="#{pucc.op_dt}" />
+																</p:column>
+																<p:column headerText="#{msg.applicationPurpose}">
+																	<h:outputText value="New Registration"
+																		rendered="#{pucc.applicationType=='N'}" />
+																	<h:outputText value="Renewal"
+																		rendered="#{pucc.applicationType=='R'}" />
+																	<h:outputText value="Add New Machine"
+																		rendered="#{pucc.applicationType=='Z'}" />
+																</p:column>
+																<p:column headerText="Whether Old Puc Centre?">
+																	<h:outputText
+																		rendered="#{pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="Yes" />
+																	<h:outputText
+																		rendered="#{!pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="No" />
+																</p:column>
+																<p:column headerText="#{msg.oldPucCenterCode}"
+																	sortBy="#{pucc.puccCentreTo.oldPuccCentreCode}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreTo.oldPuccCentreCode}">
+																	<h:outputText
+																		rendered="#{pucc.puccCentreTo.oldPucCenterDetails}"
+																		value="#{pucc.puccCentreTo.oldPuccCentreCode}" />
+																</p:column>
+															<f:facet name="footer">
+																	<h:commandLink id="excel1" value="Export to excel"
+																		rendered="false">
+																		<p:graphicImage name="/images/excel.png" />
+																		<p:dataExporter type="xls" target="checkboxDT"
+																			fileName="Site_Verification_Excel_Report"
+																			postProcessor="#{siteVerificationReport.printExcelFile}" />
+																	</h:commandLink>
+
+																	<h:commandLink id="pdf1" value="Export to pdf">
+																		<p:graphicImage name="/images/pdf.png" />
+																		<p:dataExporter type="pdf" target="checkboxDT"
+																			fileName="Site_Verification_PDF_Report"
+																			preProcessor="#{siteVerificationReport.printPDFFile}" />
+																	</h:commandLink>
+															</f:facet>
+
+															</p:dataTable>
+														</div>
+													</div>
+												</div>
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<p:blockUI block="siteVerificationRpt" trigger="show">
+						<h:graphicImage library="resources"
+							name="images/ajax_loader_blue.gif" />
+					</p:blockUI>
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

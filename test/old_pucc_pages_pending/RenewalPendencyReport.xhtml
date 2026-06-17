@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+		<h:form id="renewalPendencyReport" style="width: 100%" prependId="false">
+			<p:panel id="panel">
+			<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+											header="Pucc Application Pendency Report">
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+												
+								<div class="ui-grid-row" >
+								
+							
+								
+									<h:panelGroup>	
+									<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															
+															for="fromDate"
+															value="#{msg.pollutionCheckReportFromDate}" />
+															
+															<p:calendar id="fromDate" navigator="true" required="true"
+														requiredMessage="from date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{renewalPendencyReport.fromMaxDate}"
+														value="#{renewalPendencyReport.fromDate}">													
+													</p:calendar>
+
+												</label>
+												
+											</div>	
+											
+												</h:panelGroup>	
+												<h:panelGroup>	
+													<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section">
+															<p:outputLabel
+															for="toDate"
+															value="To Date" />
+															</label>
+													<p:calendar id="toDate" navigator="true" required="true"
+														requiredMessage="To date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true" maxdate="#{renewalPendencyReport.toMaxDate}"
+														value="#{renewalPendencyReport.toDate}">
+													</p:calendar>
+
+												
+												</div>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{renewalPendencyReport.officeRander}"> 	
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section">
+														 <p:outputLabel
+																for="rto" value="office" />
+														</label>
+														<p:selectOneMenu id="rto"
+															value="#{renewalPendencyReport.ofcCode}"  filter="true" filterMatchMode="startsWith">
+															<f:selectItem itemLabel="All"
+																itemValue="999999" noSelectionOption="true" />
+															<f:selectItems var="item"
+																value="#{renewalPendencyReport.officePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+														</div>
+														</h:panelGroup>
+												
+														<h:panelGroup>
+														<p:selectOneRadio id="console" value="#{renewalPendencyReport.appType}" unselectable="true">
+            <f:selectItem itemLabel="New Application" itemValue="N" />
+            <f:selectItem itemLabel="Renewal Application" itemValue="RNW" />
+            
+        </p:selectOneRadio>
+														
+														</h:panelGroup>
+								
+								
+															
+								</div>	
+										<div class="ui-grid-col-12">
+
+											<h:panelGroup>
+													<div
+														class="ui-grid-row center-position bottom-space top-space">
+														<div class="ui-grid-col-12">
+															<p:commandButton value="Get Details" id="saveBtn"
+															
+															
+															styleClass="btn btn-primary" onclick="PF('dlgwait').show(); return true;" oncomplete="PF('dlgwait').hide();"
+																action="#{renewalPendencyReport.getDetails}"
+																update="renewalPendencyReport">
+															</p:commandButton>
+															<p:commandButton value="#{msg.resetBtn}" ajax="false"
+																action="#{renewalPendencyReport.reset}"
+																update=":renewalPendencyReport">
+															</p:commandButton>
+															
+															<p:commandButton
+														value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{renewalPendencyReport.downloadReport}">
+														<p:fileDownload value="#{renewalPendencyReport.file}" />
+													</p:commandButton>
+													
+														</div>
+													</div>
+												</h:panelGroup>
+
+											</div>
+											
+											<h:panelGroup>
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+													<p:dataTable id="HqReportId" var="puccSummery"
+															rendered="true"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															value="#{renewalPendencyReport.rWList}"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel value="Pucc Centre Application Pendency Report" />
+																
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="HqReportId"
+																		fileName="renewalPendencyReport"
+																		preProcessor="#{renewalPendencyReport.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+															
+															<p:column headerText="S. No.">
+															
+																<h:outputText value="#{index + 1}" />
+															
+															</p:column>
+															<p:column headerText="Office Name"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.ofcName}">
+																<h:outputText value="#{puccSummery.officeName}" />
+															</p:column>
+															
+															<p:column headerText="Pucc Authorised Name">
+																<h:outputText value="#{puccSummery.puccCentreName}" />
+															</p:column>
+															<p:column headerText="Mobile Number">
+																<h:outputText value="#{puccSummery.mobileNo}" />
+															</p:column>
+															
+															<p:column headerText="Application Number">
+																<h:outputText value="#{puccSummery.applicationNo}" />
+															</p:column>
+															
+															<p:column headerText="Application Date">
+															<h:outputText value="#{puccSummery.applicationDate}" />
+															</p:column>
+															
+															<p:column headerText="Pending at">
+																<h:outputText value="#{puccSummery.pendingEnd}" />
+															</p:column>
+															
+															
+														
+													
+															</p:dataTable>
+													</div>
+													</div>
+													</h:panelGroup>
+													
+											
+											
+									</p:panel>
+									
+							</div>
+							</div>
+						    </div>
+						   </div>
+			
+			</p:panel>
+			
+			<p:dialog header="Please Wait" widgetVar="dlgwait" modal="true" height="750px;">                  
+ <p:graphicImage name="images/ajax_loader_blue.gif" />
+</p:dialog>
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

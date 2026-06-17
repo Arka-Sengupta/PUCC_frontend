@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+
+			<h:form id="frmSendMail" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row content-section">
+						<div class="ui-grid-col-2 content-welcome content-Space"></div>
+						<div class="ui-grid-col-6">
+
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-1"></div>
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc" header="#{msg.sendMessageLabel}">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+
+
+											<div class="ui-grid-row">
+												<h:panelGroup rendered="#{sendMessage.stateRandared}">
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="stateCode" value="#{msg.state}" />
+														</label>
+														<p:selectOneMenu id="stateCode"
+															rendered="#{sendMessage.stateRandared}"
+															value="#{sendMessage.stateCode}" filter="true"
+															filterMatchMode="startsWith">
+															<p:ajax listener="#{sendMessage.onStateChange}"
+																update="frmSendMail" />
+															<f:selectItem itemLabel="Select State" itemValue="999"
+																noSelectionOption="true" />
+															<f:selectItems value="#{sendMessage.stateMap}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{sendMessage.officeRandared}">
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="officeCode" value="#{msg.office}" />
+														</label>
+														<p:selectOneMenu id="officeCode"
+															value="#{sendMessage.officeCode}" filter="true"
+															filterMatchMode="startsWith">
+															<p:ajax listener="#{sendMessage.onOfficeChange}"
+																update="frmSendMail" />
+															<f:selectItem itemLabel="Select Office"
+																itemValue="9999999" noSelectionOption="true" />
+															<f:selectItems value="#{sendMessage.officeMap}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{sendMessage.puccCenterRandared}">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccCenter" value="#{msg.pucUser}" />
+														</label>
+														<p:selectOneMenu id="puccCenter"
+															value="#{sendMessage.puccCenterCode}" filter="true"
+															filterMatchMode="startsWith">
+															<p:ajax listener="#{sendMessage.onPollutionCenterChange}"
+																update="frmSendMail" />
+															<f:selectItem itemLabel="Select Pollution Center"
+																itemValue="999999" noSelectionOption="true" />
+
+															<f:selectItems var="entry"
+																value="#{sendMessage.puccCenterMap.entrySet()}"
+																itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+											</div>
+
+											<div class="center-position" style="padding: 20px;">
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4"></div>
+															<div class="ui-grid-col-8">
+																<p:selectBooleanCheckbox itemLabel="Mail Send"
+																	rendered="#{sendMessage.mailSendRandered}"
+																	value="#{sendMessage.mailSend}">
+																	<p:ajax update="frmSendMail"
+																		listener="#{sendMessage.mailSendAction}" />
+																</p:selectBooleanCheckbox>
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> </label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:selectBooleanCheckbox itemLabel="SMS Send"
+																	rendered="#{sendMessage.smsSendRandered}"
+																	value="#{sendMessage.smsSend}">
+																	<p:ajax update="frmSendMail"
+																		listener="#{sendMessage.smsSendAction}" />
+																</p:selectBooleanCheckbox>
+															</div>
+														</div>
+													</div>
+												</div>
+												
+												<h:panelGroup rendered="#{sendMessage.mailBodyRandered}">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="Mail" for="mailBody" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<h:panelGroup>
+																		<p:inputTextarea id="mailBody" autocomplete="off"
+																			maxlength="400" required="true"
+																			title="mail maximum character 400"
+																			value="#{sendMessage.mailBody}">
+
+																		</p:inputTextarea>
+																		<p:tooltip id="toolTipmailBody" for="mailBody"
+																			showEvent="focus" hideEvent="blur" />
+
+																	</h:panelGroup>
+																</div>
+															</div>
+														</div>
+													</div>
+												</h:panelGroup>
+												
+												
+												<h:panelGroup rendered="#{sendMessage.smsBodyRandered}">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="SMS" for="smsBody" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<h:panelGroup>
+																		<p:inputTextarea id="smsBody" autocomplete="off"
+																			maxlength="50" required="true"
+																			title="mail maximum character 50"
+																			value="#{sendMessage.smsBody}">
+
+																		</p:inputTextarea>
+																		<p:tooltip id="toolTipsmsBody" for="smsBody"
+																			showEvent="focus" hideEvent="blur" />
+
+																	</h:panelGroup>
+																</div>
+															</div>
+														</div>
+													</div>
+												</h:panelGroup>
+
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="Send Message" ajax="false"
+															
+															action="#{sendMessage.SaveUserDtls}"
+															update=":frmSendMail,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{sendMessage.reset}"
+															update=":frmSendMail,:menuForm"></p:commandButton>
+													</div>
+												</div>
+
+
+
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+			</h:form>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		
+
+		<h:body>
+
+<div class="container"  >
+			<h:form id="formEditUser" style="width: 100%" prependId="false">
+				<div class="ui-grid ui-grid-responsive">
+					<div class="ui-grid-row">
+						<div class="ui-grid-col-3"></div>
+						<div class="ui-grid-col-6">
+							<p:focus for="userName" />
+							<div class="containerSection content-bg content-Space">
+								<div class="ui-grid-row">
+									
+									<div class="ui-grid-col-12">
+										<p:panel id="registerpucc"
+											header="#{msg.editUserDetailsHeading}">
+
+											<p:messages id="messages" showDetail="true" showSummary="false" autoUpdate="true"
+												closable="true" />
+
+
+											<div style="padding: 10px;">
+
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="userName" value="#{msg.userName}"
+																rendered="#{editUser.editUserTo.userNameRandered}" />
+
+														</label>
+														<p:inputText id="userName" autocomplete="off"
+															rendered="#{editUser.editUserTo.userNameRandered}"
+															disabled="#{editUser.editUserTo.userNameDisabled}"
+															value="#{editUser.editUserTo.userName}"
+															required="#{editUser.editUserTo.userNameRequired}" />
+													</div>
+												</div>
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="name" value="#{msg.puccCentreName}"
+																rendered="#{editUser.editUserTo.nameRandered}" />
+
+														</label>
+														<p:inputText id="name" autocomplete="off"
+														title="puc center Name maximum character 30"
+														onkeyup="makeCaps(this)" 
+																	converter="toUpperCaseConverter" maxlength="30"
+															rendered="#{editUser.editUserTo.nameRandered}"
+															disabled="#{editUser.editUserTo.nameDisabled}"
+															value="#{editUser.editUserTo.name}"
+															required="true" />
+															<p:tooltip id="toolTipPuccCentreName"
+																	for="name" showEvent="focus" hideEvent="blur" />
+													</div>
+												</div>
+												
+												
+
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="address" value="#{msg.puccCentreAddress}"
+																rendered="#{editUser.editUserTo.addressRandered}" />
+
+														</label>
+														<p:inputText id="address" maxlength="50" autocomplete="off"
+														onkeyup="makeCaps(this)"
+																	converter="toUpperCaseConverter"
+																	title="puc center Address maximum character 50"
+															rendered="#{editUser.editUserTo.addressRandered}"
+															disabled="#{editUser.editUserTo.addressDisabled}"
+															value="#{editUser.editUserTo.address}"
+															required="true" />
+															<p:tooltip id="toolTippuccCentreAddress"
+																	for="address" showEvent="focus"
+																	hideEvent="blur" />
+													</div>
+												</div>
+												
+												
+														<div class="ui-grid-row">
+
+														<div class="ui-grid-col-12">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccAuthorisedPerson}" />
+																</label>
+															
+																<p:inputText id="puccAuthorisedPerson" maxlength="30" autocomplete="off"
+																	title="puc Authorised Person maximum character 30 "
+																	onkeyup="makeCaps(this)"
+																		rendered="#{editUser.editUserTo.pucc_authorised_PersonRandered}"
+																			disabled="#{editUser.editUserTo.pucc_authorised_PersonDisabled}"
+																	converter="toUpperCaseConverter"
+																	value="#{editUser.editUserTo.pucc_authorised_Person}"
+																	required="#{editUser.editUserTo.pucc_authorised_PersonsRequired}" />
+																<p:tooltip id="toolTippuccAuthorisedPerson"
+																	for="puccAuthorisedPerson" showEvent="focus"
+																	hideEvent="blur" />
+															</div>
+														</div>
+													
+												
+												
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel rendered="#{editUser.editUserTo.mobileNumberRandered}"
+																for="mobileNumber" value="#{msg.mobileNo}" />
+														</label>
+
+
+														<p:inputText id="mobileNumber" autocomplete="off"
+														rendered="#{editUser.editUserTo.mobileNumberRandered}"
+														    required="#{editUser.editUserTo.mobileNumberRequired}"
+															disabled="#{editUser.editUserTo.mobileNumberDisabled}"
+															value="#{editUser.editUserTo.mobileNumber}" maxlength="10"
+															style="width:150px">
+															<f:validateLength minimum="9" maximum="10" />
+															<p:keyFilter mask="num" />
+														</p:inputText>
+
+													</div>
+												</div>
+												
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel rendered="#{editUser.editUserTo.contactNumberRandered}"
+																for="contactNumber" value="#{msg.officeNumber}" />
+														</label>
+
+
+														<p:inputText id="contactNumber" autocomplete="off"
+														rendered="#{editUser.editUserTo.contactNumberRandered}"
+														    required="#{editUser.editUserTo.contactNumberRequired}"
+															disabled="#{editUser.editUserTo.contactNumberDisabled}"
+															value="#{editUser.editUserTo.contactNumber}" maxlength="10"
+															style="width:150px">
+															<f:validateLength minimum="9" maximum="10" />
+															<p:keyFilter mask="num" />
+														</p:inputText>
+
+													</div>
+												</div>
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+
+														<label class="field-label resp-label-section"> <p:outputLabel rendered="#{editUser.editUserTo.emailIdRandered}"
+																for="mailId" value="#{msg.mailId}" />
+														</label>
+
+
+														<p:inputText id="mailId" autocomplete="off"
+														    rendered="#{editUser.editUserTo.emailIdRandered}"
+														    required="#{editUser.editUserTo.emailIdRequired}"
+															disabled="#{editUser.editUserTo.emailIdDisabled}"
+															label="email" size="40"
+															requiredMessage="Please enter your email address."
+															validatorMessage="Invalid email format"
+															value="#{editUser.editUserTo.emailId}" style="width:150px">
+															<f:validateRegex
+																pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+														</p:inputText>
+
+													</div>
+												</div>
+												
+												
+												
+												<div
+													class="ui-grid-row center-position bottom-space top-space">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.update}" ajax="false"
+															action="#{editUser.UpdateUserDtls}"
+															update=":formEditUser,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.cancel}" ajax="false"
+															action="#{editUser.reset}"
+															update=":formEditUser,:menuForm"></p:commandButton>
+													</div>
+												</div>
+
+											</div>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				
+			</h:form></div>
+		</h:body>
+	</ui:define>
+</ui:composition>

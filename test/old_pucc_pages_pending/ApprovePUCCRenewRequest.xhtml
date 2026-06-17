@@ -1,0 +1,1191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+			<div class="container">
+
+				<h:form id="formapprovePUCCRenewRequest" style="width: 100%"
+					prependId="false">
+
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+								<p:focus for="state" />
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{approvePUCCRenewRequest.reportHeading}">
+
+
+
+
+												<div style="padding: 10px;">
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="state" value="#{msg.state}"
+																	rendered="#{approvePUCCRenewRequest.statecodeRandard}" />
+
+															</label>
+															<p:selectOneMenu id="state"
+																rendered="#{approvePUCCRenewRequest.statecodeRandard}"
+																value="#{approvePUCCRenewRequest.state_code}"
+																style="width:150px">
+																<p:ajax
+																	listener="#{approvePUCCRenewRequest.onStateChane}"
+																	update="office" />
+																<f:selectItem itemLabel="Select State" itemValue=""
+																	noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approvePUCCRenewRequest.stateMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	rendered="#{approvePUCCRenewRequest.officecodeRandard}"
+																	for="office" value="#{msg.office}" />
+
+															</label>
+															<p:selectOneMenu id="office"
+																rendered="#{approvePUCCRenewRequest.officecodeRandard}"
+																value="#{approvePUCCRenewRequest.office_code}"
+																style="width:150px">
+																<p:ajax
+																	listener="#{approvePUCCRenewRequest.onOfficeChane}"
+																	update="checkboxDT" />
+																<f:selectItem itemLabel="Select Office"
+																	itemValue="999999" noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approvePUCCRenewRequest.officeMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="puccApproveStatus"
+																	rendered="#{approvePUCCRenewRequest.puccApproveStatusRandered}"
+																	value="#{msg.puccApproveStatusLabel}" />
+
+															</label>
+															<p:selectOneMenu id="puccApproveStatus"
+																rendered="#{approvePUCCRenewRequest.puccApproveStatusRandered}"
+																value="#{approvePUCCRenewRequest.puccApprovedStatus}"
+																style="width:150px">
+																<p:ajax
+																	listener="#{approvePUCCRenewRequest.onPuccApproveStatusChane}"
+																	update="checkboxDT ,btnID" />
+																<f:selectItem itemLabel="Select Approve Status"
+																	itemValue="no" noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approvePUCCRenewRequest.puccApprovedStatusMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<label class="field-label resp-label-section"> <p:outputLabel
+																	for="puccCenterStatus"
+																	rendered="#{approvePUCCRenewRequest.puccCenterStatusRandered}"
+																	value="#{msg.puccCenterStatusLabel}" />
+
+															</label>
+															<p:selectOneMenu id="puccCenterStatus"
+																rendered="#{approvePUCCRenewRequest.puccCenterStatusRandered}"
+																value="#{approvePUCCRenewRequest.puccCenterStatus}">
+																<p:ajax
+																	listener="#{approvePUCCRenewRequest.onPuccCenterStatusChane}"
+																	update="checkboxDT,btnID" />
+																<f:selectItem itemLabel="Select Center Status"
+																	itemValue="no" noSelectionOption="true" />
+																<f:selectItems
+																	value="#{approvePUCCRenewRequest.puccCenterStatusMap}" />
+															</p:selectOneMenu>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																value="#{approvePUCCRenewRequest.pucCenterRenewToList}"
+																filteredValue="#{approvePUCCRenewRequest.filterPucCenterRenewToList}"
+																rowKey="#{pucc.applicationId}" style="margin-bottom:0"
+																paginator="true" rows="10" selectionMode="single">
+																<f:facet name="header">
+																	<p:outputLabel
+																		value="#{approvePUCCRenewRequest.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{approvePUCCRenewRequest.onRowSelect}"
+																	update=":formapprovePUCCRenewRequest:multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{approvePUCCRenewRequest.onRowUnselect}"
+																	update=":formapprovePUCCRenewRequest:multiCarDetail" />
+
+
+																<p:column headerText="#{msg.applicationNumber}"
+																	sortBy="#{pucc.applicationId}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.applicationId}">
+																	<h:outputText value="#{pucc.applicationId}" />
+																</p:column>
+
+
+																<p:column headerText="#{msg.puccCentreCode}"
+																	sortBy="#{pucc.puccCentreCode}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.puccCentreCode}">
+																	<h:outputText value="#{pucc.puccCentreCode}" />
+																</p:column>
+
+																<p:column headerText="#{msg.puccCentreName}"
+																	sortBy="#{pucc.pucc_authorised_name}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.pucc_authorised_name}">
+																	<h:outputText value="#{pucc.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText="#{msg.puccCentreAddress}"
+																	sortBy="#{pucc.pucc_addresss}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.pucc_addresss}">
+																	<h:outputText value="#{pucc.pucc_addresss}" />
+																</p:column>
+
+
+
+																<p:column headerText="Request Date"
+																	sortBy="#{pucc.opDate}" filterMatchMode="contains"
+																	filterBy="#{pucc.opDate}">
+																	<h:outputText value="#{pucc.opDate}" />
+																</p:column>
+																<p:column headerText="pucc approval status"
+																	rendered="true">
+																	<h:outputText value="Active"
+																		rendered="#{pucc.puccApprovalStatus=='A'}" />
+																	<h:outputText value="Rejected"
+																		rendered="#{pucc.puccApprovalStatus=='R'}" />
+																	<h:outputText value="Pending"
+																		rendered="#{pucc.puccApprovalStatus=='P'}" />
+																</p:column>
+
+
+																<f:facet name="footer">
+																	<p:commandButton process="checkboxDT"
+																		update=":formapprovePUCCRenewRequest:multiCarDetail"
+																		icon="ui-icon-search" value="View"
+																		oncomplete="PF('multiCarDialog').show()" />
+																</f:facet>
+															</p:dataTable>
+
+														</div>
+
+
+													</div>
+
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+						<p:commandButton value="Yes" type="button"
+							styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+						<p:commandButton value="No" type="button"
+							styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+					</p:confirmDialog>
+
+
+
+
+
+
+					<p:dialog
+						header="#{approvePUCCRenewRequest.puccCentreTo.pucc_authorised_name}"
+						widgetVar="multiCarDialog" modal="true" id="multiCarDetail"
+						responsive="true" showEffect="fade" hideEffect="fade"
+						resizable="true">
+
+
+						<p:panelGrid>
+							<p:messages id="messagesDialog" showDetail="true"
+								showSummary="false" autoUpdate="true" closable="true" />
+
+							<p:row>
+								<p:column colspan="1" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.puccApplicationId}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel id="ApplicationId"
+										value="#{approvePUCCRenewRequest.puccCentreToSelected.applicationId}">
+									</p:outputLabel>
+								</p:column>
+
+
+								<p:column colspan="1" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.centrecode}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.puccCentreTo.pucc_centre_code}">
+									</p:outputLabel>
+								</p:column>
+
+							</p:row>
+
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="pucc_authorised_name"
+										value="#{msg.pucCenterName}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="pucc_authorised_name"
+										value="#{approvePUCCRenewRequest.puccCentreToSelected.pucc_authorised_name}">
+									</p:outputLabel>
+								</p:column>
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="pucc_authorised_Person"
+										value="#{msg.applicantName}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="pucc_authorised_Person"
+										value="#{approvePUCCRenewRequest.puccCentreTo.pucc_authorised_Person}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+
+
+
+							<p:row>
+
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="exitingPucCenterValidity"
+										value="#{msg.exitingPucCenterValidity}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="exitingPucCenterValidity"
+										value="From: #{approvePUCCRenewRequest.puccCentreTo.valid_from} Upto: #{approvePUCCRenewRequest.puccCentreTo.valid_to}">
+									</p:outputLabel>
+								</p:column>
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="NewPucCenterValidity"
+										value="#{msg.NewPucCenterValidity}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="NewPucCenterValidity"
+										value="From: #{approvePUCCRenewRequest.pucCenterValidityTo.valid_from} Upto: #{approvePUCCRenewRequest.pucCenterValidityTo.valid_to}">
+									</p:outputLabel>
+								</p:column>
+
+
+							</p:row>
+
+
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="applicationPurpose"
+										value="#{msg.applicationPurpose}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="applicationPurpose"
+										value="Renewal Application">
+									</p:outputLabel>
+								</p:column>
+
+								<p:column style="font-weight: bold; font-size:11px;">
+
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+
+								</p:column>
+							</p:row>
+
+							<p:row>
+
+
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="exitingPucCenterCode"
+										value="#{msg.exitingPucCenterCode}"
+										rendered="#{approvePUCCRenewRequest.oldPucCenterValidityTo.oldPucCenterDetails}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="exitingPucCenterCode"
+										rendered="#{approvePUCCRenewRequest.oldPucCenterValidityTo.oldPucCenterDetails}"
+										value="#{approvePUCCRenewRequest.oldPucCenterValidityTo.oldPuccCentreCode}">
+									</p:outputLabel>
+								</p:column>
+
+
+
+
+							</p:row>
+
+
+							<h:panelGroup
+								rendered="#{approvePUCCRenewRequest.fatherNameRandered}">
+								<p:row>
+
+
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel for="FatherNameOrHusbandName"
+											value="#{msg.FatherNameOrHusbandName}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel id="FatherNameOrHusbandName"
+											value="#{approvePUCCRenewRequest.puccCentreTo.father_name}">
+										</p:outputLabel>
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Address" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentreAddress}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.puccCentreTo.pucc_addresss}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentreAddress1}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.puccCentreTo.pucc_addresss1}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentrePincode}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.puccCentreTo.pucc_pinCode}" />
+								</p:column>
+							</p:row>
+
+
+							<h:panelGroup
+								rendered="#{approvePUCCRenewRequest.center_districtRandered}">
+
+								<p:row>
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:11px;text-align: center;">
+										<p:outputLabel value="#{msg.center_district}:" />
+										<p:outputLabel
+											value="#{approvePUCCRenewRequest.puccCentreTo.center_district_desc}" />
+									</p:column>
+								</p:row>
+
+							</h:panelGroup>
+
+
+
+							<h:panelGroup
+								rendered="#{approvePUCCRenewRequest.applicant_permanent_address_requiredRandered}">
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.applicant_permanent_addresss}"
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{approvePUCCRenewRequest.puccCentreTo.applicant_permanent_addresss}">
+										</h:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.applicant_permanent_addresss1}"
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{approvePUCCRenewRequest.puccCentreTo.applicant_permanent_addresss1}">
+										</h:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.applicant_pin_code}"
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{approvePUCCRenewRequest.puccCentreTo.applicant_pin_code}" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+							<h:panelGroup
+								rendered="#{approvePUCCRenewRequest.applicant_permanent_address_district_requiredRandered}">
+
+								<p:row>
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:11px;text-align: center;">
+										<h:outputLabel
+											value="#{msg.applicant_permanent_addresss_district}:"
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssDistChangedRandered!=true) ? 'black' : 'red'}" />
+										<h:outputLabel
+											styleClass="#{(approvePUCCRenewRequest.permanentAddresssDistChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{approvePUCCRenewRequest.puccCentreTo.applicant_permanent_addresss_district_desc}" />
+									</p:column>
+								</p:row>
+
+							</h:panelGroup>
+
+							<h:panelGroup
+								rendered="#{approvePUCCRenewRequest.otherDetailsRandered}">
+								<p:row>
+									<p:column colspan="6" style="text-align: center"
+										styleClass="ui-widget-header">
+										<p:outputLabel value="Other Details" />
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+							<p:row>
+								<h:panelGroup
+									rendered="#{approvePUCCRenewRequest.center_applicant_educationRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.center_applicant_educationR}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approvePUCCRenewRequest.puccCentreTo.center_applicant_education}">
+										</p:outputLabel>
+									</p:column>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{approvePUCCRenewRequest.center_applicant_experienceRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.center_applicant_experienceR}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approvePUCCRenewRequest.puccCentreTo.center_applicant_experience}">
+										</p:outputLabel>
+
+									</p:column>
+								</h:panelGroup>
+
+							</p:row>
+							<p:row>
+								<h:panelGroup
+									rendered="#{approvePUCCRenewRequest.center_categoryRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.center_categoryR}"
+											styleClass="#{(approvePUCCRenewRequest.centerCategoryChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(approvePUCCRenewRequest.centerCategoryChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{approvePUCCRenewRequest.puccCentreTo.center_category_desc}">
+										</h:outputLabel>
+									</p:column>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{approvePUCCRenewRequest.center_working_placeRandered}">
+
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel value="#{msg.center_working_placeR}:"
+											styleClass="#{(approvePUCCRenewRequest.centerWorkingPlaceChangedRandered!=true) ? 'black' : 'red'}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<h:outputLabel
+											styleClass="#{(approvePUCCRenewRequest.centerWorkingPlaceChangedRandered!=true) ? 'black' : 'red'}"
+											value="#{approvePUCCRenewRequest.puccCentreTo.center_working_place_desc}">
+										</h:outputLabel>
+									</p:column>
+
+								</h:panelGroup>
+
+							</p:row>
+
+
+
+
+
+
+							<h:panelGroup
+								rendered="#{approvePUCCRenewRequest.otherDetails_pnlRandered}">
+
+
+								<p:row>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.operator_name}">
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.operator_name}"
+												styleClass="#{(approvePUCCRenewRequest.operatorNameChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.operatorNameChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.operator_name}">
+											</h:outputLabel>
+										</p:column>
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.operator_education}">
+
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.operator_education}"
+												styleClass="#{(approvePUCCRenewRequest.operatorEducationChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.operatorEducationChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.educationDesc}">
+											</h:outputLabel>
+
+										</p:column>
+									</h:panelGroup>
+
+								</p:row>
+								<p:row>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.operator_trained}">
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.operator_trained}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.operator_trained}">
+											</h:outputLabel>
+										</p:column>
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.driver_license}">
+
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.driver_license}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.driver_license}">
+											</h:outputLabel>
+
+										</p:column>
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.computer_hardware}">
+
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.computer_hardware}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.computer_hardware}">
+											</h:outputLabel>
+
+										</p:column>
+									</h:panelGroup>
+								</p:row>
+
+
+								<p:row>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.software_os}">
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.software_os}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												value="#{approvePUCCRenewRequest.puccCentreTo.software_os}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}">
+											</h:outputLabel>
+										</p:column>
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.software_office}">
+
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.software_office}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.software_office}">
+											</h:outputLabel>
+
+										</p:column>
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.int_connect}">
+
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.int_connect}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.int_connect}">
+											</h:outputLabel>
+
+										</p:column>
+									</h:panelGroup>
+								</p:row>
+
+								<p:row>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.perking_space}">
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.perking_space}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.perking_space}">
+											</h:outputLabel>
+										</p:column>
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.authority_latter}">
+
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.authority_latter}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.authority_latter}">
+											</h:outputLabel>
+
+										</p:column>
+									</h:panelGroup>
+									<h:panelGroup
+										rendered="#{approvePUCCRenewRequest.stateWiseConfigurationDtlsTo.complain_register}">
+
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel value="#{msg.complain_register}"
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}" />
+										</p:column>
+										<p:column style="font-weight: bold; font-size:11px;">
+											<h:outputLabel
+												styleClass="#{(approvePUCCRenewRequest.otherDetailsChangedRandered!=true) ? 'black' : 'red'}"
+												value="#{approvePUCCRenewRequest.puccCentreTo.complain_register}">
+											</h:outputLabel>
+
+										</p:column>
+									</h:panelGroup>
+								</p:row>
+							</h:panelGroup>
+
+
+
+
+
+
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Contact Details" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.mobileNo}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.puccCentreToSelected.contactDtlsTo.mobileNumber}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.mailId}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.puccCentreToSelected.contactDtlsTo.emailId}">
+									</p:outputLabel>
+
+								</p:column>
+								<h:panelGroup
+									rendered="#{approvePUCCRenewRequest.applicant_mobile_number_requiredRandered}">
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.applicant_mobile_number}" />
+
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{approvePUCCRenewRequest.puccCentreToSelected.contactDtlsTo.applicant_mobile_number}">
+										</p:outputLabel>
+									</p:column>
+								</h:panelGroup>
+							</p:row>
+
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Remarks" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.documentVerificationRemark}" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.documentTo.documentVerificationRemark}" />
+
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.documentVerificationDate}" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:outputLabel
+										value="#{approvePUCCRenewRequest.documentTo.ducumentVerifiedDate}" />
+
+								</p:column>
+							</p:row>
+							<h:panelGroup
+								rendered="#{approvePUCCRenewRequest.pcbVerificatationRemarkRandered}">
+								<p:row>
+									<p:column colspan="2" style="font-weight: bold;">
+										<p:outputLabel value="#{msg.pcbVerificationRemark}" />
+									</p:column>
+									<p:column colspan="4" style="font-weight: bold;">
+										<p:outputLabel
+											value="#{approvePUCCRenewRequest.siteVerificationTo.siteVerificationRemark}" />
+									</p:column>
+								</p:row>
+
+								<p:row>
+									<p:column colspan="2" style="font-weight: bold;">
+										<p:outputLabel value="#{msg.pcbVerificationDate}" />
+									</p:column>
+									<p:column colspan="4" style="font-weight: bold;">
+										<p:outputLabel
+											value="#{approvePUCCRenewRequest.siteVerificationTo.siteVerificationDate}" />
+
+									</p:column>
+								</p:row>
+							</h:panelGroup>
+
+							<p:row>
+								<p:column colspan="6" style="font-weight: bold;">
+									<p:selectBooleanCheckbox
+										itemLabel="Please ensure the license fee of Rs. 10000 has been made before approval"
+										rendered="#{approvePUCCRenewRequest.feesPaymentDisRandered}"
+										value="#{approvePUCCRenewRequest.feesPaymentDisValue}">
+										<p:ajax update="detailsBank, feePaymentDetail" event="change"
+											listener="#{approvePUCCRenewRequest.feesPaymentDisValueAction}" />
+									</p:selectBooleanCheckbox>
+								</p:column>
+
+							</p:row>
+
+							<p:row>
+								<p:column colspan="6" style="font-weight: bold;">
+									<h:panelGroup id="detailsBank">
+										<p:outputLabel for="paymentMode"
+											rendered="#{approvePUCCRenewRequest.feesPaymentDisDetailsRandered}"
+											value="Payment Mode:" />
+
+
+										<p:selectOneMenu id="paymentMode"
+											rendered="#{approvePUCCRenewRequest.feesPaymentDisDetailsRandered}"
+											filter="true" required="true" filterMatchMode="startsWith"
+											value="#{approvePUCCRenewRequest.paymentModeType}"
+											style="width:150px">
+											<p:ajax
+												listener="#{approvePUCCRenewRequest.onPaymentModeChange}" />
+
+											<f:selectItems
+												value="#{approvePUCCRenewRequest.paymentModeMap}" />
+										</p:selectOneMenu>
+
+
+										<p:outputLabel
+											rendered="#{approvePUCCRenewRequest.posPaymentDetailsDisplayRandered}"
+											value="Payment Mode:" />
+
+										<p:outputLabel
+											rendered="#{approvePUCCRenewRequest.posPaymentDetailsDisplayRandered}"
+											value="#{approvePUCCRenewRequest.posPaymentDetailsTo.payment_mode_type_Desc}" />
+
+
+
+
+									</h:panelGroup>
+								</p:column>
+
+							</p:row>
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<h:panelGroup id="feePaymentDetail">
+										<p:panel
+											rendered="#{approvePUCCRenewRequest.feesPaymentDisDetailsRandered}">
+											<h:panelGrid columns="6" style="width:100%;">
+												<p:outputLabel value="Payment Bank:" />
+												<p:selectOneMenu id="bank_code" filter="true"
+													required="true" filterMatchMode="startsWith"
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.bank_code}">
+													<p:ajax listener="#{approvePUCCRenewRequest.onBankChange}"
+														update="amount, messages, posNumber" />
+													<f:selectItem itemLabel="Select Bank" itemValue=""
+														noSelectionOption="true" />
+													<f:selectItems
+														value="#{approvePUCCRenewRequest.bankDetailsMap}" />
+												</p:selectOneMenu>
+
+												<p:outputLabel value="Number:" />
+												<p:inputText id="posNumber" autocomplete="off"
+													title="POS number maximum character 20"
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.pos_number}"
+													onkeyup="makeCaps(this)" converter="toUpperCaseConverter"
+													maxlength="20" required="true">
+													<p:ajax event="blur" update="amount, messages, posNumber"
+														listener="#{approvePUCCRenewRequest.checkUserName}" />
+												</p:inputText>
+
+												<p:outputLabel value="Payment Date:" />
+												<p:calendar id="posPaymentDate" autocomplete="off"
+													navigator="true" pattern="dd/MMM/yyyy" readonlyInput="true"
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.payment_date}">
+													<p:ajax update=""
+														listener="#{approvePUCCRenewRequest.posPaymentDateChange}" />
+												</p:calendar>
+
+												<p:outputLabel value="Amount:" />
+												<p:inputText id="amount" autocomplete="off" disabled="true"
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.payment_amount}"
+													onkeyup="makeCaps(this)" converter="toUpperCaseConverter"
+													required="true" />
+											</h:panelGrid>
+										</p:panel>
+
+
+
+
+										<p:panel
+											rendered="#{approvePUCCRenewRequest.posPaymentDetailsDisplayRandered}">
+											<h:panelGrid columns="6" style="width:100%;">
+												<p:outputLabel value="Payment Bank:" />
+												<p:outputLabel
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.bank_name}" />
+
+
+												<p:outputLabel value="Number:" />
+												<p:outputLabel
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.pos_number}">
+												</p:outputLabel>
+
+												<p:outputLabel value="Payment Date:" />
+												<p:calendar id="posPaymentDate1" disabled="true"
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.payment_date}">
+
+												</p:calendar>
+
+												<p:outputLabel value="Amount:" />
+												<p:outputLabel id="amount1"
+													value="#{approvePUCCRenewRequest.posPaymentDetailsTo.payment_amount}" />
+											</h:panelGrid>
+										</p:panel>
+									</h:panelGroup>
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton value="View Document"
+										action="#{approvePUCCRenewRequest.modifyDocs}"
+										update="test_opnFrame"></p:commandButton>
+
+
+									<p:commandButton value="Machine Details"
+										action="#{approvePUCCRenewRequest.openMachineDetails}"
+										update="machineDtls_Frame"></p:commandButton>
+
+									<p:commandButton value="View PCB Verified Document"
+										rendered="#{approvePUCCRenewRequest.pcb_verificate_document_upload_required}"
+										action="#{approvePUCCRenewRequest.modifyPCBDocs}"
+										update="test_opnFrame"></p:commandButton>
+
+									<p:commandButton value="View Site Verified  Document"
+										rendered="#{approvePUCCRenewRequest.site_verificate_document_upload_required}"
+										action="#{approvePUCCRenewRequest.modifySiteVerifyDocs}"
+										update="test_opnFrame"></p:commandButton>
+
+								</p:column>
+							</p:row>
+
+
+
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton
+										value="#{approvePUCCRenewRequest.approveBtnDesc}"
+										rendered="#{approvePUCCRenewRequest.puccApproveUserBtnRandered}"
+										action="#{approvePUCCRenewRequest.approvepuccUserDtls}"
+										update=":formapprovePUCCRenewRequest,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+									<p:commandButton
+										value="Revert"
+										rendered="#{approvePUCCRenewRequest.puccRejectUserBtnRandered}"
+										action="#{approvePUCCRenewRequest.rejectPuccUserDtls}"
+										update=":formapprovePUCCRenewRequest,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+								</p:column>
+							</p:row>
+
+						</p:panelGrid>
+
+
+					</p:dialog>
+
+
+
+
+
+					<p:dialog header="MACHINE DETAILS" widgetVar="multiCarDialog1"
+						style="max-height:600px;overflow:auto" modal="true"
+						id="multiCarDetail1" responsive="true" showEffect="fade"
+						hideEffect="fade" resizable="true">
+						<p:messages id="messagesDialog1" showDetail="true"
+							showSummary="false" autoUpdate="true" closable="true" />
+
+						<p:panelGrid id="machineDtls_Frame">
+							<ui:repeat
+								value="#{approvePUCCRenewRequest.deviceAmcDetailsToList}"
+								var="deviceAmcDetailsTo">
+								<p:row>
+									<p:column colspan="6"
+										style="font-weight: bold; font-size:12px; text-align: center;">
+										<p:outputLabel value="Machine Type:" />
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.pucMachineTypeDesc}">
+										</p:outputLabel>
+									</p:column>
+
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.manufacturerName}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.manufacturerName}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.modelName}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.model}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.serialNumber}" />
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.machineserialNo}" />
+									</p:column>
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.typeApprovalAgencyDesc}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.nameOfApprovingAgency}">
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.typeApprovalNumber}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.typeApprovalNo}">
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.type_approval_valid_from}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.approvingDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.type_approval_valid_upto}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.typeApprovingUptoDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.amcDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.amcDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.amcExpiryDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{deviceAmcDetailsTo.amcExpiryDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+
+
+								<p:row>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.machineCalibrationFromDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.machineCalibrationFromDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+									<p:column style="font-weight: bold; font-size:11px;">
+										<p:outputLabel value="#{msg.machineCalibrationToDate}" />
+									</p:column>
+									<p:column colspan="2"
+										style="font-weight: bold; font-size:11px;">
+										<p:outputLabel
+											value="#{deviceAmcDetailsTo.machineCalibrationToDate}">
+											<f:convertDateTime pattern="dd-MMM-yyyy" />
+										</p:outputLabel>
+									</p:column>
+
+								</p:row>
+								<h:panelGroup
+									rendered="#{approvePUCCRenewRequest.center_machine_purchase_dtRandered}">
+
+									<p:row>
+										<p:column colspan="6"
+											style="font-weight: bold; font-size:12px; text-align: center;">
+											<p:outputLabel value="#{msg.center_machine_purchase_dt}:" />
+											<p:outputLabel
+												value="#{deviceAmcDetailsTo.center_machine_purchase_dt}">
+												<f:convertDateTime pattern="dd-MMM-yyyy" />
+											</p:outputLabel>
+										</p:column>
+
+
+									</p:row>
+								</h:panelGroup>
+							</ui:repeat>
+
+						</p:panelGrid>
+					</p:dialog>
+
+					<p:dialog widgetVar="ifrmDlg" modal="true" header="Upload Document">
+						<p:ajax event="close" />
+						<p:outputPanel id="test_opnFrame">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<iframe id="iframeCenter" src="#{approvePUCCRenewRequest.url}"
+										height="600" width="1200" frameborder="0" scrolling="auto"
+										marginheight="1" marginwidth="1"> </iframe>
+								</div>
+
+							</div>
+
+						</p:outputPanel>
+					</p:dialog>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

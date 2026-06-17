@@ -1,0 +1,1004 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this template, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+
+<h:head>
+	<h:outputStylesheet library="css" name="layout.css" />
+	<h:outputStylesheet library="bootstrap-3.3.1" name="css/bootstrap.css" />
+</h:head>
+
+
+<h:body>
+
+	<div class="container main-print-bg2">
+		<h:form prependId="false" id="ownerDisclaimerId">
+			<div class="row pad-all">
+				<div class="col-md-12 center-position">
+					<p:commandButton id="back" value="Back" ajax="false"
+						action="#{pucCertificateNew.forwordHome}"
+						icon="ui-icon-arrowreturnthick-1-w" styleClass="display-none" />
+					<p:commandButton onclick="window.print();" value="Print"
+						ajax="false" styleClass="display-none" />
+
+				</div>
+			</div>
+
+			<div class="row pad-all">
+				<div class="col-md-12 center-position">
+					<h4>
+						<h:outputText value="#{msghin.form59}" />
+					</h4>
+
+				</div>
+				<div class="col-md-12 center-position pad-all">
+					<h:outputText value="#{msghin.SeeRules115}" />
+				</div>
+
+
+			</div>
+
+
+			<div class="row line-bot">
+				<div class="col-md-6 border side-w">
+					<div class="row pad-all">
+						<div class="col-md-12 dialogTitle-text  underline-text">
+							<h:outputText value="#{msghin.polutionCertificate}" />
+						</div>
+						<div class="col-md-12 print-top-heading2">
+							<h:outputText value="#{msghin.authorisedBy}:" />
+						</div>
+						<div class="col-md-12">
+							<h:outputText
+								value="#{pucCertificateNew.stateName}  #{msghin.governmentOf}"
+								styleClass=" print-top-heading2 " />
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+
+			<div class="row line-bot border">
+				<div class="col-md-9">
+
+					<table width="100%" border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td width="70%" align="right" valign="top"><table
+									width="100%" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col-md-3"
+													style="width: 30% !important; float: left;">
+													<h:outputText value="#{msghin.date}" escape="false" />
+												</div>
+												<div class="col-md-1 font-bold "
+													style="width: 5% !important; float: left;">:</div>
+												<div class="col-md-3 "
+													style="width: 35% !important; float: left;">
+													<p:outputLabel
+														value="#{pucCertificateNew.issuePuccTo.opDate}">
+														<f:convertDateTime pattern="dd/MM/yyyy" />
+													</p:outputLabel>
+												</div>
+
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col-md-3"
+													style="width: 30% !important; float: left;">
+													<h:outputText value="#{msghin.time}" rendered="true"
+														escape="false" />
+												</div>
+												<div class="col-md-1 font-bold "
+													style="width: 5% !important; float: left;">:</div>
+												<div class="col-md-3 "
+													style="width: 35% !important; float: left;">
+													<p:outputLabel
+														value="#{pucCertificateNew.issuePuccTo.opDate}">
+														<f:convertDateTime pattern="HH:mm:ss a" />
+													</p:outputLabel>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="row">
+												<div class="col-md-3"
+													style="width: 30% !important; float: left;">
+													<h:outputText value="#{msghin.upto}" />
+												</div>
+												<div class="col-md-1 font-bold "
+													style="width: 5% !important; float: left;">:</div>
+												<div class="col-md-3 "
+													style="width: 35% !important; float: left;">
+													<p:outputLabel
+														value="#{pucCertificateNew.issuePuccTo.pucc_upto}">
+														<f:convertDateTime pattern="dd/MM/yyyy" />
+													</p:outputLabel>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</table></td>
+							<td width="30%" align="right">
+								<div class="row right-position">
+									<div class="col-md-8"></div>
+									<div class="col-md-4 right-position font-bold ">
+
+										<pe:qrCode id="qrCodeElem"
+											renderMethod="#{pucCertificateNew.renderMethod}"
+											renderMode="#{pucCertificateNew.mode}"
+											label="#{pucCertificateNew.label}"
+											text="#{pucCertificateNew.text}"
+											size="#{pucCertificateNew.size}"
+											fillColor="#{pucCertificateNew.fillColor}" fontName="Ubuntu"
+											fontColor="#000000" ecLevel="H" radius="0.5" />
+
+									</div>
+
+
+
+								</div>
+							</td>
+
+						</tr>
+					</table>
+
+
+
+
+
+
+
+				</div>
+
+
+
+			</div>
+
+
+			<div class="row line-bot border">
+
+
+				<div class="col-md-12 ">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.CertificateSLNo}" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificateNew.issuePuccTo.pucc_certificate_no}" />
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.RegistrationNo}" rendered="true"
+								styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.regn_no}" />
+						</div>
+					</div>
+
+
+
+				</div>
+				<div class="col-md-12">
+
+
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.DateofRegistration}" styleClass="" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.registrationDate}">
+								<f:convertDateTime pattern="dd/MMM/yyyy" />
+							</p:outputLabel>
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.Month_YearofManufacturing}"
+								styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText
+								value="#{pucCertificateNew.manuMonth}-#{pucCertificateNew.manuYear}" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-12">
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.ValidMobileNumber}" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{pucCertificateNew.maskMobile}" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.EmissionNorms}" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.norms_desc}" />
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.Fuel}" styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.fuel_desc}" />
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.PUCCode}" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="#{pucCertificateNew.issuePuccTo.pucc_centre_code}" />
+						</div>
+					</div>
+
+
+
+				</div>
+				<div class="col-md-12">
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.GSTIN}" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel value="#{pucCertificateNew.puccCentreTo.gstNo}" />
+						</div>
+					</div>
+
+				</div>
+				<div class="col-md-12">
+
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.Fees}" styleClass="" escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<p:outputLabel
+								value="Rs.#{pucCertificateNew.issuePuccTo.strFees}">
+
+							</p:outputLabel>
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-md-12">
+
+					<div class="row print-heading-certificate">
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText value="#{msghin.MILobservation}" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-1 font-bold"
+							style="width: 5% !important; float: left;">:</div>
+						<div class="col-md-5" style="width: 40% !important; float: left;">
+							<h:outputText rendered="#{pucCertificateNew.milObservation}"
+								value="Yes" />
+							<h:outputText rendered="#{!pucCertificateNew.milObservation}"
+								value="No" />
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+
+
+			<div class="row line-bot border">
+
+				<div class="col-md-6 "
+					style="width: 50%; float: left; font-size: 14px; text-align: center !important; padding-top: 25px;">
+					<h:outputText value="#{msghin.VehiclePhoto}" styleClass=""
+						escape="false" />
+					<br></br>
+					<h:outputText value="#{msghin.VehiclePhoto1}" styleClass=" "
+						escape="false" />
+				</div>
+
+				<div class="col-md-6 border photo-size"
+					style="width: 50%; float: left;">
+
+
+					<p:graphicImage id="img1" stream="false"
+						value="#{pucCertificateNew.issuePuccTo.uploadedPictureStream}"
+						style="width:229px!important; height:111px!important;" />
+
+				</div>
+			</div>
+
+
+			<div class="row line-bot border">
+
+				<div class="col-md-12 print-heading2">
+
+					<table id="customers2">
+						<tr align="center" class="">
+							<td width="13%" class="print-sert-head-hin"><h:outputText
+									value="#{msghin.slno}" styleClass="font-bold" escape="false" /></td>
+							<td width="20%" class="print-sert-head-hin"><h:outputText
+									value="#{msghin.Pollutantasapplicable}" styleClass="font-bold"
+									escape="false" /></td>
+							<td width="17%" class="print-sert-head-hin"><h:outputText
+									value="#{msghin.Unitsasapplicable}" styleClass="font-bold"
+									escape="false" /></td>
+							<td width="14%" class="print-sert-head-hin"><h:outputText
+									value="#{msghin.Emissionlimits}" styleClass="font-bold"
+									escape="false" /></td>
+							<td width="14%" class="print-sert-head-hin"><h:outputText
+									value="#{msghin.MeasuredValueupto2decimalplaces}"
+									styleClass="font-bold" escape="false" /></td>
+						</tr>
+						<tr align="center">
+							<td class="print-table-f">1</td>
+							<td class="print-table-f">2</td>
+							<td class="print-table-f">3</td>
+							<td class="print-table-f">4</td>
+							<td class="print-table-f">5</td>
+						</tr>
+						<tr align="center">
+							<td rowspan="2" class="print-table-f"><h:outputText
+									value="#{msghin.IdlingEmissions}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.CarbonMonoxide}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.percentage}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.idlingEmissionsCarbonMonoxidePrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.idlingEmissionsCarbonMonoxideMeasured}" /></td>
+						</tr>
+						<tr align="center">
+
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.Hydrocarbon}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.ppm}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.idlingEmissionsHydrocarbonPrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.idlingEmissionsHydrocarbonMeasured}" /></td>
+						</tr>
+
+
+						<tr align="center">
+							<td rowspan="3" class="print-table-f"><h:outputText
+									value="#{msghin.Highidlingemission}" styleClass=""
+									escape="false" /></td>
+							<td class="print-table-f"><h:outputText value="#{msghin.CO}"
+									styleClass="" escape="false" /></td>
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.percentage}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.highIdlingEmissionsCarbonMonoxidePrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.highIdlingEmissionsCarbonMonoxideMeasured}" /></td>
+						</tr>
+						<tr align="center">
+
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.RPM}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.RPM}" styleClass="" escape="false" /></td>
+							<td class="print-table-f">2500 ± 200</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.highIdlingEmissionsRPMMeasured}" /></td>
+						</tr>
+						<tr align="center">
+
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.Lambda}" styleClass="" escape="false" /></td>
+							<td class="print-table-f">-</td>
+							<td class="print-table-f">1 ± 0.03</td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.highIdlingEmissionsLambdaMeasured}" /></td>
+						</tr>
+
+						<tr align="center">
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.SmokeDensity}" styleClass="" escape="false" /></td>
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.Lightabsorptioncoefficient}" styleClass=""
+									escape="false" /></td>
+							<td class="print-table-f"><h:outputText
+									value="#{msghin.LightabsorptioncoefficientUnit}" styleClass=""
+									escape="false" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.lightAbsorptionCofeeicientPrescribed}" /></td>
+							<td class="print-table-f"><p:outputLabel
+									value="#{pucCertificateNew.lightAbsorptionCofeeicientMeasured}" /></td>
+						</tr>
+
+
+
+
+
+						<tr align="center">
+							<td colspan="5" class="print-sert-head">
+								<div class="center-position ">
+									<h5>
+										<h:outputText value="#{msghin.footerdeclration}" styleClass=""
+											escape="false" />
+									</h5>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+			</div>
+
+
+			<div class="row line-bot border">
+
+				<div class="col-md-12">
+					<h5>
+						<h:outputText value="#{msghin.footerdeclration1}" styleClass=""
+							escape="false" />
+					</h5>
+				</div>
+
+			</div>
+
+			<h:panelGroup rendered="#{pucCertificateNew.cert_op_singn_pnl}">
+				<div class="row">
+					<div class="col-md-6 border side-w">
+						<div class="row pad-all">
+							<div class="col-md-12 print-top-heading2 ">
+								<h:outputText value="#{msghin.AuthorisedSignaturewithstamp}"
+									styleClass="" escape="false" />
+								<br></br> <br></br>
+								<h:outputText value="#{msghin.stampSize}" styleClass=""
+									escape="false" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+
+
+			<h:panelGroup rendered="#{!pucCertificateNew.cert_op_singn_pnl}">
+				<div class="row">
+					<div class="col-md-6  side-w">
+						<div class="row pad-all">
+							<br></br> <br></br> <br></br> <br></br> 
+							
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+
+
+
+			<div class="clear"></div>
+			<div style="margin-top: 10px;"></div>
+
+
+			<div class="container mar-top-10">
+
+				<h:panelGroup rendered="#{pucCertificateNew.from59aRandered}">
+					<br></br>
+					<br></br>
+					<br></br>
+
+					<div class="row pad-all">
+						<div class="col-md-12 center-position font-bold">
+							<h:outputText value="#{msghin.Form59A}" styleClass=""
+								escape="false" />
+						</div>
+						<div class="col-md-12 center-position font-bold">
+							<h:outputText value="#{msghin.rules_115_2}" styleClass=""
+								escape="false" />
+						</div>
+					</div>
+
+
+
+
+
+					<div class="row line-bot">
+						<div class="col-md-6 border side-w">
+							<div class="row pad-all">
+								<div class="col-md-12 dialogTitle-text font-bold underline-text">
+									<h:outputText value="#{msghin.PollutionUnderControlR1}" />
+								</div>
+								<div class="col-md-12 dialogTitle-text ">
+
+									<h:outputText value="#{msghin.PollutionUnderControlR}"
+										styleClass="font-bold" escape="false" />
+								</div>
+
+								<div class="col-md-12 dialogTitle-text ">
+									<h:outputText
+										value="#{pucCertificateNew.stateName}  #{msghin.governmentOf}"
+										styleClass=" print-top-heading2 font-bold" />
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+
+					<div class="row line-bot border">
+						<div class="col-md-9">
+
+							<div class="row">
+								<div class="col-md-3"
+									style="width: 35% !important; float: left;">
+									<h:outputText value="#{msghin.date}" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold "
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-3 "
+									style="width: 35% !important; float: left;">
+									<p:outputLabel value="#{pucCertificateNew.issuePuccTo.opDate}">
+										<f:convertDateTime pattern="dd/MM/yyyy" />
+									</p:outputLabel>
+								</div>
+
+							</div>
+
+							<div class="row">
+								<div class="col-md-3"
+									style="width: 35% !important; float: left;">
+									<h:outputText value="#{msghin.time}" rendered="true"
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold "
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-3 "
+									style="width: 35% !important; float: left;">
+									<p:outputLabel value="#{pucCertificateNew.issuePuccTo.opDate}">
+										<f:convertDateTime pattern="HH:mm:ss a" />
+									</p:outputLabel>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-3"
+									style="width: 35% !important; float: left;">
+									<h:outputText value="#{msghin.upto}" />
+								</div>
+								<div class="col-md-1 font-bold "
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-3 "
+									style="width: 35% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificateNew.issuePuccTo.pucc_upto}">
+										<f:convertDateTime pattern="dd/MM/yyyy" />
+									</p:outputLabel>
+								</div>
+							</div>
+
+						</div>
+
+
+
+					</div>
+
+
+					<div class="row line-bot border">
+
+
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.CertificateSLNo}" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificateNew.issuePuccTo.pucc_certificate_no}" />
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.RegistrationNo}" rendered="true"
+										styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.regn_no}" />
+								</div>
+							</div>
+
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.DateofRegistration}"
+										styleClass="" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.registrationDate}">
+										<f:convertDateTime pattern="dd/MMM/yyyy" />
+									</p:outputLabel>
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.Month_YearofManufacturing}"
+										styleClass="" escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText
+										value="#{pucCertificateNew.manuMonth}-#{pucCertificateNew.manuYear}" />
+								</div>
+							</div>
+
+
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.ValidMobileNumber}" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{pucCertificateNew.maskMobile}" />
+								</div>
+							</div>
+						</div>
+
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.EmissionNorms}" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.norms_desc}" />
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.Fuel}" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificateNew.issuePuccTo.ownerDetailsTo.fuel_desc}" />
+								</div>
+							</div>
+
+
+						</div>
+						<div class="col-md-12">
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.PUCCode}" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="#{pucCertificateNew.issuePuccTo.pucc_centre_code}" />
+								</div>
+							</div>
+
+
+
+						</div>
+						<div class="col-md-12">
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.GSTIN}" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel value="#{pucCertificateNew.puccCentreTo.gstNo}" />
+								</div>
+							</div>
+
+						</div>
+						<div class="col-md-12">
+
+
+							<div class="row print-heading-certificate">
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<h:outputText value="#{msghin.Fees}" styleClass=""
+										escape="false" />
+								</div>
+								<div class="col-md-1 font-bold"
+									style="width: 5% !important; float: left;">:</div>
+								<div class="col-md-5"
+									style="width: 40% !important; float: left;">
+									<p:outputLabel
+										value="Rs.#{pucCertificateNew.issuePuccTo.strFees}">
+
+									</p:outputLabel>
+								</div>
+							</div>
+
+
+						</div>
+
+					</div>
+
+
+
+					<div class="row line-bot border">
+
+						<div class="col-md-12 print-heading2">
+
+							<table id="customers2">
+
+								<tr align="center">
+									<td width="100%" colspan="2" class="print-sert-head1"><h:outputText
+											value="#{msghin.PUCrejectionreasons}" styleClass=""
+											escape="false" /></td>
+
+								</tr>
+
+								<tr align="center">
+									<td width="20%" class="print-sert-head1"><h:outputText
+											value="#{msghin.MILONR}" styleClass="" escape="false" /></td>
+									<td width="80%" class="print-sert-head1"><h:outputText
+											value="#{msghin.MilonReason}" styleClass="" escape="false" />
+									</td>
+
+								</tr>
+								<tr align="center">
+									<td class="print-sert-head1"><h:outputText
+											value="#{msghin.EmissionValues}" styleClass="" escape="false" />
+									</td>
+									<td class="print-sert-head1"><h:outputText
+											value="#{msghin.EmissionValuesReason}" styleClass=""
+											escape="false" /></td>
+								</tr>
+
+							</table>
+						</div>
+
+					</div>
+
+
+					<div class="row line-bot ">
+
+						<div class="col-md-12">
+							<h5>
+								<h:outputText value="#{msghin.advice}" styleClass=""
+									escape="false" />
+							</h5>
+						</div>
+
+					</div>
+
+					<div class="row line-bot border">
+
+						<div class="col-md-12">
+							<h5>
+								<h:outputText value="#{msghin.declarationR}" styleClass=""
+									escape="false" />
+							</h5>
+						</div>
+
+					</div>
+
+					<div class="row line-bot border">
+
+						<div class="col-md-12">
+							<h5>
+								<h:outputText value="#{msghin.declarationR1}" styleClass=""
+									escape="false" />
+							</h5>
+						</div>
+
+					</div>
+
+
+
+
+					<div class="row line-bot border">
+
+						<div class="col-md-12">
+							<h5>
+								<h:outputText value="#{msghin.footerdeclration1}" styleClass=""
+									escape="false" />
+							</h5>
+						</div>
+
+					</div>
+<h:panelGroup rendered="#{pucCertificateNew.cert_op_singn_pnl}">
+					<div class="row line-bot">
+						<div class="col-md-6 border side-w">
+							<div class="row pad-all">
+								<div class="col-md-12 print-top-heading2 ">
+									<h:outputText value="#{msghin.AuthorisedSignaturewithstamp}"
+										styleClass="" escape="false" />
+									<br></br>
+									<h:outputText value="#{msghin.optionalState}" styleClass=""
+										escape="false" />
+									<br></br>
+									<h:outputText value="#{msghin.stampSize}" styleClass=""
+										escape="false" />
+								</div>
+							</div>
+						</div>
+					</div>
+
+</h:panelGroup>
+
+					<div class="row line-bot border">
+
+						<div class="col-md-6 "
+							style="width: 50%; float: left; font-size: 14px; text-align: center !important; padding-top: 25px;">
+							<h:outputText value="#{msghin.VehiclePhoto11}" styleClass=""
+								escape="false" />
+							<br></br>
+							<h:outputText value="#{msghin.VehiclePhoto12}" styleClass=""
+								escape="false" />
+						</div>
+
+						<div class="col-md-6 border photo-size"
+							style="width: 50%; float: left;">
+
+
+							<p:graphicImage id="img4" stream="false"
+								value="#{pucCertificateNew.issuePuccTo.uploadedPictureStream1}"
+								style="width:229px!important; height:111px!important;" />
+
+						</div>
+					</div>
+
+				</h:panelGroup>
+
+
+
+			</div>
+
+
+
+
+
+
+
+			<!-- */Test*/-->
+
+
+		</h:form>
+	</div>
+</h:body>
+</html>

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+	<h:body>
+		<div class="container-fluid mar-all ">
+			<h:form id="formRtoWiseSummary" style="width: 100%"
+					prependId="false">
+				<p:panel id="panel">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="#{msg.rtoWiseSummaryHeading}">
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+										<div class="ui-grid-row">
+											<h:panelGroup rendered="#{rtoWiseSummary.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section">
+													 <p:outputLabel	for="stateCode" value="#{msg.state}" />
+													</label>
+												<p:selectOneMenu id="stateCode" rendered="#{rtoWiseSummary.stateRandared}"
+															value="#{rtoWiseSummary.stateCode}"
+															filter="true" filterMatchMode="startsWith">
+													<p:ajax	listener="#{rtoWiseSummary.onStateChange}"
+														update="formRtoWiseSummary" />
+													<f:selectItems value="#{rtoWiseSummary.stateMap}" />
+												</p:selectOneMenu>
+											</div>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{rtoWiseSummary.officeRandared}">
+											<div class="ui-grid-col-12 ">
+												<label class="field-label resp-label-section"> 
+												<p:outputLabel for="officeCode" value="#{msg.rtoOffice}" />
+												</label>
+											<p:selectOneMenu id="officeCode" value="#{rtoWiseSummary.officeCode}"
+															disabled="#{rtoWiseSummary.selectOfficeLock}"
+															filter="true" filterMatchMode="startsWith">
+												<p:ajax	listener="#{rtoWiseSummary.onOfficeChange}"
+															update="formRtoWiseSummary" />
+												<f:selectItems value="#{rtoWiseSummary.officeMap}" />
+											</p:selectOneMenu>
+										</div>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{rtoWiseSummary.puccCenterRandared}">
+										<div class="ui-grid-col-12">
+											<label class="field-label resp-label-section"> 
+											<p:outputLabel for="puccCenter" value="#{msg.pucCenter}" />
+											</label>
+										<p:selectOneMenu id="puccCenter" value="#{rtoWiseSummary.puccCenterCode}"
+														disabled="#{rtoWiseSummary.selectCenterLock}"
+															filter="true" filterMatchMode="startsWith">
+											<p:ajax listener="#{rtoWiseSummary.onPollutionCenterChange}"
+														update="formRtoWiseSummary" />
+											<f:selectItems var="entry" value="#{rtoWiseSummary.puccCenterMap.entrySet()}"
+															itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+										</p:selectOneMenu>
+									</div>
+								</h:panelGroup>
+							</div>
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<label class="field-label resp-label-section"> 
+									<p:outputLabel rendered="#{rtoWiseSummary.pollutionCheckReportFromDateRandered}"
+												for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+									</label>
+									<p:calendar id="fromDate" navigator="true" required="true"
+														requiredMessage="from date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true"
+														maxdate="#{rtoWiseSummary.puccFromMaxDate}"
+														rendered="#{rtoWiseSummary.pollutionCheckReportFromDateRandered}"
+														value="#{rtoWiseSummary.puccFrom}">
+										<p:ajax event="dateSelect"
+												listener="#{rtoWiseSummary.onDateSelect}"
+												update="uptoDate" />
+									</p:calendar>
+								</div>
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															rendered="#{rtoWiseSummary.pollutionCheckReportUptoDateRandered}"
+															for="uptoDate"
+															value="#{msg.pollutionCheckReportUptoDate}" />
+													</label>
+													<p:calendar id="uptoDate" navigator="true" required="true"
+														requiredMessage="To date is required"
+														pattern="dd/MMM/yyyy" readonlyInput="true"
+														maxdate="#{rtoWiseSummary.puccFromMaxDateOneMonth}"
+														mindate="#{rtoWiseSummary.puccFromMinDate}"
+														rendered="#{rtoWiseSummary.pollutionCheckReportUptoDateRandered}"
+														value="#{rtoWiseSummary.puccUpto}">
+													</p:calendar>
+												</div>
+											</div>
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															value="#{rtoWiseSummary.dateSelectionHeading}" />
+													</label>
+												</div>
+											</div>
+											<ui:remove>
+											<div class="ui-grid-row center-position ">
+												<div class="ui-grid-col-12">
+													<h:panelGrid columns="2" style="margin-bottom:10px" >
+												        <p:outputLabel for="reportType" value="Select Report Type :" />
+											        	<p:selectOneRadio id="reportType" value="#{rtoWiseSummary.reportType}" unselectable="true">
+											            	<f:selectItem itemLabel="Summary Report" itemValue="1" />
+												            <f:selectItem itemLabel="Detailed Report" itemValue="2" />
+												        </p:selectOneRadio>
+												    </h:panelGrid>
+												</div>
+											</div>
+											</ui:remove>
+											<div
+												class="ui-grid-row center-position bottom-space top-space">
+												<div class="ui-grid-col-12">
+													<p:commandButton value="Get Details" id="saveBtn"
+														action="#{rtoWiseSummary.getDetails}"
+														update="formRtoWiseSummary">
+													</p:commandButton>
+													<p:commandButton value="#{msg.resetBtn}" ajax="false"
+														action="#{rtoWiseSummary.reset}"
+														update=":formRtoWiseSummary">
+													</p:commandButton>
+													<p:commandButton rendered = "#{rtoWiseSummary.summeryReportRandered}"
+														value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{rtoWiseSummary.downloadPucCertificate}">
+														<p:fileDownload value="#{rtoWiseSummary.file}" />
+													</p:commandButton>
+												</div>
+											</div>
+											<h:panelGroup
+												rendered="#{rtoWiseSummary.summeryReportRandered}">
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<p:dataTable id="stateSummeryReportId" var="puccSummery"
+															rendered="#{rtoWiseSummary.stateColumnRandered}"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															filteredValue="#{rtoWiseSummary.filterStateWiseSummaryToList}"
+															value="#{rtoWiseSummary.stateWiseSummaryToList}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel value="#{rtoWiseSummary.reportHeading}" />
+															</f:facet>
+															<p:column headerText="S. No.">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+															<p:column headerText="State Name"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.descr}">
+																<h:outputText value="#{puccSummery.descr}" />
+															</p:column>
+															<p:column headerText="Total Fees Collected"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.totalFees}">
+																<h:outputText value="#{puccSummery.totalFees}" />
+															</p:column>
+															<p:column headerText="No. of Certificate Issued">
+																<h:outputText value="#{puccSummery.count}" />
+															</p:column>
+															<p:column headerText="No. of Passed Certificate">
+																<h:outputText value="#{puccSummery.passedPUC}" />
+															</p:column>
+															<p:column headerText="No. of Failed Certificate">
+																<h:outputText value="#{puccSummery.failedPUC}" />
+															</p:column>
+															<f:facet name="footer">
+																<h:commandLink id="excel1" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="stateSummeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{rtoWiseSummary.printExcelFile}" />
+																</h:commandLink>
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="stateSummeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{rtoWiseSummary.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+														</p:dataTable>
+														<p:dataTable id="rtoSummeryReportId" var="puccSummery"
+															rendered="#{rtoWiseSummary.officeColumnRandered}"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															filteredValue="#{rtoWiseSummary.filterRtoWiseSummaryToList}"
+															value="#{rtoWiseSummary.rtoWiseSummaryToList}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel value="#{rtoWiseSummary.reportHeading}" />
+															</f:facet>
+															<p:column headerText="S. No.">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+															<p:column headerText="Office Name"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.offName}">
+																<h:outputText value="#{puccSummery.offName}" />
+															</p:column>
+															<p:column headerText="Total Fees Collected"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.totalFees}">
+																<h:outputText value="#{puccSummery.totalFees}" />
+															</p:column>
+															<p:column headerText="No. of Certificate">
+																<h:outputText value="#{puccSummery.count}" />
+															</p:column>
+															<p:column headerText="No. of Passed Certificate">
+																<h:outputText value="#{puccSummery.passedPUC}" />
+															</p:column>
+															<p:column headerText="No. of Failed Certificate">
+																<h:outputText value="#{puccSummery.failedPUC}" />
+															</p:column>
+															<f:facet name="footer">
+																<h:commandLink id="excel1" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="rtoSummeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{rtoWiseSummary.printExcelFile}" />
+																</h:commandLink>
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="rtoSummeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{rtoWiseSummary.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+														</p:dataTable>
+														<p:dataTable id="pucCenterSummeryReportId" var="puccSummery"
+															rendered="#{rtoWiseSummary.centerColumnRandered}"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															filteredValue="#{rtoWiseSummary.filterPucCenterWiseSummaryToList}"
+															value="#{rtoWiseSummary.pucCenterWiseSummaryToList}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel value="#{rtoWiseSummary.reportHeading}" />
+															</f:facet>
+															<p:column headerText="S. No.">
+																<h:outputText value="#{index + 1}" />
+															</p:column>
+															<p:column headerText="PUC Center Name"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.descr}">
+																<h:outputText value="#{puccSummery.descr}" />
+															</p:column>
+															<p:column headerText="Total Fees Collected"
+																filterMatchMode="contains"
+																filterBy="#{puccSummery.totalFees}">
+																<h:outputText value="#{puccSummery.totalFees}" />
+															</p:column>
+															<p:column headerText="No. of Certificate Issued">
+																<h:outputText value="#{puccSummery.count}" />
+															</p:column>
+															<p:column headerText="No. of Passed Certificate">
+																<h:outputText value="#{puccSummery.passedPUC}" />
+															</p:column>
+															<p:column headerText="No. of Failed Certificate">
+																<h:outputText value="#{puccSummery.failedPUC}" />
+															</p:column>
+															<f:facet name="footer">
+																<h:commandLink id="excel1" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="pucCenterSummeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		postProcessor="#{rtoWiseSummary.printExcelFile}" />
+																</h:commandLink>
+																<h:commandLink id="pdf1" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="pucCenterSummeryReportId"
+																		fileName="PuccRegisterVehicleDtlsReport"
+																		preProcessor="#{rtoWiseSummary.printPDFFile}" />
+																</h:commandLink>
+															</f:facet>
+														</p:dataTable>
+														
+													</div>
+												</div>
+											</h:panelGroup>
+											<div
+												class="ui-grid-row center-position bottom-space top-space">
+												<div class="ui-grid-col-12">
+													<p:commandButton ajax="false" value="#{msg.update}"
+														rendered="#{rtoWiseSummary.puccUserDtlsRandared}"
+														action="#{rtoWiseSummary.UpdateUserDtls}"
+														update=":formRtoWiseSummary,:menuForm"></p:commandButton>
+													<p:commandButton value="#{msg.resetBtn}" ajax="false"
+														rendered="#{rtoWiseSummary.puccUserDtlsRandared}"
+														action="#{rtoWiseSummary.reset}"
+														update=":formRtoWiseSummary,:menuForm"></p:commandButton>
+												</div>
+											</div>
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+					</p:panel>
+					<p:blockUI block="panel" trigger="saveBtn">
+						<h:graphicImage library="resources"
+							name="images/ajax_loader_blue.gif" />
+					</p:blockUI>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

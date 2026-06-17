@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:head>
+			<title><ui:insert name="title">Edit Operator Details Request</ui:insert></title>
+
+		</h:head>
+
+
+
+
+		<h:body>
+			<div class="container-fluid">
+				<h:form id="editOperator" style="width: 100%" prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+
+							<div class="ui-grid-col-12">
+
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc"
+												header="EDIT OPERATOR DETAILS REQUEST">
+
+
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12 "></div>
+
+													</div>
+												</div>
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position   ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE  DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.centrecode}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{editOperator.puccCentreTo.pucc_centre_code}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterName}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.puccCentreTo.pucc_authorised_name}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.puccAuthorisedPerson}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{editOperator.puccCentreTo.pucc_authorised_Person}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucCenterAddress}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.puccCentreTo.puc_center_compete_address}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<h:outputText
+																	value="#{editOperator.puccCentreTo.valid_from}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.pucValidityUpto}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.puccCentreTo.valid_to}" />
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mobileNo}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.puccCentreTo.contactDtlsTo.mobileNumber}">
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.mailId}" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.puccCentreTo.contactDtlsTo.emailId}">
+																</p:outputLabel>
+
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.applicant_mobile_number}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.puccCentreTo.contactDtlsTo.applicant_mobile_number}">
+																</p:outputLabel>
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row"></div>
+													</div>
+												</div>
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position   ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE MACHINE DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Manufacturer Details" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="companyname"
+																	value="#{editOperator.machineCaliborationToAMCTable.manufacturerName}" />
+															</div>
+
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Model Name" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.model}" />
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Certification Number" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.typeApprovalNo}" />
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Serial Number" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.machineserialNo}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Valid From" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.approvingDate}" />
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Approval Valid to" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.typeApprovingUptoDate}" />
+															</div>
+
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Manufactrer Year" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.manufactureYear}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Lamba Test Capability" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.lamdaTestcapability}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Rectofication Details" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.rectoficationDetails}" />
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="Rectofication Type Approval No" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.rectoficationTypeApprovalNo}" />
+															</div>
+
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="BS NORM" />
+																</label>
+															</div>
+
+															<div class="ui-grid-col-8">
+																<p:outputLabel
+																	value="#{editOperator.machineCaliborationToAMCTable.bsNormsDesc}" />
+															</div>
+
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="bsNormsUptoDate" value="#{msg.bsNormsUptoDate}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-4">
+																<p:outputLabel id="bsNormsUptoDate"
+																	value="#{editOperator.machineCaliborationToAMCTable.bsNormsUptoDate}" />
+
+
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div class="ui-grid-row" style="margin-top: 15px;">
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="existingmachineAMCFrom"
+																		value="#{msg.existingmachineAMCFrom}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+
+																<p:outputLabel id="existingmachineAMCFrom"
+																	value="#{editOperator.machineCaliborationToAMCTable.amcDate}" />
+
+
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		for="existingmachineAMCTo"
+																		value="#{msg.existingmachineAMCTo}" />
+																</label>
+															</div>
+															<div class="ui-grid-col-8">
+																<p:outputLabel id="existingmachineAMCTo"
+																	value="#{editOperator.machineCaliborationToAMCTable.amcExpiryDate}" />
+
+
+
+															</div>
+														</div>
+													</div>
+												</div>
+
+
+
+
+												<div class="ui-grid">
+													<div class="ui-grid-row">
+														<div
+															class="ui-grid-col-12  center-position  ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all">
+															<h:outputText value="PUCC CENTRE OPERATOR DETAILS"
+																styleClass="dialogTitle-text" escape="false" />
+														</div>
+													</div>
+												</div>
+
+												<h:panelGroup>
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="Operator Name" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-1"></div>
+																<div class="ui-grid-col-4">
+																	<p:inputText id="operator_name" maxlength="30"
+																		autocomplete="off" onkeyup="makeCaps(this)"																			
+																		title="operator_name should be 30" required="true"
+																		value="#{editOperator.puccCentreTo.operator_name}"
+																		requiredMessage="operator_name can not be empty">
+																	</p:inputText>
+																</div>
+																<div class="ui-grid-col-2"></div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="Operator Education" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-1"></div>
+																<div class="ui-grid-col-4">
+																	<p:selectOneMenu id="operator_education" filter="true"
+																	onkeyup="makeCaps(this)"
+																		onchange=""  required="true"		
+																		filterMatchMode="startsWith"
+																		value="#{editOperator.puccCentreTo.operator_education_code}"
+																		requiredMessage="operator_Education can not be empty"
+																		style="width:150px">
+																		<f:selectItem itemLabel="Select Education"
+																			itemValue="999999" noSelectionOption="true" />
+																		<f:selectItems var="item"
+																			value="#{editOperator.educationList}"
+																			itemValue="#{item.value}" itemLabel="#{item.key}" />																		
+																	</p:selectOneMenu>
+																</div>
+																<div class="ui-grid-col-1"></div>
+
+															</div>
+														</div>
+													</div>
+
+
+
+													<div class="ui-grid-row field-label resp-label-section"
+														style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.operator_trained}" rendered="true"
+																		value="#{editOperator.puccCentreTo.operator_trained}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+
+																<div class="ui-grid-col-6">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.computer_hardware}" rendered="true"
+																		value="#{editOperator.puccCentreTo.computer_hardware}">
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-1"></div>
+
+															</div>
+														</div>
+
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-6">
+																	<p:selectBooleanCheckbox itemLabel="#{msg.software_os}"
+																		rendered="true"
+																		value="#{editOperator.puccCentreTo.software_os}">
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-5">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.software_office}" rendered="true"
+																		value="#{editOperator.puccCentreTo.software_office}">
+
+																	</p:selectBooleanCheckbox>
+
+																</div>
+																<div class="ui-grid-col-1"></div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row field-label resp-label-section"
+														style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5">
+																	<p:selectBooleanCheckbox itemLabel="#{msg.int_connect}"
+																		rendered="true"
+																		value="#{editOperator.puccCentreTo.int_connect}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-6">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.complain_register}" rendered="true"
+																		value="#{editOperator.puccCentreTo.complain_register}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+																<div class="ui-grid-col-1"></div>
+															</div>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-8">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.perking_space}" rendered="true"
+																		value="#{editOperator.puccCentreTo.perking_space}">
+
+																	</p:selectBooleanCheckbox>
+
+																</div>
+																<div class="ui-grid-col-1"></div>
+																<div class="ui-grid-col-1"></div>
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-row field-label resp-label-section"
+														style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<p:selectBooleanCheckbox
+																		itemLabel="#{msg.authority_latter}" rendered="true"
+																		value="#{editOperator.puccCentreTo.authority_latter}">
+
+																	</p:selectBooleanCheckbox>
+																</div>
+
+															</div>
+														</div>
+													</div>
+
+
+												</h:panelGroup>
+
+												<div class="ui-grid-row center-position "
+													style="margin-top: 15px;">
+													<div class="ui-grid-col-12  ">
+													<p:commandButton value="#{msg.save}" ajax="false"
+															action="#{editOperator.saveBtnClick}"
+															update="confirmDlg"	
+															rendered="#{editOperator.saveBtnRandared}"
+															id="submitBtn" >
+																														
+															</p:commandButton>
+														
+
+
+														<p:commandButton value="#{msg.resetBtn}"
+															rendered="#{editOperator.saveBtnRandared}" ajax="false"
+															action="#{editOperator.reset}"
+															update=":editOperator,:menuForm"></p:commandButton>
+													</div>
+												</div>
+												<p:commandButton value="(Upload Document)" immediate="true"
+													action="#{editOperator.openIframeForUploadDocument}"
+													styleClass="display-none font-bold" update="test_opnFrame,editOperator"
+													rendered="#{editOperator.uploadButtonRander}" />
+
+												<p:commandButton value="(View Document)" immediate="true"
+													action="#{editOperator.openIframeFoViewDocument}"
+													styleClass="display-none font-bold" update="test_opnFrameView,editOperator"
+													rendered="#{editOperator.viewDocumentRander}" />
+
+
+											</p:panel>
+											<p:dialog widgetVar="ifrmDlg" modal="true" id="dialog"
+												header="Upload Document">
+												<p:ajax event="close"
+													listener="#{editOperator.onCloseDialog}" 
+													
+													update="editOperator"
+													/>
+												<p:outputPanel id="test_opnFrame">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<iframe id="iframeCenter" src="#{editOperator.url}"
+																height="600" width="1200" frameborder="0"
+																scrolling="auto" marginheight="1" marginwidth="1">
+															</iframe>
+														</div>
+
+													</div>
+
+												</p:outputPanel>
+											</p:dialog>
+
+											<p:dialog widgetVar="ifrmDlgView" modal="true"
+												header="View Document">
+												<p:ajax event="close"
+												update="editOperator"
+												
+													 />
+												<p:outputPanel id="test_opnFrameView">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<iframe id="iframeCenterview" src="#{editOperator.postingUrl}"
+																height="600" width="1200" frameborder="0"
+																scrolling="auto" marginheight="1" marginwidth="1">
+															</iframe>
+														</div>
+
+													</div>
+
+												</p:outputPanel>
+											</p:dialog>
+											
+											
+											<p:confirmDialog widgetVar="confirmDlg" id="confirmDlg" 
+											header="Confirmation"
+												message="Are you sure you want to continue ?">
+												<p:commandButton value="Yes"
+										              ajax="false"
+													 action="#{editOperator.SaveUserDtls}"
+													update=":editOperator,:menuForm"
+													styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+												<p:commandButton value="No"   ajax="false"
+												action="#{editOperator.noBtnClick}"
+													styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+											</p:confirmDialog>
+											
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,938 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this template, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+
+<h:head>
+	<h:outputStylesheet library="css" name="layout.css" />
+	<h:outputStylesheet library="bootstrap-3.3.1" name="css/bootstrap.css" />
+</h:head>
+
+
+<h:body>
+	<h:panelGroup rendered="#{pucCertificate.imageUrlRandered}">
+		<div class="watermark">
+			<p:graphicImage library="images" name="#{pucCertificate.imageUrl}"
+				alt="Parivahan Sewa" class="img-responsive p-bg" />
+		</div>
+	</h:panelGroup>
+	<div class="container main-print-bg">
+		<h:form prependId="false" id="ownerDisclaimerId">
+
+			<div class="center-position bottom-space">
+
+
+				<p:commandButton id="back" value="Back" ajax="false"
+					action="#{pucCertificate.forwordHome}"
+					icon="ui-icon-arrowreturnthick-1-w" styleClass="display-none" />
+				<p:commandButton onclick="window.print();" value="Print"
+					ajax="false" styleClass="display-none" />
+			</div>
+			<div class="ui-grid">
+
+				<div class="ui-grid-row">
+					<div class="ui-grid-col-12  ">
+
+						<div class="ui-grid-col-10 pad-left-15 ">
+
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12  center-position">
+									<h:outputText value="POLLUTION UNDER CONTROL CERTIFICATE"
+										styleClass="print-heading2" escape="false" />
+									<h:outputText value="#{pucCertificate.applicationHeading}"
+										styleClass="font-bold  dialogTitle-text " escape="false" />
+								</div>
+
+
+							</div>
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12  center-position">
+									<h:outputText value="#{pucCertificate.authorisedByHeading}"
+										styleClass="font-bold  dialogTitle-text " escape="false" />
+
+								</div>
+
+							</div>
+
+
+
+
+
+
+
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12 center-position">
+									<h:outputText value="Authorised By: " rendered="false"
+										styleClass="font-bold  dialogTitle-text" escape="false" />
+									<h:outputText value="#{pucCertificate.stateHeading}"
+										styleClass="font-bold  dialogTitle-text " />
+								</div>
+
+
+							</div>
+
+
+						</div>
+
+						<div class="ui-grid-col-2  left-position ">
+							<div class="ui-grid-row">
+
+								<div class="ui-grid-col-12 p-bar ">
+									<pe:qrCode id="qrCodeElem"
+										renderMethod="#{pucCertificate.renderMethod}"
+										renderMode="#{pucCertificate.mode}"
+										label="#{pucCertificate.label}" text="#{pucCertificate.text}"
+										size="#{pucCertificate.size}"
+										fillColor="#{pucCertificate.fillColor}" fontName="Ubuntu"
+										fontColor="#000000" ecLevel="H" radius="0.5" />
+
+								</div>
+							</div>
+
+						</div>
+
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<!-- */Test*/-->
+
+
+			<div class="ui-grid-row">
+
+
+				<div class="ui-grid-col-12">
+
+					<div class="ui-grid-col-6">
+						<h:outputText value="&#160;" />
+					</div>
+					<div class="ui-grid-col-6">
+						<div class="center-position">
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								value="TEST RESULT : " />
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								value="#{pucCertificate.issuePuccTo.pollutionUnderControlDesc}"></h:outputText>
+						</div>
+						<div class="center-position">
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								value="VALID TILL: " />
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								rendered="#{pucCertificate.validTillFlag}"
+								value="#{pucCertificate.issuePuccTo.pucc_upto}">
+								<f:convertDateTime pattern="dd/MMM/yyyy" />
+							</h:outputText>
+							<h:outputText styleClass="font-bold  dialogTitle-text"
+								rendered="#{!pucCertificate.validTillFlag}" value="NA">
+
+							</h:outputText>
+						</div>
+					</div>
+
+
+				</div>
+
+
+			</div>
+
+			<div class="ui-grid-row"></div>
+
+			<table>
+				<tbody>
+
+					<!-- */Test*/-->
+					<tr>
+						<td width="450" height="332"><table border="0">
+								<tbody>
+									<tr class="p-line">
+										<td width="180">Certificate Sl. No.:</td>
+										<td width="170"><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.pucc_certificate_no}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Registration No.:</td>
+										<td><p:outputLabel styleClass="font-bold  regnTitle-text"
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.regn_no}" /></td>
+									</tr>
+
+									<h:panelGroup rendered="#{pucCertificate.ownerNameRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="ownerName"
+													value="#{msg.ownerName}" /></td>
+											<td><p:outputLabel id="ownerName"
+													value="#{pucCertificate.ownerName}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+									<tr class="p-line">
+										<td>Chassis No.:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.chasi_no_last_character}" /></td>
+									</tr>
+
+
+									<tr class="p-line">
+										<td>Engine No.:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.engineNo_last_character}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Class of Vehicle:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.vehicleClassDesc}" /></td>
+									</tr>
+									<h:panelGroup rendered="false">
+										<tr class="p-line">
+											<td>Owner Name</td>
+											<td><p:outputLabel
+													value="#{pucCertificate.issuePuccTo.ownerDetailsTo.ownerName}" /></td>
+										</tr>
+									</h:panelGroup>
+									<tr class="p-line">
+										<td>Make:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.maker_descr}" /></td>
+									</tr>
+
+									<tr class="p-line">
+										<td>Model:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.maker_model_desc}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Vehicle Category:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.catg_desc}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Engine Stroke(2/4):</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.engineStock==0 ? NA:pucCertificate.issuePuccTo.ownerDetailsTo.engineStock}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Date of Registration:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.registrationDate}">
+												<f:convertDateTime pattern="dd/MMM/yyyy" />
+											</p:outputLabel></td>
+									</tr>
+									<tr class="p-line">
+										<td>Emission Norms:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.norms_desc}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Fuel:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.ownerDetailsTo.fuel_desc}" /></td>
+									</tr>
+									<tr class="p-line">
+										<td>Date of Testing:</td>
+										<td><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.opDate}">
+												<f:convertDateTime pattern="dd/MMM/yyyy" />
+											</p:outputLabel></td>
+									</tr>
+
+
+									<h:panelGroup
+										rendered="#{pucCertificate.pucManufacturerNameRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="pucManufacturerName"
+													value="#{pucCertificate.pucManufacturerNameLabel}" /></td>
+											<td><p:outputLabel id="pucManufacturerName"
+													value="#{pucCertificate.pucManufacturerName}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+									<h:panelGroup
+										rendered="#{pucCertificate.pucManufacturerModelNameRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="pucManufacturerModelName"
+													value="#{pucCertificate.pucManufacturerModelNameLabel}" /></td>
+											<td><p:outputLabel id="pucManufacturerModelName"
+													value="#{pucCertificate.pucManufacturerModelName}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+									<h:panelGroup
+										rendered="#{pucCertificate.pucSerialNumberRandered}">
+										<tr class="p-line">
+											<td><p:outputLabel for="pucSerialNumber"
+													value="#{pucCertificate.pucSerialNumberLabel}" /></td>
+											<td><p:outputLabel id="pucSerialNumber"
+													value="#{pucCertificate.pucSerialNumber}" /></td>
+
+										</tr>
+
+									</h:panelGroup>
+
+
+								</tbody>
+							</table></td>
+						<td align="center">
+							<table width="203" border="0" style="background: #000;">
+								<tbody>
+
+									<tr>
+										<td><p:outputLabel rendered="false"
+												value="#{pucCertificate.issuePuccTo.printCertificateruleDesc}" />
+
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+						<td width="600" valign="top">
+							<div class="mar-top-15"></div>
+							<table>
+								<tbody>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.printCertificateMachineTypeDesc}" />
+										</td>
+									</tr>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.printCertificateruleDesc}" />
+										</td>
+									</tr>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.printCertificatelabel1}" /></td>
+									</tr>
+									<tr>
+										<td class="print-s-head"><p:outputLabel
+												value="#{pucCertificate.issuePuccTo.printCertificatelabel2}" /></td>
+									</tr>
+
+									<tr>
+										<td align="center">
+											<table class="td-s">
+												<tbody>
+													<tr>
+														<td height="75" class="td-s">FUEL</td>
+														<td class="td-s"><p:outputLabel
+																value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValueheading1}" />
+														</td>
+														<td class="td-s">Measured Value</td>
+														<h:panelGroup
+															rendered="#{pucCertificate.issuePuccTo.printCertificateMeasuredValueheading2Randered}">
+															<td class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValueheading2}" /></td>
+															<td class="td-s">Measured Value</td>
+														</h:panelGroup>
+													</tr>
+													<tr>
+														<td height="23" class="td-s"><p:outputLabel
+																value="#{pucCertificate.issuePuccTo.printCertificateFuelValueheading}" /></td>
+														<td class="td-s"><p:outputLabel
+																value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue1Prescribed}">
+
+															</p:outputLabel></td>
+														<td class="td-s"><p:outputLabel
+																value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue1Measured}">
+
+															</p:outputLabel></td>
+														<h:panelGroup
+															rendered="#{pucCertificate.issuePuccTo.printCertificateMeasuredValueheading2Randered}">
+															<td class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue2Prescribed}">
+
+																</p:outputLabel></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue2Measured}">
+
+																</p:outputLabel></td>
+														</h:panelGroup>
+													</tr>
+
+												</tbody>
+											</table>
+											<p></p>
+										</td>
+									</tr>
+
+									<h:panelGroup
+										rendered="#{pucCertificate.issuePuccTo.lamdaRpmRandered}">
+
+										<tr>
+											<td class="print-s-head"><p:outputLabel
+													value="#{pucCertificate.issuePuccTo.printCertificateLamdaHeading}">
+												</p:outputLabel></td>
+										</tr>
+										<tr>
+											<td><table width="100%" border="1">
+													<tbody>
+														<tr>
+															<td height="23" colspan="2" class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValueheading3}" /></td>
+															<td colspan="2" class="td-s"><p>
+																	<p:outputLabel
+																		value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValueheading4}" />
+																</p></td>
+														</tr>
+														<tr>
+															<td width="101" class="td-s">Prescribed</td>
+															<td width="99" class="td-s">Actual</td>
+															<td width="92" class="td-s">Prescribed</td>
+															<td width="94" class="td-s">Actual</td>
+														</tr>
+														<tr>
+															<td class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue3Prescribed}" /></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue3Measured}" /></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue4Prescribed}" /></td>
+															<td class="td-s"><p:outputLabel
+																	value="#{pucCertificate.issuePuccTo.printCertificateMeasuredValue4Measured}" /></td>
+														</tr>
+													</tbody>
+												</table></td>
+										</tr>
+									</h:panelGroup>
+
+								</tbody>
+							</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<table>
+				<tbody>
+					<tr>
+						<td height="270" colspan="3"><table border="0">
+								<tbody>
+									<tr>
+										<td><table width="357" border="0">
+												<tbody>
+													<tr>
+														<td width="168">Time of Testing:</td>
+														<td width="183"><p:outputLabel
+																value="#{pucCertificate.issuePuccTo.opDate}">
+																<f:convertDateTime pattern="HH:mm:ss" />
+															</p:outputLabel></td>
+													</tr>
+													
+													
+													
+													
+													<tr>
+
+														<td width="168"><p:outputLabel
+																value="Fee Without GST"
+																rendered="#{pucCertificate.gstApplicable}" />
+														</td>
+														<td width="183"><p:outputLabel
+																rendered="#{pucCertificate.gstApplicable}"
+																value="#{pucCertificate.issuePuccTo.fee_without_gst}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+
+														<td width="168"><p:outputLabel value="CGST"
+																rendered="#{pucCertificate.gstApplicable}" />
+
+														</td>
+														<td width="183"><p:outputLabel
+																rendered="#{pucCertificate.gstApplicable}"
+																value="#{pucCertificate.issuePuccTo.cGST}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td width="168"><p:outputLabel value="SGST"
+																rendered="#{pucCertificate.gstApplicable}" />
+														</td>
+														<td width="183"><p:outputLabel
+																rendered="#{pucCertificate.gstApplicable}"
+																value="#{pucCertificate.issuePuccTo.sGST}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td width="168"><p:outputLabel value="Govt Fees"
+																rendered="#{pucCertificate.prepaidFee_applicableRandered}" />
+														</td>
+														<td width="183"><p:outputLabel decimalPlaces="2"
+																rendered="#{pucCertificate.prepaidFee_applicableRandered}"
+																value="#{pucCertificate.issuePuccTo.govtFees}">
+
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td width="168"><label
+															class="field-label resp-label-section"> <p:outputLabel
+																	value="Center Fees"
+																	rendered="#{pucCertificate.prepaidFee_applicableRandered}" />
+														</label></td>
+														<td width="183"><p:outputLabel decimalPlaces="2"
+																rendered="#{pucCertificate.prepaidFee_applicableRandered}"
+																value="#{pucCertificate.issuePuccTo.centerFees}">
+
+															</p:outputLabel></td>
+													</tr>
+													
+													
+
+													<tr>
+														<td colspan="2"><table width="357" border="0">
+
+																<tr>
+																	<td width="168"><p:outputLabel
+																			value="#{pucCertificate.feesHeading}" /></td>
+																	<td width="183"><p:outputLabel
+																			value="Rs.#{pucCertificate.issuePuccTo.fees}">
+																		</p:outputLabel></td>
+
+																</tr>
+
+
+															</table></td>
+													</tr>
+													<h:panelGroup
+														rendered="#{pucCertificate.statefooterRandered==true}">
+														<tr>
+															<td colspan="2"><h:outputText
+																	value="#{pucCertificate.statefooter}" /></td>
+														</tr>
+													</h:panelGroup>
+												</tbody>
+											</table></td>
+										<td width="306"><table width="309" border="0">
+												<tbody>
+													<tr>
+														<td width="299"><p:outputLabel rendered="false"
+																value="Authorised Signatory :" /></td>
+													</tr>
+													<tr>
+														<td><p:outputLabel
+																value="Auto Emission Testing Centre Code: #{pucCertificate.issuePuccTo.pucc_centre_code}" />
+
+														</td>
+													</tr>
+													<tr>
+														<td><p:outputLabel
+																value="GST No:  #{pucCertificate.puccCentreTo.gstNo}"
+																rendered="#{pucCertificate.gstApplicable}" /></td>
+													</tr>
+													<tr>
+														<td><p:outputLabel
+																value="Testing Centre Name: #{pucCertificate.puccCentreTo.pucc_authorised_name}">
+															</p:outputLabel></td>
+													</tr>
+
+													
+													<tr>
+														<td><p:outputLabel
+																value="Centre Address: #{pucCertificate.puccCentreTo.puc_center_compete_address}">
+															</p:outputLabel></td>
+													</tr>
+													<tr>
+														<td><p:outputLabel
+																value="Test Conducted By: #{pucCertificate.puccCentreTo.pucc_authorised_Person}" />
+														</td>
+													</tr>
+
+
+
+												</tbody>
+											</table></td>
+
+
+
+										<td width="600" align="center">
+											<div class="ui-grid-col-12">
+												<p:graphicImage id="img" stream="false"
+													value="#{pucCertificate.issuePuccTo.uploadedPictureStream}"
+													width="400" height="150" />
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table></td>
+					</tr>
+
+				</tbody>
+			</table>
+
+			<table style="margin-bottom: 10px;">
+				<tbody>
+					<h:panelGroup
+						rendered="#{pucCertificate.issuePuccTo.extenedDetails}">
+						<tr>
+							<td class="print-s-head"><p:outputLabel
+									value="#{pucCertificate.issuePuccTo.pucDetailsTo.detailssummeryHeading}">
+								</p:outputLabel></td>
+						</tr>
+						<tr>
+							<h:panelGroup
+								rendered="#{pucCertificate.issuePuccTo.pucDetailsTo.dieselVehicle}">
+								<td width="900" align="center">
+									<table width="100%" border="1">
+										<tbody>
+											<tr>
+												<td colspan="2" class="td-s"><h:outputText value="" /></td>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.idleRPMHeading}" />
+												</td>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.maxRPMHeading}" />
+												</td>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.kValHeading}" />
+												</td>
+												<h:panelGroup
+													rendered="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal3Randared}">
+													<td colspan="2" class="td-s"><h:outputText
+															value="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuValHeading}" />
+													</td>
+												</h:panelGroup>
+												<td colspan="2" class="td-s"><h:outputText
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTempHeading}" />
+												</td>
+											</tr>
+
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.measumentHeading1}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.idleRPM1}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.maxRPM1}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.kVal1}" />
+
+												</td>
+												<h:panelGroup
+													rendered="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal1Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal1}" />
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTemp1}" />
+												</td>
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.measumentHeading2}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.idleRPM2}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.maxRPM2}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.kVal2}" />
+
+
+												</td>
+												<h:panelGroup
+													rendered="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal2Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal2}" />
+
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTemp2}" />
+												</td>
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.measumentHeading3}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.idleRPM3}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.maxRPM3}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.kVal3}" />
+
+
+												</td>
+												<h:panelGroup
+													rendered="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal3Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal3}" />
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTemp3}" />
+												</td>
+											</tr>
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.measumentHeadingAvg}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.idleRPMAvg}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.maxRPMAvg}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.kValAvg}" />
+
+												</td>
+												<h:panelGroup
+													rendered="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuVal3Randared}">
+													<td height="23" colspan="2" class="td-s"><p:outputLabel
+															value="#{pucCertificate.issuePuccTo.pucDetailsTo.hsuValAvg}" />
+
+													</td>
+												</h:panelGroup>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTempAvg}" />
+												</td>
+											</tr>
+
+										</tbody>
+									</table>
+								</td>
+
+							</h:panelGroup>
+							<h:panelGroup
+								rendered="#{pucCertificate.issuePuccTo.pucDetailsTo.petrolVehicle}">
+								<td>
+									<table width="100%" border="1">
+										<tbody>
+											<tr>
+												<td height="23" width="200" colspan="2" class="td-s"><h:outputText
+														value="" /></td>
+
+												<td height="23" colspan="2" class="td-s"><h:outputText
+														value="MEASURED VALUE" /></td>
+												<td height="23" colspan="2" class="td-s"><h:outputText
+														value="UNIT" /></td>
+
+											</tr>
+
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.coHeading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.co}" /></td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.coMeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.coCorrectedHeading}" />
+
+
+												</td>
+
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.coCorrected}" />
+
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.coCorrectedMeasurmentUnitHeading}" />
+
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.hcHeading}" />
+
+												</td>
+
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.hc}" /></td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.hcMeasurmentUnitHeading}" />
+
+												</td>
+											</tr>
+
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.co2Heading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.co2}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.co2MeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.o2Heading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.o2}" /></td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.o2MeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.rpmHeading}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.rpm}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.rpmMeasurmentUnitHeading}" />
+
+												</td>
+
+											</tr>
+
+
+											<tr>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTempHeadingPetrol}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTemp}" />
+
+												</td>
+												<td height="23" colspan="2" class="td-s"><p:outputLabel
+														value="#{pucCertificate.issuePuccTo.pucDetailsTo.oilTempMeasurmentUnitHeadingPetrol}" />
+
+												</td>
+
+											</tr>
+
+										</tbody>
+									</table>
+								</td>
+
+							</h:panelGroup>
+						</tr>
+					</h:panelGroup>
+
+				</tbody>
+			</table>
+			<table border="0" width="100%">
+				<tr>
+				</tr>
+				<tr>
+				</tr>
+				<br></br>
+				<br></br>
+				<h:panelGroup
+					rendered="#{pucCertificate.statefooterRandered==false}">
+					<tr>
+						<td align="center"><h:outputText
+								value="#{pucCertificate.statefooter}" /></td>
+					</tr>
+				</h:panelGroup>
+
+				<h:panelGroup
+					rendered="#{pucCertificate.computerGeneratedMsgRandered}">
+					<tr>
+						<td align="center"><h:outputText
+								value="#{pucCertificate.computerGeneratedMsg}" /></td>
+					</tr>
+				</h:panelGroup>
+
+				<h:panelGroup
+					rendered="#{pucCertificate.issuePuccTo.norms_from_vahan==false}">
+					<tr>
+						<td align="center"><h:outputText
+								value="#{pucCertificate.normsWarnMsg}" /></td>
+					</tr>
+				</h:panelGroup>
+			</table>
+
+			<h:panelGroup rendered="#{pucCertificate.centerSealSignMsgRandered}">
+				<br></br>
+				<br></br>
+				<br></br>
+				<br></br>
+				<div align="right">
+					<h:outputText value="#{pucCertificate.centerSealSignMsg}" />
+				</div>
+
+			</h:panelGroup>
+		</h:form>
+	</div>
+</h:body>
+</html>

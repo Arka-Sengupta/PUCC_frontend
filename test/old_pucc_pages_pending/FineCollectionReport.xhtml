@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid mar-all ">
+				<h:form id="formfineCollectionReport" style="width: 100%"
+					prependId="false">
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<p:panel id="registerpucc"
+										header="#{msg.fineCollectionReportLabel}">
+
+										<p:messages id="messages" showDetail="true"
+											showSummary="false" autoUpdate="true" closable="true" />
+
+										<div class="ui-grid-row">
+											<h:panelGroup
+												rendered="#{fineCollectionReport.stateRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="stateCode" value="#{msg.state}" />
+													</label>
+													<p:selectOneMenu id="stateCode"
+														rendered="#{fineCollectionReport.stateRandared}"
+														value="#{fineCollectionReport.stateCode}" filter="true"
+														filterMatchMode="startsWith">
+														<p:ajax listener="#{fineCollectionReport.onStateChange}"
+															update="formfineCollectionReport" />
+														<f:selectItem itemLabel="Select State" itemValue="999"
+															noSelectionOption="true" />
+														<f:selectItems value="#{fineCollectionReport.stateMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup
+												rendered="#{fineCollectionReport.officeRandared}">
+												<div class="ui-grid-col-12 ">
+													<label class="field-label resp-label-section"> <p:outputLabel
+															for="officeCode" value="#{msg.office}" />
+													</label>
+													<p:selectOneMenu id="officeCode"
+														value="#{fineCollectionReport.officeCode}" filter="true"
+														filterMatchMode="startsWith">
+														<p:ajax listener="#{fineCollectionReport.onOfficeChange}"
+															update="formfineCollectionReport" />
+														<f:selectItem itemLabel="Select Office"
+															itemValue="9999999" noSelectionOption="true" />
+														<f:selectItems value="#{fineCollectionReport.officeMap}" />
+													</p:selectOneMenu>
+												</div>
+											</h:panelGroup>
+
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														for="releaseStatus" value="#{msg.releaseStatus}" />
+												</label>
+												<p:selectOneMenu id="releaseStatus"
+													value="#{fineCollectionReport.release_status}"
+													filter="true" filterMatchMode="startsWith">
+													<p:ajax listener="#{fineCollectionReport.onReleasedStatus}"
+														update="formfineCollectionReport" />
+
+													<f:selectItems var="entry"
+														value="#{fineCollectionReport.releaseStatusMap}" />
+												</p:selectOneMenu>
+											</div>
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														for="payment_collection_status"
+														value="#{msg.fineCollectionStatus}" />
+												</label>
+												<p:selectOneMenu id="payment_collection_status"
+													value="#{fineCollectionReport.payment_collection_status}"
+													filter="true" filterMatchMode="startsWith">
+													<p:ajax listener="#{fineCollectionReport.onPaymentStatus}"
+														update="formfineCollectionReport" />
+
+													<f:selectItems var="entry"
+														value="#{fineCollectionReport.paymentStatusMap}" />
+												</p:selectOneMenu>
+											</div>
+
+										</div>
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{fineCollectionReport.pollutionCheckReportFromDateRandered}"
+														for="fromDate" value="#{msg.pollutionCheckReportFromDate}" />
+												</label>
+												<p:calendar id="fromDate" navigator="true" required="true"
+													requiredMessage="from date is required"
+													pattern="dd/MMM/yyyy" readonlyInput="true"
+													maxdate="#{fineCollectionReport.puccFromMaxDate}"
+													rendered="#{fineCollectionReport.pollutionCheckReportFromDateRandered}"
+													value="#{fineCollectionReport.puccFrom}">
+
+													<p:ajax event="dateSelect"
+														listener="#{fineCollectionReport.onDateSelect}"
+														update="uptoDate" />
+												</p:calendar>
+											</div>
+
+
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														rendered="#{fineCollectionReport.pollutionCheckReportUptoDateRandered}"
+														for="uptoDate" value="#{msg.pollutionCheckReportUptoDate}" />
+												</label>
+												<p:calendar id="uptoDate" navigator="true" required="true"
+													requiredMessage="To date is required" pattern="dd/MMM/yyyy"
+													readonlyInput="true"
+													mindate="#{fineCollectionReport.puccFromMinDate}"
+													rendered="#{fineCollectionReport.pollutionCheckReportUptoDateRandered}"
+													value="#{fineCollectionReport.puccUpto}">
+													<p:ajax event="dateSelect"
+														listener="#{fineCollectionReport.onDateSelectBlank}"
+														 />
+												</p:calendar>
+											</div>
+										</div>
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<label class="field-label resp-label-section"> <p:outputLabel
+														value="#{fineCollectionReport.dateSelectionHeading}" />
+												</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+										<div
+											class="ui-grid-row center-position bottom-space top-space">
+											<div class="ui-grid-col-12">
+												<p:commandButton ajax="false" value="Get Details"
+													action="#{fineCollectionReport.getDetails}"
+													update="formfineCollectionReport">
+
+												</p:commandButton>
+												<p:commandButton value="#{msg.resetBtn}" ajax="false"
+													action="#{fineCollectionReport.reset}"
+													update=":formfineCollectionReport">
+												</p:commandButton>
+											</div>
+										</div>
+
+
+
+
+
+										<div class="ui-grid-row">
+											<div class="ui-grid-col-12">
+												<p:dataTable id="detailsReportId" var="pucc"
+													styleClass="big-font"
+													paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+													paginator="true" rows="10" rowIndexVar="index"
+													filteredValue="#{fineCollectionReport.filterFineCollectionToList}"
+													value="#{fineCollectionReport.fineCollectionToList}"
+													style="margin-bottom:0">
+													<f:facet name="header">
+														<p:outputLabel
+															value="#{fineCollectionReport.reportHeading}" />
+
+
+
+													</f:facet>
+													<f:facet name="header">
+
+														<h:commandLink id="excel" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{fineCollectionReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{fineCollectionReport.printPDFFile}" />
+														</h:commandLink>
+
+													</f:facet>
+
+
+
+													<p:column headerText="#{msg.slNo}">
+														<h:outputText value="#{index + 1}" />
+													</p:column>
+
+													<p:column headerText="#{msg.registrationNo}"
+														filterMatchMode="contains" filterBy="#{pucc.regn_no}">
+														<h:outputText value="#{pucc.regn_no}" />
+													</p:column>
+
+													<p:column headerText="#{msg.fineCollectionDate}"
+														sortBy="#{pucc.op_dt}">
+														<h:outputText value="#{pucc.op_dt}">
+															<f:convertDateTime pattern="dd/MMM/yyyy " />
+														</h:outputText>
+													</p:column>
+
+													<p:column headerText="#{msg.release_status}"
+														filterMatchMode="contains"
+														filterBy="#{pucc.release_status}">
+														<h:outputText value="TRUE"
+															rendered="#{pucc.release_status}" />
+														<h:outputText value="FALSE"
+															rendered="#{!pucc.release_status}" />
+													</p:column>
+
+													<p:column headerText="#{msg.amount}"
+														filterMatchMode="contains" filterBy="#{pucc.fine_amount}">
+														<h:outputText value="#{pucc.fine_amount}" />
+													</p:column>
+
+
+
+
+													<f:facet name="footer">
+														<h:commandLink id="excel1" value="Export to excel"
+															rendered="false">
+															<p:graphicImage name="/images/excel.png" />
+															<p:dataExporter type="xls" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																postProcessor="#{fineCollectionReport.printExcelFile}" />
+														</h:commandLink>
+
+														<h:commandLink id="pdf1" value="Export to pdf">
+															<p:graphicImage name="/images/pdf.png" />
+															<p:dataExporter type="pdf" target="detailsReportId"
+																fileName="PuccRegisterVehicleDtlsReport"
+																preProcessor="#{fineCollectionReport.printPDFFile}" />
+														</h:commandLink>
+													</f:facet>
+
+												</p:dataTable>
+											</div>
+										</div>
+									</p:panel>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

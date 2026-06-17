@@ -1,0 +1,2922 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core" template="/template.xhtml"
+	xmlns:vahan="http://xmlns.jcp.org/jsf/composite/vcomponent">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+
+			<div class="container-fluid">
+				<div class="container">
+					<h:form id="formUpdateUser" style="width: 100%" prependId="false">
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row top-space">
+								<div class="ui-grid-col-12">
+									<p:focus for="state" />
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12 center-position">
+											<p:panel id="registerpucc"
+												header="#{msg.registerNewPUCCUser}">
+												<p:messages id="messages" showDetail="true"
+													showSummary="false" autoUpdate="true" closable="true" />
+													
+												<h:inputHidden id="pass" value="#{registerPuccUser.pass}" />
+												<h:inputHidden id="txtNumber" binding="#{endComponent}"
+													value="#{registerPuccUser.txtNumber}" />
+
+
+
+
+
+												<p:panel id="centerDetails" header="#{msg.regHead}"
+													style="margin-bottom:20px">
+
+
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="state" value="#{msg.state}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:selectOneMenu id="state" filter="true"
+																		required="true" onchange="return resetTxtNumber();"
+																		filterMatchMode="startsWith"
+																		value="#{registerPuccUser.puccCentre.state_cd}"
+																		style="width:150px">
+																		<p:ajax listener="#{registerPuccUser.onStateChange}"
+																			update="formUpdateUser,office,txtNumber,:formUpdateUser:applicationAmount,:formUpdateUser:amcDtls,:formUpdateUser:oldCenterCheckBox,:formUpdateUser:longLatDtls,:formUpdateUser:districtGroup,:formUpdateUser:authPerson,:formUpdateUser:authPersonExp,:formUpdateUser:applicant_permanent_address,:formUpdateUser:applicantMobPnl,:formUpdateUser:OtherDetails_pnl" />
+																		<f:selectItem itemLabel="Select State" itemValue=""
+																			noSelectionOption="true" />
+																		<f:selectItems value="#{registerPuccUser.stateMap}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="office" value="#{msg.office}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:selectOneMenu id="office" filter="true"
+																		onchange="return resetTxtNumber();" required="true"
+																		filterMatchMode="startsWith"
+																		value="#{registerPuccUser.puccCentre.off_cd}"
+																		style="width:150px">
+																		<p:ajax listener="#{registerPuccUser.onOfficeChane}"
+																			update="puccCentreCode,txtNumber,districtGroup" />
+																		<f:selectItem itemLabel="Select Office"
+																			itemValue="999999" noSelectionOption="true" />
+																		<f:selectItems value="#{registerPuccUser.officeMap}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="puccCentreName"
+																			value="#{msg.puccCentreName}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:inputText id="puccCentreName" autocomplete="off"
+																		title="puc center Name maximum character 60"
+																		value="#{registerPuccUser.puccCentre.pucc_authorised_name}"
+																		onkeyup="makeCaps(this)"
+																		converter="toUpperCaseConverter" maxlength="60"
+																		required="true" />
+
+																	<p:tooltip id="toolTipPuccCentreName"
+																		rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																		for="puccCentreName" showEvent="focus"
+																		hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.puccApplicationId}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:inputText id="puccCentreCode" autocomplete="off"
+																		disabled="true"
+																		value="#{registerPuccUser.puccCentre.application_id}"
+																		required="true" />
+																	<p:tooltip id="toolTippuccCentreCode"
+																		rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																		for="puccCentreCode" showEvent="focus"
+																		hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="ui-grid-row" style="margin-top: 0px;">
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-8"></div>
+															</div>
+														</div>
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-3"></div>
+																<div class="ui-grid-col-9">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel
+																			value="#{msg.regTitle}" />
+																	</label>
+																</div>
+
+															</div>
+														</div>
+													</div>
+
+
+
+
+													<h:panelGroup id="authPerson">
+														<h:panelGroup
+															rendered="#{registerPuccUser.center_applicant_educationRandered}">
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="puccAuthorisedPerson"
+																					value="#{msg.puccAuthorisedPerson}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="puccAuthorisedPerson" maxlength="60"
+																				autocomplete="off"
+																				title="puc Authorised Person maximum character 60 "
+																				onkeyup="makeCaps(this)"
+																				converter="toUpperCaseConverter"
+																				value="#{registerPuccUser.puccCentre.pucc_authorised_Person}"
+																				required="true" />
+																			<p:tooltip id="toolTippuccAuthorisedPerson"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				for="puccAuthorisedPerson" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+																</div>
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="center_applicant_education"
+																					value="#{msg.center_applicant_educationR}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="center_applicant_education"
+																				maxlength="60" autocomplete="off"
+																				title="#{msg.regTitle1}"
+																				onkeyup="makeCaps(this)"
+																				converter="toUpperCaseConverter"
+																				value="#{registerPuccUser.puccCentre.center_applicant_education}"
+																				required="true" />
+																			<p:tooltip id="toolTipcenter_applicant_education"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				for="puccAuthorisedPerson" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+
+																</div>
+
+															</div>
+														</h:panelGroup>
+
+
+														<h:panelGroup
+															rendered="#{!registerPuccUser.center_applicant_educationRandered}">
+
+															<div class="ui-grid-col-8 mar-bot">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-5"></div>
+																	<div class="ui-grid-col-3">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="puccAuthorisedPerson1"
+																				value="#{msg.puccAuthorisedPerson}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:inputText id="puccAuthorisedPerson1" maxlength="60"
+																			autocomplete="off"
+																			title="puc Authorised Person maximum character 60 "
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter"
+																			value="#{registerPuccUser.puccCentre.pucc_authorised_Person}"
+																			required="true" />
+																		<p:tooltip id="toolTippuccAuthorisedPerson1"
+																			rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																			for="puccAuthorisedPerson1" showEvent="focus"
+																			hideEvent="blur" />
+																	</div>
+																</div>
+																<div class="clear"></div>
+															</div>
+														</h:panelGroup>
+													</h:panelGroup>
+
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4"></div>
+																<div class="ui-grid-col-1">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="gst"
+																			rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.gstApplicable}"
+																			value="#{msg.gstNo}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:inputText id="gst"
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.gstApplicable}"
+																		autocomplete="off" maxlength="15" title="GST No."
+																		value="#{registerPuccUser.puccCentre.gstNo}"
+																		required="true">
+																		<f:validateLength minimum="15" maximum="15" />
+																	</p:inputText>
+
+																	<p:tooltip id="toolTipGst"
+																		rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																		for="gst" showEvent="focus" hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+
+
+
+													<h:panelGroup id="authPersonExp">
+														<h:panelGroup
+															rendered="#{registerPuccUser.center_applicant_experienceRandered}">
+
+															<div class="ui-grid-col-8 mar-bot">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4"></div>
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="center_applicant_experience"
+																				value="#{msg.center_applicant_experienceR}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+																		<p:inputText id="center_applicant_experience"
+																			maxlength="40" autocomplete="off"
+																			title="center_applicant_experience maximum character 40 "
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter"
+																			value="#{registerPuccUser.puccCentre.center_applicant_experience}"
+																			required="true" />
+																		<p:tooltip id="toolTipcenter_applicant_experience"
+																			rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																			for="center_applicant_experience" showEvent="focus"
+																			hideEvent="blur" />
+																	</div>
+																</div>
+																<div class="clear"></div>
+															</div>
+														</h:panelGroup>
+													</h:panelGroup>
+
+
+
+
+													<h:panelGroup id="center_categoryPnl">
+														<h:panelGroup
+															rendered="#{registerPuccUser.center_categoryRandered==true and registerPuccUser.center_working_placeRandered==true}">
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="center_category"
+																					value="#{msg.center_categoryR}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:selectOneMenu id="center_category" filter="true"
+																				required="true" filterMatchMode="startsWith"
+																				value="#{registerPuccUser.puccCentre.center_category}"
+																				style="width:150px">
+																				<p:ajax
+																					update="mobile_puc_van_Randered_pnl,puccCentreAddress_pnl,OtherDetails_pnl,center_categoryPnl,ngo_pnl"
+																					listener="#{registerPuccUser.onCenterCatgChane}" />
+																				<f:selectItem itemLabel="Select Category"
+																					itemValue="999999" noSelectionOption="true" />
+																				<f:selectItems
+																					value="#{registerPuccUser.centerCategoryMap}" />
+																			</p:selectOneMenu>
+																			<p:tooltip id="toolTipcenter_category"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				for="center_category" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+
+																</div>
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="center_working_place"
+																					value="#{msg.center_working_placeR}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:selectOneMenu id="center_working_place"
+																				filter="true" required="true"
+																				filterMatchMode="startsWith"
+																				value="#{registerPuccUser.puccCentre.center_working_place}"
+																				style="width:150px">
+																				<p:ajax
+																					listener="#{registerPuccUser.onWorkPlaceChane}" />
+																				<f:selectItem itemLabel="Select PUC Centre Place"
+																					itemValue="999999" noSelectionOption="true" />
+																				<f:selectItems
+																					value="#{registerPuccUser.centerWorkPlaceMap}" />
+																			</p:selectOneMenu>
+																			<p:tooltip id="toolTipcenter_working_place"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				for="center_working_place" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+
+																</div>
+															</div>
+														</h:panelGroup>
+
+
+														<h:panelGroup
+															rendered="#{registerPuccUser.center_categoryRandered==true and registerPuccUser.center_working_placeRandered==false}">
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="center_category1"
+																					value="#{msg.center_categoryR}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:selectOneMenu id="center_category1" filter="true"
+																				required="true" filterMatchMode="startsWith"
+																				value="#{registerPuccUser.puccCentre.center_category}"
+																				style="width:150px">
+																				<p:ajax
+																					update="mobile_puc_van_Randered_pnl,puccCentreAddress_pnl,OtherDetails_pnl,ngo_pnl"
+																					listener="#{registerPuccUser.onCenterCatgChane}" />
+																				<f:selectItem itemLabel="Select Category"
+																					itemValue="999999" noSelectionOption="true" />
+																				<f:selectItems
+																					value="#{registerPuccUser.centerCategoryMap}" />
+																			</p:selectOneMenu>
+																			<p:tooltip id="toolTipcenter_category1"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				for="center_category1" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+
+																</div>
+
+
+
+															</div>
+														</h:panelGroup>
+
+														<h:panelGroup
+															rendered="#{registerPuccUser.center_categoryRandered==false and registerPuccUser.center_working_placeRandered==true}">
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="center_working_place1"
+																					value="#{msg.center_working_placeR}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:selectOneMenu id="center_working_place1"
+																				filter="true" required="true"
+																				filterMatchMode="startsWith"
+																				value="#{registerPuccUser.puccCentre.center_working_place}"
+																				style="width:150px">
+																				<p:ajax
+																					listener="#{registerPuccUser.onWorkPlaceChane}" />
+																				<f:selectItem itemLabel="Select Work Place"
+																					itemValue="999999" noSelectionOption="true" />
+																				<f:selectItems
+																					value="#{registerPuccUser.centerWorkPlaceMap}" />
+																			</p:selectOneMenu>
+																			<p:tooltip id="toolTipcenter_working_place1"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				for="center_working_place1" showEvent="focus"
+																				hideEvent="blur" />
+																		</div>
+																	</div>
+
+																</div>
+															</div>
+														</h:panelGroup>
+
+													</h:panelGroup>
+
+
+
+
+													<h:panelGroup id="mobile_puc_van_Randered_pnl">
+
+														<h:panelGroup
+															rendered="#{registerPuccUser.mobile_puc_van_Randered}">
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="mobile_puc_van_regn_no"
+																					value="#{msg.regTitle4}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="mobile_puc_van_regn_no"
+																				onkeyup="makeCaps(this)" autocomplete="off"
+																				title="Min 6 chars" converter="toUpperCaseConverter"
+																				value="#{registerPuccUser.mobile_puc_van_regn_no}"
+																				maxlength="10" required="true">
+																				<p:ajax event="blur" update=""
+																					listener="#{registerPuccUser.updateregnNo}" />
+
+																			</p:inputText>
+
+
+																			<p:tooltip id="toolTipmobile_puc_van_regn_no"
+																				for="mobile_puc_van_regn_no"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				showEvent="focus" hideEvent="blur" />
+
+																		</div>
+																	</div>
+																</div>
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="mobile_puc_van_chassis_No"
+																					value="#{msg.regTitle5}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="mobile_puc_van_chassis_No"
+																				onkeyup="makeCaps(this)" autocomplete="off"
+																				title="Min 6 chars" converter="toUpperCaseConverter"
+																				value="#{registerPuccUser.mobile_puc_van_chasis_no}"
+																				required="true">
+																				<p:ajax event="blur" update=""
+																					listener="#{registerPuccUser.updatechasisName}" />
+
+																			</p:inputText>
+
+
+																		</div>
+																	</div>
+																</div>
+
+															</div>
+															<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="mobile_puc_van_Engine_no"
+																					value="#{msg.regTitle6}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+																			<p:inputText id="mobile_puc_van_Engine_no"
+																				onkeyup="makeCaps(this)" autocomplete="off"
+																				title="Min 6 chars" converter="toUpperCaseConverter"
+																				value="#{registerPuccUser.mobile_puc_van_engine_no}"
+																				required="true">
+																				<p:ajax event="blur" update=""
+																					listener="#{registerPuccUser.updateEngNo}" />
+
+																			</p:inputText>
+
+
+																		</div>
+																	</div>
+																</div>
+
+
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4"></div>
+																		<p:commandButton value="#{msg.getDetails}"
+																			immediate="true" 
+																			update=":formUpdateUser,messages,puccCentreAddress_pnl,applicant_permanent_address,mobile_puc_van_Randered_pnl">
+																				<p:ajax event="click" update="messages,puccCentreAddress_pnl,applicant_permanent_address,mobile_puc_van_Randered_pnl"
+																					listener="#{registerPuccUser.checkVehicleDtls}" />
+																			</p:commandButton>
+
+																	</div>
+																</div>
+															</div>
+
+
+
+
+														</h:panelGroup>
+													</h:panelGroup>
+
+
+													<h:panelGroup id="owcatg_pnl">
+														<h:panelGroup
+															rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.owcatg}">
+
+
+															<div class="ui-grid-row" style="margin-top: 15px;">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-6">
+																			<p:selectBooleanCheckbox
+																				itemLabel="Other Than General Cast "
+																				rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.owcatg}"
+																				value="#{registerPuccUser.puccCentre.owcatg}">
+																				<p:ajax
+																					update="castDtlsPnl,oldCenterDataGroup,applicationAmount,amcDtls,pucCheckMachineDetails"
+																					listener="#{registerPuccUser.owcatgSelectionAction}" />
+																			</p:selectBooleanCheckbox>
+																		</div>
+																	</div>
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-6"></div>
+																	</div>
+																</div>
+															</div>
+															<h:panelGroup id="castDtlsPnl">
+																<h:panelGroup
+																	rendered="#{registerPuccUser.castDtlsRandered}">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="cast" value="#{msg.cast}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:selectOneMenu id="cast" filter="true"
+																					required="true" filterMatchMode="startsWith"
+																					value="#{registerPuccUser.puccCentre.owcatg_id}"
+																					style="width:150px">
+																					<p:ajax
+																						update="oldCenterDataGroup,applicationAmount,amcDtls,pucCheckMachineDetails"
+																						listener="#{registerPuccUser.onChangeOwcatgAction}" />
+																					<f:selectItem itemLabel="Select Owner Category"
+																						itemValue="999999" noSelectionOption="true" />
+																					<f:selectItems
+																						value="#{registerPuccUser.ownerCatgMap}" />
+																				</p:selectOneMenu>
+																				<p:tooltip id="toolTipcast"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					for="cast" showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+
+																	</div>
+																</h:panelGroup>
+															</h:panelGroup>
+
+														</h:panelGroup>
+													</h:panelGroup>
+
+
+
+													<h:panelGroup id="ngo_pnl">
+														
+																<h:panelGroup
+																	rendered="#{registerPuccUser.ngoDtlsRandered}">
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="ngoCenterRegistrationFromDate"
+																							value="#{msg.regTitle7}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+
+																					<p:calendar id="ngoCenterRegistrationFromDate"
+																						autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																						title=""
+																						value="#{registerPuccUser.puccCentre.ngo_regn_no_valid_from}"
+																						required="true">
+																						<p:ajax event="dateSelect"
+																							listener="#{registerPuccUser.onNgoFromDateSelect}"
+																							update="ngoCenterRegistrationUptoDate" />
+																					</p:calendar>
+																					<p:tooltip
+																						id="toolTipngoCenterRegistrationFromDate"
+																						for="ngoCenterRegistrationFromDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="ngoCenterRegistrationUptoDate"
+																							value="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationToDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:calendar id="ngoCenterRegistrationUptoDate"
+																						autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																						title=""
+																						value="#{registerPuccUser.puccCentre.ngo_regn_no_valid_to}"
+																						required="true" />
+																					<p:tooltip
+																						id="toolTipngoCenterRegistrationUptoDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="ngoCenterRegistrationUptoDate"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+
+																	</div>
+
+
+
+
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="ngo_regn_no"
+																							value="#{msg.regTitle8}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:inputText id="ngo_regn_no" autocomplete="off"
+																						title="NGO Regn No Code maximum character 30"
+																						value="#{registerPuccUser.puccCentre.ngo_regn_no}"
+																						onkeyup="makeCaps(this)"
+																						converter="toUpperCaseConverter" maxlength="30"
+																						required="true" />
+																					<p:tooltip id="toolTipngo_regn_no"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="ngo_regn_no" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+
+																</h:panelGroup>
+															
+													</h:panelGroup>
+
+													<h:panelGroup id="puccCentreAddress_pnl">
+														<h:panelGroup
+															rendered="#{registerPuccUser.puccCentreAddressRandered}">
+															<p:panel header="#{msg.pucCenterAddress}"
+																style="margin-top: 40px;">
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="puccCentreAddress"
+																						value="#{msg.puccCentreAddress}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="puccCentreAddress" maxlength="50"
+																					onkeyup="makeCaps(this)" disabled="#{registerPuccUser.puccCentreAddressDisabled}"
+																					converter="toUpperCaseConverter" autocomplete="off"
+																					title="puc center Address maximum character 50"
+																					value="#{registerPuccUser.puccCentre.pucc_addresss}"
+																					required="true">
+																					<p:ajax event="blur" update=""
+																						listener="#{registerPuccUser.updateValue}" />
+																				</p:inputText>
+																				<p:tooltip id="toolTippuccCentreAddress"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					for="puccCentreAddress" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+
+
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="puccCentreAddress1"
+																						value="#{msg.AddressLine2}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="puccCentreAddress1" maxlength="50"
+																					onkeyup="makeCaps(this)" disabled="#{registerPuccUser.puccCentreAddressDisabled}"
+																					converter="toUpperCaseConverter" autocomplete="off"
+																					title="puc center Address maximum character 50"
+																					value="#{registerPuccUser.puccCentre.pucc_addresss1}"
+																					required="true">
+																					<p:ajax event="blur" update=""
+																						listener="#{registerPuccUser.updateValue}" />
+																				</p:inputText>
+																				<p:tooltip id="toolTippuccCentreAddress1"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					for="puccCentreAddress1" showEvent="focus"
+																					hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+
+																</div>
+
+
+
+
+																<h:panelGroup id="districtGroup">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.center_districtRandered}">
+																		<div class="ui-grid-row" style="margin-top: 15px;">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="center_district"
+																								value="#{msg.center_district}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+																						<p:selectOneMenu id="center_district"
+																							filter="true" required="true"
+																							filterMatchMode="startsWith"
+																							value="#{registerPuccUser.puccCentre.center_district}"
+																							style="width:150px">
+																							<p:ajax
+																								listener="#{registerPuccUser.onDistrictChane}" />
+																							<f:selectItem itemLabel="Select District"
+																								itemValue="999999" noSelectionOption="true" />
+																							<f:selectItems
+																								value="#{registerPuccUser.districtMap}" />
+																						</p:selectOneMenu>
+																						<p:tooltip id="toolTipcenter_district"
+																							rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																							for="center_district" showEvent="focus"
+																							hideEvent="blur" />
+																					</div>
+																				</div>
+
+																			</div>
+
+
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pucc_picCode"
+																								value="#{msg.puccCentrePincode}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+																						<p:inputText id="pucc_picCode" maxlength="6"
+																							autocomplete="off"
+																							title="Pin Code maximum character 6 "
+																							onkeyup="makeCaps(this)"
+																							converter="toUpperCaseConverter"
+																							value="#{registerPuccUser.puccCentre.pucc_pinCode}"
+																							required="true">
+																							<f:validateLength minimum="6" maximum="6" />
+																							<p:keyFilter mask="num" />
+
+																							<p:ajax
+																								listener="#{registerPuccUser.updateValue}" />
+																						</p:inputText>
+																						<p:tooltip id="toolTip_pucc_picCode"
+																							for="pucc_picCode"
+																							rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+
+																		</div>
+																	</h:panelGroup>
+
+
+																	<h:panelGroup
+																		rendered="#{!registerPuccUser.center_districtRandered}">
+
+																		<div class="ui-grid-row" style="margin-top: 15px;">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="pucc_picCode1"
+																								value="#{msg.puccCentrePincode}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+																						<p:inputText id="pucc_picCode1" maxlength="6"
+																							autocomplete="off"
+																							title="Pin Code maximum character 6 "
+																							onkeyup="makeCaps(this)"
+																							converter="toUpperCaseConverter"
+																							value="#{registerPuccUser.puccCentre.pucc_pinCode}"
+																							required="true">
+																							<f:validateLength minimum="6" maximum="6" />
+																							<p:keyFilter mask="num" />
+																							<p:ajax
+																								listener="#{registerPuccUser.updateValue}" />
+																						</p:inputText>
+																						<p:tooltip id="toolTip_pucc_picCode1"
+																							for="pucc_picCode1"
+																							rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4"></div>
+																					<div class="ui-grid-col-8"></div>
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</h:panelGroup>
+
+
+															</p:panel>
+														</h:panelGroup>
+													</h:panelGroup>
+
+
+
+
+													<h:panelGroup id="applicant_permanent_address">
+
+														<p:panel header="#{msg.AuthorisedPersonAddress}"
+															style="margin-top: 20px;"
+															rendered="#{registerPuccUser.applicant_permanent_address_requiredRandered}">
+															<p:selectBooleanCheckbox disabled="#{registerPuccUser.puccCentreAddressDisabled}"
+																itemLabel="Same As PUC Centre Address"
+																rendered="#{registerPuccUser.addressSameRandered}"
+																value="#{registerPuccUser.addressSame}">
+																<p:ajax update="applicant_permanent_address"
+																	listener="#{registerPuccUser.addressSameAction}" />
+															</p:selectBooleanCheckbox>
+
+															<h:panelGroup
+																rendered="#{registerPuccUser.applicant_permanent_address_requiredRandered}">
+
+
+
+																<h:panelGroup
+																	rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.person_address_other_state and !registerPuccUser.addressSame}">
+
+
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<p:selectBooleanCheckbox itemLabel="Other State"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.person_address_other_state}"
+																						value="#{registerPuccUser.puccCentre.person_address_other_state}">
+																						<p:ajax update="applicant_permanent_address"
+																							listener="#{registerPuccUser.person_address_other_stateSelectionAction}" />
+																					</p:selectBooleanCheckbox>
+																				</div>
+																			</div>
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-8"></div>
+																			</div>
+																		</div>
+																	</div>
+
+																	<h:panelGroup id="otherStatePnl">
+																		<h:panelGroup
+																			rendered="#{registerPuccUser.person_address_other_stateRandered==false}">
+
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-12">
+																					<div class="ui-grid-row">
+																						<div class="ui-grid-col-4">
+																							<label class="field-label resp-label-section">
+																								<p:outputLabel for="otherstate"
+																									value="#{msg.state}" />
+																							</label>
+																						</div>
+																						<div class="ui-grid-col-8">
+																							<p:selectOneMenu id="otherstate" filter="true"
+																								required="true" filterMatchMode="startsWith"
+																								value="#{registerPuccUser.puccCentre.person_address_other_state_stateCode}"
+																								style="width:150px">
+																								<p:ajax
+																									listener="#{registerPuccUser.onOtherStateChange}"
+																									update="otherOffice" />
+																								<f:selectItem itemLabel="Select State"
+																									itemValue="" noSelectionOption="true" />
+																								<f:selectItems
+																									value="#{registerPuccUser.otherStateMap}" />
+																							</p:selectOneMenu>
+																						</div>
+																					</div>
+																				</div>
+																				<div class="ui-grid-col-12">
+																					<div class="ui-grid-row">
+
+																						<div class="ui-grid-col-4">
+																							<label class="field-label resp-label-section">
+																								<p:outputLabel for="otherOffice"
+																									value="#{msg.office}" />
+																							</label>
+																						</div>
+																						<div class="ui-grid-col-8">
+																							<p:selectOneMenu id="otherOffice" filter="true"
+																								onchange="" required="true"
+																								filterMatchMode="startsWith"
+																								value="#{registerPuccUser.puccCentre.person_address_other_state_off_cd}"
+																								style="width:150px">
+																								<p:ajax
+																									listener="#{registerPuccUser.onOtherOfficeChange}"
+																									update="" />
+																								<f:selectItem itemLabel="Select Office"
+																									itemValue="999999" noSelectionOption="true" />
+																								<f:selectItems
+																									value="#{registerPuccUser.otherOfficeMap}" />
+																							</p:selectOneMenu>
+																						</div>
+																					</div>
+																				</div>
+																			</div>
+
+																		</h:panelGroup>
+
+																	</h:panelGroup>
+																</h:panelGroup>
+
+
+
+
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="applicant_permanent_addresss"
+																						value="#{msg.applicant_permanent_addresss}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="applicant_permanent_addresss"
+																					maxlength="50" onkeyup="makeCaps(this)" disabled="#{registerPuccUser.applicant_permanent_addressDisabled}"
+																					converter="toUpperCaseConverter" autocomplete="off"
+																					title="puc center Address maximum character 50"
+																					value="#{registerPuccUser.puccCentre.applicant_permanent_addresss}"
+																					required="true" />
+																				<p:tooltip id="toolTipapplicant_permanent_addresss"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					for="applicant_permanent_addresss"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+
+
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="applicant_permanent_addresss1"
+																						value="#{msg.applicant_permanent_addresss1}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="applicant_permanent_addresss1"
+																					maxlength="50" onkeyup="makeCaps(this)" disabled="#{registerPuccUser.applicant_permanent_addressDisabled}"
+																					converter="toUpperCaseConverter" autocomplete="off"
+																					title="puc center Address maximum character 50"
+																					value="#{registerPuccUser.puccCentre.applicant_permanent_addresss1}"
+																					required="true" />
+																				<p:tooltip id="toolTipapplicant_permanent_addresss1"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					for="applicant_permanent_addresss1"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+
+																</div>
+
+
+
+
+
+																<h:panelGroup
+																	rendered="#{registerPuccUser.applicant_permanent_address_district_requiredRandered}">
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<h:panelGroup
+																			rendered="#{registerPuccUser.person_address_other_stateRandered}">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel
+																								for="applicant_permanent_addresss_district"
+																								value="#{msg.applicant_permanent_addresss_district}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-8">
+																						<p:selectOneMenu
+																							id="applicant_permanent_addresss_district"
+																							filter="true" required="true"
+																							filterMatchMode="startsWith"
+																							value="#{registerPuccUser.puccCentre.applicant_permanent_addresss_district}"
+																							style="width:150px">
+																							<p:ajax
+																								listener="#{registerPuccUser.onDistrictChane}" />
+																							<f:selectItem itemLabel="Select District"
+																								itemValue="999999" noSelectionOption="true" />
+																							<f:selectItems
+																								value="#{registerPuccUser.districtMapAll}" />
+																						</p:selectOneMenu>
+																						<p:tooltip
+																							id="toolTipapplicant_permanent_addresss_district"
+																							rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																							for="applicant_permanent_addresss_district"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+
+																			</div>
+																		</h:panelGroup>
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="applicant_pin_code"
+																							value="#{msg.applicant_pin_code}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+																					<p:inputText id="applicant_pin_code" maxlength="6"
+																						autocomplete="off"
+																						title="Pin Code maximum character 6 "
+																						onkeyup="makeCaps(this)"
+																						converter="toUpperCaseConverter"
+																						value="#{registerPuccUser.puccCentre.applicant_pin_code}"
+																						required="true">
+																						<f:validateLength minimum="6" maximum="6" />
+																						<p:keyFilter mask="num" />
+																					</p:inputText>
+																					<p:tooltip id="toolTipapplicant_pin_code"
+																						for="applicant_pin_code"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+
+																	</div>
+																</h:panelGroup>
+
+
+																<h:panelGroup
+																	rendered="#{!registerPuccUser.applicant_permanent_address_district_requiredRandered}">
+																	<div class="ui-grid-row" style="margin-top: 15px;">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="applicant_pin_code1"
+																							value="#{msg.applicant_pin_code}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+																					<p:inputText id="applicant_pin_code1" maxlength="6"
+																						autocomplete="off"
+																						title="Pin Code maximum character 6 "
+																						onkeyup="makeCaps(this)"
+																						converter="toUpperCaseConverter"
+																						value="#{registerPuccUser.puccCentre.applicant_pin_code}"
+																						required="true">
+																						<f:validateLength minimum="6" maximum="6" />
+																						<p:keyFilter mask="num" />
+																					</p:inputText>
+																					<p:tooltip id="toolTipapplicant_pin_code1"
+																						for="applicant_pin_code1"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4"></div>
+																				<div class="ui-grid-col-8"></div>
+																			</div>
+																		</div>
+																	</div>
+																</h:panelGroup>
+
+
+															</h:panelGroup>
+														</p:panel>
+													</h:panelGroup>
+
+													<h:panelGroup id="OtherDetails_pnl">
+														<h:panelGroup
+															rendered="#{registerPuccUser.otherDetails_pnlRandered}">
+															<p:panel header="#{msg.otherDetails}" style="margin-top: 20px;">
+
+
+
+
+																<div class="ui-grid-row">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.operator_name}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel value="#{msg.operator_name}"
+																							for="operator_name" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+																					<p:inputText id="operator_name" maxlength="30"
+																						autocomplete="off" onkeyup="makeCaps(this)"
+																						title="operator_name should be 30" required="true"
+																						value="#{registerPuccUser.puccCentre.operator_name}"
+																						requiredMessage="operator_name can not be empty">
+
+																					</p:inputText>
+																					<p:tooltip id="toolTipoperator_name"
+																						for="operator_name"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.operator_education}">
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel value="#{msg.operator_education}"
+																							for="operator_education" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+																					<p:selectOneMenu id="operator_education"
+																						filter="true" onchange="" required="true"
+																						filterMatchMode="startsWith"
+																						value="#{registerPuccUser.puccCentre.operator_education_code}"
+																						style="width:150px">
+
+																						<f:selectItem itemLabel="Select Education"
+																							itemValue="999999" noSelectionOption="true" />
+																						<f:selectItems
+																							value="#{registerPuccUser.educationMap}" />
+																					</p:selectOneMenu>
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+																<div class="ui-grid-row">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.operator_trained}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.operator_trained}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.operator_trained}"
+																						value="#{registerPuccUser.puccCentre.operator_trained}">
+
+																					</p:selectBooleanCheckbox>
+																				</div>
+																				
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.driver_license and registerPuccUser.driverLicenceRandered}">
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.driver_license}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.driver_license}"
+																						value="#{registerPuccUser.puccCentre.driver_license}">
+
+																					</p:selectBooleanCheckbox>
+
+																				</div>
+																				
+
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+																<div class="ui-grid-row">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.computer_hardware}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.computer_hardware}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.computer_hardware}"
+																						value="#{registerPuccUser.puccCentre.computer_hardware}">
+
+																					</p:selectBooleanCheckbox>
+																				</div>
+																			</div>
+																			
+																		</div>
+																	</h:panelGroup>
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.software_os}">
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.software_os}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.software_os}"
+																						value="#{registerPuccUser.puccCentre.software_os}">
+
+																					</p:selectBooleanCheckbox>
+
+																				</div>
+																			</div>
+																			
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+
+																<div class="ui-grid-row">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.software_office}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.software_office}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.software_office}"
+																						value="#{registerPuccUser.puccCentre.software_office}">
+
+																					</p:selectBooleanCheckbox>
+																				</div>
+																			</div>
+																			
+																		</div>
+																	</h:panelGroup>
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.int_connect}">
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.int_connect}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.int_connect}"
+																						value="#{registerPuccUser.puccCentre.int_connect}">
+
+																					</p:selectBooleanCheckbox>
+
+																				</div>
+																			</div>
+																		
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+
+																<div class="ui-grid-row">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.perking_space}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.perking_space}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.perking_space}"
+																						value="#{registerPuccUser.puccCentre.perking_space}">
+
+																					</p:selectBooleanCheckbox>
+																				</div>
+																			</div>
+																			
+																		</div>
+																	</h:panelGroup>
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.authority_latter}">
+
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.authority_latter}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.authority_latter}"
+																						value="#{registerPuccUser.puccCentre.authority_latter}">
+
+																					</p:selectBooleanCheckbox>
+
+																				</div>
+																			</div>
+																			
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+																<div class="ui-grid-row">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.complain_register}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																			<div class="ui-grid-col-2">
+																			</div>
+																				<div class="ui-grid-col-10">
+																					<p:selectBooleanCheckbox
+																						itemLabel="#{msg.complain_register}"
+																						rendered="#{registerPuccUser.stateWiseConfigurationDtlsTo.complain_register}"
+																						value="#{registerPuccUser.puccCentre.complain_register}">
+
+																					</p:selectBooleanCheckbox>
+																				</div>
+																			</div>
+																			
+																		</div>
+																	</h:panelGroup>
+
+
+																</div>
+
+
+
+
+
+
+															</p:panel>
+
+														</h:panelGroup>
+													</h:panelGroup>
+
+													<p:panel header="#{msg.ContactDetails}"
+														style="margin-top: 20px;">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.mobileNumber}"
+																				for="mobileNumber" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="mobileNumber" maxlength="10"
+																			autocomplete="off" converter="toUpperCaseConverter"
+																			title="mobile number should be 10" required="true"
+																			value="#{registerPuccUser.puccCentre.mobileNumber}"
+																			requiredMessage="Mobile Number can not be empty"
+																			size="10">
+																			<p:ajax event="blur" update="messages, mobileNumber"
+																				listener="#{registerPuccUser.checkMobileNumber}" />
+																			<f:validateLength minimum="9" maximum="10" />
+																			<p:keyFilter mask="num" />
+																		</p:inputText>
+																		<p:tooltip id="toolTipmobileNumber" for="mobileNumber"
+																			rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																			showEvent="focus" hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+
+
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel value="#{msg.officeNumber}"
+																				for="officeNumber" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="officeNumber" maxlength="10"
+																			autocomplete="off" converter="toUpperCaseConverter"
+																			title="Office number should be 10"
+																			value="#{registerPuccUser.puccCentre.officeNumber}"
+																			requiredMessage="Office Number can not be empty"
+																			size="10">
+																			<f:validateLength minimum="9" maximum="10" />
+																			<p:keyFilter mask="num" />
+																		</p:inputText>
+																		<p:tooltip id="toolTipOfficeNumber" for="officeNumber"
+																			rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																			showEvent="focus" hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+														</div>
+
+
+														<h:panelGroup id="applicantMobPnl">
+															<h:panelGroup
+																rendered="#{registerPuccUser.applicant_mobile_number_requiredRandered}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel for="applicant_mobile_number"
+																						value="#{msg.applicant_mobile_number}" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="applicant_mobile_number"
+																					maxlength="10" autocomplete="off"
+																					required="#{registerPuccUser.applicant_mobile_number_requiredRandered}"
+																					converter="toUpperCaseConverter"
+																					title="Office number should be 10"
+																					value="#{registerPuccUser.puccCentre.applicant_mobile_number}"
+																					requiredMessage="applicant mobile Number can not be empty"
+																					size="10">
+																					<f:validateLength minimum="9" maximum="10" />
+																					<p:keyFilter mask="num" />
+																				</p:inputText>
+																				<p:tooltip id="toolTipapplicant_mobile_number"
+																					for="applicant_mobile_number"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+
+																	</div>
+
+
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value="#{msg.mailId}" for="mailId" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="mailId" label="email" size="40"
+																					autocomplete="off"
+																					title="should be in the format abc@domain.aaa"
+																					requiredMessage="Please enter your email address."
+																					validatorMessage="Invalid email format"
+																					required="true"
+																					value="#{registerPuccUser.puccCentre.emailId}">
+
+
+																					<f:validateRegex
+																						pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+																				</p:inputText>
+																				<p:tooltip id="toolTipmailId" for="mailId"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+																	</div>
+
+																</div>
+															</h:panelGroup>
+
+
+															<h:panelGroup
+																rendered="#{!registerPuccUser.applicant_mobile_number_requiredRandered}">
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4">
+																				<label class="field-label resp-label-section">
+																					<p:outputLabel value="#{msg.mailId}" for="mailId1" />
+																				</label>
+																			</div>
+																			<div class="ui-grid-col-8">
+																				<p:inputText id="mailId1" label="email" size="40"
+																					autocomplete="off"
+																					title="should be in the format abc@domain.aaa"
+																					requiredMessage="Please enter your email address."
+																					validatorMessage="Invalid email format"
+																					required="true"
+																					value="#{registerPuccUser.puccCentre.emailId}">
+
+
+																					<f:validateRegex
+																						pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+																				</p:inputText>
+																				<p:tooltip id="toolTipmailId1" for="mailId1"
+																					rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																					showEvent="focus" hideEvent="blur" />
+																			</div>
+																		</div>
+
+																	</div>
+																	<div class="ui-grid-col-12">
+																		<div class="ui-grid-row">
+																			<div class="ui-grid-col-4"></div>
+																			<div class="ui-grid-col-8"></div>
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+
+														</h:panelGroup>
+
+
+
+													</p:panel>
+
+
+
+
+
+													<div class="ui-grid-col-8 mar-bot"
+														style="margin-top: 10px;">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-5"></div>
+															<div class="ui-grid-col-3">
+																<label class="field-label resp-label-section"> <p:outputLabel
+																		value="#{msg.userName}" for="userName" />
+																</label>
+															</div>
+															<div class="ui-grid-col-4">
+																<h:panelGroup>
+																	<p:inputText id="userName" autocomplete="off"
+																		onchange="return resetTxtNumber();" onkeyup="makeCaps(this)"
+																		title="Min 6 chars, only special character allowed are ._@-"
+																		value="#{registerPuccUser.userName}" maxlength="25"
+																		required="true">
+																		<p:ajax event="blur" 
+																			update="out2, messages, userName,txtNumber"
+																			listener="#{registerPuccUser.checkUserName}" />
+																	</p:inputText>
+																	<p:tooltip id="toolTipuserName" for="userName"
+																		rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																		showEvent="focus" hideEvent="blur" />
+																	<h:outputText id="out2"
+																		value="#{registerPuccUser.puccCentre.user_name}" />
+																</h:panelGroup>
+															</div>
+														</div>
+														<div class="clear"></div>
+													</div>
+
+
+
+													<div class="ui-grid-row">
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="password" value="#{msg.password}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+																	<p:password id="password" feedback="true" inline="true"
+																		autocomplete="off"
+																		title="#{registerPuccUser.passwordTolTip}"
+																		value="#{registerPuccUser.password}" required="true" />
+																	<p:tooltip id="toolTippassword" for="password"
+																		rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																		showEvent="focus" hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="confirmPassword"
+																			value="#{msg.confirmPassword}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-8">
+
+																	<p:password id="confirmPassword" feedback="true"
+																		autocomplete="off" inline="true"
+																		title="#{registerPuccUser.passwordTolTip}"
+																		value="#{registerPuccUser.confirmPassword}"
+																		required="true" />
+																	<p:tooltip id="toolTipconfirmPassword"
+																		rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																		for="confirmPassword" showEvent="focus"
+																		hideEvent="blur" />
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+
+
+
+
+
+
+													<h:panelGroup id="longLatDtls">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="latitude"
+																				rendered="#{registerPuccUser.latAndLongDtlsRandared}"
+																				value="#{msg.latitude}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="latitude" maxlength="10"
+																			rendered="#{registerPuccUser.latAndLongDtlsRandared}"
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter" autocomplete="off"
+																			title="latitude maximum character 10"
+																			value="#{registerPuccUser.puccCentre.latitude}" />
+																		<p:tooltip id="toolTiplatitude"
+																			rendered="#{registerPuccUser.toolTipDisplayRandered and registerPuccUser.latAndLongDtlsRandared}"
+																			for="latitude" showEvent="focus" hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="longitude"
+																				rendered="#{registerPuccUser.latAndLongDtlsRandared}"
+																				value="#{msg.longitude}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-8">
+																		<p:inputText id="longitude" maxlength="10"
+																			rendered="#{registerPuccUser.latAndLongDtlsRandared}"
+																			autocomplete="off"
+																			title="longitude maximum character 10 "
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter"
+																			value="#{registerPuccUser.puccCentre.longitude}" />
+																		<p:tooltip id="toolTiplongitude"
+																			rendered="#{registerPuccUser.toolTipDisplayRandered and registerPuccUser.latAndLongDtlsRandared}"
+																			for="longitude" showEvent="focus" hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+														</div>
+
+													</h:panelGroup>
+
+
+
+
+												</p:panel>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+												<h:panelGroup id="amcDtls">
+
+
+
+
+
+
+													<p:panel id="pucCheckMachineDetails"
+														rendered="#{registerPuccUser.machineDetailsRandered}"
+														header="#{msg.MachineDetails}" style="margin-bottom:10px; ">
+
+
+
+														<div class="ui-grid-col-8 mar-bot">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-5"></div>
+																<div class="ui-grid-col-3">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="pucMachineType"
+																			value="#{msg.machineType}" />
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+																	<p:selectOneMenu id="pucMachineType" filter="true"
+																		required="#{registerPuccUser.amcDetailsRequired}"
+																		filterMatchMode="startsWith"
+																		value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.pucMachineType}"
+																		style="width:150px">
+																		<f:selectItem itemLabel="Select Machine Type"
+																			itemValue="" noSelectionOption="true" />
+
+																		<f:selectItems
+																			value="#{registerPuccUser.pucMachineMap}" />
+																		<p:ajax
+																			listener="#{registerPuccUser.machineTypeChange}"
+																			update="amcDtlsMachineBased" />
+
+																	</p:selectOneMenu>
+																</div>
+															</div>
+															<div class="clear"></div>
+														</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+														<h:panelGroup id="amcDtlsMachineBased">
+															<h:panelGroup
+																rendered="#{registerPuccUser.amcDtlsMachineBasedRandared}">
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+																	<div class="ui-grid-col-12">
+																		<h:panelGroup
+																			rendered="#{registerPuccUser.machineDetailsConfiguration.manufacturerNameRandared}">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="companyname"
+																							value="#{msg.manufactureName}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+
+
+
+																					<p:selectOneMenu id="companyname" filter="true"
+																						title="#{registerPuccUser.machineDetailsConfiguration.manufacturerNameTitle}"
+																						filterMatchMode="startsWith"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.manufacturer_code}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.manufacturerNameRequired}"
+																						style="width:150px">
+																						<p:ajax
+																							listener="#{registerPuccUser.manufacturerTypeChange}"
+																							update="model" />
+																						<f:selectItem itemLabel="Select manufacturer"
+																							itemValue="999" noSelectionOption="true" />
+																						<f:selectItems
+																							value="#{registerPuccUser.manufacturerMap}" />
+																					</p:selectOneMenu>
+
+
+																					<p:tooltip id="toolTipcompanyname"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="companyname" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+
+
+
+
+																	<div class="ui-grid-col-12">
+																		<h:panelGroup
+																			rendered="#{registerPuccUser.machineDetailsConfiguration.modelRandared}">
+
+																			<div class="ui-grid-row">
+
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="model"
+																							value="#{msg.modelLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+
+
+																					<p:selectOneMenu id="model" filter="true"
+																						title="#{registerPuccUser.machineDetailsConfiguration.modelTitle}"
+																						filterMatchMode="startsWith"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.model_code}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.modelRequired}"
+																						style="width:150px">
+																						<p:ajax
+																							listener="#{registerPuccUser.machineModelTypeChange}"
+																							update="serialNoPanel,typeApprovalNoPanel" />
+																						<f:selectItem itemLabel="Select model"
+																							itemValue="999" noSelectionOption="true" />
+																						<f:selectItems
+																							value="#{registerPuccUser.machineModelMap}" />
+																					</p:selectOneMenu>
+
+
+
+
+																					<p:tooltip id="toolTipmodel" for="model"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+
+																		</h:panelGroup>
+																	</div>
+																</div>
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+																	<div class="ui-grid-col-12">
+																		<h:panelGroup id="typeApprovalNoPanel"
+																			rendered="#{registerPuccUser.machineDetailsConfiguration.typeApprovalNoRandared}">
+																			<div class="ui-grid-col-6">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-12">
+																						<div class="ui-grid-col-4">
+																							<label class="field-label resp-label-section">
+																								<p:outputLabel for="typeApprovalNo"
+																									value="#{msg.typeApprovalNoLabel}" />
+																							</label>
+																						</div>
+																						<div class="ui-grid-col-6">
+																							<p:selectOneMenu id="typeApprovalNo"
+																								filter="true"
+																								title="#{registerPuccUser.machineDetailsConfiguration.typeApprovalNoTitle}"
+																								filterMatchMode="startsWith"
+																								value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.typeApprovalNo}"
+																								required="#{registerPuccUser.machineDetailsConfiguration.typeApprovalNoRequired}"
+																								disabled="#{registerPuccUser.machineDetailsConfiguration.typeApprovalNoDisabled}"
+																								style="width:150px">
+																								<p:ajax
+																									listener="#{registerPuccUser.typeApprovalDetailsChange}"
+																									update="nameOfApprovingAgencyPanel,approvingDatePanel,typeApprovingUptoDatePanel" />
+																								<f:selectItem
+																									itemLabel="Select Type Approval Number"
+																									itemValue="999" noSelectionOption="true" />
+																								<f:selectItems
+																									value="#{registerPuccUser.typeApprovalDetailsMap}" />
+																							</p:selectOneMenu>
+
+
+																							<p:tooltip id="toolTiptypeApprovalNo"
+																								rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																								for="typeApprovalNo" showEvent="focus"
+																								hideEvent="blur" />
+																						</div>
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																		<h:panelGroup id="serialNoPanel"
+																			rendered="#{registerPuccUser.machineDetailsConfiguration.machineserialNoRandared}">
+																			<div class="ui-grid-col-6">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-12">
+																						<div class="ui-grid-col-4">
+																							<label class="field-label resp-label-section">
+																								<p:outputLabel for="serialNo"
+																									value="#{msg.machineserialNoLabel}" />
+																							</label>
+																						</div>
+																						<div class="ui-grid-col-5">
+
+
+																							<p:inputText id="serialNo" autocomplete="off"
+																								title="Machine Serial number Maximum length 40"
+																								value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.machineserialNo}"
+																								onkeyup="makeCaps(this)"
+																								disabled="#{registerPuccUser.machineDetailsConfiguration.machineserialNoDisabled}"
+																								converter="toUpperCaseConverter" maxlength="40"
+																								required="#{registerPuccUser.machineDetailsConfiguration.machineserialNoRequired}">
+
+																								<p:ajax event="blur" update="serialNo, messages"
+																									listener="#{registerPuccUser.checkMachineSerial}" />
+																							</p:inputText>
+																							<p:tooltip id="toolTipSerialNo"
+																								rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																								for="serialNo" showEvent="focus"
+																								hideEvent="blur" />
+																						</div>
+																					</div>
+																				</div>
+																			</div>
+																		</h:panelGroup>
+
+																	</div>
+
+																</div>
+
+
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+																	<div class="ui-grid-col-12">
+																		<h:panelGroup id="nameOfApprovingAgencyPanel"
+																			rendered="#{registerPuccUser.machineDetailsConfiguration.nameOfApprovingAgencyRandared}">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="nameOfApprovingAgency"
+																							value="#{msg.nameOfApprovingAgencyLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:inputText id="nameOfApprovingAgency"
+																						autocomplete="off"
+																						title="#{registerPuccUser.machineDetailsConfiguration.nameOfApprovingAgencyTitle}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.nameOfApprovingAgency}"
+																						onkeyup="makeCaps(this)"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.nameOfApprovingAgencyDisabled or registerPuccUser.typeApprovalrealredDisabled}"
+																						converter="toUpperCaseConverter" maxlength="50"
+																						required="#{registerPuccUser.machineDetailsConfiguration.nameOfApprovingAgencyRequired}" />
+																					<p:tooltip id="toolTipnameOfApprovingAgency"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="nameOfApprovingAgency" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+
+
+																</div>
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+
+
+																	<div class="ui-grid-col-12">
+																		<h:panelGroup id="approvingDatePanel"
+																			rendered="#{registerPuccUser.machineDetailsConfiguration.approvingDateRandared}">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="approvingDate"
+																							value="#{msg.approvingDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:calendar id="approvingDate" autocomplete="off"
+																						navigator="true" pattern="dd/MMM/yyyy"
+																						readonlyInput="true"
+																						maxdate="#{registerPuccUser.amcMaxDate}"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.approvingDateDisabled or registerPuccUser.typeApprovalrealredDisabled}"
+																						title="#{registerPuccUser.machineDetailsConfiguration.approvingDateTitle}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.approvingDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.approvingDateRequired}" />
+																					<p:tooltip id="toolTipapprovingDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="approvingDate" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+
+
+
+
+																	<div class="ui-grid-col-12">
+																		<h:panelGroup id="typeApprovingUptoDatePanel"
+																			rendered="false">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="typeApprovingUptoDate"
+																							value="#{msg.typeApprovingUptoDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:calendar id="typeApprovingUptoDate"
+																						autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.typeApprovingUptoDateDisabled or registerPuccUser.typeApprovalrealredDisabled}"
+																						title="#{registerPuccUser.machineDetailsConfiguration.typeApprovingUptoDateTitle}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.typeApprovingUptoDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.typeApprovingUptoDateRequired}" />
+																					<p:tooltip id="toolTiptypeApprovingUptoDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="typeApprovingUptoDate" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</h:panelGroup>
+																	</div>
+
+																</div>
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.manufactureYearRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="manufactureYear"
+																							value="#{msg.manufactureYearLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+
+
+																					<p:calendar id="manufactureYear" autocomplete="off"
+																						navigator="true" pattern="yyyy"
+																						readonlyInput="true" yearRange="c-10:c+0"
+																						title="#{registerPuccUser.machineDetailsConfiguration.manufactureYearTitle}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.manuDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.manufactureYearRequired}"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.manufactureYearDisabled}">
+																						<p:ajax event="dateSelect"
+																							listener="#{registerPuccUser.onRegDateSelect}" />
+																					</p:calendar>
+																					<p:tooltip id="toolTipmanufactureYear"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="manufactureYear" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.lamdaTestcapabilityRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="lamdaTestcapability"
+																							value="#{msg.lamdaTestcapabilityLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:selectBooleanCheckbox id="lamdaTestcapability"
+																						title="#{registerPuccUser.machineDetailsConfiguration.lamdaTestcapabilityTitle}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.lamdaTestcapability}"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.lamdaTestcapabilityDisabled}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.lamdaTestcapabilityRequired}" />
+																					<p:tooltip id="toolTiplamdaTestcapability"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="lamdaTestcapability" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+
+
+
+
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.center_machine_purchase_dtRandered}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="center_machine_purchase_dt"
+																							value="#{msg.center_machine_purchase_dt}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+
+
+																					<p:calendar id="center_machine_purchase_dt"
+																						autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																						yearRange="c-10:c+0"
+																						title="#{msg.center_machine_purchase_dt}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.center_machine_purchase_dt}"
+																						required="true" disabled="false">
+
+																					</p:calendar>
+																					<p:tooltip id="toolTipcenter_machine_purchase_dt"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="center_machine_purchase_dt" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+
+
+
+																</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.rectoficationDetailsRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="rectoficationDetails"
+																							value="#{msg.rectoficationDetailsLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:inputText id="rectoficationDetails"
+																						autocomplete="off"
+																						title="#{registerPuccUser.machineDetailsConfiguration.rectoficationDetailsTitle}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.rectoficationDetails}"
+																						onkeyup="makeCaps(this)"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.rectoficationDetailsDisabled}"
+																						converter="toUpperCaseConverter" maxlength="50">
+																						<p:ajax event="blur" update="rec"
+																							listener="#{registerPuccUser.checkrectoficationDetails}" />
+																					</p:inputText>
+																					<p:tooltip id="toolTiprectoficationDetails"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="rectoficationDetails" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</div>
+																<h:panelGroup id="rec">
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.rectoficationTypeApprovalNoRandared}">
+																		<div class="ui-grid-row" style="margin-top: 15px;">
+																			<div class="ui-grid-col-12">
+																				<div class="ui-grid-row">
+																					<div class="ui-grid-col-4">
+																						<label class="field-label resp-label-section">
+																							<p:outputLabel for="rectoficationTypeApprovalNo"
+																								value="#{registerPuccUser.machineDetailsConfiguration.rectoficationTypeApprovalNoLabel}" />
+																						</label>
+																					</div>
+																					<div class="ui-grid-col-4">
+
+																						<p:inputText id="rectoficationTypeApprovalNo"
+																							autocomplete="off"
+																							title="#{registerPuccUser.machineDetailsConfiguration.rectoficationTypeApprovalNoTitle}"
+																							value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.rectoficationTypeApprovalNo}"
+																							onkeyup="makeCaps(this)"
+																							disabled="#{registerPuccUser.machineDetailsConfiguration.rectoficationTypeApprovalNoDisabled}"
+																							converter="toUpperCaseConverter" maxlength="50"
+																							required="#{registerPuccUser.machineDetailsConfiguration.rectoficationTypeApprovalNoRequired}" />
+																						<p:tooltip id="toolTipRectoficationTypeApprovalNo"
+																							rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																							for="rectoficationTypeApprovalNo"
+																							showEvent="focus" hideEvent="blur" />
+																					</div>
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+
+																</h:panelGroup>
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.bsNormsIdRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="bsNormsId"
+																							value="#{registerPuccUser.machineDetailsConfiguration.bsNormsIdLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:selectOneMenu id="bsNormsId" filter="true"
+																						title="#{registerPuccUser.machineDetailsConfiguration.bsNormsIdTitle}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.bsNormsIdRequired}"
+																						filterMatchMode="startsWith"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.bsNormsIdDisabled}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.bsNormsId}"
+																						style="width:150px">
+																						<f:selectItem itemLabel="Select BS Noms"
+																							itemValue="" noSelectionOption="true" />
+
+																						<f:selectItems
+																							value="#{registerPuccUser.bsNomsMap}" />
+
+
+																					</p:selectOneMenu>
+
+																					<p:tooltip id="toolTipbsNormsId" for="bsNormsId"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.bsNormsUptoDateRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="bsNormsUptoDate"
+																							value="#{registerPuccUser.machineDetailsConfiguration.bsNormsUptoDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:calendar id="bsNormsUptoDate" autocomplete="off"
+																						navigator="true" pattern="dd/MMM/yyyy"
+																						readonlyInput="true"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.bsNormsUptoDateDisabled}"
+																						title="#{registerPuccUser.machineDetailsConfiguration.bsNormsUptoDateTitle}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.bsNormsUptoDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.bsNormsUptoDateRequired}" />
+																					<p:tooltip id="toolTipbsNormsUptoDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="bsNormsUptoDate" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.amcDateRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="amcDate"
+																							value="#{registerPuccUser.machineDetailsConfiguration.amcDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+
+																					<p:calendar id="amcDate" autocomplete="off"
+																						navigator="true" pattern="dd/MMM/yyyy"
+																						readonlyInput="true"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.amcDateDisabled}"
+																						title="#{registerPuccUser.machineDetailsConfiguration.amcDateTitle}"
+																						maxdate="#{registerPuccUser.amcMaxDate}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.amcDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.amcDateRequired or registerPuccUser.amcDetailsRequired}">
+																						<p:ajax event="dateSelect"
+																							listener="#{registerPuccUser.onDateSelect}"
+																							update="amcExpiryDate" />
+																					</p:calendar>
+																					<p:tooltip id="toolTipamcDate" for="amcDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						showEvent="focus" hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.amcExpiryDateRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="amcExpiryDate"
+																							value="#{registerPuccUser.machineDetailsConfiguration.amcExpiryDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:calendar id="amcExpiryDate" autocomplete="off"
+																						navigator="true" pattern="dd/MMM/yyyy"
+																						readonlyInput="true"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.amcExpiryDateDisabled}"
+																						title="#{registerPuccUser.machineDetailsConfiguration.amcExpiryDateTitle}"
+																						maxdate="#{registerPuccUser.amcExpiryMaxDate}"
+																						mindate="#{registerPuccUser.amcExpiryMinDate}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.amcExpiryDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.amcExpiryDateRequired or registerPuccUser.amcDetailsRequired}" />
+																					<p:tooltip id="toolTipamcExpiryDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="amcExpiryDate" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+																</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+																<div class="ui-grid-row" style="margin-top: 15px;">
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationFromDateRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="machineCalibrationFromDate"
+																							value="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationFromDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-8">
+
+																					<p:calendar id="machineCalibrationFromDate"
+																						autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationFromDateDisabled}"
+																						title="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationFromDateTitle}"
+																						maxdate="#{registerPuccUser.machineCalibrationFromMaxDate}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.machineCalibrationFromDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationFromDateRequired}">
+																						<p:ajax event="dateSelect"
+																							listener="#{registerPuccUser.onMachineCalibrationFromDateSelect}"
+																							update="machineCalibrationToDate" />
+																					</p:calendar>
+																					<p:tooltip id="toolTipmachineCalibrationFromDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="machineCalibrationFromDate" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+
+																	<h:panelGroup
+																		rendered="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationToDateRandared}">
+																		<div class="ui-grid-col-12">
+																			<div class="ui-grid-row">
+																				<div class="ui-grid-col-4">
+																					<label class="field-label resp-label-section">
+																						<p:outputLabel for="machineCalibrationToDate"
+																							value="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationToDateLabel}" />
+																					</label>
+																				</div>
+																				<div class="ui-grid-col-4">
+
+																					<p:calendar id="machineCalibrationToDate"
+																						autocomplete="off" navigator="true"
+																						pattern="dd/MMM/yyyy" readonlyInput="true"
+																						disabled="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationToDateDisabled}"
+																						title="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationToDateTitle}"
+																						maxdate="#{registerPuccUser.machineCalibrationToMaxDate}"
+																						mindate="#{registerPuccUser.machineCalibrationToMinDate}"
+																						value="#{registerPuccUser.puccCentre.deviceAmcDetailsTo.machineCalibrationToDate}"
+																						required="#{registerPuccUser.machineDetailsConfiguration.machineCalibrationToDateRequired}" />
+																					<p:tooltip id="toolTipmachineCalibrationToDate"
+																						rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																						for="machineCalibrationToDate" showEvent="focus"
+																						hideEvent="blur" />
+																				</div>
+																			</div>
+																		</div>
+																	</h:panelGroup>
+
+																</div>
+
+
+
+															</h:panelGroup>
+														</h:panelGroup>
+
+														<div class="clear"></div>
+
+													</p:panel>
+
+
+												</h:panelGroup>
+
+
+
+
+
+
+
+
+												<h:panelGroup id="oldCenterCheckBox">
+													<div class="ui-grid-row" style="margin-top: 15px;">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-12">
+																	<p:selectBooleanCheckbox
+																		itemLabel="Existing PUC Centre"
+																		rendered="#{registerPuccUser.oldPucCenterRandered}"
+																		value="#{registerPuccUser.oldPucCenterSelectedValue}">
+																		<p:ajax
+																			update="oldCenterDataGroup,applicationAmount,amcDtls,pucCheckMachineDetails"
+																			listener="#{registerPuccUser.oldPucCenterSelectionAction}" />
+																	</p:selectBooleanCheckbox>
+																	<p:outputLabel
+																		rendered="#{registerPuccUser.oldPucCenterRandered}"
+																		value="(If centre already registered manually)"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+												</h:panelGroup>
+
+
+												<h:panelGroup id="oldCenterDataGroup">
+
+
+													<p:panel id="pnloldPucCenterRegistration"
+														rendered="#{registerPuccUser.oldPucCenterRegistrationDateRequired}">
+
+
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<h:panelGroup
+																rendered="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationFromDateRandared}">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel
+																					for="oldPucCenterRegistrationFromDate"
+																					value="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationFromDateLabel}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-8">
+
+																			<p:calendar id="oldPucCenterRegistrationFromDate"
+																				autocomplete="off" navigator="true"
+																				pattern="dd/MMM/yyyy" readonlyInput="true"
+																				disabled="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationFromDateDisabled}"
+																				title="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationFromDateTitle}"
+																				maxdate="#{registerPuccUser.machineCalibrationFromMaxDate}"
+																				mindate="#{registerPuccUser.oldPucCenterValidFromMinDate}"
+																				value="#{registerPuccUser.puccCentre.old_puc_center_valid_from}"
+																				required="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationFromDateRequired}">
+																				<p:ajax event="dateSelect"
+																					listener="#{registerPuccUser.onOldPucCentreFromDateSelect}"
+																					update="oldPucCenterRegistrationToDate" />
+																			</p:calendar>
+																			<p:tooltip
+																				id="toolTipoldPucCenterRegistrationFromDate"
+																				for="oldPucCenterRegistrationFromDate"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				showEvent="focus" hideEvent="blur" />
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+
+															<h:panelGroup
+																rendered="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationToDateRandared}">
+																<div class="ui-grid-col-12">
+																	<div class="ui-grid-row">
+																		<div class="ui-grid-col-4">
+																			<label class="field-label resp-label-section">
+																				<p:outputLabel for="oldPucCenterRegistrationToDate"
+																					value="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationToDateLabel}" />
+																			</label>
+																		</div>
+																		<div class="ui-grid-col-4">
+
+																			<p:calendar id="oldPucCenterRegistrationToDate"
+																				autocomplete="off" navigator="true"
+																				pattern="dd/MMM/yyyy" readonlyInput="true"
+																				disabled="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationToDateDisabled}"
+																				title="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationToDateTitle}"
+																				maxdate="#{registerPuccUser.oldPucCenterValidTo}"
+																				mindate="#{registerPuccUser.oldPucCenterValidFrom}"
+																				value="#{registerPuccUser.puccCentre.old_puc_center_valid_to}"
+																				required="#{registerPuccUser.machineDetailsConfiguration.oldPucCenterRegistrationToDateRequired}" />
+																			<p:tooltip id="toolTipoldPucCenterRegistrationToDate"
+																				rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																				for="oldPucCenterRegistrationToDate"
+																				showEvent="focus" hideEvent="blur" />
+																		</div>
+																	</div>
+																</div>
+															</h:panelGroup>
+														</div>
+
+
+
+
+
+
+														<div class="ui-grid-row" style="margin-top: 15px;">
+															<div class="ui-grid-col-12">
+																<div class="ui-grid-row">
+																	<div class="ui-grid-col-4">
+																		<label class="field-label resp-label-section">
+																			<p:outputLabel for="oldPucCenterCode"
+																				value="#{msg.oldPucCenterCode}"
+																				rendered="#{registerPuccUser.oldPucCenterSelectedValue}" />
+																		</label>
+																	</div>
+																	<div class="ui-grid-col-4">
+
+																		<p:inputText id="oldPucCenterCode" autocomplete="off"
+																			title="old Puc Center Code maximum character 30"
+																			value="#{registerPuccUser.puccCentre.oldPuccCentreCode}"
+																			rendered="#{registerPuccUser.oldPucCenterSelectedValue}"
+																			onkeyup="makeCaps(this)"
+																			converter="toUpperCaseConverter" maxlength="30"
+																			required="true" />
+																		<p:tooltip id="toolTipoldPucCenterCode"
+																			rendered="#{registerPuccUser.toolTipDisplayRandered}"
+																			for="oldPucCenterCode" showEvent="focus"
+																			hideEvent="blur" />
+																	</div>
+																</div>
+															</div>
+														</div>
+													</p:panel>
+												</h:panelGroup>
+
+
+
+
+												<div class="ui-grid-row">
+
+													<!-- 													<div class="ui-grid-col-12"> -->
+													<!-- 														<vahan:vahanCaptcha labelName="Enter Verification Code:" /> -->
+													<!-- 													</div> -->
+													<div class="ui-grid-col-12">
+														<div class="ui-grid-row">
+															<div class="ui-grid-col-4">
+																<h:outputLabel for="txtCaptchaId"
+																	value="#{msg.Captcha}*" />
+															</div>
+															<div class="ui-grid-col-4">
+																<p:inputText id="txtCaptchaId" required="true"
+																	value="#{registerPuccUser.captchaText}"
+																	label="Enter Captcha" placeholder="Enter Security Code"
+																	autocomplete="off">
+																	<f:validator validatorId="captchaValidatorNew" />
+																	<f:attribute name="endComponent"
+																		value="#{endComponent}" />
+																</p:inputText>
+																<p:graphicImage id="imgCaptchaId" value="/captcha.jpg" />
+																<h:commandLink
+																	onclick="document.getElementById('imgCaptchaId').src = '/puc/captcha.jpg?' + Math.random();  return false">
+																	<p:graphicImage name="cap.png" library="images"
+																		alt="puc" width="50" height="50" />
+																</h:commandLink>
+															</div>
+														</div>
+													</div>
+
+												</div>
+
+												<h:panelGroup id="applicationAmount">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.applicationAmt}"
+																			rendered="#{registerPuccUser.applicationAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationAmount1"
+																		rendered="#{registerPuccUser.applicationAmountRandered}"
+																		value="#{registerPuccUser.applicationAmount}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge}"
+																			rendered="#{registerPuccUser.application_user_charge1_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge1_required"
+																		rendered="#{registerPuccUser.application_user_charge1_required}"
+																		value="#{registerPuccUser.application_user_charge1}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.userCharge1}"
+																			rendered="#{registerPuccUser.application_user_charge2_required}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="application_user_charge2_required"
+																		rendered="#{registerPuccUser.application_user_charge2_required}"
+																		value="#{registerPuccUser.application_user_charge2}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel value="#{msg.totalAmount}"
+																			rendered="#{registerPuccUser.applicationTotalAmountRandered}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:outputLabel id="applicationTotalAmount"
+																		rendered="#{registerPuccUser.applicationTotalAmountRandered}"
+																		value="#{registerPuccUser.applicationTotalAmount}"></p:outputLabel>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<div class="ui-grid-row">
+																<div class="ui-grid-col-4">
+																	<label class="field-label resp-label-section">
+																		<p:outputLabel for="paymentType"
+																			rendered="#{registerPuccUser.paymentModeRandered}"
+																			value="#{msg.PayementType}" />
+
+																	</label>
+																</div>
+																<div class="ui-grid-col-4">
+
+																	<p:selectOneMenu id="paymentType"
+																		rendered="#{registerPuccUser.paymentModeRandered}"
+																		value="#{registerPuccUser.paymentMode}"
+																		required="true" style="width:150px">
+
+
+																		<f:selectItems value="#{registerPuccUser.paymentType}" />
+																	</p:selectOneMenu>
+																</div>
+															</div>
+														</div>
+													</div>
+
+
+												</h:panelGroup>
+
+
+												<div class="ui-grid-row center-position ">
+													<div class="ui-grid-col-12">
+														<p:commandButton value="#{msg.register}" ajax="false"
+															onclick="return checkPasswordPucc();"
+															action="#{registerPuccUser.SaveUserDtls}"
+															update=":formUpdateUser,:menuForm"></p:commandButton>
+														<p:commandButton value="#{msg.resetBtn}" ajax="false"
+															action="#{registerPuccUser.reset}"
+															onclick="return checkPasswordPuccReset();"
+															update=":formUpdateUser,:menuForm"></p:commandButton>
+													</div>
+												</div>
+
+
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<p:dialog header="Confirmation" id="myDialogID"
+							widgetVar="myDialogVar" minHeight="40">
+
+							<h:outputText value="#{registerPuccUser.message}" />
+						</p:dialog>
+					</h:form>
+				</div>
+			</div>
+
+
+
+			<div class="ui-grid-row top-space mar-all">
+				<div class="ui-grid-col-12">
+					<div id="footer_view mar-all">
+						<ui:include src="/footer.xhtml" />
+					</div>
+				</div>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

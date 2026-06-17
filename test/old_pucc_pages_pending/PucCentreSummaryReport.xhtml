@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:body>
+			<div class="container-fluid mar-all ">
+				<h:form id="formPucCentreSummaryReport" style="width: 100%"
+					prependId="false">
+					<p:panel id="panel">
+
+						<div class="ui-grid ui-grid-responsive">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<div class="containerSection content-bg content-Space">
+										<p:panel id="registerpucc" header="PUC Centre Summary Report">
+
+											<p:messages id="messages" showDetail="true"
+												showSummary="false" autoUpdate="true" closable="true" />
+
+
+											<div class="ui-grid-row">
+
+												<h:panelGroup
+													rendered="#{pucCentreSummaryReport.officeRander}">
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="rto" value="Office" />
+														</label>
+														<p:selectOneMenu id="rto"
+															value="#{pucCentreSummaryReport.ofcCode}" filter="true"
+															filterMatchMode="startsWith">
+															<p:ajax
+																listener="#{pucCentreSummaryReport.onOfficeChange}"
+																update="formPucCentreSummaryReport" />
+															<f:selectItem itemLabel="All" itemValue="999999"
+																noSelectionOption="true" />
+															<f:selectItems var="item"
+																value="#{pucCentreSummaryReport.officePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+												<h:panelGroup
+													rendered="false">
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="puccCenter" value="Pucc Center" />
+														</label>
+														<p:selectOneMenu id="puccCenter"
+															value="#{pucCentreSummaryReport.puccCenterCode}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax update="formPucCentreSummaryReport" />
+															<f:selectItem itemLabel="All" itemValue="999999"
+																noSelectionOption="true" />
+															<f:selectItems var="item"
+																value="#{pucCentreSummaryReport.pucCentrePojos}"
+																itemValue="#{item.value}" itemLabel="#{item.key}" />
+														</p:selectOneMenu>
+													</div>
+												</h:panelGroup>
+												
+												<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="applicationType" value="Application Type" />
+														</label>
+														<p:selectOneMenu id="applicationType"
+															value="#{pucCentreSummaryReport.applicationType}"
+															filter="true" filterMatchMode="startsWith">
+															<p:ajax listener="#{pucCentreSummaryReport.onapplicationTypeCHange}" update="formPucCentreSummaryReport" />
+														
+															
+															<f:selectItems var="item"
+																value="#{pucCentreSummaryReport.applicationTypeMap}"
+																 />
+														</p:selectOneMenu>
+													</div>
+											</div>
+											<div class="ui-grid-row">
+												<h:panelGroup>
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="fromDate"
+																value="#{msg.pollutionCheckReportFromDate}" />
+														</label>
+														<p:calendar id="fromDate" navigator="true" required="true"
+															requiredMessage="from date is required"
+															pattern="dd/MMM/yyyy" readonlyInput="true"
+															maxdate="#{pucCentreSummaryReport.fromMaxDate}"
+															value="#{pucCentreSummaryReport.fromDate}">
+														</p:calendar>
+													</div>
+												</h:panelGroup>
+
+												<h:panelGroup>
+													<div class="ui-grid-col-12 ">
+														<label class="field-label resp-label-section"> <p:outputLabel
+																for="toDate" value="To Date" />
+														</label>
+														<p:calendar id="toDate" navigator="true" required="true"
+															requiredMessage="To date is required"
+															pattern="dd/MMM/yyyy" readonlyInput="true"
+															maxdate="#{pucCentreSummaryReport.toMaxDate}"
+															value="#{pucCentreSummaryReport.toDate}">
+														</p:calendar>
+													</div>
+												</h:panelGroup>
+											</div>
+
+											<div
+												class="ui-grid-row center-position bottom-space top-space">
+												<div class="ui-grid-col-12">
+													<p:commandButton value="Get Details" id="saveBtn"
+														action="#{pucCentreSummaryReport.getDetails}"
+														update="formPucCentreSummaryReport">
+
+													</p:commandButton>
+													<p:commandButton value="#{msg.resetBtn}" ajax="false"
+														action="#{pucCentreSummaryReport.reset}"
+														update=":formPucCentreSummaryReport">
+													</p:commandButton>
+													<p:commandButton value="Download Excel" ajax="false"
+														icon="ui-icon-arrowthick-1-s"
+														actionListener="#{pucCentreSummaryReport.downloadReport}">
+														<p:fileDownload value="#{pucCentreSummaryReport.file}" />
+													</p:commandButton>
+												</div>
+											</div>
+
+											<h:panelGroup>
+												<div class="ui-grid-row">
+													<div class="ui-grid-col-12">
+														<p:dataTable id="summeryReportId" var="puccSummery"
+															widgetVar="puccSummeryVar" styleClass="big-font"
+															paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+															paginator="true" rows="10" rowIndexVar="index"
+															filteredValue="#{pucCentreSummaryReport.filterpuccSummeryToList}"
+															value="#{pucCentreSummaryReport.listSummery}"
+															style="margin-bottom:0">
+															<f:facet name="header">
+																<p:outputLabel
+																	value="PUC Center Summary Report from:#{pucCentreSummaryReport.fromDate}  to #{pucCentreSummaryReport.toDate}" />
+
+															</f:facet>
+															<f:facet name="header">
+
+																<h:commandLink id="excel" value="Export to excel"
+																	rendered="false">
+																	<p:graphicImage name="/images/excel.png" />
+																	<p:dataExporter type="xls" target="summeryReportId"
+																		fileName="PucCenterSummaryReport" />
+																</h:commandLink>
+
+																<h:commandLink id="pdf" value="Export to pdf">
+																	<p:graphicImage name="/images/pdf.png" />
+																	<p:dataExporter type="pdf" target="summeryReportId"
+																		fileName="PucCenterSummaryReport"
+																		preProcessor="#{pucCentreSummaryReport.printPDFFile}" />
+																</h:commandLink>
+
+															</f:facet>
+															<p:column headerText="S. No.">
+																<h:outputText value="#{puccSummery.sno}" />
+															</p:column>
+															<p:column headerText="Office Name"
+																filterMatchMode="#{puccSummery.officeName}">
+
+																<h:outputText value="#{puccSummery.officeName}" />
+															</p:column>
+															
+															<p:column headerText="Application Purpose"
+																>
+
+																<h:outputText value="#{puccSummery.application_purposeDesc}" />
+															</p:column>
+
+															<p:column headerText="Total Application Received"
+																sortBy="#{puccSummery.totalApplicationReceived}">
+
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.totalApplicationReceived}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="0" />
+																</p:commandLink>
+															</p:column>
+
+															<p:column headerText="Site Verification Stage(Approved)"
+																sortBy="#{puccSummery.siteVerificationStageApproved}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.siteVerificationStageApproved}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="1" />
+																</p:commandLink>
+															</p:column>
+
+															<p:column headerText="Site Verification Stage(Pending)"
+																sortBy="#{puccSummery.siteVerificationStagePending}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.siteVerificationStagePending}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="2" />
+																</p:commandLink>
+															</p:column>
+
+															<p:column headerText="PCB Verification Stage(Approved)"
+																sortBy="#{puccSummery.pcbVerificationStageApproved}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.pcbVerificationStageApproved}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="3" />
+																</p:commandLink>
+															</p:column>
+															<p:column headerText="PCB Verification Stage(Pending)"
+																sortBy="#{puccSummery.pcbVerificationStagePending}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.pcbVerificationStagePending}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="4" />
+																</p:commandLink>
+															</p:column>
+
+
+															<p:column
+																headerText="PUC Center Approval Stage(Approved)"
+																sortBy="#{puccSummery.pucCenterApprovalStageApproved}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.pucCenterApprovalStageApproved}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="5" />
+																</p:commandLink>
+															</p:column>
+
+															<p:column headerText="PUC Center Approval Stage(Pending)"
+																sortBy="#{puccSummery.pucCenterApprovalStagePending}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.pucCenterApprovalStagePending}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="6" />
+																</p:commandLink>
+															</p:column>
+
+															<p:column headerText="Total Pending"
+																sortBy="#{puccSummery.totalPending}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.totalPending}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="state_cd"
+																		value="#{puccSummery.state_cd}" />
+																	<f:param name="off_cd" value="#{puccSummery.off_cd}" />
+																	<f:param name="application_purposeCode" value="#{puccSummery.application_purposeCode}" />
+																	<f:param name="requestType" value="7" />
+																</p:commandLink>
+															</p:column>
+
+															<p:column headerText="Rejected,Cancelled and Others"
+																sortBy="#{puccSummery.rejectedCancelled}">
+																<p:commandLink
+																	action="#{pucCentreSummaryReport.getSelectedDetail}"
+																	oncomplete="PF('helpWidget').show();"
+																	update="pucDurationPopup"
+																	value="#{puccSummery.rejectedCancelled}">
+																	<f:param name="pucCentreCode"
+																		value="#{puccSummery.pucCentreCode}" />
+																	<f:param name="requestType" value="all" />
+																</p:commandLink>
+															</p:column>
+
+														</p:dataTable>
+													</div>
+												</div>
+											</h:panelGroup>
+
+										</p:panel>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<h:panelGroup id="pucDurationPopup">
+							<p:dialog header="Puc Centre Detailed Report"
+								widgetVar="helpWidget" minHeight="100" width="1050">
+								<p:dataTable id="detailsReportIdDlg" var="pucc"
+									styleClass="big-font"
+									paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+									paginator="true" rows="10" rowIndexVar="index"
+									filteredValue="#{pucCentreSummaryReport.filterpuccDetailedToLists}"
+									value="#{pucCentreSummaryReport.listDetailed}"
+									style="margin-bottom:0">
+									<f:facet name="header">
+										<p:outputLabel
+											value="PUC Center Detailed Report from:#{pucCentreSummaryReport.fromDate}  to #{pucCentreSummaryReport.toDate}" />
+									</f:facet>
+									<f:facet name="header">
+										<p:commandButton value="Download Excel" ajax="false"
+											icon="ui-icon-arrowthick-1-s"
+											actionListener="#{pucCentreSummaryReport.downloadDetailedReport}">
+											<p:fileDownload value="#{pucCentreSummaryReport.file1}" />
+										</p:commandButton>
+
+										<h:commandLink id="pdf" value="Export to pdf">
+											<p:graphicImage name="/images/pdf.png" />
+											<p:dataExporter type="pdf" target="detailsReportIdDlg"
+												fileName="PucCenterDetailedReport"
+												preProcessor="#{pucCentreSummaryReport.printPDFFile}" />
+										</h:commandLink>
+									</f:facet>
+									<p:column headerText="S. No. ">
+										<h:outputText value="#{index + 1}" />
+									</p:column>
+
+									<p:column headerText="Office Name"
+										filterMatchMode="#{pucc.officeName}">
+										<h:outputText value="#{pucc.officeName}" />
+									</p:column>
+
+									<p:column headerText="Centre Name"
+										filterMatchMode="#{pucc.pucCentreName}">
+										<h:outputText value="#{pucc.pucCentreName}" />
+									</p:column>
+									<p:column headerText="Application ID"
+										filterMatchMode="contains">
+										<h:outputText value="#{pucc.application_ID}" />
+									</p:column>
+									<p:column headerText="Application Type"
+										filterMatchMode="contains">
+										<h:outputText value="#{pucc.application_purposeDesc}" />
+									</p:column>
+									<p:column headerText="Application Date"
+										sortBy="#{pucc.application_Date}">
+										<h:outputText value="#{pucc.application_Date}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Application Fee Payment Date"
+										sortBy="#{pucc.application_Fee_Payment_Date}">
+										<h:outputText value="#{pucc.application_Fee_Payment_Date}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Approval Fee Payment Date"
+										sortBy="#{pucc.approval_Fee_Payment_Date}"
+										filterMatchMode="contains">
+										<h:outputText value="#{pucc.approval_Fee_Payment_Date}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Machine Type"
+										sortBy="#{pucc.machine_Type}" filterMatchMode="contains">
+										<h:outputText value="#{pucc.machine_Type}" />
+									</p:column>
+
+									<p:column headerText="Document Upload Date">
+										<h:outputText value="#{pucc.document_Upload_Date}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="SITE Verification  Date">
+										<h:outputText value="#{pucc.site_Verification_Date}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+
+									<p:column headerText="Site Verified By(User ID)">
+										<h:outputText value="#{pucc.site_Verified_User_ID}">
+
+										</h:outputText>
+									</p:column>
+									<p:column headerText="PCB Approval Date">
+										<h:outputText value="#{pucc.pcb_Approval_Date}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+
+									<p:column headerText="PCB Approved By (User ID)">
+										<h:outputText value="#{pucc.pcb_Approved_By_User_ID}">
+
+										</h:outputText>
+									</p:column>
+									<p:column headerText="PUC Center Approval Date">
+										<h:outputText value="#{pucc.puc_Center_Approval_Date}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Center Final Approved By (User ID)">
+										<h:outputText value="#{pucc.center_Final_Approved_By_User_ID}">
+
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Last Rejected on">
+										<h:outputText value="#{pucc.last_Rejected_On}">
+											<f:convertDateTime pattern="dd/MMM/yyyy" />
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Last Rejected BY (User ID)">
+										<h:outputText value="#{pucc.last_Rejected_by_User_ID}">
+
+										</h:outputText>
+									</p:column>
+									<p:column headerText="Last Rejection Remarks">
+										<h:outputText value="#{pucc.rejection_Remarks}">
+
+										</h:outputText>
+									</p:column>
+
+								</p:dataTable>
+							</p:dialog>
+						</h:panelGroup>
+					</p:panel>
+					<p:blockUI block="panel" trigger="saveBtn">
+						<h:graphicImage library="resources"
+							name="images/ajax_loader_blue.gif" />
+					</p:blockUI>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

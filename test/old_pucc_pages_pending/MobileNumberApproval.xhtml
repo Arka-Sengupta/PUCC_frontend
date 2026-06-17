@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+		<h:body>
+			<div class="container">
+				<h:form id="formGstApproval" style="width: 100%"
+					prependId="false">
+					<p:messages id="messages" showDetail="true" showSummary="false"
+						autoUpdate="true" closable="true" />
+					<div class="ui-grid ui-grid-responsive">
+						<div class="ui-grid-row ">
+							<div class="ui-grid-col-12">
+								<div class="containerSection content-bg content-Space">
+									<div class="ui-grid-row">
+										<div class="ui-grid-col-12">
+											<p:panel id="registerpucc"
+												header="#{msg.gstApprovalHeading}">
+												<div style="padding: 10px;">
+													<div class="ui-grid-row">
+														<div class="ui-grid-col-12">
+															<p:dataTable id="checkboxDT" var="pucc"
+																styleClass="big-font"
+																paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+																paginator="true" rows="10" selectionMode="single"
+																value="#{mobileNumberApproval.centreRegisteredMobileToList}"
+																filteredValue="#{mobileNumberApproval.filterSelectedCentreRegisteredMobileToList}"
+																rowKey="#{pucc.pucc_centre_code}"
+																style="margin-bottom:0">
+																<f:facet name="header">
+																	<p:outputLabel value="#{mobileNumberApproval.reportHeading}"
+																		style="color:#fff!important;" />
+																</f:facet>
+																<p:ajax event="rowSelect"
+																	oncomplete="PF('multiCarDialog').show()"
+																	listener="#{mobileNumberApproval.onRowSelect}"
+																	update=":formGstApproval:multiCarDetail" />
+																<p:ajax event="rowUnselect"
+																	listener="#{mobileNumberApproval.onRowUnselect}"
+																	update=":formGstApproval:multiCarDetail" />
+																<p:column headerText="pucc centre code"
+																	sortBy="#{pucc.pucc_centre_code}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.pucc_centre_code}">
+																	<h:outputText value="#{pucc.pucc_centre_code}" />
+																</p:column>
+																<p:column headerText="pucc authorised name"
+																	sortBy="#{pucc.pucc_authorised_name}"
+																	filterMatchMode="contains"
+																	filterBy="#{pucc.pucc_authorised_name}">
+																	<h:outputText value="#{pucc.pucc_authorised_name}" />
+																</p:column>
+
+																<p:column headerText="mobile_number">
+																	<h:outputText value="#{pucc.mobile_number}" />
+																</p:column>
+																
+																
+																<p:column headerText="Request Date"
+																	sortBy="#{pucc.op_dt}" filterMatchMode="contains"
+																	filterBy="#{pucc.op_dt}">
+																	<h:outputText value="#{pucc.op_dt}">
+																		<f:convertDateTime pattern="dd-MMM-yyyy HH:mm" />
+																	</h:outputText>
+																</p:column>
+															</p:dataTable>
+														</div>
+													</div>
+												</div>
+											</p:panel>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+						<p:commandButton value="Yes" type="button"
+							styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+						<p:commandButton value="No" type="button"
+							styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+					</p:confirmDialog>
+					<p:dialog header="GST Approval" widgetVar="multiCarDialog" modal="true"
+						id="multiCarDetail" responsive="true" showEffect="fade"
+						hideEffect="fade" resizable="true">
+						<p:panelGrid>
+							<p:messages id="messagesDialog" showDetail="true"
+								showSummary="false" autoUpdate="true" closable="true" />
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="PUCC centre code" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel 
+										value="#{mobileNumberApproval.centreRegisteredMobileToSelected.pucc_centre_code}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							<p:row>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel value="Mobile Number To be Approve" />
+								</p:column>
+								<p:column colspan="3" style="font-weight: bold;">
+									<p:outputLabel id="ApplicationId"
+										value="#{mobileNumberApproval.centreRegisteredMobileToSelected.mobile_number}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							
+							
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="pucc_authorised_name"
+										value="#{msg.pucCenterName}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="pucc_authorised_name"
+										value="#{mobileNumberApproval.centreRegisteredMobileToSelected.pucc_authorised_name}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel for="pucc_authorised_Person"
+										value="#{msg.applicantName}" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel id="pucc_authorised_Person"
+										value="#{mobileNumberApproval.centreRegisteredMobileToSelected.pucc_authorised_Person}">
+									</p:outputLabel>
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Address" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="#{msg.puccCentreAddress}" />
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{mobileNumberApproval.centreRegisteredMobileToSelected.puc_center_compete_address}">
+									</p:outputLabel>
+								</p:column>
+								
+							</p:row>
+							
+							
+							<p:row>
+								<p:column colspan="6" style="text-align: center"
+									styleClass="ui-widget-header">
+									<p:outputLabel value="Contact Details" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="Mobile Number" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{mobileNumberApproval.contactDtlsTo.mobileNumber}">
+									</p:outputLabel>
+								</p:column>
+								<p:column style="font-weight: bold; font-size:11px;">
+									<p:outputLabel value="Email ID" />
+								</p:column>
+								<p:column colspan="2" style="font-weight: bold; font-size:11px;">
+									<p:outputLabel
+										value="#{mobileNumberApproval.contactDtlsTo.emailId}">
+									</p:outputLabel>
+								</p:column>
+								
+							</p:row>
+							<p:row>
+								<p:column colspan="2" style="font-weight: bold;">
+									<p:outputLabel value="#{msg.gstVerificationRemark}" />
+								</p:column>
+								<p:column colspan="4" style="font-weight: bold;">
+									<p:inputText id="remark" 
+										value="#{mobileNumberApproval.centreRegisteredMobileToSelected.remark}"/>
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton value="View Document"
+										action="#{mobileNumberApproval.modifyDocs}" update="test_opnFrame"></p:commandButton>
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column colspan="6" style="text-align: center">
+									<p:commandButton value="#{mobileNumberApproval.approveBtnDesc}"
+										rendered="#{mobileNumberApproval.puccApproveUserBtnRandered}"
+										action="#{mobileNumberApproval.approvePuccUserDtls}"
+										update=":formGstApproval,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+									<p:commandButton value="#{mobileNumberApproval.rejectBtnDesc}"
+										rendered="#{mobileNumberApproval.puccRejectUserBtnRandered}"
+										action="#{mobileNumberApproval.rejectPuccUserDtlsBulck}"
+										update=":formGstApproval,:menuForm">
+										<p:confirm header="Confirmation" message="Are you sure?"
+											icon="ui-icon-alert" />
+									</p:commandButton>
+								</p:column>
+							</p:row>
+						</p:panelGrid>
+					</p:dialog>
+					<p:dialog widgetVar="ifrmDlg" modal="true" header="Upload Document">
+						<p:ajax event="close" />
+						<p:outputPanel id="test_opnFrame">
+							<div class="ui-grid-row">
+								<div class="ui-grid-col-12">
+									<iframe id="iframeCenter" src="#{mobileNumberApproval.url}" title="PUCC"
+										height="600" width="1200" frameborder="0" scrolling="auto"
+										marginheight="1" marginwidth="1"> </iframe>
+								</div>
+							</div>
+						</p:outputPanel>
+					</p:dialog>
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>

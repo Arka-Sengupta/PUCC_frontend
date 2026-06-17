@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/templates/templateNew.xhtml">
+	<ui:define name="metadata">
+	</ui:define>
+	<ui:define name="content">
+
+
+		<h:body>
+			<div class="container" style="padding-top: 30px;">
+
+				<h:form id="duplicateCertForm" style="width: 100%" prependId="false"
+					enctype="multipart/form-data">
+					<p:panel id="HqReportId">
+
+						<div class="ui-grid ui-grid-responsive">
+							<p:panel id="panel1" rendered="true">
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-6">
+										<p style="text-align: center">Approve Cancel PUCC Center</p>
+									</div>
+								</div>
+								<div class="ui-grid-row">
+									<c:if test="#{not empty apprCanPucc.officePojos}">
+										<div class="ui-grid-col-3">RTO:</div>
+										<div class="ui-grid-col-3">
+											<p:selectOneMenu id="rto" value="#{apprCanPucc.ofcCode}"
+												filter="true" filterMatchMode="startsWith">
+												<f:selectItem itemLabel="All" itemValue="0"
+													noSelectionOption="true" />
+												<f:selectItems var="item" value="#{apprCanPucc.officePojos}"
+													itemValue="#{item.value}" itemLabel="#{item.key}" />
+											</p:selectOneMenu>
+										</div>
+									</c:if>
+
+									<div class="ui-grid-col-3">Status:</div>
+									<div class="ui-grid-col-3">
+										<p:selectOneMenu id="status" value="#{apprCanPucc.status}"
+											filter="true" filterMatchMode="startsWith">
+											<f:selectItem itemLabel="All" itemValue="9999"
+												noSelectionOption="true" />
+											<f:selectItem itemLabel="Pending" itemValue="P"
+												noSelectionOption="true" />
+											<f:selectItem itemLabel="Rejected" itemValue="R"
+												noSelectionOption="true" />
+
+											<f:selectItem itemLabel="Approved" itemValue="AP"
+												noSelectionOption="true" />
+
+										</p:selectOneMenu>
+									</div>
+								</div>
+
+
+
+
+								<div class="ui-grid-row">
+									<div class="ui-grid-col-3"></div>
+									<div class="ui-grid-col-3" style="padding-top: 10px">
+										<p:commandButton value="getDetails" id="saveBtn"
+											action="#{apprCanPucc.search()}" update="srchData">
+										</p:commandButton>
+									</div>
+								</div>
+							</p:panel>
+
+							<p:panel id="srchData" style="margin-top: 20px">
+
+
+								<p:messages id="messages" showDetail="true" showSummary="false"
+									autoUpdate="true" closable="true" />
+
+
+								<c:if test="#{empty apprCanPucc.cancelCenterList}">
+									<p:outputPanel
+										styleClass="big-font ui-datatable-header ui-widget-header ui-corner-top">
+										<p class="">NO Record(s) Found</p>
+									</p:outputPanel>
+
+
+
+
+								</c:if>
+
+								<c:if test="#{not empty apprCanPucc.cancelCenterList}">
+									<p:dataTable id="cancelDataTab" var="x"
+										rendered="#{duplicateCenterCert.randerTable}" modal="true"
+										widgetVar="puccSummeryVar" styleClass="big-font"
+										value="#{apprCanPucc.cancelCenterList}"
+										paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+										paginator="true" rows="10" rowIndexVar="index"
+										style="margin-bottom:0">
+
+										<f:facet name="header">
+											<p:outputLabel value="" />
+
+
+										</f:facet>
+
+										<p:column headerText="S. No.">
+											<h:outputText value="#{x.requestId}" />
+										</p:column>
+
+										<p:column headerText="state ">
+											<h:outputText value="#{x.stateName}" />
+										</p:column>
+
+										<p:column headerText="RTO ">
+											<h:outputText value="#{x.ofcName}" />
+										</p:column>
+										<p:column headerText="PUCC Center  ">
+											<h:outputText value="#{x.centerCode}" />
+										</p:column>
+										<p:column headerText="PUCC Center Name ">
+											<h:outputText value="#{x.centerName}" />
+										</p:column>
+
+
+										<p:column headerText="Order Date">
+											<h:outputText value="#{x.orderDate}" />
+										</p:column>
+
+										<p:column headerText="Order  By">
+											<h:outputText value="#{x.orderBy}" />
+										</p:column>
+
+										<p:column headerText="Submitted  By">
+											<h:outputText value="#{x.requestedBy}" />
+										</p:column>
+
+										<p:column headerText="Submittion  Date">
+											<h:outputText value="#{x.op_dt}" />
+										</p:column>
+
+
+										<p:column headerText="status">
+											<h:outputText value="#{x.displayStatusString}" />
+										</p:column>
+
+										<p:column headerText="Approved  By">
+											<p:outputLabel value="#{x.requestedBy}"
+												rendered="#{x.showApprovalData}" />
+										</p:column>
+
+										<p:column headerText="Approved  Date">
+											<p:outputLabel value="#{x.approvedTime}"
+												rendered="#{x.showApprovalData}" />
+										</p:column>
+
+										<p:column headerText="Remarks">
+											<p:outputLabel value="#{x.approvalRemarks}"
+												rendered="#{x.showApprovalData}" />
+
+										</p:column>
+
+
+
+										<p:column headerText="view order Copy">
+											<p:commandButton value="View"
+												action="#{apprCanPucc.openIframeForModifyDocument(x.requestId)}"
+												update="test_opnFrame1"></p:commandButton>
+
+										</p:column>
+
+										<p:column headerText="Action">
+
+											<p:commandButton value="Click" id="ApprovBtn"
+												rendered="#{x.showActionTaken}" styleClass="btn btn-primary"
+												update="aapDialog," ajax="true"
+												action="#{apprCanPucc.acceptReject(x.requestId)}">
+
+											</p:commandButton>
+
+										</p:column>
+									</p:dataTable>
+
+
+									<p:dialog widgetVar="ifrmDlgMod" modal="true"
+										header="View Document">
+
+										<p:outputPanel id="test_opnFrame1">
+											<div class="ui-grid-row">
+												<div class="ui-grid-col-12">
+													<iframe id="iframeCenter" src="#{apprCanPucc.url}"
+														height="600" width="1200" frameborder="0" scrolling="auto"
+														marginheight="1" marginwidth="1"> </iframe>
+												</div>
+
+											</div>
+
+										</p:outputPanel>
+									</p:dialog>
+
+
+									<p:dialog id="aapDialog" widgetVar="ifrmDlg" width="400"
+										height="300" style="max-height:600px; overflow:auto"
+										header=" Verification by RTO" responsive="true"
+										showEffect="fade" hideEffect="fade" resizable="false"
+										modal="true">
+
+										<p:panelGrid id="popupPanel">
+											<div class="ui-grid-row">
+
+												<f:facet name="header">
+													<p:outputLabel
+														value="Action Taken Pucc Cancelation Request" />
+												</f:facet>
+
+												<p:row>
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="Request ID" />
+													</p:column>
+
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{apprCanPucc.pojo.requestId}" />
+													</p:column>
+
+												</p:row>
+
+												<p:row>
+
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="PUC Center" />
+													</p:column>
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="#{apprCanPucc.pojo.centerCode}" />
+													</p:column>
+
+
+												</p:row>
+
+
+
+												<p:row>
+
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="Status" />
+													</p:column>
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+
+
+														<h:selectOneRadio value="#{apprCanPucc.pojo.status}">
+															<f:selectItem itemValue="AP" itemLabel="Approved" />
+															<f:selectItem itemValue="R" itemLabel="Reject" />
+
+														</h:selectOneRadio>
+
+													</p:column>
+
+												</p:row>
+												<p:row>
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+														<p:outputLabel value="Remarks" />
+													</p:column>
+													<p:column colspan="6"
+														style="font-weight: bold;font-family:verdana;">
+
+														<p:inputTextarea
+															value="#{apprCanPucc.pojo.approvalRemarks}">
+
+														</p:inputTextarea>
+													</p:column>
+
+												</p:row>
+
+												<p:row>
+													<p:column colspan="12"
+														style="font-weight: bold; font-size:12px; text-align: center;">
+														<p:commandButton value="Submit"
+															action="#{apprCanPucc.updateStaus(apprCanPucc.pojo)}"
+															update="aapDialog,cancelDataTab,messages">
+
+															<p:confirm header="Confirmation" message="Are you sure?"
+																icon="ui-icon-alert" />
+
+
+														</p:commandButton>
+
+														<p:commandButton value="Close"
+															action="#{apprCanPucc.close()}" update="aapDialog">
+															<p:confirm header="Confirmation" message="Are you sure?"
+																icon="ui-icon-alert" />
+
+														</p:commandButton>
+
+
+													</p:column>
+
+												</p:row>
+											</div>
+
+										</p:panelGrid>
+									</p:dialog>
+
+
+
+								</c:if>
+							</p:panel>
+
+
+
+
+
+
+
+
+							<div></div>
+						</div>
+
+
+					</p:panel>
+
+
+
+
+
+
+
+				</h:form>
+			</div>
+		</h:body>
+	</ui:define>
+</ui:composition>
