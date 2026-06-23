@@ -227,7 +227,7 @@ const Navbar = () => {
                     className="nav-link"
                     title="Home Page"
                   >
-                    <FaHome />
+                    <FaHome size={"0.77em"} />
                     Home
                   </Link>
 
@@ -241,7 +241,7 @@ const Navbar = () => {
                     to="/register-puc-center"
                     className="nav-link d-flex align-items-center gap-0"
                   >
-                    <ImProfile size="1.2em"/>
+                    <ImProfile size="0.77em"/>
                     Register PUC Centre
                   </Link>
 
@@ -255,7 +255,7 @@ const Navbar = () => {
                     to="/upload-docs"
                     className="nav-link d-flex align-items-center gap-0"
                   >
-                    <FaFileUpload size="1.2em"/>
+                    <FaFileUpload size="0.77em"/>
                     Upload Documents
                   </Link>
 
@@ -266,7 +266,7 @@ const Navbar = () => {
                     to="/application-slip"
                     className="nav-link d-flex align-items-center gap-0"
                   >
-                    <AiOutlinePrinter size="1.2em"/>
+                    <AiOutlinePrinter size="0.77em"/>
                     Application Slip
                   </Link>
 
@@ -283,7 +283,7 @@ const Navbar = () => {
                     className="nav-link dropdown-toggle border-0 bg-transparent"
                     onClick={() => toggleDropdown("online")}
                   >
-                    <FaGears size={"1.2em"} />
+                    <FaGears size={"0.77em"} />
                     Online Services
                     <FaChevronDown className="dropdown-icon" />
                   </button>
@@ -355,7 +355,7 @@ const Navbar = () => {
                     className="nav-link dropdown-toggle border-0 bg-transparent"
                     onClick={() => toggleDropdown("otherservices")}
                   >
-                    <MdHomeRepairService size={"1.2em"}/>
+                    <MdHomeRepairService size={"0.77em"}/>
                     Other Services
                     <FaChevronDown className="dropdown-icon" />
                   </button>

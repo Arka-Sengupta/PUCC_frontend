@@ -347,18 +347,10 @@ const MachineCalibrationApproval: React.FC = () => {
         setSiteRemark("");
     };
 
-    // UPDATED: Now takes the action type and merges the typed remark into the payload
-    const handleAction = (actionType: "Approve" | "Reject") => {
-        if (selectedRecord) {
-            const payload = {
-                ...selectedRecord,
-                siteRemark: siteRemark, // Inject the state value here
-                actionStatus: actionType // Optional: sending the action type to the backend
-            };
-            
-            CalibrationApproveService(payload);
-            handleCloseModal(); // Close modal after successful submission
-        }
+
+    const handleAction = () => {
+        CalibrationApproveService(selectedRecord);
+        handleCloseModal();
     };
 
     return (
@@ -586,17 +578,15 @@ const MachineCalibrationApproval: React.FC = () => {
                                 >
                                     View Document
                                 </button>
-                                {/* UPDATED: Pass "Approve" to handleAction */}
                                 <button 
                                     className="btn btn-outline-success px-4"
-                                    onClick={() => handleAction("Approve")}
+                                    onClick={() => handleAction()}
                                 >
                                     Approve
                                 </button>
-                                {/* UPDATED: Pass "Reject" to handleAction */}
                                 <button 
                                     className="btn btn-outline-danger px-4"
-                                    onClick={() => handleAction("Reject")}
+                                    onClick={() => handleAction()}
                                 >
                                     Reject
                                 </button>

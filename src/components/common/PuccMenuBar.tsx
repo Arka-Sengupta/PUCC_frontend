@@ -17,6 +17,14 @@ import mobileApp from "../../assets/app/puc-center-app.apk";
 import { IoLogoAndroid } from "react-icons/io";
 import { MdMiscellaneousServices } from "react-icons/md";
 import { TbReportSearch } from "react-icons/tb";
+import { MdOutlineCancel } from "react-icons/md";
+import { MdAutorenew } from "react-icons/md";
+import { FaUserAltSlash } from "react-icons/fa";
+import { SiTicktick } from "react-icons/si";
+import { PiUserSwitch } from "react-icons/pi";
+import { FaPlusSquare } from "react-icons/fa";
+import { FaScroll } from "react-icons/fa";
+import { MdEditLocationAlt } from "react-icons/md";
 
 interface Props {
   role: string;
@@ -81,12 +89,12 @@ const handleMouseLeave = () => {
       setOpenDropdown(null);
     };
 
-    document.addEventListener("mousedown", handleInteraction);
+    document.addEventListener("click", handleInteraction);
     // 'true' uses the capture phase, which is required to catch element-level scrolling
     window.addEventListener("scroll", handleScroll, true);
 
     return () => {
-      document.removeEventListener("mousedown", handleInteraction);
+      document.removeEventListener("click", handleInteraction);
       window.removeEventListener("scroll", handleScroll, true);
     };
   }, []);
@@ -122,67 +130,67 @@ const handleMouseLeave = () => {
             <>
               <li>
                 <Link to="/admin-dashboard" className="nav-link text-white">
-                  <MdDashboard /> Dashboard
+                  <MdDashboard size={"0.77em"} /> Dashboard
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/cancel-puc-user" className="nav-link text-white">
-                  Cancel PUCC Center
+                 <MdOutlineCancel size={"0.77em"}/> Cancel PUCC Center
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/approve-users" className="nav-link d-flex align-items-center gap-0">
-                  <FaUserCheck /> Approve PUC User
+                  <FaUserCheck size={"0.77em"}/> Approve PUC User
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/verify-document" className="nav-link d-flex align-items-center gap-0">
-                  <GrDocumentVerified /> Document Verification
+                  <GrDocumentVerified size={"0.77em"} /> Document Verification
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/approve-renewal-request" className="nav-link d-flex align-items-center gap-0">
-                  Approve Renewal Request
+                  <MdAutorenew size={"0.77em"}/>Approve Renewal Request
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/block-puc-user" className="nav-link d-flex align-items-center gap-0">
-                  Block PUC User
+                  <FaUserAltSlash size={"0.77em"}/>Block PUC User
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/gst-approval" className="nav-link d-flex align-items-center gap-0">
-                  GST Approval
+                  <SiTicktick size={"0.77em"}/>GST Approval
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/gst-dtls-rto" className="nav-link d-flex align-items-center gap-0">
-                  GST Details Enter By RTO
+                  <GrDocumentVerified size={"0.77em"}/>GST Details Enter By RTO
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/vahan-data-correction-approval" className="nav-link d-flex align-items-center gap-0">
-                  Vahan Data Correction Approval
+                  <SiTicktick size={"0.77em"}/>Vahan Data Correction Approval
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/machine-callibration-approval" className="nav-link d-flex align-items-center gap-0">
-                  Approve Machine Callibration by RTO
+                  <FaWrench size={"0.77em"}/>Approve Machine Callibration by RTO
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/machine-amc-approval" className="nav-link d-flex align-items-center gap-0">
-                  Approve Machine AMC by RTO
+                  <FaWrench size={"0.77em"}/>Approve Machine AMC by RTO
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/machine-modification-approval" className="nav-link d-flex align-items-center gap-0">
-                  Approve Machine Modification Request
+                  <SiTicktick size={"0.77em"}/>Approve Machine Modification Request
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/merge-puc-approval" className="nav-link d-flex align-items-center gap-0">
-                  PUC Center Merge Approval
+                  <SiTicktick size={"0.77em"}/>PUC Center Merge Approval
                 </Link>
               </li>
 
@@ -198,7 +206,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("admin-renew")}
                 >
-                  PUC Center Renew
+                  <MdAutorenew size={"0.77em"}/>PUC Center Renew
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -225,7 +233,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("admin-transfer")}
                 >
-                  Transfer of Ownership
+                  <PiUserSwitch size={"0.88em"}/>Transfer of Ownership
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -242,12 +250,12 @@ const handleMouseLeave = () => {
 
               <li>
                 <Link to="/admin-dashboard/work-place-change-approval" className="nav-link d-flex align-items-center gap-0">
-                  Approve Work Place Change
+                  <SiTicktick size={"0.77em"}/>Approve Work Place Change
                 </Link>
               </li>
               <li>
                 <Link to="/admin-dashboard/approve-new-machine" className="nav-link d-flex align-items-center gap-0">
-                  Machine Details Approve
+                 <SiTicktick size={"0.77em"}/> Machine Details Approve
                 </Link>
               </li>
 
@@ -263,7 +271,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("admin-reports")}
                 >
-                  Reports
+                 <GrDocumentVerified size={"0.77em"}/> Reports
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -309,7 +317,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("admin-editprofile")}
                 >
-                  Edit Profile
+                  < FaUserEdit size={"0.77em"} />Edit Profile
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -323,17 +331,17 @@ const handleMouseLeave = () => {
 
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={mobileApp} style={{ cursor: "pointer" }} download={"pucc-app.apk"} title="download mobile app">
-                  Download Mobile App
+                  <IoLogoAndroid/>Download Mobile App
                 </a>
               </li>
               <li>
                 <Link to="/admin-dashboard/center-mobile-configuration" className="nav-link d-flex align-items-center gap-0">
-                  Centre Mobile Configuration
+                  <FaWrench size={"0.77em"}/>Centre Mobile Configuration
                 </Link>
               </li>
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={userManualPdf} style={{ cursor: "pointer" }} target="_blanck" title="download manual">
-                  &nbsp;Help
+                  <FaRegQuestionCircle size={"0.77em"}/>&nbsp;Help
                 </a>
               </li>
             </>
@@ -344,12 +352,17 @@ const handleMouseLeave = () => {
             <>
               <li>
                 <Link to="/pcb-verifier-dashboard" className="nav-link text-white">
-                  <MdDashboard /> PCB Dashboard
+                  <MdDashboard size={"0.77em"}/> PCB Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link to="/pcb-verifier-dashboard/approve-machine-amc-pcb" className="nav-link text-white">
+                  <FaWrench size={"0.77em"}/> Approve Machine AMC By PCB/PCD
                 </Link>
               </li>
               <li>
                 <Link to="pcb-verifier-dashboard/pcb-verification-status" className="nav-link d-flex align-items-center gap-0 text-white">
-                  <MdOutlineVerified /> PCB Verification
+                  <MdOutlineVerified size={"0.77em"} /> PCB Verification
                 </Link>
               </li>
               <li 
@@ -363,6 +376,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("pcb-reports")}
                 >
+                  <TbReportSearch size={"0.77em"}/>
                   Reports
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
@@ -385,12 +399,12 @@ const handleMouseLeave = () => {
               </li>
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={mobileApp} style={{ cursor: "pointer" }} download={"pucc-app.apk"} title="download mobile app">
-                  Download Mobile App
+                 <IoLogoAndroid/> Download Mobile App
                 </a>
               </li>
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={userManualPdf} style={{ cursor: "pointer" }} target="_blanck" title="download manual">
-                  &nbsp;Help
+                  <FaRegQuestionCircle size={"0.77em"}/>&nbsp;Help
                 </a>
               </li>
             </>
@@ -401,22 +415,22 @@ const handleMouseLeave = () => {
             <>
               <li>
                 <Link to="/site-verifier-dashboard" className="nav-link text-white">
-                  <MdDashboard /> Site Dashboard
+                  <MdDashboard size={"0.77em"}/> Site Dashboard
                 </Link>
               </li>
               <li>
                 <Link to="/site-verifier-dashboard/cancel-pucc-center" className="nav-link text-white">
-                  Cancel PUCC Center
+                  <MdOutlineCancel size={"0.77em"}/>Cancel PUCC Center
                 </Link>
               </li>
               <li>
                 <Link to="/site-verifier-dashboard/site-inspection" className="nav-link d-flex align-items-center gap-0">
-                  <MdOutlineVerified /> Site verification
+                  <MdOutlineVerified size={"0.77em"} /> Site verification
                 </Link>
               </li>
               <li>
                 <Link to="/site-verifier-dashboard/machine-modification-approval" className="nav-link d-flex align-items-center gap-0">
-                  Approve Machine Modification Request
+                  <MdOutlineVerified size={"0.77em"} /> Approve Machine Modification Request
                 </Link>
               </li>
               <li 
@@ -430,6 +444,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("sv-reports")}
                 >
+                  <TbReportSearch size={"0.77em"}/>
                   Reports
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
@@ -452,12 +467,12 @@ const handleMouseLeave = () => {
               </li>
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={mobileApp} style={{ cursor: "pointer" }} download={"pucc-app.apk"} title="download mobile app">
-                  Download Mobile App
+                 <IoLogoAndroid/> Download Mobile App
                 </a>
               </li>
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={userManualPdf} style={{ cursor: "pointer" }} target="_blanck" title="download manual">
-                  &nbsp;Help
+                  <FaRegQuestionCircle size={"0.77em"}/>&nbsp;Help
                 </a>
               </li>
             </>
@@ -468,7 +483,7 @@ const handleMouseLeave = () => {
             <>
               <li className="nav-item menu-heading">
                 <Link to="/cashier-dashboard" className="nav-link d-flex align-items-center gap-0 text-white">
-                  Cashier Dashboard
+                  <MdDashboard size={"0.77em"}/>Cashier Dashboard
                 </Link>
               </li>
               <li 
@@ -482,7 +497,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("cashier-reports")}
                 >
-                  Reports
+                  <TbReportSearch size={"0.77em"}/>Reports
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -504,18 +519,18 @@ const handleMouseLeave = () => {
               </li>
               <li>
                 <Link to="/cashier-dashboard/fees-collect" className="nav-link d-flex align-items-center gap-0">
-                  Fees Collect
+                  <FaRupeeSign size={"0.77em"}/>Fees Collect
                 </Link>
               </li>
 
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={mobileApp} style={{ cursor: "pointer" }} download={"pucc-app.apk"} title="download mobile app">
-                  Download Mobile App
+                  <IoLogoAndroid/>Download Mobile App
                 </a>
               </li>
               <li>
                 <a className="nav-link d-flex align-items-center gap-0" href={userManualPdf} style={{ cursor: "pointer" }} target="_blanck" title="download manual">
-                  &nbsp;Help
+                  <FaRegQuestionCircle size={"0.77em"}/>&nbsp;Help
                 </a>
               </li>
             </>
@@ -526,7 +541,7 @@ const handleMouseLeave = () => {
             <>
               <li>
                 <Link to="/pucc-dashboard" className="nav-link text-white">
-                  <MdDashboard size={"1em"} /> Dashboard
+                  <MdDashboard size={"0.77em"} /> Dashboard
                 </Link>
               </li>
 
@@ -542,7 +557,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("pucc-center")}
                 >
-                  PUCC Center
+                  <FaPlusSquare size={"0.77em"}/>PUCC Center
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -557,12 +572,12 @@ const handleMouseLeave = () => {
 
               <li>
                 <Link to="/pucc-dashboard/machine-amc-update-request" className="nav-link text-white">
-                  Machine AMC Update Request
+                  <FaWrench size={"0.77em"}/>Machine AMC Update Request
                 </Link>
               </li>
               <li>
                 <Link to="/pucc-dashboard/puc-center-merge" className="nav-link text-white">
-                  PUC Center Merge
+                  <FaScroll size={"0.77em"}/>PUC Center Merge
                 </Link>
               </li>
 
@@ -578,7 +593,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("pucc-transfer")}
                 >
-                  Transfer of Ownership
+                  <PiUserSwitch size={"0.88em"}/>Transfer of Ownership
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -603,7 +618,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("pucc-workplace")}
                 >
-                  Work Place Change
+                  <MdEditLocationAlt size={"0.77em"}/>Work Place Change
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
@@ -687,7 +702,7 @@ const handleMouseLeave = () => {
                   className="nav-link dropdown-toggle border-0 bg-transparent"
                   onClick={() => toggleDropdown("pucc-profile")}
                 >
-                  <FaUserEdit size={"0.77em"} /> Profile
+                  <FaUserEdit size={"0.77em"} /> Edit Profile
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul

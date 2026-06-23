@@ -74,7 +74,9 @@ import ApproveWorkChange from "../../pages/landingPages/PUCC Center/ApproveWorkP
 import ApproveNewMachine from "../../pages/landingPages/Machine/ApproveNewMachine";
 import CancelPUCCCenter from "../../pages/site-verifier/CancelPUCCCenter";
 import MachineModificationApprovalSV from "../../pages/site-verifier/MachineModificationApproval";
-
+import ApproveMachineAMCByPCB from "../../pages/landingPages/Machine/ApproveMachineAMCByPCB";
+import IssuePUCCertificatePCB from "../../pages/landingPages/Reports/IssuedPUCCertificatePCB";
+import MachineAMCReportPCB from "../../pages/landingPages/Reports/MachineAMCReportPCB";
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -131,6 +133,9 @@ const AppRoutes = () => {
           <Route element={<ProtectedRoute allowedRoles={["PCB_VERIFIER"]} />}>
             <Route path="/pcb-verifier-dashboard" element={<PcbVerifierDashboard />} />
             <Route path="/pcb-verifier-dashboard/pcb-verification-status" element={<PcbVerificationStatus />} />
+            <Route path="/pcb-verifier-dashboard/approve-machine-amc-pcb" element={<ApproveMachineAMCByPCB />} />
+            <Route path="/pcb-verifier-dashboard/puc-certificates-issued" element={<IssuePUCCertificatePCB/>} />
+            <Route path="/pcb-verifier-dashboard/callibration-dtls-report" element={<MachineAMCReportPCB/>} />
           </Route>
 
           {/* SITE VERIFIER ONLY ROUTES */}
