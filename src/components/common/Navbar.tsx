@@ -4,6 +4,7 @@ import { ImProfile } from "react-icons/im";
 import { FaGears } from "react-icons/fa6";
 import { MdHomeRepairService } from "react-icons/md";
 import {AiOutlinePrinter} from "react-icons/ai";
+import { useRef } from "react";
 import {
   Link,
   useNavigate,
@@ -39,6 +40,32 @@ const Navbar = () => {
 
   const [openDropdown, setOpenDropdown] =
     useState<string | null>(null);
+
+
+    // =========================
+  // DROPDOWN HOVER LOGIC
+  // =========================
+  const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleMouseEnter = (name: string) => {
+    if (hideTimeoutRef.current) {
+      clearTimeout(hideTimeoutRef.current);
+      hideTimeoutRef.current = null;
+    }
+    setOpenDropdown(name);
+  };
+
+  const handleMouseLeave = () => {
+    hideTimeoutRef.current = setTimeout(() => {
+      setOpenDropdown(null);
+    }, 200);
+  };
+
+  // Update your existing toggleDropdown to clear timeouts as well (for clicks)
+  const toggleDropdown = (name: string) => {
+    if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+    setOpenDropdown(openDropdown === name ? null : name);
+  };
 
   // =========================
   // USER STATE
@@ -78,16 +105,16 @@ const Navbar = () => {
   // TOGGLE DROPDOWN
   // =========================
 
-  const toggleDropdown = (
-    name: string
-  ) => {
+  // const toggleDropdown = (
+  //   name: string
+  // ) => {
 
-    setOpenDropdown(
-      openDropdown === name
-        ? null
-        : name
-    );
-  };
+  //   setOpenDropdown(
+  //     openDropdown === name
+  //       ? null
+  //       : name
+  //   );
+  // };
 
   // =========================
   // LOGIN SUCCESS
@@ -246,24 +273,20 @@ const Navbar = () => {
                 </li>
                 
                 {/* ONLINE SERVICES */}
-
-                <li className="nav-item menu-heading dropdown">
-
+                <li 
+                  className="nav-item menu-heading dropdown"
+                  onMouseEnter={() => handleMouseEnter("online")}
+                  onMouseLeave={handleMouseLeave}
+                >
                   <button
                     type="button"
                     className="nav-link dropdown-toggle border-0 bg-transparent"
-                    onClick={() =>
-                      toggleDropdown(
-                        "online"
-                      )
-                    }
+                    onClick={() => toggleDropdown("online")}
                   >
                     <FaGears size={"1.2em"} />
                     Online Services
-
                     <FaChevronDown className="dropdown-icon" />
                   </button>
-
                   <ul
                     className={`dropdown-menu modern-dropdown ${
                       openDropdown ===
@@ -321,24 +344,21 @@ const Navbar = () => {
 
                 </li>
 
-                {/*OTHER SERVICES*/}
-                <li className="nav-item menu-heading dropdown">
-
+                {/* OTHER SERVICES */}
+                <li 
+                  className="nav-item menu-heading dropdown"
+                  onMouseEnter={() => handleMouseEnter("otherservices")}
+                  onMouseLeave={handleMouseLeave}
+                >
                   <button
                     type="button"
                     className="nav-link dropdown-toggle border-0 bg-transparent"
-                    onClick={() =>
-                      toggleDropdown(
-                        "otherservices"
-                      )
-                    }
+                    onClick={() => toggleDropdown("otherservices")}
                   >
                     <MdHomeRepairService size={"1.2em"}/>
                     Other Services
-
                     <FaChevronDown className="dropdown-icon" />
                   </button>
-
                   <ul
                     className={`dropdown-menu modern-dropdown ${
                       openDropdown ===

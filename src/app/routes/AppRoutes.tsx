@@ -72,6 +72,8 @@ import PUCCenterRenewalStatus from "../../pages/landingPages/PUCC Center/PUCCent
 import TransferOfOwnershipApproval from "../../pages/landingPages/common/TransferOfOwnershipApproval";
 import ApproveWorkChange from "../../pages/landingPages/PUCC Center/ApproveWorkPlaceChange";
 import ApproveNewMachine from "../../pages/landingPages/Machine/ApproveNewMachine";
+import CancelPUCCCenter from "../../pages/site-verifier/CancelPUCCCenter";
+import MachineModificationApprovalSV from "../../pages/site-verifier/MachineModificationApproval";
 
 const AppRoutes = () => {
   return (
@@ -135,6 +137,8 @@ const AppRoutes = () => {
           <Route element={<ProtectedRoute allowedRoles={["SITE_VERIFIER"]} />}>
             <Route path="/site-verifier-dashboard" element={<SiteVerifierDashboard />} />
             <Route path="/site-verifier-dashboard/site-inspection" element={<SiteInspectionMenu />} />
+            <Route path="/site-verifier-dashboard/cancel-pucc-center" element={<CancelPUCCCenter />} />
+            <Route path="/site-verifier-dashboard/machine-modification-approval" element={<MachineModificationApprovalSV />} />
           </Route>
 
           {/* PUC CENTER USER ONLY ROUTES */}

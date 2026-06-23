@@ -164,7 +164,7 @@ const CancelPUCCUser = () => {
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
-                                Site Verification Remark <span className="text-danger">*</span>
+                                Remark <span className="text-danger">*</span>
                             </p>
                             <div className="flex-grow-1">
                                 <textarea

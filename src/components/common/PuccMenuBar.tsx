@@ -32,6 +32,21 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
   };
 
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleMouseEnter = (name: string) => {
+  if (hideTimeoutRef.current) {
+    clearTimeout(hideTimeoutRef.current);
+    hideTimeoutRef.current = null;
+  }
+  setOpenDropdown(name);
+};
+const handleMouseLeave = () => {
+  hideTimeoutRef.current = setTimeout(() => {
+    setOpenDropdown(null);
+  }, 200); // Gives time to cross the gap
+};
+
 
   // One ref per named dropdown button
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -79,20 +94,20 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
   // Returns inline style that positions the dropdown with position:fixed
   // anchored below its trigger button (escapes overflow:auto parent).
   const menuStyle = useCallback(
-    (name: string): CSSProperties => {
-      if (openDropdown !== name) return {};
-      const btn = btnRefs.current[name];
-      if (!btn) return {};
-      const rect = btn.getBoundingClientRect();
-      return {
-        position: "fixed",
-        top: `${rect.bottom}px`, // Removed the + 4px gap so hovering is smooth
-        left: `${rect.left}px`,
-        zIndex: 9999,
-      };
-    },
-    [openDropdown]
-  );
+  (name: string): CSSProperties => {
+    if (openDropdown !== name) return {};
+    const btn = btnRefs.current[name];
+    if (!btn) return {};
+    const rect = btn.getBoundingClientRect();
+    return {
+      position: "fixed",
+      top: `${rect.bottom - 2}px`,
+      left: `${rect.left}px`,
+      zIndex: 9999,
+    };
+  },
+  [openDropdown]
+);
 
   const isOpen = (name: string) => openDropdown === name;
 
@@ -175,7 +190,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-renew")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["admin-renew"] = el; }}
@@ -202,7 +217,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-transfer")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["admin-transfer"] = el; }}
@@ -240,7 +255,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-reports")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["admin-reports"] = el; }}
@@ -286,7 +301,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-editprofile")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["admin-editprofile"] = el; }}
@@ -337,6 +352,47 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
                   <MdOutlineVerified /> PCB Verification
                 </Link>
               </li>
+              <li 
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("pcb-reports")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  ref={(el) => { btnRefs.current["pcb-reports"] = el; }}
+                  type="button"
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("pcb-reports")}
+                >
+                  Reports
+                  <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("pcb-reports") ? "show" : ""}`}
+                  style={menuStyle("pcb-reports")}
+                >
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/puc-certificates-issued">PUC Certificates Issued</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/registered-puc-users">Registered PUC Users</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/registered-pucc-center-reports">Registered PUCC Center Reports</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/site-verification-report">Site Verification Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/application-status-report">Application Status Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/application-pendency-report">Application Pendency Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/callibration-dtls-report">Machine AMC/Calibration Dtls Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/monthly-pucc-app-fee-status-report">Monthly PUCC App Fee Status Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/e-pollution-report">E-Pollution Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/pollution-center-performance-report">Pollution Center Performance Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-verifier-dashboard/zonal-monthly-report">Zonal Monthly Report</Link></li>
+                </ul>
+              </li>
+              <li>
+                <a className="nav-link d-flex align-items-center gap-0" href={mobileApp} style={{ cursor: "pointer" }} download={"pucc-app.apk"} title="download mobile app">
+                  Download Mobile App
+                </a>
+              </li>
+              <li>
+                <a className="nav-link d-flex align-items-center gap-0" href={userManualPdf} style={{ cursor: "pointer" }} target="_blanck" title="download manual">
+                  &nbsp;Help
+                </a>
+              </li>
             </>
           )}
 
@@ -349,9 +405,60 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
                 </Link>
               </li>
               <li>
-                <Link to="site-verifier-dashboard/site-inspection" className="nav-link d-flex align-items-center gap-0">
+                <Link to="/site-verifier-dashboard/cancel-pucc-center" className="nav-link text-white">
+                  Cancel PUCC Center
+                </Link>
+              </li>
+              <li>
+                <Link to="/site-verifier-dashboard/site-inspection" className="nav-link d-flex align-items-center gap-0">
                   <MdOutlineVerified /> Site verification
                 </Link>
+              </li>
+              <li>
+                <Link to="/site-verifier-dashboard/machine-modification-approval" className="nav-link d-flex align-items-center gap-0">
+                  Approve Machine Modification Request
+                </Link>
+              </li>
+              <li 
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("sv-reports")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  ref={(el) => { btnRefs.current["sv-reports"] = el; }}
+                  type="button"
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("sv-reports")}
+                >
+                  Reports
+                  <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("sv-reports") ? "show" : ""}`}
+                  style={menuStyle("sv-reports")}
+                >
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/puc-certificates-issued">PUC Certificates Issued</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/registered-puc-users">Registered PUC Users</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/registered-pucc-center-reports">Registered PUCC Center Reports</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/site-verification-report">Site Verification Report</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/application-status-report">Application Status Report</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/application-pendency-report">Application Pendency Report</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/callibration-dtls-report">Machine AMC/Calibration Dtls Report</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/monthly-pucc-app-fee-status-report">Monthly PUCC App Fee Status Report</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/e-pollution-report">E-Pollution Report</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/pollution-center-performance-report">Pollution Center Performance Report</Link></li>
+                  <li><Link className="dropdown-item" to="/site-verifier-dashboard/zonal-monthly-report">Zonal Monthly Report</Link></li>
+                </ul>
+              </li>
+              <li>
+                <a className="nav-link d-flex align-items-center gap-0" href={mobileApp} style={{ cursor: "pointer" }} download={"pucc-app.apk"} title="download mobile app">
+                  Download Mobile App
+                </a>
+              </li>
+              <li>
+                <a className="nav-link d-flex align-items-center gap-0" href={userManualPdf} style={{ cursor: "pointer" }} target="_blanck" title="download manual">
+                  &nbsp;Help
+                </a>
               </li>
             </>
           )}
@@ -366,46 +473,33 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               </li>
               <li 
                 className="nav-item menu-heading dropdown"
-                onMouseEnter={() => setOpenDropdown("-reports")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseEnter={() => setOpenDropdown("cashier-reports")}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
-                  ref={(el) => { btnRefs.current["admin-reports"] = el; }}
+                  ref={(el) => { btnRefs.current["cashier-reports"] = el; }}
                   type="button"
                   className="nav-link dropdown-toggle border-0 bg-transparent"
-                  onClick={() => toggleDropdown("admin-reports")}
+                  onClick={() => toggleDropdown("cashier-reports")}
                 >
                   Reports
                   <FaChevronDown size={"0.77em"} className="dropdown-icon" />
                 </button>
                 <ul
-                  className={`dropdown-menu modern-dropdown ${isOpen("admin-reports") ? "show" : ""}`}
-                  style={menuStyle("admin-reports")}
+                  className={`dropdown-menu modern-dropdown ${isOpen("cashier-reports") ? "show" : ""}`}
+                  style={menuStyle("cashier-reports")}
                 >
-                  <li><Link className="dropdown-item" to="/admin-dashboard/pucc-history">PUCC History</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/puc-center-dtls-code-based">PUC Center Details Center Code Based</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/puc-certificates-issued">PUC Certificates Issued</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/puc-center-dtl-report">PUCC Center Detail Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/puc-summary-report-class-based">PUCC Summary Report Class Based</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/puc-center-fee-collection-report">PUC Center Fees Collection Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/puc-center-fee-collection-summary">PUC Center Fees Collection Summary</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/registered-puc-users">Registered PUC Users</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/registered-pucc-center-reports">Registered PUCC Center Reports</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/print-puc-center-certificate">Print PUC Center Certificate</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/daily-account-statement-rpt">Daily Account Statement Rpt</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/site-verification-report">Site Verification Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/puc-center-renewal">PUC Center Renewal Status</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/aets-puc-revenue-dtls-report">AETS PUC Revenue Details Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/valid-expired-pucc-report">Valid-Expired PUCC Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/application-status-report">Application Status Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/application-pendency-report">Application Pendency Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/callibration-dtls-report">Machine AMC/Calibration Dtls Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/monthly-pucc-app-fee-status-report">Monthly PUCC App Fee Status Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/e-pollution-report">E-Pollution Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/pollution-center-performance-report">Pollution Center Performance Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/zonal-monthly-report">Zonal Monthly Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/suspended-pucc-center-report">Suspended PUC Center Report</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/cancelled-pucc-center-report">Cancelled PUC Center Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/puc-certificates-issued">PUC Certificates Issued</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/registered-puc-users">Registered PUC Users</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/registered-pucc-center-reports">Registered PUCC Center Reports</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/site-verification-report">Site Verification Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/application-status-report">Application Status Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/application-pendency-report">Application Pendency Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/callibration-dtls-report">Machine AMC/Calibration Dtls Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/monthly-pucc-app-fee-status-report">Monthly PUCC App Fee Status Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/e-pollution-report">E-Pollution Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/pollution-center-performance-report">Pollution Center Performance Report</Link></li>
+                  <li><Link className="dropdown-item" to="/cashier-dashboard/zonal-monthly-report">Zonal Monthly Report</Link></li>
                 </ul>
               </li>
               <li>
@@ -440,7 +534,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-center")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["pucc-center"] = el; }}
@@ -476,7 +570,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-transfer")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["pucc-transfer"] = el; }}
@@ -501,7 +595,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-workplace")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["pucc-workplace"] = el; }}
@@ -527,7 +621,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-machine")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["pucc-machine"] = el; }}
@@ -552,7 +646,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-reports")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["pucc-reports"] = el; }}
@@ -585,7 +679,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-profile")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["pucc-profile"] = el; }}
@@ -610,7 +704,7 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-other")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={handleMouseLeave}
               >
                 <button
                   ref={(el) => { btnRefs.current["pucc-other"] = el; }}
