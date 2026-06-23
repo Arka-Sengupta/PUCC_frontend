@@ -1,3 +1,14 @@
+/* ================= STICKY NAVBAR WRAPPER ================= */
+/*
+  This wrapper makes the entire navbar section (public or logged-in menubar)
+  stick to the top of the viewport while scrolling.
+*/
+.pucc-sticky-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1030 !important;
+}
+
 /* ================= NAVBAR CONTAINER ================= */
 .pucc-navbar {
   background: #4e9c95 !important;
@@ -6,10 +17,11 @@
   /* text-transform: uppercase !important; */
 }
 .pucc-menubar{
-background: #4e9c95 !important;
+  background: #4e9c95 !important;
   font-family: "montserratsemibold", sans-serif !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15) !important;
 }
+
 /* ================= MENU ================= */
 .pucc-menu {
   gap: 8px !important;
@@ -27,7 +39,7 @@ background: #4e9c95 !important;
   padding: 9px 14px !important;
   text-align: center !important;
   position: relative !important;
-  transition: color 0.25s ease !important;
+  transition: color 0.4s ease !important;
 }
 
 .pucc-menu .nav-link:hover {
@@ -44,7 +56,7 @@ background: #4e9c95 !important;
   height: 2px !important;
   background: #ffffff !important;
   transform: translateX(-50%) !important;
-  transition: width 0.3s ease !important;
+  transition: width 0.5s ease !important;
 }
 
 .pucc-menu .nav-link:hover::after,
@@ -78,7 +90,7 @@ background: #4e9c95 !important;
   width: 42px !important;
   height: 42px !important;
   padding: 0 !important;
-  transition: all 0.25s ease !important;
+  transition: all 0.4s ease !important;
 }
 
 .special-item .nav-link:hover {
@@ -106,7 +118,7 @@ background: #4e9c95 !important;
 .dropdown-icon {
   font-size: 12px !important;
   margin-left: 6px !important;
-  transition: transform 0.3s ease !important;
+  transition: transform 0.6s ease !important;
 }
 
 .dropdown:hover .dropdown-icon {
@@ -117,12 +129,16 @@ background: #4e9c95 !important;
 .modern-dropdown {
   border-radius: 12px !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  background: rgba(78, 156, 149, 0.85) !important;
+  background: rgba(78, 156, 149, 0.95) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
   padding: 10px !important;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25),
               0 4px 10px rgba(0, 0, 0, 0.1) !important;
+  min-width: 220px !important;
+  max-width: 320px !important;
+  max-height: 70vh !important;
+  overflow-y: auto !important;
 }
 
 /* Dropdown items */
@@ -133,42 +149,46 @@ background: #4e9c95 !important;
   color: #ffffff !important;
   border-radius: 6px !important;
   transition: all 0.2s ease !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
 }
 
 .dropdown-item:hover {
   background: rgba(255, 255, 255, 0.15) !important;
 }
 
-/* Desktop dropdown behavior */
+/* -------- Dropdown show/hide -------- */
+/*
+  Use opacity + visibility for smooth transition.
+  pointer-events:none prevents invisible menus from blocking clicks.
+*/
+
+/* Hidden by default (visually – stays in DOM for transitions) */
 .dropdown-menu {
   display: block !important;
   opacity: 0 !important;
-  transform: translateY(10px) !important;
   visibility: hidden !important;
-  transition: all 0.25s ease !important;
+  pointer-events: none !important;
+  margin-top: 4px !important;
+  transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease !important;
+  transform: translateY(8px) !important;
 }
 
-.navbar .dropdown:hover .dropdown-menu {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-  visibility: visible !important;
-  margin-top: 8px !important;
-}
-
-/* Ensure hover works for the pucc menu container (not using .navbar class) */
+/* Show on hover (desktop) */
+.navbar .dropdown:hover > .dropdown-menu,
 .pucc-menu .dropdown:hover > .dropdown-menu {
   opacity: 1 !important;
-  transform: translateY(0) !important;
   visibility: visible !important;
-  margin-top: 8px !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
 }
 
-/* Make toggle-driven show class reveal the dropdown (click support) */
+/* Show via click toggle (.show class from React state) */
 .dropdown-menu.show {
   opacity: 1 !important;
-  transform: translateY(0) !important;
   visibility: visible !important;
-  margin-top: 8px !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
 }
 
 /* ================= MOBILE ================= */
@@ -212,27 +232,39 @@ background: #4e9c95 !important;
     height: 100vh !important;
     background: #4e9c95 !important;
     padding-top: 60px !important;
-    transition: 0.3s ease !important;
-    z-index: 999 !important;
+    overflow-y: auto !important;
+    transition: 0.6s ease !important;
+    z-index: 5000 !important;
   }
 
   .navbar-collapse.show {
     left: 0 !important;
   }
 
-  /* Dropdown mobile */
-  .dropdown-menu {
+  /* Dropdown mobile – inline inside the drawer, not fixed */
+  .dropdown-menu,
+  .modern-dropdown {
     position: static !important;
     display: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    transition: none !important;
     background: rgba(255,255,255,0.05) !important;
     margin-left: 10px !important;
-
-    opacity: 1 !important;
-    transform: none !important;
-    visibility: visible !important;
+    min-width: unset !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    /* Override any inline position:fixed from JS */
+    top: auto !important;
+    left: auto !important;
   }
 
-  .dropdown-menu.show {
+  .dropdown-menu.show,
+  .modern-dropdown.show {
     display: block !important;
   }
 
@@ -275,38 +307,35 @@ background: #4e9c95 !important;
   }
 
 }
+
 #btnsize{
   font-size: 20px;
 }
 
-/* Forces items to stay on one line and allows horizontal scrolling */
+/* ================= SCROLLABLE LOGGED-IN MENUBAR ================= */
+/*
+  Allows horizontal scrolling for many nav items.
+  Dropdowns inside PuccMenuBar use position:fixed with inline
+  top/left styles computed from getBoundingClientRect() in JS,
+  so they always escape this overflow container and appear
+  anchored directly below their trigger button.
+*/
 .scrollable-navbar {
   overflow-x: auto;
+  overflow-y: visible;
   white-space: nowrap;
-  
-  /* MAGIC FIX: Create invisible vertical space for dropdowns to drop into */
-  padding-bottom: 350px !important; 
-  margin-bottom: -350px !important; 
-  
-  /* Prevent the invisible 350px padding from blocking clicks on the rest of your page */
-  pointer-events: none;
-  
-  /* Hides the scrollbar in Firefox and IE/Edge */
+
+  /* Hide scrollbar in Firefox and IE/Edge */
   scrollbar-width: none; 
   -ms-overflow-style: none; 
 }
 
-/* Re-enable clicks for the actual navbar list items */
-.scrollable-navbar > li {
-  pointer-events: auto;
-}
-
-/* Hides the scrollbar in Chrome, Safari, and Opera */
+/* Hide scrollbar in Chrome, Safari, and Opera */
 .scrollable-navbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Ensures dropdown toggles and text don't wrap internally */
+/* Prevents menu items and buttons from wrapping internally */
 .scrollable-navbar .nav-item, 
 .scrollable-navbar .nav-link {
   white-space: nowrap;

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import * as bootstrap from "bootstrap";
 
@@ -207,7 +208,9 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
     }
   };
 
-  return (
+  // Use a portal to render at document.body level so the modal
+  // escapes the sticky header's stacking context (z-index: 1030)
+  return createPortal(
     <div
       className="modal fade"
       id="loginModal"
@@ -282,7 +285,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

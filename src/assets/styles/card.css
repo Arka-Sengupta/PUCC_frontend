@@ -9,7 +9,7 @@
 
   cursor: pointer;
 
-  transition: all 0.35s ease;
+  transition: all 0.6s ease;
 
   background: linear-gradient(
     135deg,
@@ -64,7 +64,7 @@
 
   transform: rotate(25deg);
 
-  transition: all 0.4s ease;
+  transition: all 0.6s ease;
 }
 
 /* GLOSS EFFECT */
@@ -161,7 +161,7 @@
 
   border-radius: 4px;
 
-  transition: all 0.35s ease;
+  transition: all 0.6s ease;
 }
 
 .modern-card:hover .divider {

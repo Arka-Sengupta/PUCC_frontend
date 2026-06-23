@@ -9,8 +9,10 @@ const PublicLayout = () => {
   return (
     <>
       <HeaderTop />
-      <HeaderMain />
-      <Navbar />
+      <div className="pucc-sticky-header">
+        <HeaderMain />
+        <Navbar />
+      </div>
 
       <main>
         <Outlet />

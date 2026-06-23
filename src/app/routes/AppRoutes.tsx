@@ -53,6 +53,25 @@ import WorkPlaceChangeStatusCheck from "../../pages/landingPages/PUCC Center/Wor
 import TransferOfOwnership from "../../pages/landingPages/PUCC Center/TransferOfOwnership";
 import OwnershipTransferDocUpload from "../../pages/landingPages/PUCC Center/OwnershipTransferDocUpload";
 import OwnershipTransferStatusCheck from "../../pages/landingPages/PUCC Center/OwnerShipTransferStatusCheck";
+import PucCenterMerge from "../../pages/landingPages/PUCC Center/PucCenterMerge";
+import MachineAMCUpdateRequest from "../../pages/landingPages/Machine/MachineAMCUpdateRequest";
+import CancelPUCCUser from "../../pages/landingPages/RTO/CancelPUCCCenter";
+import ApproveRenewalRequest from "../../pages/landingPages/RTO/ApproveRenewalRequest";
+import BlockPUCUser from "../../pages/landingPages/RTO/BlockPUCUser";
+import GSTApproval from "../../pages/landingPages/RTO/GSTApproval";
+import GSTDtlsEntry from "../../pages/landingPages/RTO/GSTDtlsEntry";
+import VahanDataCorrectionApproval from "../../pages/landingPages/RTO/VahanDataCorrectionApproval";
+import MachineCalibrationPending from "../../pages/landingPages/Machine/MachineCallibrationApproval";
+import ApproveMachineAMCByRTO from "../../pages/landingPages/Machine/ApproveMachineAMCByRTO";
+import MachineModificationApproval from "../../pages/landingPages/Machine/MachineModificationApproval";
+import CenterMobileConfigurationApproval from "../../pages/landingPages/RTO/CenterMobileConfigurationApproval";
+import EditPUCUser from "../../pages/landingPages/user/EditPUCUser";
+import EditPUCCenterValidity from "../../pages/landingPages/user/EditPUCCenterValidity";
+import PUCCenterMergeApproval from "../../pages/landingPages/PUCC Center/PUCCenterMergeApproval";
+import PUCCenterRenewalStatus from "../../pages/landingPages/PUCC Center/PUCCenterRenewalStatus";
+import TransferOfOwnershipApproval from "../../pages/landingPages/common/TransferOfOwnershipApproval";
+import ApproveWorkChange from "../../pages/landingPages/PUCC Center/ApproveWorkPlaceChange";
+import ApproveNewMachine from "../../pages/landingPages/Machine/ApproveNewMachine";
 
 const AppRoutes = () => {
   return (
@@ -81,6 +100,23 @@ const AppRoutes = () => {
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
             <Route path="/admin-dashboard/approve-users" element={<ApproveUserMenu />} />
             <Route path="/admin-dashboard/verify-document" element={<DocumentVerificationMenu />} />
+            <Route path="/admin-dashboard/cancel-puc-user" element={<CancelPUCCUser/>} />
+            <Route path="/admin-dashboard/approve-renewal-request" element={<ApproveRenewalRequest/>} />
+            <Route path="/admin-dashboard/block-puc-user" element={<BlockPUCUser/>} />
+            <Route path="/admin-dashboard/gst-approval" element={<GSTApproval/>} />
+            <Route path="/admin-dashboard/gst-dtls-rto" element={<GSTDtlsEntry/>} />
+            <Route path="/admin-dashboard/vahan-data-correction-approval" element={<VahanDataCorrectionApproval/>} />
+            <Route path="/admin-dashboard/machine-callibration-approval" element={<MachineCalibrationPending/>} />
+            <Route path="/admin-dashboard/machine-amc-approval" element={<ApproveMachineAMCByRTO/>} />
+            <Route path="/admin-dashboard/machine-modification-approval" element={<MachineModificationApproval/>} />
+            <Route path="/admin-dashboard/center-mobile-configuration" element={<CenterMobileConfigurationApproval/>} />
+            <Route path="/admin-dashboard/edit-puc-user" element={<EditPUCUser/>} />
+            <Route path="/admin-dashboard/edit-puc-center-validity" element={<EditPUCCenterValidity/>} />
+            <Route path="/admin-dashboard/merge-puc-approval" element={<PUCCenterMergeApproval/>} />
+            <Route path="/admin-dashboard/puc-renewal-status" element={<PUCCenterRenewalStatus/>} />
+            <Route path="/admin-dashboard/transfer-of-ownership-approval" element={<TransferOfOwnershipApproval/>} />
+            <Route path="/admin-dashboard/work-place-change-approval" element={<ApproveWorkChange/>} />
+            <Route path="/admin-dashboard/approve-new-machine" element={<ApproveNewMachine/>} />
           </Route>
 
           {/* CASHIER ONLY ROUTES */}
@@ -132,6 +168,8 @@ const AppRoutes = () => {
             <Route path="pucc-dashboard/transfer-of-ownership" element={<TransferOfOwnership/>}/>
             <Route path="pucc-dashboard/transfer-of-ownership-upload" element={<OwnershipTransferDocUpload/>}/>
             <Route path="pucc-dashboard/transfer-of-ownership-status" element={<OwnershipTransferStatusCheck/>}/>
+            <Route path="pucc-dashboard/puc-center-merge" element={<PucCenterMerge/>}/>
+            <Route path="/pucc-dashboard/machine-amc-update-request" element={<MachineAMCUpdateRequest/>}/>
           </Route>
         </Route>
       </Routes>
