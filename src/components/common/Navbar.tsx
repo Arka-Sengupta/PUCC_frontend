@@ -2,12 +2,13 @@ import { useState } from "react";
 import { FaFileUpload } from "react-icons/fa";
 import { ImProfile } from "react-icons/im";
 import { FaGears } from "react-icons/fa6";
-import { MdHomeRepairService } from "react-icons/md";
+import { MdHomeRepairService, MdDashboard } from "react-icons/md";
 import {AiOutlinePrinter} from "react-icons/ai";
 import { useRef } from "react";
 import {
   Link,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import {
@@ -15,6 +16,7 @@ import {
   FaSignInAlt,
   FaBars,
   FaChevronDown,
+  FaSignOutAlt,
 } from "react-icons/fa";
 
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
@@ -30,6 +32,7 @@ import type { LoggedInUser } from "./LoginModel";
 const Navbar = () => {
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   // =========================
   // STATES
@@ -141,11 +144,13 @@ const Navbar = () => {
   };
 
   // =========================
-  // IF USER LOGGED IN
+  // IF USER LOGGED IN AND ON DASHBOARD
   // SHOW MENUBAR ONLY
   // =========================
 
-  if (user) {
+  const isDashboardRoute = location.pathname.includes("-dashboard");
+
+  if (user && isDashboardRoute) {
 
     return (
       <PuccMenuBar
@@ -449,20 +454,46 @@ const Navbar = () => {
                   </ul>
                 </li>
 
-                {/* LOGIN */}
+                {/* LOGIN OR DASHBOARD */}
 
-                <li className="nav-item menu-heading">
-
-                  <button
-                    className="nav-link btn "
-                    data-bs-toggle="modal"
-                    data-bs-target="#loginModal"
-                    title="Login"
-                  >
-                    <FaSignInAlt />                    
-                  </button>
-
-                </li>
+                {user ? (
+                  <li className="nav-item menu-heading d-flex flex-row align-items-center">
+                    <button
+                      className="nav-link btn"
+                      onClick={() => {
+                        switch (user.role) {
+                          case "ADMIN": navigate("/admin-dashboard"); break;
+                          case "PCB_VERIFIER": navigate("/pcb-verifier-dashboard"); break;
+                          case "SITE_VERIFIER": navigate("/site-verifier-dashboard"); break;
+                          case "CASHIER": navigate("/cashier-dashboard"); break;
+                          case "PUC_CENTER_USER": navigate("/pucc-dashboard"); break;
+                          default: navigate("/");
+                        }
+                      }}
+                      title="Dashboard"
+                    >
+                      <MdDashboard size={"0.8em"} /> Dashboard
+                    </button>
+                    <button
+                      className="nav-link btn ms-2"
+                      onClick={handleLogout}
+                      title="Logout"
+                    >
+                      <FaSignOutAlt size={"0.8em"} /> Logout
+                    </button>
+                  </li>
+                ) : (
+                  <li className="nav-item menu-heading">
+                    <button
+                      className="nav-link btn "
+                      data-bs-toggle="modal"
+                      data-bs-target="#loginModal"
+                      title="Login"
+                    >
+                      <FaSignInAlt />                    
+                    </button>
+                  </li>
+                )}
 
               </ul>
 

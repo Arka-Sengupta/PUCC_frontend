@@ -285,7 +285,7 @@ const handleMouseLeave = () => {
                   <li><Link className="dropdown-item" to="/admin-dashboard/puc-summary-report-class-based">PUCC Summary Report Class Based</Link></li>
                   <li><Link className="dropdown-item" to="/admin-dashboard/puc-center-fee-collection-report">PUC Center Fees Collection Report</Link></li>
                   <li><Link className="dropdown-item" to="/admin-dashboard/puc-center-fee-collection-summary">PUC Center Fees Collection Summary</Link></li>
-                  <li><Link className="dropdown-item" to="/admin-dashboard/registered-puc-users">Registered PUC Users</Link></li>
+                  <li><Link className="dropdown-item" to="/admin-dashboard/registered-puc-users">Re-Registered PUC Users</Link></li>
                   <li><Link className="dropdown-item" to="/admin-dashboard/registered-pucc-center-reports">Registered PUCC Center Reports</Link></li>
                   <li><Link className="dropdown-item" to="/admin-dashboard/print-puc-center-certificate">Print PUC Center Certificate</Link></li>
                   <li><Link className="dropdown-item" to="/admin-dashboard/daily-account-statement-rpt">Daily Account Statement Rpt</Link></li>

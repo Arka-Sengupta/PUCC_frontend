@@ -77,6 +77,30 @@ import MachineModificationApprovalSV from "../../pages/site-verifier/MachineModi
 import ApproveMachineAMCByPCB from "../../pages/landingPages/Machine/ApproveMachineAMCByPCB";
 import IssuePUCCertificatePCB from "../../pages/landingPages/Reports/IssuedPUCCertificatePCB";
 import MachineAMCReportPCB from "../../pages/landingPages/Reports/MachineAMCReportPCB";
+import PuccHistoryAdmin from "../../pages/landingPages/Reports/PuccHistoryAdmin";
+import PuccDetailsCodeAdmin from "../../pages/landingPages/Reports/PuccDetailsCodeAdmin";
+import IssuePUCCertificateAdmin from "../../pages/landingPages/Reports/IssuedPUCCertificateAdmin";
+import PUCCenterDetailedReportPageAdmin from "../../pages/landingPages/Reports/PucCenterDetailReportPageAdmin";
+import PuccSummaryClassBasedAdmin from "../../pages/landingPages/Reports/PuccSummaryReportClassBasedAdmin";
+import FeeCollectionReportAdmin from "../../pages/landingPages/Reports/FeeCollectionReportAdmin";
+import FeeCollectionReportSummaryAdmin from "../../pages/landingPages/Reports/FeeCollectionReportSummaryAdmin";
+import MachineAMCReportAdmin from "../../pages/landingPages/Reports/MachineAMCReportAdmin";
+import EPollutionReportAdmin from "../../pages/landingPages/Reports/EPollutionReportAdmin";
+import ZonalReportAdmin from "../../pages/landingPages/Reports/ZonalReportAdmin";
+import IssuePUCCertificateCashier from "../../pages/landingPages/Reports/IssuedPUCCertificateCashier";
+import MachineAMCReportCashier from "../../pages/landingPages/Reports/MachineAMCReportCashier";
+import EPollutionReportCashier from "../../pages/landingPages/Reports/EPollutionReportCashier";
+import ZonalReportCashier from "../../pages/landingPages/Reports/ZonalReportCashier";
+import EPollutionReportPCB from "../../pages/landingPages/Reports/EPollutionReportPCB";
+import ZonalReportPCB from "../../pages/landingPages/Reports/ZonalReportPCB";
+import IssuePUCCertificateSiteVerifier from "../../pages/landingPages/Reports/IssuedPUCCertificateSiteVerifier";
+import MachineAMCReportSiteVerifier from "../../pages/landingPages/Reports/MachineAMCReportSiteVerifier";
+import EPollutionReportSiteVerifier from "../../pages/landingPages/Reports/EPollutionReportSiteVerifier";
+import ZonalReportSiteVerifier from "../../pages/landingPages/Reports/ZonalReportSiteVerifier";
+import PucCenterFeeCollectionSummaryReportAdmin from "../../pages/landingPages/Reports/PucCenterFeeCollectionSummaryReportAdmin";
+import ReRegisterPUCCUserAdmin from "../../pages/landingPages/Reports/Re-RegisteredPUCCUsersAdmin";
+import RegisteredPUCCCentersAdmin from "../../pages/landingPages/Reports/RegisteredPUCCCentersAdmin";
+import PrintPUCCenterCertificateAdmin from "../../pages/landingPages/Reports/PrintPUCCenterCertificateAdmin";
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -121,12 +145,29 @@ const AppRoutes = () => {
             <Route path="/admin-dashboard/transfer-of-ownership-approval" element={<TransferOfOwnershipApproval/>} />
             <Route path="/admin-dashboard/work-place-change-approval" element={<ApproveWorkChange/>} />
             <Route path="/admin-dashboard/approve-new-machine" element={<ApproveNewMachine/>} />
+            <Route path="/admin-dashboard/pucc-history" element={<PuccHistoryAdmin/>} />
+            <Route path="/admin-dashboard/puc-center-dtls-code-based" element={<PuccDetailsCodeAdmin/>} />
+            <Route path="/admin-dashboard/puc-certificates-issued" element={<IssuePUCCertificateAdmin/>} />
+            <Route path="/admin-dashboard/puc-center-dtl-report" element={<PUCCenterDetailedReportPageAdmin/>} />
+            <Route path="/admin-dashboard/puc-summary-report-class-based" element={<PuccSummaryClassBasedAdmin/>} />
+            <Route path="/admin-dashboard/puc-center-fee-collection-report" element={<FeeCollectionReportAdmin/>} />
+            <Route path="/admin-dashboard/e-pollution-report" element={<EPollutionReportAdmin/>} />
+            <Route path="/admin-dashboard/zonal-monthly-report" element={<ZonalReportAdmin/>} />
+            <Route path="/admin-dashboard/callibration-dtls-report" element={<MachineAMCReportAdmin/>} />
+            <Route path="/admin-dashboard/puc-center-fee-collection-summary" element={<PucCenterFeeCollectionSummaryReportAdmin/>} />
+            <Route path="/admin-dashboard/registered-puc-users" element={<ReRegisterPUCCUserAdmin/>} />
+            <Route path="/admin-dashboard/registered-pucc-center-reports" element={<RegisteredPUCCCentersAdmin/>} />
+            <Route path="/admin-dashboard/print-puc-center-certificate" element={<PrintPUCCenterCertificateAdmin/>} />
           </Route>
 
           {/* CASHIER ONLY ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["CASHIER"]} />}>
             <Route path="/cashier-dashboard" element={<CashierDashboard />} />
             <Route path="/cashier-dashboard/fees-collect" element={<FeeCollectMenu />} />
+            <Route path="/cashier-dashboard/puc-certificates-issued" element={<IssuePUCCertificateCashier />} />
+            <Route path="/cashier-dashboard/callibration-dtls-report" element={<MachineAMCReportCashier />} />
+            <Route path="/cashier-dashboard/e-pollution-report" element={<EPollutionReportCashier />} />
+            <Route path="/cashier-dashboard/zonal-monthly-report" element={<ZonalReportCashier />} />
           </Route>
 
           {/* PCB VERIFIER ONLY ROUTES */}
@@ -136,6 +177,8 @@ const AppRoutes = () => {
             <Route path="/pcb-verifier-dashboard/approve-machine-amc-pcb" element={<ApproveMachineAMCByPCB />} />
             <Route path="/pcb-verifier-dashboard/puc-certificates-issued" element={<IssuePUCCertificatePCB/>} />
             <Route path="/pcb-verifier-dashboard/callibration-dtls-report" element={<MachineAMCReportPCB/>} />
+            <Route path="/pcb-verifier-dashboard/e-pollution-report" element={<EPollutionReportPCB/>} />
+            <Route path="/pcb-verifier-dashboard/zonal-monthly-report" element={<ZonalReportPCB/>} />
           </Route>
 
           {/* SITE VERIFIER ONLY ROUTES */}
@@ -144,6 +187,10 @@ const AppRoutes = () => {
             <Route path="/site-verifier-dashboard/site-inspection" element={<SiteInspectionMenu />} />
             <Route path="/site-verifier-dashboard/cancel-pucc-center" element={<CancelPUCCCenter />} />
             <Route path="/site-verifier-dashboard/machine-modification-approval" element={<MachineModificationApprovalSV />} />
+            <Route path="/site-verifier-dashboard/puc-certificates-issued" element={<IssuePUCCertificateSiteVerifier />} />
+            <Route path="/site-verifier-dashboard/callibration-dtls-report" element={<MachineAMCReportSiteVerifier />} />
+            <Route path="/site-verifier-dashboard/e-pollution-report" element={< EPollutionReportSiteVerifier/>} />
+            <Route path="/site-verifier-dashboard/zonal-monthly-report" element={< ZonalReportSiteVerifier/>} />
           </Route>
 
           {/* PUC CENTER USER ONLY ROUTES */}
