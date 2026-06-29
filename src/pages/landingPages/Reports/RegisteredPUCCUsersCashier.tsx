@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/Pagination.css";
-// import IssuedPUCCCertificatesservice from "../../../services/menu/Reports/IssuedPUCCCertificates";
 import "../../../assets/styles/dashboardmenu.css";
 
 const historyData = [
@@ -258,7 +257,7 @@ const historyData = [
   },
 ];
 
-const ReRegisterPUCCUserAdmin = () => {
+const RegisterPUCCUserCashier = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
@@ -441,4 +440,4 @@ const ReRegisterPUCCUserAdmin = () => {
   );
 };
 
-export default ReRegisterPUCCUserAdmin;
+export default RegisterPUCCUserCashier;

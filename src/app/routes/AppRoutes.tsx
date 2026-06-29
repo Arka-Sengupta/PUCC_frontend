@@ -98,9 +98,27 @@ import MachineAMCReportSiteVerifier from "../../pages/landingPages/Reports/Machi
 import EPollutionReportSiteVerifier from "../../pages/landingPages/Reports/EPollutionReportSiteVerifier";
 import ZonalReportSiteVerifier from "../../pages/landingPages/Reports/ZonalReportSiteVerifier";
 import PucCenterFeeCollectionSummaryReportAdmin from "../../pages/landingPages/Reports/PucCenterFeeCollectionSummaryReportAdmin";
-import ReRegisterPUCCUserAdmin from "../../pages/landingPages/Reports/Re-RegisteredPUCCUsersAdmin";
 import RegisteredPUCCCentersAdmin from "../../pages/landingPages/Reports/RegisteredPUCCCentersAdmin";
 import PrintPUCCenterCertificateAdmin from "../../pages/landingPages/Reports/PrintPUCCenterCertificateAdmin";
+import DailyAccountStatementReport from "../../pages/landingPages/Reports/DailyAccountStatementReport";
+import SiteVerificationReportAdmin from "../../pages/landingPages/Reports/SiteVerificationReportAdmin";
+import PucCenterRenewalStatusReportAdmin from "../../pages/landingPages/Reports/PucCenterRenewalReportAdmin";
+import AETSReportPUCAdmin from "../../pages/landingPages/Reports/AETSReportPUCAdmin";
+import ValidExpirePUCReportAdmin from "../../pages/landingPages/Reports/ValidExpirePUCReportAdmin";
+import PUCCCenterAplicationStatusReport from "../../pages/landingPages/Reports/PUCCCenterAplicationStatusReportAdmin";
+import PUCCCenterAplicationPendencyReport from "../../pages/landingPages/Reports/PUCCCenterApplicationPendencyReportAdmin";
+import MonthlyPUCCAppFeeStatusReport from "../../pages/landingPages/Reports/MonthlyPUCCCenterApplicationFeeStatusReportAdmin";
+import PollutionCenterSummaryReport from "../../pages/landingPages/Reports/PollutionCenterMontlyReportAdmin";
+import SuspendedPucCenterReport from "../../pages/landingPages/Reports/SuspendedPucCenterReportAdmin";
+import CanceledPucCenterReport from "../../pages/landingPages/Reports/CanceledPUCCenterReportAdmin";
+import RegisterPUCCUserAdmin from "../../pages/landingPages/Reports/RegisteredPUCCUsersAdmin";
+import RegisterPUCCUserCashier from "../../pages/landingPages/Reports/RegisteredPUCCUsersCashier";
+import RegisteredPUCCCentersCashier from "../../pages/landingPages/Reports/RegisteredPUCCCentersCashier";
+import SiteVerificationReportCashier from "../../pages/landingPages/Reports/SiteVerificationReportCashier";
+import PUCCCenterAplicationStatusReportCashier from "../../pages/landingPages/Reports/PUCCCenterApplicationStatusReportCashier";
+import PUCCCenterAplicationPendencyReportCashier from "../../pages/landingPages/Reports/PuccCenterApplicationPendencyReportCashier";
+import MonthlyPUCCAppFeeStatusReportCashier from "../../pages/landingPages/Reports/MonthlyPUCCCenterApplicationFeeStatusReportCashier";
+import PollutionCenterSummaryReportCashier from "../../pages/landingPages/Reports/PollutionCenterMontlyReportCashier";
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -155,9 +173,20 @@ const AppRoutes = () => {
             <Route path="/admin-dashboard/zonal-monthly-report" element={<ZonalReportAdmin/>} />
             <Route path="/admin-dashboard/callibration-dtls-report" element={<MachineAMCReportAdmin/>} />
             <Route path="/admin-dashboard/puc-center-fee-collection-summary" element={<PucCenterFeeCollectionSummaryReportAdmin/>} />
-            <Route path="/admin-dashboard/registered-puc-users" element={<ReRegisterPUCCUserAdmin/>} />
+            <Route path="/admin-dashboard/registered-puc-users" element={<RegisterPUCCUserAdmin/>} />
             <Route path="/admin-dashboard/registered-pucc-center-reports" element={<RegisteredPUCCCentersAdmin/>} />
             <Route path="/admin-dashboard/print-puc-center-certificate" element={<PrintPUCCenterCertificateAdmin/>} />
+            <Route path="/admin-dashboard/daily-account-statement-rpt" element={<DailyAccountStatementReport/>} />
+            <Route path="/admin-dashboard/site-verification-report" element={<SiteVerificationReportAdmin/>} />
+            <Route path="/admin-dashboard/puc-center-renewal" element={<PucCenterRenewalStatusReportAdmin/>} />
+            <Route path="/admin-dashboard/aets-puc-revenue-dtls-report" element={<AETSReportPUCAdmin/>} />
+            <Route path="/admin-dashboard/valid-expired-pucc-report" element={<ValidExpirePUCReportAdmin/>} />
+            <Route path="/admin-dashboard/application-status-report" element={<PUCCCenterAplicationStatusReport/>} />
+            <Route path="/admin-dashboard/application-pendency-report" element={<PUCCCenterAplicationPendencyReport/>} />
+            <Route path="/admin-dashboard/monthly-pucc-app-fee-status-report" element={<MonthlyPUCCAppFeeStatusReport/>} />
+            <Route path="/admin-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReport/>} />
+            <Route path="/admin-dashboard/suspended-pucc-center-report" element={<SuspendedPucCenterReport/>} />
+            <Route path="/admin-dashboard/cancelled-pucc-center-report" element={<CanceledPucCenterReport/>} />
           </Route>
 
           {/* CASHIER ONLY ROUTES */}
@@ -168,6 +197,13 @@ const AppRoutes = () => {
             <Route path="/cashier-dashboard/callibration-dtls-report" element={<MachineAMCReportCashier />} />
             <Route path="/cashier-dashboard/e-pollution-report" element={<EPollutionReportCashier />} />
             <Route path="/cashier-dashboard/zonal-monthly-report" element={<ZonalReportCashier />} />
+            <Route path="/cashier-dashboard/registered-puc-users" element={<RegisterPUCCUserCashier />} />
+            <Route path="/cashier-dashboard/registered-pucc-center-reports" element={<RegisteredPUCCCentersCashier />} />
+            <Route path="/cashier-dashboard/site-verification-report" element={<SiteVerificationReportCashier />} />
+            <Route path="/cashier-dashboard/application-status-report" element={<PUCCCenterAplicationStatusReportCashier />} />
+            <Route path="/cashier-dashboard/application-pendency-report" element={<PUCCCenterAplicationPendencyReportCashier />} />
+            <Route path="/cashier-dashboard/monthly-pucc-app-fee-status-report" element={<MonthlyPUCCAppFeeStatusReportCashier />} />
+            <Route path="/cashier-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReportCashier />} />
           </Route>
 
           {/* PCB VERIFIER ONLY ROUTES */}
