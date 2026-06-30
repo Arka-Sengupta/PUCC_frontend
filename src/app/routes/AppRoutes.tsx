@@ -33,16 +33,16 @@ import PucCenterCertificatePage from "../../pages/landingPages/PUCC Center/PUCCe
 import GSTRequestPage from "../../pages/landingPages/common/GSTRequestPage";
 import VahanDataCorrectionPage from "../../pages/landingPages/RTO/VahanDataCorrectionPage";
 import CenterMobileConfigPage from "../../pages/landingPages/PUCC Center/CenterMobileConfigPage";
-import PuccHistoryPage from "../../pages/landingPages/Reports/PuccHistoryPage";
-import PuccDetailsCode from "../../pages/landingPages/Reports/PuccDetailsCode";
-import ReprintPUCCertificate from "../../pages/landingPages/Reports/ReprintPUCCertificate";
-import IssuedPUCCertificate from "../../pages/landingPages/Reports/IssuedPUCCertificate";
-import PUCCenterDetailedReportPage from "../../pages/landingPages/Reports/PucCenterDetailReportPage";
+import PuccHistoryPage from "../../pages/landingPages/Reports/PUCuser/PuccHistoryPagePUCuser";
+import PuccDetailsCode from "../../pages/landingPages/Reports/PUCuser/PuccDetailsCodePUCuser";
+import ReprintPUCCertificate from "../../pages/landingPages/Reports/PUCuser/ReprintPUCCertificatePUCuser";
+import IssuedPUCCertificate from "../../pages/landingPages/Reports/PUCuser/IssuedPUCCertificatePUCuser";
+import PUCCenterDetailedReportPage from "../../pages/landingPages/Reports/PUCuser/PucCenterDetailReportPagePUCuser";
 import PuccSummaryClassBased from "../../pages/landingPages/Reports/PuccSummaryClassBased";
-import FeeCollectionReport from "../../pages/landingPages/Reports/FeeCollectionReport";
-import MachineAMCReport from "../../pages/landingPages/Reports/MachineAMCReport";
-import EPollutionReport from "../../pages/landingPages/Reports/EPollutionReport";
-import ZonalReport from "../../pages/landingPages/Reports/ZonalReport";
+import FeeCollectionReport from "../../pages/landingPages/Reports/PUCuser/FeeCollectionReportPUCuser";
+import MachineAMCReport from "../../pages/landingPages/Reports/PUCuser/MachineAMCReportPUCuser";
+import EPollutionReport from "../../pages/landingPages/Reports/PUCuser/EPollutionReportPUCuser";
+import ZonalReport from "../../pages/landingPages/Reports/PUCuser/ZonalReportPUCuser";
 import MachineDetailsAdd from "../../pages/landingPages/Machine/MachineDetailsAdd";
 import MachineDetailsEditPending from "../../pages/landingPages/Machine/MachineDetailsEditPending";
 import MachineDetailsEdit from "../../pages/landingPages/Machine/MachineDetailsEdit";
@@ -75,50 +75,64 @@ import ApproveNewMachine from "../../pages/landingPages/Machine/ApproveNewMachin
 import CancelPUCCCenter from "../../pages/site-verifier/CancelPUCCCenter";
 import MachineModificationApprovalSV from "../../pages/site-verifier/MachineModificationApproval";
 import ApproveMachineAMCByPCB from "../../pages/landingPages/Machine/ApproveMachineAMCByPCB";
-import IssuePUCCertificatePCB from "../../pages/landingPages/Reports/IssuedPUCCertificatePCB";
-import MachineAMCReportPCB from "../../pages/landingPages/Reports/MachineAMCReportPCB";
-import PuccHistoryAdmin from "../../pages/landingPages/Reports/PuccHistoryAdmin";
-import PuccDetailsCodeAdmin from "../../pages/landingPages/Reports/PuccDetailsCodeAdmin";
-import IssuePUCCertificateAdmin from "../../pages/landingPages/Reports/IssuedPUCCertificateAdmin";
-import PUCCenterDetailedReportPageAdmin from "../../pages/landingPages/Reports/PucCenterDetailReportPageAdmin";
-import PuccSummaryClassBasedAdmin from "../../pages/landingPages/Reports/PuccSummaryReportClassBasedAdmin";
-import FeeCollectionReportAdmin from "../../pages/landingPages/Reports/FeeCollectionReportAdmin";
-import FeeCollectionReportSummaryAdmin from "../../pages/landingPages/Reports/FeeCollectionReportSummaryAdmin";
-import MachineAMCReportAdmin from "../../pages/landingPages/Reports/MachineAMCReportAdmin";
-import EPollutionReportAdmin from "../../pages/landingPages/Reports/EPollutionReportAdmin";
-import ZonalReportAdmin from "../../pages/landingPages/Reports/ZonalReportAdmin";
-import IssuePUCCertificateCashier from "../../pages/landingPages/Reports/IssuedPUCCertificateCashier";
-import MachineAMCReportCashier from "../../pages/landingPages/Reports/MachineAMCReportCashier";
-import EPollutionReportCashier from "../../pages/landingPages/Reports/EPollutionReportCashier";
-import ZonalReportCashier from "../../pages/landingPages/Reports/ZonalReportCashier";
-import EPollutionReportPCB from "../../pages/landingPages/Reports/EPollutionReportPCB";
-import ZonalReportPCB from "../../pages/landingPages/Reports/ZonalReportPCB";
-import IssuePUCCertificateSiteVerifier from "../../pages/landingPages/Reports/IssuedPUCCertificateSiteVerifier";
-import MachineAMCReportSiteVerifier from "../../pages/landingPages/Reports/MachineAMCReportSiteVerifier";
-import EPollutionReportSiteVerifier from "../../pages/landingPages/Reports/EPollutionReportSiteVerifier";
-import ZonalReportSiteVerifier from "../../pages/landingPages/Reports/ZonalReportSiteVerifier";
-import PucCenterFeeCollectionSummaryReportAdmin from "../../pages/landingPages/Reports/PucCenterFeeCollectionSummaryReportAdmin";
-import RegisteredPUCCCentersAdmin from "../../pages/landingPages/Reports/RegisteredPUCCCentersAdmin";
-import PrintPUCCenterCertificateAdmin from "../../pages/landingPages/Reports/PrintPUCCenterCertificateAdmin";
-import DailyAccountStatementReport from "../../pages/landingPages/Reports/DailyAccountStatementReport";
-import SiteVerificationReportAdmin from "../../pages/landingPages/Reports/SiteVerificationReportAdmin";
-import PucCenterRenewalStatusReportAdmin from "../../pages/landingPages/Reports/PucCenterRenewalReportAdmin";
-import AETSReportPUCAdmin from "../../pages/landingPages/Reports/AETSReportPUCAdmin";
-import ValidExpirePUCReportAdmin from "../../pages/landingPages/Reports/ValidExpirePUCReportAdmin";
-import PUCCCenterAplicationStatusReport from "../../pages/landingPages/Reports/PUCCCenterAplicationStatusReportAdmin";
-import PUCCCenterAplicationPendencyReport from "../../pages/landingPages/Reports/PUCCCenterApplicationPendencyReportAdmin";
-import MonthlyPUCCAppFeeStatusReport from "../../pages/landingPages/Reports/MonthlyPUCCCenterApplicationFeeStatusReportAdmin";
-import PollutionCenterSummaryReport from "../../pages/landingPages/Reports/PollutionCenterMontlyReportAdmin";
-import SuspendedPucCenterReport from "../../pages/landingPages/Reports/SuspendedPucCenterReportAdmin";
-import CanceledPucCenterReport from "../../pages/landingPages/Reports/CanceledPUCCenterReportAdmin";
-import RegisterPUCCUserAdmin from "../../pages/landingPages/Reports/RegisteredPUCCUsersAdmin";
-import RegisterPUCCUserCashier from "../../pages/landingPages/Reports/RegisteredPUCCUsersCashier";
-import RegisteredPUCCCentersCashier from "../../pages/landingPages/Reports/RegisteredPUCCCentersCashier";
-import SiteVerificationReportCashier from "../../pages/landingPages/Reports/SiteVerificationReportCashier";
-import PUCCCenterAplicationStatusReportCashier from "../../pages/landingPages/Reports/PUCCCenterApplicationStatusReportCashier";
-import PUCCCenterAplicationPendencyReportCashier from "../../pages/landingPages/Reports/PuccCenterApplicationPendencyReportCashier";
-import MonthlyPUCCAppFeeStatusReportCashier from "../../pages/landingPages/Reports/MonthlyPUCCCenterApplicationFeeStatusReportCashier";
-import PollutionCenterSummaryReportCashier from "../../pages/landingPages/Reports/PollutionCenterMontlyReportCashier";
+import IssuePUCCertificatePCB from "../../pages/landingPages/Reports/PCBVerifier/IssuedPUCCertificatePCB";
+import MachineAMCReportPCB from "../../pages/landingPages/Reports/PCBVerifier/MachineAMCReportPCB";
+import PuccHistoryAdmin from "../../pages/landingPages/Reports/Admin/PuccHistoryAdmin";
+import PuccDetailsCodeAdmin from "../../pages/landingPages/Reports/Admin/PuccDetailsCodeAdmin";
+import IssuePUCCertificateAdmin from "../../pages/landingPages/Reports/Admin/IssuedPUCCertificateAdmin";
+import PUCCenterDetailedReportPageAdmin from "../../pages/landingPages/Reports/Admin/PucCenterDetailReportPageAdmin";
+import PuccSummaryClassBasedAdmin from "../../pages/landingPages/Reports/Admin/PuccSummaryReportClassBasedAdmin";
+import FeeCollectionReportAdmin from "../../pages/landingPages/Reports/Admin/FeeCollectionReportAdmin";
+import FeeCollectionReportSummaryAdmin from "../../pages/landingPages/Reports/Admin/FeeCollectionReportSummaryAdmin";
+import MachineAMCReportAdmin from "../../pages/landingPages/Reports/Admin/MachineAMCReportAdmin";
+import EPollutionReportAdmin from "../../pages/landingPages/Reports/Admin/EPollutionReportAdmin";
+import ZonalReportAdmin from "../../pages/landingPages/Reports/Admin/ZonalReportAdmin";
+import IssuePUCCertificateCashier from "../../pages/landingPages/Reports/Cashier/IssuedPUCCertificateCashier";
+import MachineAMCReportCashier from "../../pages/landingPages/Reports/Cashier/MachineAMCReportCashier";
+import EPollutionReportCashier from "../../pages/landingPages/Reports/Cashier/EPollutionReportCashier";
+import ZonalReportCashier from "../../pages/landingPages/Reports/Cashier/ZonalReportCashier";
+import EPollutionReportPCB from "../../pages/landingPages/Reports/PCBVerifier/EPollutionReportPCB";
+import ZonalReportPCB from "../../pages/landingPages/Reports/PCBVerifier/ZonalReportPCB";
+import IssuePUCCertificateSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/IssuedPUCCertificateSiteVerifier";
+import MachineAMCReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/MachineAMCReportSiteVerifier";
+import EPollutionReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/EPollutionReportSiteVerifier";
+import ZonalReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/ZonalReportSiteVerifier";
+import PucCenterFeeCollectionSummaryReportAdmin from "../../pages/landingPages/Reports/Admin/PucCenterFeeCollectionSummaryReportAdmin";
+import RegisteredPUCCCentersAdmin from "../../pages/landingPages/Reports/Admin/RegisteredPUCCCentersAdmin";
+import PrintPUCCenterCertificateAdmin from "../../pages/landingPages/Reports/Admin/PrintPUCCenterCertificateAdmin";
+import DailyAccountStatementReport from "../../pages/landingPages/Reports/PUCuser/DailyAccountStatementReportPUCuser";
+import SiteVerificationReportAdmin from "../../pages/landingPages/Reports/Admin/SiteVerificationReportAdmin";
+import PucCenterRenewalStatusReportAdmin from "../../pages/landingPages/Reports/Admin/PucCenterRenewalReportAdmin";
+import AETSReportPUCAdmin from "../../pages/landingPages/Reports/Admin/AETSReportPUCAdmin";
+import ValidExpirePUCReportAdmin from "../../pages/landingPages/Reports/Admin/ValidExpirePUCReportAdmin";
+import PUCCCenterAplicationStatusReport from "../../pages/landingPages/Reports/Admin/PUCCCenterApplicationStatusReportAdmin";
+import PUCCCenterAplicationPendencyReport from "../../pages/landingPages/Reports/Admin/PUCCCenterApplicationPendencyReportAdmin";
+import MonthlyPUCCAppFeeStatusReport from "../../pages/landingPages/Reports/Admin/MonthlyPUCCCenterApplicationFeeStatusReportAdmin";
+import PollutionCenterSummaryReport from "../../pages/landingPages/Reports/Admin/PollutionCenterMonthlyReportAdmin";
+import SuspendedPucCenterReport from "../../pages/landingPages/Reports/Admin/SuspendedPucCenterReportAdmin";
+import CanceledPucCenterReport from "../../pages/landingPages/Reports/Admin/CanceledPUCCenterReportAdmin";
+import RegisterPUCCUserAdmin from "../../pages/landingPages/Reports/Admin/RegisteredPUCCUsersAdmin";
+import RegisterPUCCUserCashier from "../../pages/landingPages/Reports/Cashier/RegisteredPUCCUsersCashier";
+import RegisteredPUCCCentersCashier from "../../pages/landingPages/Reports/Cashier/RegisteredPUCCCentersCashier";
+import SiteVerificationReportCashier from "../../pages/landingPages/Reports/Cashier/SiteVerificationReportCashier";
+import PUCCCenterAplicationStatusReportCashier from "../../pages/landingPages/Reports/Cashier/PUCCCenterApplicationStatusReportCashier";
+import PUCCCenterAplicationPendencyReportCashier from "../../pages/landingPages/Reports/Cashier/PuccCenterApplicationPendencyReportCashier";
+import MonthlyPUCCAppFeeStatusReportCashier from "../../pages/landingPages/Reports/Cashier/MonthlyPUCCCenterApplicationFeeStatusReportCashier";
+import PollutionCenterSummaryReportCashier from "../../pages/landingPages/Reports/Cashier/PollutionCenterMonthlyReportCashier";
+import RegisterPUCCUserPCB from "../../pages/landingPages/Reports/PCBVerifier/RegisteredPUCCUsersPCB";
+import RegisteredPUCCCentersPCB from "../../pages/landingPages/Reports/PCBVerifier/RegisteredPUCCCentersPCB";
+import SiteVerificationReportPCB from "../../pages/landingPages/Reports/PCBVerifier/SiteVerificationReportPCB";
+import PUCCCenterAplicationStatusReportPCB from "../../pages/landingPages/Reports/PCBVerifier/PUCCCenterApplicationStatusReportPCB";
+import PUCCCenterAplicationPendencyReportPCB from "../../pages/landingPages/Reports/PCBVerifier/PuccCenterApplicationPendencyReportPCB";
+import MonthlyPUCCAppFeeStatusReportPCB from "../../pages/landingPages/Reports/PCBVerifier/MonthlyPUCCCenterApplicationFeeStatusReportPCB";
+import PollutionCenterSummaryReportPCB from "../../pages/landingPages/Reports/PCBVerifier/PollutionCenterMonthlyReportPCB";
+import RegisterPUCCUserSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/RegisteredPUCCUsersSiteVerifier";
+import RegisteredPUCCCentersSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/RegisteredPUCCCentersSiteVerifier";
+import SiteVerificationReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/SiteVerificationReportSiteVerifier";
+import PUCCCenterAplicationStatusReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/PUCCCenterApplicationStatusReportSiteVerifier";
+import PUCCCenterAplicationPendencyReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/PuccCenterApplicationPendencyReportSiteVerifier";
+import MonthlyPUCCAppFeeStatusReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/MonthlyPUCCCenterApplicationFeeStatusReportSiteVerifier";
+import PollutionCenterSummaryReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/PollutionCenterMonthlyReportSiteVerifier";
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -215,6 +229,13 @@ const AppRoutes = () => {
             <Route path="/pcb-verifier-dashboard/callibration-dtls-report" element={<MachineAMCReportPCB/>} />
             <Route path="/pcb-verifier-dashboard/e-pollution-report" element={<EPollutionReportPCB/>} />
             <Route path="/pcb-verifier-dashboard/zonal-monthly-report" element={<ZonalReportPCB/>} />
+            <Route path="/pcb-verifier-dashboard/registered-puc-users" element={<RegisterPUCCUserPCB/>} />
+            <Route path="/pcb-verifier-dashboard/registered-pucc-center-reports" element={<RegisteredPUCCCentersPCB/>} />
+            <Route path="/pcb-verifier-dashboard/site-verification-report" element={<SiteVerificationReportPCB/>} />
+            <Route path="/pcb-verifier-dashboard/application-status-report" element={<PUCCCenterAplicationStatusReportPCB/>} />
+            <Route path="/pcb-verifier-dashboard/application-pendency-report" element={<PUCCCenterAplicationPendencyReportPCB/>} />
+            <Route path="/pcb-verifier-dashboard/monthly-pucc-app-fee-status-report" element={<MonthlyPUCCAppFeeStatusReportPCB/>} />
+            <Route path="/pcb-verifier-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReportPCB/>} />
           </Route>
 
           {/* SITE VERIFIER ONLY ROUTES */}
@@ -227,6 +248,13 @@ const AppRoutes = () => {
             <Route path="/site-verifier-dashboard/callibration-dtls-report" element={<MachineAMCReportSiteVerifier />} />
             <Route path="/site-verifier-dashboard/e-pollution-report" element={< EPollutionReportSiteVerifier/>} />
             <Route path="/site-verifier-dashboard/zonal-monthly-report" element={< ZonalReportSiteVerifier/>} />
+            <Route path="/site-verifier-dashboard/registered-puc-users" element={< RegisterPUCCUserSiteVerifier/>} />
+            <Route path="/site-verifier-dashboard/registered-pucc-center-reports" element={< RegisteredPUCCCentersSiteVerifier/>} />
+            <Route path="/site-verifier-dashboard/site-verification-report" element={< SiteVerificationReportSiteVerifier/>} />
+            <Route path="/site-verifier-dashboard/application-status-report" element={<PUCCCenterAplicationStatusReportSiteVerifier />} />
+            <Route path="/site-verifier-dashboard/application-pendency-report" element={<PUCCCenterAplicationPendencyReportSiteVerifier />} />
+            <Route path="/site-verifier-dashboard/monthly-pucc-app-fee-status-report" element={<MonthlyPUCCAppFeeStatusReportSiteVerifier />} />
+            <Route path="/site-verifier-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReportSiteVerifier />} />
           </Route>
 
           {/* PUC CENTER USER ONLY ROUTES */}
@@ -261,7 +289,8 @@ const AppRoutes = () => {
             <Route path="pucc-dashboard/transfer-of-ownership-upload" element={<OwnershipTransferDocUpload/>}/>
             <Route path="pucc-dashboard/transfer-of-ownership-status" element={<OwnershipTransferStatusCheck/>}/>
             <Route path="pucc-dashboard/puc-center-merge" element={<PucCenterMerge/>}/>
-            <Route path="/pucc-dashboard/machine-amc-update-request" element={<MachineAMCUpdateRequest/>}/>
+            <Route path="pucc-dashboard/machine-amc-update-request" element={<MachineAMCUpdateRequest/>}/>
+            <Route path="pucc-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReport/>}/>
           </Route>
         </Route>
       </Routes>

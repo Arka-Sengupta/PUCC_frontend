@@ -685,7 +685,7 @@ const handleMouseLeave = () => {
                   <li><Link className="dropdown-item" to="/pucc-dashboard/fee-collection-report">PUC center fees Collection report</Link></li>
                   <li><Link className="dropdown-item" to="/pucc-dashboard/amc-report">Machine AMC/Callibration Dtls report</Link></li>
                   <li><Link className="dropdown-item" to="/pucc-dashboard/e-pollution-report">E-pollution report</Link></li>
-                  <li><Link className="dropdown-item" to="/pucc-dashboard/#">Pollution center Performance report</Link></li>
+                  <li><Link className="dropdown-item" to="/pucc-dashboard/pollution-center-performance-report">Pollution center Performance report</Link></li>
                   <li><Link className="dropdown-item" to="/pucc-dashboard/zonal-report">Zonal monthly report</Link></li>
                 </ul>
               </li>
