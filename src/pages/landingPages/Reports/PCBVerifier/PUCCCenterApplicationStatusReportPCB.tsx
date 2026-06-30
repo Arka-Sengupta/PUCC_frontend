@@ -3,45 +3,9 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/PUCCCenterApplicationStatusReportPCBService";
 
-const historyData = [
-    {
-        sNo: "1",
-        officeName: "Contai",
-        newAppReceived: "45",
-        newAppPending: "5",
-        newAppApproved: "38",
-        newAppRejected: "2",
-        renAppReceived: "120",
-        renAppPending: "15",
-        renAppApproved: "100",
-        renAppRejected: "5"
-    },
-    {
-        sNo: "2",
-        officeName: "Barrackpore",
-        newAppReceived: "60",
-        newAppPending: "10",
-        newAppApproved: "48",
-        newAppRejected: "2",
-        renAppReceived: "150",
-        renAppPending: "20",
-        renAppApproved: "125",
-        renAppRejected: "5"
-    },
-    {
-        sNo: "3",
-        officeName: "Barasat",
-        newAppReceived: "85",
-        newAppPending: "12",
-        newAppApproved: "70",
-        newAppRejected: "3",
-        renAppReceived: "210",
-        renAppPending: "30",
-        renAppApproved: "175",
-        renAppRejected: "5"
-    }
-];
+
 
 const PUCCCenterAplicationStatusReportPCB = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -49,7 +13,23 @@ const PUCCCenterAplicationStatusReportPCB = () => {
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -79,7 +59,7 @@ const PUCCCenterAplicationStatusReportPCB = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = historyData.filter((item) => {
+    // const newFilteredData = historyData.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TD);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

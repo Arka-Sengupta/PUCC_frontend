@@ -4,37 +4,18 @@ import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/Pagination.css"
 import "../../../assets/styles/dashboardmenu.css"
 
-const MachineType: string[] = [
-  "Opacity Meter(Diesel)","Multi Gas Analyser(Diesel/CNG/LPG)","All"
-];
-
-const tableData = [
-  {ManufacturerName: "AIRSON ELECTRONICS", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"ABC"},
-  {ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"CDE"},
-  {ManufacturerName: "NETEL (INDIA) LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"EFG"},
-  {ManufacturerName: "AIRSON ELECTRONICS", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"HIJ"},
-  {ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"KLM"},
-  {ManufacturerName: "NETEL (INDIA) LTD.", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"NOP"},
-  {ManufacturerName: "AIRSON ELECTRONICS", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"QRS"},
-  {ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"TUV"},
-  {ManufacturerName: "NETEL (INDIA) LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"WZY"},
-  {ManufacturerName: "AIRSON ELECTRONICS", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"ZAB"},
-  {ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"DEF"},
-  {ManufacturerName: "NETEL (INDIA) LTD.", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"FGH"},
-  {ManufacturerName: "AIRSON ELECTRONICS", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"GHI"},
-  {ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"JKL"},
-  {ManufacturerName: "NETEL (INDIA) LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"LMN"},
-  {ManufacturerName: "AIRSON ELECTRONICS", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"MNO"},
-  {ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"OPQ"},
-  {ManufacturerName: "NETEL (INDIA) LTD.", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"PQR"},
-  {ManufacturerName: "AIRSON ELECTRONICS", PucMachineType:"Multi Gas Analyser(Diesel/CNG/LPG)",MachineModelName:"STU"},
-  {ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"VWX"},
-  {ManufacturerName: "NETEL (INDIA) LTD.", PucMachineType:"Opacity Meter(Diesel)",MachineModelName:"YZA"},
-]
+import { getMachineTypes, getAraiEquipmentList, type AraiEquipmentRecord } from "../../../services/menu/Machine/AraiEquipmentService";
 
 
 const AraiEquipmentPage = () => {
-const [currentPage,setcurrentPage] = useState(1);
+  const [currentPage, setcurrentPage] = useState(1);
+  const [tableData, setTableData] = useState<AraiEquipmentRecord[]>([]);
+  const [MachineType, setMachineType] = useState<string[]>([]);
+
+  useEffect(() => {
+    getMachineTypes().then(setMachineType);
+    getAraiEquipmentList().then(setTableData);
+  }, []);
 
   const [selectedState, setSelectedState] = useState<string>("");
   const [errors, setErrors] = useState<{

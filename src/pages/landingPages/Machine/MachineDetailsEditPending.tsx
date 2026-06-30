@@ -1,59 +1,19 @@
 import { useState } from "react";
 import "../../../assets/styles/dashboardmenu.css"
 import Pagination from "../../../components/common/Pagination";
+import { useEffect } from "react";
+import { getPendingMachineEditList, type PendingMachineEditRecord } from "../../../services/menu/Machine/MachineDetailsEditPendingService";
+
 const MachineDetailsEditPending = () =>{
-    const Data = [
-        {
-            puccCode : "WB01010",
-            AppID: "WBABCD",
-            PuccAuthName: "ABCD",
-            PuccAddress: "CDEF",
-            RequestDate: "01/08/2026"
-        },
-        {
-            puccCode : "AP01011",
-            AppID: "APABCD",
-            PuccAuthName: "ABCD",
-            PuccAddress: "CDEF",
-            RequestDate: "01/07/2026"
-        },
-        {
-            puccCode : "AR01012",
-            AppID: "ARABCD",
-            PuccAuthName: "ABCD",
-            PuccAddress: "CDEF",
-            RequestDate: "01/06/2026"
-        },
-        {
-            puccCode : "CH01013",
-            AppID: "CHABCD",
-            PuccAuthName: "ABCD",
-            PuccAddress: "CDEF",
-            RequestDate: "01/05/2026"
-        },
-        {
-            puccCode : "CG01014",
-            AppID: "CGABCD",
-            PuccAuthName: "ABCD",
-            PuccAddress: "CDEF",
-            RequestDate: "01/04/2026"
-        },
-        {
-            puccCode : "GJ01015",
-            AppID: "GJABCD",
-            PuccAuthName: "ABCD",
-            PuccAddress: "CDEF",
-            RequestDate: "01/03/2026"
-        },
-        {
-            puccCode : "MH01016",
-            AppID: "MHABCD",
-            PuccAuthName: "ABCD",
-            PuccAddress: "CDEF",
-            RequestDate: "01/02/2026"
-        }
-    ];
-      const [filteredData, setFilteredData] = useState(Data);
+      const [Data, setData] = useState<PendingMachineEditRecord[]>([]);
+      const [filteredData, setFilteredData] = useState<PendingMachineEditRecord[]>([]);
+
+      useEffect(() => {
+        getPendingMachineEditList().then(data => {
+            setData(data);
+            setFilteredData(data);
+        });
+      }, []);
       const [currentPage, setCurrentPage] = useState(1);
       const rowsPerPage = 5;
       const lastRowIndex = currentPage * rowsPerPage;

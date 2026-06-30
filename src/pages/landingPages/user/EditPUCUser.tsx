@@ -1,32 +1,25 @@
 import React, { useState } from "react";
-import EditPUCUserService from "../../../services/menu/User/EditPUCUserService";
-interface FormData {
-    puccCenterCode: string;
-    puccUserName:string;
-    puccCenterName: string;
-    address1: string;
-    address2: string;
-    pin: string;
-    AuthPersonName: string;
-    MobNo: string;
-    OffNo: string;
-    EmailID: string;
-}
+import EditPUCUserService, { getEditPUCUserData, type EditPUCUserFormData as FormData } from "../../../services/menu/User/EditPUCUserService";
+import { useEffect } from "react";
 
 const EditPUCUser: React.FC = () => {
     const [selectedCenter, setSelectedCenter] = useState<string>("");
     const [formSubmit, setFormSubmit] = useState<FormData>({
-        puccCenterCode: "WB0310155",
-        puccUserName: "DEMOPUCCENTER",
-        puccCenterName: "ABCDFG",
-        address1: "ABC DEF",
-        address2: "GHI JKL",
-        pin: "700125",
-        AuthPersonName: "XYZ",
-        MobNo: "9999999999",
+        puccCenterCode: "",
+        puccUserName: "",
+        puccCenterName: "",
+        address1: "",
+        address2: "",
+        pin: "",
+        AuthPersonName: "",
+        MobNo: "",
         OffNo: "",
-        EmailID: "ABC@mail.com",
+        EmailID: "",
     });
+
+    useEffect(() => {
+        getEditPUCUserData().then(setFormSubmit);
+    }, []);
 
     const handleCenterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const val = e.target.value;

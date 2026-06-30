@@ -3,34 +3,10 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/PollutionCenterMonthlyReportSiteVerifierService";
 
 // Updated Mock Data to match the new headers
-const historyData = [
-    {
-        sNo: "1",
-        officeName: "Contai",
-        puccCentreCode: "WB-CON-001",
-        puccCentreName: "Contai Auto Care",
-        puccCentreAddress: "Main Road, Contai, WB",
-        totalCertIssued: "450"
-    },
-    {
-        sNo: "2",
-        officeName: "Barasat",
-        puccCentreCode: "WB-BAR-045",
-        puccCentreName: "Barasat Green Center",
-        puccCentreAddress: "NH34, Barasat, WB",
-        totalCertIssued: "1205"
-    },
-    {
-        sNo: "3",
-        officeName: "Barrackpore",
-        puccCentreCode: "WB-BKP-012",
-        puccCentreName: "Eco Emission Test",
-        puccCentreAddress: "Station Road, Barrackpore, WB",
-        totalCertIssued: "890"
-    }
-];
+
 
 const PollutionCenterSummaryReportSiteVerifier = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -40,7 +16,23 @@ const PollutionCenterSummaryReportSiteVerifier = () => {
   const [toDate, setToDate] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("ALL");
 
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;

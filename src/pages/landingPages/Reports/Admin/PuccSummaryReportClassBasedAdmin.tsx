@@ -2,66 +2,12 @@ import { useState, useEffect } from "react";
 import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
-// import IssuedPUCCCertificatesservice from "../../../../services/menu/Reports/IssuedPUCCCertificates";
+// import { getReportData } from "../../../../services/menu/Reports/IssuedPUCCCertificates";
 import "../../../../assets/styles/dashboardmenu.css";
 import { FaDownload } from "react-icons/fa";
+import { getReportData } from "../../../../services/menu/Reports/PuccSummaryReportClassBasedAdminService";
 
-const Data = [
-    {
-        cat:"ABC",
-        checkedPreBSIV:200,
-        checkedBSIV:123,
-        RejectedPreBSIV:120,
-        RejectedBSIV:145,
-        IssuedPreBSIV:102,
-        IssuedBSIV:101,
-    },
-    {
-        cat:"DEF",
-        checkedPreBSIV:200,
-        checkedBSIV:123,
-        RejectedPreBSIV:120,
-        RejectedBSIV:145,
-        IssuedPreBSIV:102,
-        IssuedBSIV:101,
-    },
-    {
-        cat:"ASD",
-        checkedPreBSIV:200,
-        checkedBSIV:123,
-        RejectedPreBSIV:120,
-        RejectedBSIV:145,
-        IssuedPreBSIV:102,
-        IssuedBSIV:101,
-    },
-    {
-        cat:"KJH",
-        checkedPreBSIV:200,
-        checkedBSIV:123,
-        RejectedPreBSIV:120,
-        RejectedBSIV:145,
-        IssuedPreBSIV:102,
-        IssuedBSIV:101,
-    },
-    {
-        cat:"IUY",
-        checkedPreBSIV:200,
-        checkedBSIV:123,
-        RejectedPreBSIV:120,
-        RejectedBSIV:145,
-        IssuedPreBSIV:102,
-        IssuedBSIV:101,
-    },
-    {
-        cat:"GFD",
-        checkedPreBSIV:200,
-        checkedBSIV:123,
-        RejectedPreBSIV:120,
-        RejectedBSIV:145,
-        IssuedPreBSIV:102,
-        IssuedBSIV:101,
-    },
-];
+
 
 const PuccSummaryClassBasedAdmin = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -69,7 +15,23 @@ const PuccSummaryClassBasedAdmin = () => {
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(Data);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -101,7 +63,7 @@ const PuccSummaryClassBasedAdmin = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = Data.filter((item) => {
+    // const newFilteredData = Data.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TestDate);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

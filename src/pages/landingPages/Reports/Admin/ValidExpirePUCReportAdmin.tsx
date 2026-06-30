@@ -3,7 +3,7 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
-import ValidExpirePUCReportAdminService from "../../../../services/menu/Reports/ValidExpirePUCReportAdminService";
+import { getReportData } from "../../../../services/menu/Reports/ValidExpirePUCReportAdminService";
 
 
 const vehicleCategories = [
@@ -41,33 +41,27 @@ const vehicleCategories = [
   "2-3 Combi (Goods)", "Puller Tractor", "School Bus"
 ];
 
-const historyData = [
-    {
-        OffName: "Contai",
-        vehicleClass: "LGV - OIL TANKER",
-        registeredVehicle: "150",
-        vehiclePucc: "120",
-        expirePucc: "30"
-    },
-    {
-        OffName: "Barrackpore",
-        vehicleClass: "Motor Car",
-        registeredVehicle: "540",
-        vehiclePucc: "400",
-        expirePucc: "140"
-    },
-    {
-        OffName: "Barasat",
-        vehicleClass: "Motor Cycle/Scooter",
-        registeredVehicle: "1200",
-        vehiclePucc: "900",
-        expirePucc: "300"
-    }
-];
+
 
 const ValidExpirePUCReportAdmin = () => {
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then(data => {
+      sethistoryData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(1);
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const rowsPerPage = 5;
@@ -80,7 +74,7 @@ const ValidExpirePUCReportAdmin = () => {
   const inputStyle = { width: "350px" };
 
   const handleGetDetails = () => {
-    ValidExpirePUCReportAdminService();
+    // ValidExpirePUCReportAdminService();
     setCurrentPage(1);
   };
 

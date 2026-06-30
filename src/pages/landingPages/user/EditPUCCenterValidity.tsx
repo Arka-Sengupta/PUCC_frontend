@@ -1,30 +1,24 @@
 import React, { useState } from "react";
-import EditPUCCenterValidityService from "../../../services/menu/User/EditPUCCenterValidityService";
-interface FormData {
-    puccCenterCode: string;
-    puccAuthName: string;
-    puccMachineType: string;
-    address1: string;
-    ExistingCenterValidFrom: string;
-    ExistingCenterValidTo: string;
-    NewCenterValidFrom: string;
-    NewCenterValidTo: string;
-    Reason: string;
-}
+import EditPUCCenterValidityService, { getEditCenterValidityData, type EditCenterValidityFormData as FormData } from "../../../services/menu/User/EditPUCCenterValidityService";
+import { useEffect } from "react";
 
 const EditPUCCenterValidity: React.FC = () => {
     const [selectedCenter, setSelectedCenter] = useState<string>("");
     const [formSubmit, setFormSubmit] = useState<FormData>({
-        puccCenterCode: "WB0310155",
-        puccAuthName: "DEMOPUCCENTER",
-        puccMachineType: "Opacity Meter",
-        address1: "ABC DEF",
-        ExistingCenterValidFrom: "2026-01-01",
-        ExistingCenterValidTo: "2027-01-01",
-        NewCenterValidFrom: "2026-05-05",
-        NewCenterValidTo: "2027-05-05",
+        puccCenterCode: "",
+        puccAuthName: "",
+        puccMachineType: "",
+        address1: "",
+        ExistingCenterValidFrom: "",
+        ExistingCenterValidTo: "",
+        NewCenterValidFrom: "",
+        NewCenterValidTo: "",
         Reason:""
     });
+
+    useEffect(() => {
+        getEditCenterValidityData().then(setFormSubmit);
+    }, []);
 
     const handleReasonChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         const {name, value} = e.target;

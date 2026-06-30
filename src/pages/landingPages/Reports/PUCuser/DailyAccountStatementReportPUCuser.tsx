@@ -4,7 +4,6 @@ import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 
-import DailyAccountStatementReportService from "../../../../services/menu/Reports/DailyAccountStatementReportService";
 
 interface HistoryItem {
   SNo: string;
@@ -125,7 +124,7 @@ const DailyAccountStatementReport: React.FC = () => {
     };
 
     try {
-      DailyAccountStatementReportService(payload);
+      // DailyAccountStatementReportService(payload);
     } catch (error) {
       console.error("Error fetching report details:", error);
     }
@@ -281,7 +280,7 @@ const DailyAccountStatementReport: React.FC = () => {
 
                   <tbody>
                     {currentRows.length > 0 ? (
-                      currentRows.map((row, index) => (
+                      currentRows.map((row: any, index: number) => (
                         <tr key={index}>
                           <td className="text-start">{row.SNo}</td>
                           <td>{row.RecieptNo}</td>

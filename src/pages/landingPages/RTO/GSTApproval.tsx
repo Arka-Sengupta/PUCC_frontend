@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import Pagination from "../../../components/common/Pagination";
 import GSTApprovalService from "../../../services/menu/RTO/GSTApprovalService";
+import { useEffect } from "react";
+import { getGSTApprovalRecords, type GSTApprovalRecord } from "../../../services/menu/RTO/GSTApprovalService";
 
 // Interfaces for Type Safety
 interface PucCenter {
@@ -28,189 +30,12 @@ interface Document {
 }
 
 const GSTApproval: React.FC = () => {
+    const [Data, setData] = useState<GSTApprovalRecord[]>([]);
+    useEffect(() => {
+        getGSTApprovalRecords().then(setData);
+    }, []);
     // Dummy Data for the main table
-    const Data: PucCenter[] = [
-        {
-            PuCCenterCode: "WB0310439",
-            PucCenterName: "TESTING CENTER",
-            AppType: "New",
-            ApplicantName: "DEMO PUC CENTER",
-            UserName: "TEST_CENTER",
-            Add1: "TEST ADDR 1",
-            Add2: "TEST ADDR 2",
-            PinCode: "700030",
-            MobileNo: "9898989898",
-            Email: "demo@gmail.com",
-            Remark: "",
-            RequestDate: "15/08/2026",
-            GSTNo:"ABCD1234"
-        },
-        {
-            PuCCenterCode: "WB02-0045",
-            PucCenterName: "Green Check PUC",
-            AppType: "Renewal",
-            ApplicantName: "Rohan Das",
-            UserName: "GREEN_CHK",
-            Add1: "New Town Action Area 1",
-            Add2: "Near DLF 1",
-            PinCode: "700156",
-            MobileNo: "9123456780",
-            Email: "greenpuc@gmail.com",
-            Remark: "Machine calibration pending.",
-            RequestDate: "10/12/2026",
-            GSTNo:"XYZA1234"
-        },
-        {
-            PuCCenterCode: "WB0310439",
-            PucCenterName: "TESTING CENTER",
-            AppType: "New",
-            ApplicantName: "DEMO PUC CENTER",
-            UserName: "TEST_CENTER",
-            Add1: "TEST ADDR 1",
-            Add2: "TEST ADDR 2",
-            PinCode: "700030",
-            MobileNo: "9898989898",
-            Email: "demo@gmail.com",
-            Remark: "",
-            RequestDate: "15/08/2026",
-            GSTNo:"SDFG1234"
-        },
-        {
-            PuCCenterCode: "WB02-0045",
-            PucCenterName: "Green Check PUC",
-            AppType: "Renewal",
-            ApplicantName: "Rohan Das",
-            UserName: "GREEN_CHK",
-            Add1: "New Town Action Area 1",
-            Add2: "Near DLF 1",
-            PinCode: "700156",
-            MobileNo: "9123456780",
-            Email: "greenpuc@gmail.com",
-            Remark: "Machine calibration pending.",
-            RequestDate: "10/12/2026",
-            GSTNo:"GHIJ6743"
-        },
-        {
-            PuCCenterCode: "WB0310439",
-            PucCenterName: "TESTING CENTER",
-            AppType: "New",
-            ApplicantName: "DEMO PUC CENTER",
-            UserName: "TEST_CENTER",
-            Add1: "TEST ADDR 1",
-            Add2: "TEST ADDR 2",
-            PinCode: "700030",
-            MobileNo: "9898989898",
-            Email: "demo@gmail.com",
-            Remark: "",
-            RequestDate: "15/08/2026",
-            GSTNo:"PQRS1234"
-        },
-        {
-            PuCCenterCode: "WB02-0045",
-            PucCenterName: "Green Check PUC",
-            AppType: "Renewal",
-            ApplicantName: "Rohan Das",
-            UserName: "GREEN_CHK",
-            Add1: "New Town Action Area 1",
-            Add2: "Near DLF 1",
-            PinCode: "700156",
-            MobileNo: "9123456780",
-            Email: "greenpuc@gmail.com",
-            Remark: "Machine calibration pending.",
-            RequestDate: "10/12/2026",
-            GSTNo:"MNOP1234"
-        },
-        {
-            PuCCenterCode: "WB0310439",
-            PucCenterName: "TESTING CENTER",
-            AppType: "New",
-            ApplicantName: "DEMO PUC CENTER",
-            UserName: "TEST_CENTER",
-            Add1: "TEST ADDR 1",
-            Add2: "TEST ADDR 2",
-            PinCode: "700030",
-            MobileNo: "9898989898",
-            Email: "demo@gmail.com",
-            Remark: "",
-            RequestDate: "15/08/2026",
-            GSTNo:"ABCD1234"
-        },
-        {
-            PuCCenterCode: "WB02-0045",
-            PucCenterName: "Green Check PUC",
-            AppType: "Renewal",
-            ApplicantName: "Rohan Das",
-            UserName: "GREEN_CHK",
-            Add1: "New Town Action Area 1",
-            Add2: "Near DLF 1",
-            PinCode: "700156",
-            MobileNo: "9123456780",
-            Email: "greenpuc@gmail.com",
-            Remark: "Machine calibration pending.",
-            RequestDate: "10/12/2026",
-            GSTNo:"MNOP1234"
-        },
-        {
-            PuCCenterCode: "WB0310439",
-            PucCenterName: "TESTING CENTER",
-            AppType: "New",
-            ApplicantName: "DEMO PUC CENTER",
-            UserName: "TEST_CENTER",
-            Add1: "TEST ADDR 1",
-            Add2: "TEST ADDR 2",
-            PinCode: "700030",
-            MobileNo: "9898989898",
-            Email: "demo@gmail.com",
-            Remark: "",
-            RequestDate: "15/08/2026",
-            GSTNo:"JKLO1234"
-        },
-        {
-            PuCCenterCode: "WB02-0045",
-            PucCenterName: "Green Check PUC",
-            AppType: "Renewal",
-            ApplicantName: "Rohan Das",
-            UserName: "GREEN_CHK",
-            Add1: "New Town Action Area 1",
-            Add2: "Near DLF 1",
-            PinCode: "700156",
-            MobileNo: "9123456780",
-            Email: "greenpuc@gmail.com",
-            Remark: "Machine calibration pending.",
-            RequestDate: "10/12/2026",
-            GSTNo:"MNOP1234"
-        },
-        {
-            PuCCenterCode: "WB0310439",
-            PucCenterName: "TESTING CENTER",
-            AppType: "New",
-            ApplicantName: "DEMO PUC CENTER",
-            UserName: "TEST_CENTER",
-            Add1: "TEST ADDR 1",
-            Add2: "TEST ADDR 2",
-            PinCode: "700030",
-            MobileNo: "9898989898",
-            Email: "demo@gmail.com",
-            Remark: "",
-            RequestDate: "15/08/2026",
-            GSTNo:"JKLO1234"
-        },
-        {
-            PuCCenterCode: "WB02-0045",
-            PucCenterName: "Green Check PUC",
-            AppType: "Renewal",
-            ApplicantName: "Rohan Das",
-            UserName: "GREEN_CHK",
-            Add1: "New Town Action Area 1",
-            Add2: "Near DLF 1",
-            PinCode: "700156",
-            MobileNo: "9123456780",
-            Email: "greenpuc@gmail.com",
-            Remark: "Machine calibration pending.",
-            RequestDate: "10/12/2026",
-            GSTNo:"JKLO1234"
-        },
-    ];
+    
 
     // Dummy Data for the Inner Document Modal
     const dummyDocuments: Document[] = [];

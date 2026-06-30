@@ -2,74 +2,36 @@ import { useState, useEffect } from "react";
 import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
-// import IssuedPUCCCertificatesservice from "../../../../services/menu/Reports/IssuedPUCCCertificates";
+// import { getReportData } from "../../../../services/menu/Reports/IssuedPUCCCertificates";
 import "../../../../assets/styles/dashboardmenu.css";
 import { FaDownload } from "react-icons/fa";
+import { getReportData } from "../../../../services/menu/Reports/FeeCollectionReportSummaryAdminService";
 
-const Data = [
-    {
-        SNo:"1",
-        pucCode:"WB1234",
-        pucName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"2",
-        pucCode:"WB2345",
-        pucName:"ABD",
-        Amount:"1000"
-    },
-    {
-        SNo:"3",
-        pucCode:"WB3456",
-        pucName:"ACD",
-        Amount:"1000"
-    },
-    {
-        SNo:"4",
-        pucCode:"WB4567",
-        pucName:"BCD",
-        Amount:"1000"
-    },
-    {
-        SNo:"5",
-        pucCode:"WB5678",
-        pucName:"BAD",
-        Amount:"1000"
-    },
-    {
-        SNo:"6",
-        pucCode:"WB6789",
-        pucName:"BCA",
-        Amount:"1000"
-    },
-    {
-        SNo:"7",
-        pucCode:"WB7890",
-        pucName:"DBA",
-        Amount:"1000"
-    },
-    {
-        SNo:"8",
-        pucCode:"WB8901",
-        pucName:"DAB",
-        Amount:"1000"
-    },
-    {
-        SNo:"9",
-        pucCode:"WB9012",
-        pucName:"CBD",
-        Amount:"1000"
-    },
-];
+
 
 const FeeCollectionReportSummaryAdmin = () => {
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then(data => {
+      setData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(Data);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -101,7 +63,7 @@ const FeeCollectionReportSummaryAdmin = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = Data.filter((item) => {
+    // const newFilteredData = Data.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TestDate);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

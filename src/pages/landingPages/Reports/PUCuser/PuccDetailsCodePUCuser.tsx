@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "../../../../assets/styles/dashboardmenu.css"
-import pucDetailscodeService from "../../../../services/menu/Reports/pucDetailscodeService";
 import Swal from "sweetalert2";
 const PuccDetailsCode = () =>{
     const labelStyle = { width: "140px", textAlign: "right" as const };
@@ -38,7 +37,7 @@ const PuccDetailsCode = () =>{
                 return;
             }
             //API CALL
-            pucDetailscodeService(formData)
+            // pucDetailscodeService(formData)
 
             Swal.fire({
                 icon: "success",

@@ -1,34 +1,15 @@
 import React, { useState } from "react";
 import Pagination from "../../../components/common/Pagination";
 
-interface RenewalStatusRecord {
-    ApplicationId: string;
-    PuccCentreCode: string;
-    AuthorisedName: string;
-    ApplicationDate: string;
-    Status: string;
-    DocumentUploadStatus: string;
-    SiteVerificationStatus: string;
-    VerificationStatus: string;
-    CertificateFeesPaymentStatus: string;
-    FinalApprovalStatus: string;
-}
+import { useEffect } from "react";
+import { getRenewalStatusRecords, type RenewalStatusRecord } from "../../../services/menu/PUCC_center/PUCCenterRenewalStatusService";
 
 const PucCenterRenewalStatusReport: React.FC = () => {
-    const Data: RenewalStatusRecord[] = [
-        {
-            ApplicationId: "WB230224U0000006",
-            PuccCentreCode: "WB0310315",
-            AuthorisedName: "TEST",
-            ApplicationDate: "2023-02-24",
-            Status: "A",
-            DocumentUploadStatus: "Approve",
-            SiteVerificationStatus: "Approve",
-            VerificationStatus: "Approve",
-            CertificateFeesPaymentStatus: "Success Amount Is Rs.1040",
-            FinalApprovalStatus: "Approved"
-        }
-    ];
+    const [Data, setData] = useState<RenewalStatusRecord[]>([]);
+
+    useEffect(() => {
+        getRenewalStatusRecords().then(setData);
+    }, []);
 
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<RenewalStatusRecord | null>(null);

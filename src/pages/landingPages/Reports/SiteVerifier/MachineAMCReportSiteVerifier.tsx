@@ -2,92 +2,36 @@ import { useState, useEffect } from "react";
 import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
-// import IssuedPUCCCertificatesservice from "../../../../services/menu/Reports/IssuedPUCCCertificates";
+// import { getReportData } from "../../../../services/menu/Reports/IssuedPUCCCertificates";
 import "../../../../assets/styles/dashboardmenu.css";
 import { FaDownload } from "react-icons/fa";
+import { getReportData } from "../../../../services/menu/Reports/MachineAMCReportSiteVerifierService";
 
-const Data = [
-    {
-        SNo:"1",
-        ApplicationDate:"10-Mar-2020",
-        ApplicationID:"1001",
-        PucCenterCode:"ABC",
-        From:"01-Jan-2026",
-        To:"01-Jan-2027"
-    },
-    {
-        SNo:"2",
-        ApplicationDate:"10-Apr-2020",
-        ApplicationID:"1002",
-        PucCenterCode:"ABC",
-        From:"02-Jan-2026",
-        To:"02-Jan-2027"
-    },
-    {
-        SNo:"3",
-        ApplicationDate:"11-Apr-2024",
-        ApplicationID:"1003",
-        PucCenterCode:"ABC",
-        From:"03-Jan-2026",
-        To:"03-Jan-2027"
-    },
-    {
-        SNo:"4",
-        ApplicationDate:"10-Jan-2020",
-        ApplicationID:"1004",
-        PucCenterCode:"ABC",
-        From:"04-Jan-2026",
-        To:"04-Jan-2027"
-    },
-    {
-        SNo:"5",
-        ApplicationDate:"10-Jul-2020",
-        ApplicationID:"1005",
-        PucCenterCode:"ABC",
-        From:"05-Jan-2026",
-        To:"05-Jan-2027"
-    },
-    {
-        SNo:"6",
-        ApplicationDate:"10-Mar-2026",
-        ApplicationID:"1006",
-        PucCenterCode:"ABC",
-        From:"06-Jan-2026",
-        To:"06-Jan-2027"
-    },
-    {
-        SNo:"7",
-        ApplicationDate:"09-Feb-2020",
-        ApplicationID:"1007",
-        PucCenterCode:"ABC",
-        From:"07-Jan-2026",
-        To:"07-Jan-2027"
-    },
-    {
-        SNo:"8",
-        ApplicationDate:"15-May-2021",
-        ApplicationID:"1008",
-        PucCenterCode:"ABC",
-        From:"08-Jan-2026",
-        To:"08-Jan-2027"
-    },
-    {
-        SNo:"9",
-        ApplicationDate:"11-Aug-2020",
-        ApplicationID:"1009",
-        PucCenterCode:"ABC",
-        From:"09-Jan-2026",
-        To:"09-Jan-2027"
-    },
-];
+
 
 const MachineAMCReportSiteVerifier = () => {
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then(data => {
+      setData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(Data);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -119,7 +63,7 @@ const MachineAMCReportSiteVerifier = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = Data.filter((item) => {
+    // const newFilteredData = Data.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TestDate);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

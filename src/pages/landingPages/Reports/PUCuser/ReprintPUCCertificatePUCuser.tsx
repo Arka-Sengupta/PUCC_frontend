@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "../../../../assets/styles/dashboardmenu.css"
-import ReprintPUCCertificateService from "../../../../services/menu/Reports/ReprintPUCCertificateService";
 import Swal from "sweetalert2";
 const ReprintPUCCertificate = () =>{
     const labelStyle = { width: "140px", textAlign: "right" as const };
@@ -38,7 +37,7 @@ const ReprintPUCCertificate = () =>{
                 return;
             }
             //API CALL
-            ReprintPUCCertificateService(formData)
+            // ReprintPUCCertificateService(formData)
 
             Swal.fire({
                 icon: "success",

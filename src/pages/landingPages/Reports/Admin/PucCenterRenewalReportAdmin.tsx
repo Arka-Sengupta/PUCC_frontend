@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Pagination from "../../../../components/common/Pagination";
+import { getPucCenterRenewalReportData } from "../../../../services/menu/Reports/PucCenterRenewalReportAdminService";
 
 interface RenewalStatusRecord {
     ApplicationId: string;
@@ -15,21 +16,10 @@ interface RenewalStatusRecord {
 }
 
 const PucCenterRenewalStatusReportAdmin: React.FC = () => {
-    const Data: RenewalStatusRecord[] = [
-        {
-            ApplicationId: "WB230224U0000006",
-            PuccCentreCode: "WB0310315",
-            AuthorisedName: "TEST",
-            ApplicationDate: "2023-02-24",
-            Status: "A",
-            DocumentUploadStatus: "Approve",
-            SiteVerificationStatus: "Approve",
-            VerificationStatus: "Approve",
-            CertificateFeesPaymentStatus: "Success Amount Is Rs.1040",
-            FinalApprovalStatus: "Approved"
-        }
-    ];
-
+    const [historyData, setHistoryData] = useState<RenewalStatusRecord[]>([]);
+    useEffect(() => {
+        getPucCenterRenewalReportData().then(data => setHistoryData(data));
+    }, []);
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<RenewalStatusRecord | null>(null);
 
@@ -37,8 +27,8 @@ const PucCenterRenewalStatusReportAdmin: React.FC = () => {
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
-    const currentRows = Data.slice(firstRowIndex, lastRowIndex);
-    const totalPage = Math.ceil(Data.length / rowsPerPage);
+    const currentRows = historyData.slice(firstRowIndex, lastRowIndex);
+    const totalPage = Math.ceil(historyData.length / rowsPerPage);
 
     const handleCloseModal = () => {
         setSelectedRecord(null);

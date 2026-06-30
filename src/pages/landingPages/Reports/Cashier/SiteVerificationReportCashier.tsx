@@ -3,68 +3,33 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
-import SiteVerificationReportCashierService from "../../../../services/menu/Reports/SiteVerificationReportCashierService";
+import { getReportData } from "../../../../services/menu/Reports/SiteVerificationReportCashierService";
 
-const historyData = [
-  {
-    SNo: "1",
-    PUCApplicationID: "WB031234",
-    PUCCCenterName: "AAKS",
-    StationAddress: "ABC DEF",
-    ApplicationDate: "2024-09-23T10:40:03.000",
-    ApplicationPurpose: "New Registration",
-    whetheroldPucCenter:"No",
-    OldPUCCenterCode: ""
-  },
-  {
-    SNo: "2",
-    PUCApplicationID: "WB031244",
-    PUCCCenterName: "ASDF",
-    StationAddress: "ABC DEF",
-    ApplicationDate: "2024-04-23T10:40:03.000",
-    ApplicationPurpose: "New Registration",
-    whetheroldPucCenter:"No",
-    OldPUCCenterCode: ""
-  },
-  {
-    SNo: "3",
-    PUCApplicationID: "WB031237",
-    PUCCCenterName: "LKJH",
-    StationAddress: "ABC DEF",
-    ApplicationDate: "2023-09-23T10:40:03.000",
-    ApplicationPurpose: "New Registration",
-    whetheroldPucCenter:"No",
-    OldPUCCenterCode: ""
-  },
-  {
-    SNo: "4",
-    PUCApplicationID: "WB030234",
-    PUCCCenterName: "PUI",
-    StationAddress: "ABC FEF",
-    ApplicationDate: "2024-09-13T10:40:03.000",
-    ApplicationPurpose: "New Registration",
-    whetheroldPucCenter:"No",
-    OldPUCCenterCode: ""
-  },
-  {
-    SNo: "5",
-    PUCApplicationID: "WB031234",
-    PUCCCenterName: "LKJH",
-    StationAddress: "JHG DEF",
-    ApplicationDate: "2022-09-23T10:40:03.000",
-    ApplicationPurpose: "New Registration",
-    whetheroldPucCenter:"No",
-    OldPUCCenterCode: ""
-  }
-];
+
 
 const SiteVerificationReportCashier = () => {
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then(data => {
+      sethistoryData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -75,7 +40,7 @@ const SiteVerificationReportCashier = () => {
   const totalPage = Math.ceil(filteredData.length / rowsPerPage);
 
   const handleDetails = () =>{
-    SiteVerificationReportCashierService(filteredData)
+    // SiteVerificationReportCashierService(filteredData)
   }
 
   return (

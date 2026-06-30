@@ -3,52 +3,10 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/MonthlyPUCCCenterApplicationFeeStatusReportAdminService";
 
 // Updated Mock Data to match the new headers
-const historyData = [
-    {
-        sNo: "1",
-        officeName: "Contai",
-        appNo: "WB1234",
-        paymentDate: "12-05-2024",
-        puccCentreName: "ABCD Center",
-        appPaymentType: "New Application",
-        paymentMode: "Online",
-        paymentStatus: "SUCCESS",
-        fee: "500",
-        lateFee: "0",
-        totalFee: "500",
-        machineType: "Type A"
-    },
-    {
-        sNo: "2",
-        officeName: "Barasat",
-        appNo: "WB4321",
-        paymentDate: "22-05-2025",
-        puccCentreName: "Barasat Auto Care",
-        appPaymentType: "Renewal Application",
-        paymentMode: "Cash",
-        paymentStatus: "PENDING",
-        fee: "300",
-        lateFee: "50",
-        totalFee: "350",
-        machineType: "Type B"
-    },
-    {
-        sNo: "3",
-        officeName: "Barrackpore",
-        appNo: "WB9876",
-        paymentDate: "15-06-2023",
-        puccCentreName: "Eco Emission Test",
-        appPaymentType: "New Application",
-        paymentMode: "Online",
-        paymentStatus: "REJECT",
-        fee: "500",
-        lateFee: "0",
-        totalFee: "500",
-        machineType: "Type A"
-    }
-];
+
 
 // Helper arrays for dropdowns
 const years = Array.from({ length: 2026 - 2010 + 1 }, (_, i) => 2010 + i);
@@ -67,7 +25,23 @@ const MonthlyPUCCAppFeeStatusReport = () => {
   const [selectedStatus, setSelectedStatus] = useState("ALL");
   const [appType, setAppType] = useState("All");
 
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;

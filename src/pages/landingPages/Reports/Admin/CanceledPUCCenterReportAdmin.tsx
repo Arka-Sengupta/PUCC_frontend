@@ -3,6 +3,7 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/CanceledPUCCenterReportAdminService";
 
 interface cancelRTODataType{
     sNo:string;
@@ -15,41 +16,7 @@ interface cancelRTODataType{
     status:string;
 };
 
-const historyData = [
-    {
-        sNo: "1",
-        applicationID:"AB1234",
-        officeName: "Contai",
-        pucCenterName: "Contai Auto Care",
-        pucCenterCode: "WB-CON-001",
-        cancellationProcessedOn: "15-01-2026",
-        OrderDateOfCancellation: "17-01-2026",
-        remarks: "Non-compliance with equipment calibration",
-        status: "Suspended"
-    },
-    {
-        sNo: "2",
-        applicationID:"AB5678",
-        officeName: "Barasat",
-        pucCenterName: "Barasat Auto Care",
-        pucCenterCode: "WB-CON-002",
-        cancellationProcessedOn: "15-02-2026",
-        OrderDateOfCancellation: "17-02-2026",
-        remarks: "Non-compliance with equipment calibration",
-        status: "Suspended"
-    },
-    {
-        sNo: "3",
-        applicationID:"AB7890",
-        officeName: "Barrackpore",
-        pucCenterName: "Barrackpore Auto Care",
-        pucCenterCode: "WB-CON-003",
-        cancellationProcessedOn: "15-03-2026",
-        OrderDateOfCancellation: "17-03-2026",
-        remarks: "Non-compliance with equipment calibration",
-        status: "Suspended"
-    }
-];
+
 
 const CanceledPucCenterReport = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -59,7 +26,23 @@ const CanceledPucCenterReport = () => {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
 
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
   const [selectedRow,setSelectedRow] = useState<cancelRTODataType|null>(null);
 
   const rowsPerPage = 5;

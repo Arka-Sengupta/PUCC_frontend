@@ -3,44 +3,33 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/AETSReportPUCAdminService";
 
-const historyData = [
-    {
-        OffName: "Contai",
-        VehicleCat: "LGV",
-        TotAppRecieved: "3",
-        TotFreshRenwOfPUCCwithoutLateFee:"3",
-        TotFreshRenwOfPUCCwithLateFee:"0",
-        TotFeeRealised:"0",
-        TotPUCCLateFeeAt500:"0"        
-    },
-    {
-        OffName: "Barrackpore",
-        VehicleCat: "LGV",
-        TotAppRecieved: "4",
-        TotFreshRenwOfPUCCwithoutLateFee:"4",
-        TotFreshRenwOfPUCCwithLateFee:"0",
-        TotFeeRealised:"0",
-        TotPUCCLateFeeAt500:"0"        
-    },
-    {
-        OffName: "Barasat",
-        VehicleCat: "LGV",
-        TotAppRecieved: "6",
-        TotFreshRenwOfPUCCwithoutLateFee:"6",
-        TotFreshRenwOfPUCCwithLateFee:"0",
-        TotFeeRealised:"0",
-        TotPUCCLateFeeAt500:"3"        
-    }
-];
+
 
 const AETSReportPUCAdmin = () => {
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then(data => {
+      sethistoryData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -72,7 +61,7 @@ const AETSReportPUCAdmin = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = historyData.filter((item) => {
+    // const newFilteredData = historyData.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TD);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

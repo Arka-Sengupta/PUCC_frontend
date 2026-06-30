@@ -1,26 +1,22 @@
 import React, { useState } from "react";
-import CenterMobileConfigurationApprovalService from "../../../services/menu/RTO/CenterMobileConfigurationApprovalService";
-
-interface FormData {
-    puccCenterCode: string;
-    puccAuthName: string;
-    address1: string;
-    validFrom: string;
-    validTo: string;
-    reason: string;
-}
+import CenterMobileConfigurationApprovalService, { getCenterMobileConfigurationData, type MobileConfigFormData as FormData } from "../../../services/menu/RTO/CenterMobileConfigurationApprovalService";
+import { useEffect } from "react";
 
 const CenterMobileConfigurationApproval: React.FC = () => {
     const [selectedCenter, setSelectedCenter] = useState<string>("");
     const [selectedNumber, setSelectedNumber] = useState<string>("");
     const [formSubmit, setFormSubmit] = useState<FormData>({
-        puccCenterCode: "WB0310155",
-        puccAuthName: "DEMO PUC CENTER",
-        address1: "ABC, DFG",
-        validFrom: "2024-05-22",
-        validTo: "2024-05-22",
+        puccCenterCode: "",
+        puccAuthName: "",
+        address1: "",
+        validFrom: "",
+        validTo: "",
         reason: ""
     });
+
+    useEffect(() => {
+        getCenterMobileConfigurationData().then(setFormSubmit);
+    }, []);
 
     const handleCenterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const val = e.target.value;

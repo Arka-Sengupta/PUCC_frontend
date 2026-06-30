@@ -2,51 +2,11 @@ import { useState, useEffect } from "react";
 import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
-// import IssuedPUCCCertificatesservice from "../../../../services/menu/Reports/IssuedPUCCCertificates";
+// import { getReportData } from "../../../../services/menu/Reports/IssuedPUCCCertificates";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/IssuedPUCCertificateAdminService";
 
-const historyData = [
-    {
-        SNo: "1",
-        PUCCNo: "WB1234567890",
-        PUCCcntrNm: "Kolkata Emission Testing Center",
-        RTO:"ABC",
-        Add:"HSC HSK",
-        NoOfVehChecked:"100",
-        Passed:"80",
-        PassPercent:"80%",
-        NoticeIssued:"No",
-        FailPercent:"20",
-        MachType:"Petrol"
-        
-    },
-    {
-        SNo: "2",
-        PUCCNo: "WB1234367890",
-        PUCCcntrNm: "Mumbai Emission Testing Center",
-        RTO:"ABC",
-        Add:"HSC HSK",
-        NoOfVehChecked:"100",
-        Passed:"60",
-        PassPercent:"60%",
-        NoticeIssued:"Yes",
-        FailPercent:"40",
-        MachType:"Diesel"
-    },
-    {
-        SNo: "3",
-        PUCCNo: "WB1234567891",
-        PUCCcntrNm: "Delhi Emission Testing Center",
-        RTO:"ABC",
-        Add:"HSC HSK",
-        NoOfVehChecked:"100",
-        Passed:"100",
-        PassPercent:"100%",
-        NoticeIssued:"No",
-        FailPercent:"0",
-        MachType:"Petrol"
-    },
-];
+
 
 const IssuePUCCertificateAdmin = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -54,7 +14,23 @@ const IssuePUCCertificateAdmin = () => {
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -86,7 +62,7 @@ const IssuePUCCertificateAdmin = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = historyData.filter((item) => {
+    // const newFilteredData = historyData.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TD);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

@@ -2,74 +2,36 @@ import { useState, useEffect } from "react";
 import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
-// import IssuedPUCCCertificatesservice from "../../../../services/menu/Reports/IssuedPUCCCertificates";
+// import { getReportData } from "../../../../services/menu/Reports/IssuedPUCCCertificates";
 import "../../../../assets/styles/dashboardmenu.css";
 import { FaDownload } from "react-icons/fa";
+import { getReportData } from "../../../../services/menu/Reports/PucCenterFeeCollectionSummaryReportAdminService";
 
-const Data = [
-    {
-        SNo:"1",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"2",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"3",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"4",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"5",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"6",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"7",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"8",
-        FPucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-    {
-        SNo:"9",
-        PucCenterCode:"WB1234",
-        PucCenterName:"ABC",
-        Amount:"1000"
-    },
-];
+
 
 const PucCenterFeeCollectionSummaryReportAdmin = () => {
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then(data => {
+      setData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(Data);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -101,7 +63,7 @@ const PucCenterFeeCollectionSummaryReportAdmin = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = Data.filter((item) => {
+    // const newFilteredData = Data.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TestDate);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

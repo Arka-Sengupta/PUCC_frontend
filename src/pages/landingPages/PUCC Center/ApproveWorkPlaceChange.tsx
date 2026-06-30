@@ -1,78 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Pagination from "../../../components/common/Pagination";
-import ApproveWorkPlaceChangeService from "../../../services/menu/PUCC_center/ApproveWorkPlaceChangeService";
-interface AddressInfo {
-    address1: string;
-    address2: string;
-    pin: string;
-}
-
-interface WorkPlaceChangeUserRecord {
-    ApplicationNumber: string;
-    PucCentreCode: string;
-    PucCentreName: string;
-    ApplicationPurpose:string;
-    RequestDate: string;
-    PuccApprovalStatus: string;
-    
-    // Detailed Modal Info
-    ApplicantName: string;
-    OldAddress: AddressInfo;
-    NewAddress: AddressInfo;
-    mobno: string;
-    email: string;
-    district:string;
-    
-}
+import ApproveWorkPlaceChangeService, { getWorkPlaceChangeRecords, type WorkPlaceChangeUserRecord } from "../../../services/menu/PUCC_center/ApproveWorkPlaceChangeService";
 
 const ApproveWorkChange: React.FC = () => {
 
-    const Data: WorkPlaceChangeUserRecord[] = [
-        {
-            ApplicationNumber: "WB240101U0000012",
-            PucCentreCode: "WB0310244",
-            PucCentreName: "CONTAI EMISSION TESTING",
-            ApplicationPurpose: "Work Place Change",
-            RequestDate: "2024-01-01 10:30:00",
-            PuccApprovalStatus: "Approved",
-            ApplicantName: "RAMESH DAS",
-            OldAddress: {
-                address1: "ABC DEF",
-                address2: "GHI JKL",
-                pin: "700126"
-            },
-            NewAddress: {
-                address1: "ABC DEF",
-                address2: "GHI JKL",
-                pin: "700126"
-            },
-            mobno: "9999999999",
-            email: "abc@mail.com",
-            district:"N. 24 Pgs"
-        },
-        {
-            ApplicationNumber: "WB240101U0000013",
-            PucCentreCode: "WB0310245",
-            PucCentreName: "CONTAI EMISSION TESTING",
-            ApplicationPurpose: "Work Place Change",
-            RequestDate: "2024-01-01 10:30:00",
-            PuccApprovalStatus: "Approved",
-            ApplicantName: "DEBAL DAS",
-            OldAddress: {
-                address1: "ABC DEF",
-                address2: "GHI JKL",
-                pin: "700126"
-            },
-            NewAddress: {
-                address1: "ABC DEF",
-                address2: "GHI JKL",
-                pin: "700126"
-            },
-            mobno: "8888888888",
-            email: "xyz@mail.com",
-            district:"Hoogly"
-        }
-    ];
+    const [Data, setData] = useState<WorkPlaceChangeUserRecord[]>([]);
+
+    useEffect(() => {
+        getWorkPlaceChangeRecords().then(setData);
+    }, []);
 
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<WorkPlaceChangeUserRecord | null>(null);

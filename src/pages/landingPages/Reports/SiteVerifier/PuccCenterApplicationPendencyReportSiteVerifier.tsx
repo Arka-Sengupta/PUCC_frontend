@@ -3,36 +3,9 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/PuccCenterApplicationPendencyReportSiteVerifierService";
 
-const historyData = [
-    {
-        sNo: "1",
-        officeName: "Contai",
-        PuccAuthName: "ABCD",
-        Mob: "9999999999",
-        AppNo: "WB1234",
-        AppDate: "2024-05-12",
-        PendingAt: "Application Fees Pending"
-    },
-    {
-        sNo: "2",
-        officeName: "Barasat",
-        PuccAuthName: "ABDF",
-        Mob: "8888888888",
-        AppNo: "WB4321",
-        AppDate: "2025-05-22",
-        PendingAt: "Application Fees Pending"
-    },
-    {
-        sNo: "3",
-        officeName: "Barrackpore",
-        PuccAuthName: "PIUY",
-        Mob: "7777777777",
-        AppNo: "WB9876",
-        AppDate: "2022-05-12",
-        PendingAt: "Application Fees Pending"
-    }
-];
+
 
 const PUCCCenterAplicationPendencyReportSiteVerifier = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -40,7 +13,23 @@ const PUCCCenterAplicationPendencyReportSiteVerifier = () => {
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -70,7 +59,7 @@ const PUCCCenterAplicationPendencyReportSiteVerifier = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = historyData.filter((item) => {
+    // const newFilteredData = historyData.filter((item: any) => {
     //     const itemTime = parseTableDate(item.TD);
     //     return itemTime >= fromTime && itemTime <= toTime;
     // });

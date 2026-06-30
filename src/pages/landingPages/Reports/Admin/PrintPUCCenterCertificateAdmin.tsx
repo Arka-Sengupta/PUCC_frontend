@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Pagination from "../../../../components/common/Pagination";
-import PrintPUCCenterCertificateAdminService from "../../../../services/menu/Reports/PrintPUCCenterCertificateAdminService";
 
 interface PrintCertificateDataType {
     PucCenterCode:string;
@@ -183,7 +182,7 @@ const PrintPUCCenterCertificateAdmin: React.FC = () => {
         setsurrenderPucCenterSiteVerifierRemark("");
     };
     const handleDownload = () =>{
-        PrintPUCCenterCertificateAdminService(selectedRecord);
+        // PrintPUCCenterCertificateAdminService(selectedRecord);
     }
 
     return (

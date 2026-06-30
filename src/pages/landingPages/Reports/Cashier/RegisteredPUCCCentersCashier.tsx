@@ -3,138 +3,33 @@ import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
-import RegisteredPUCCCentersCashierService from "../../../../services/menu/Reports/RegisteredPUCCCentersCashierService";
+import { getReportData } from "../../../../services/menu/Reports/RegisteredPUCCCentersCashierService";
 
-const historyData = [
-  {
-    SNo: "1",
-    AuthPuccCenterCode: "WB031234",
-    PUCCCenterName: "AAKS",
-    MachineType: "Opacity Meter",
-    RTO: "WB31-CONTAI RTO",
-    PUCCenterAddress: "Contai",
-    PUCCenterApprovalStatus: "Active",
-    PUCCenterType: "Stand Alone",
-    PucCenterStatus: "Cancelled",
-    AccountCreatedOn: "2024-09-23T10:40:03.000",
-  },
-  {
-    SNo: "2",
-    AuthPuccCenterCode: "WB021567",
-    PUCCCenterName: "Green Check",
-    MachineType: "Gas Analyzer",
-    RTO: "WB02-KOLKATA RTO",
-    PUCCenterAddress: "Kolkata",
-    PUCCenterApprovalStatus: "Active",
-    PUCCenterType: "Integrated",
-    PucCenterStatus: "Approved",
-    AccountCreatedOn: "2024-08-15T09:15:22.000",
-  },
-  {
-    SNo: "3",
-    AuthPuccCenterCode: "WB191876",
-    PUCCCenterName: "Eco Emission",
-    MachineType: "Opacity Meter",
-    RTO: "WB19-DARJEELING RTO",
-    PUCCenterAddress: "Darjeeling",
-    PUCCenterApprovalStatus: "Inactive",
-    PUCCenterType: "Stand Alone",
-    PucCenterStatus: "Pending",
-    AccountCreatedOn: "2024-07-10T14:30:45.000",
-  },
-  {
-    SNo: "4",
-    AuthPuccCenterCode: "WB061145",
-    PUCCCenterName: "Auto Care",
-    MachineType: "Gas Analyzer",
-    RTO: "WB06-HOWRAH RTO",
-    PUCCenterAddress: "Howrah",
-    PUCCenterApprovalStatus: "Active",
-    PUCCenterType: "Integrated",
-    PucCenterStatus: "Approved",
-    AccountCreatedOn: "2024-06-05T11:05:19.000",
-  },
-  {
-    SNo: "5",
-    AuthPuccCenterCode: "WB251982",
-    PUCCCenterName: "Drive Safe",
-    MachineType: "Opacity Meter",
-    RTO: "WB25-ASANSOL RTO",
-    PUCCenterAddress: "Asansol",
-    PUCCenterApprovalStatus: "Suspended",
-    PUCCenterType: "Stand Alone",
-    PucCenterStatus: "Rejected",
-    AccountCreatedOn: "2024-05-18T16:20:50.000",
-  },
-  {
-    SNo: "6",
-    AuthPuccCenterCode: "WB111356",
-    PUCCCenterName: "Emission Point",
-    MachineType: "Gas Analyzer",
-    RTO: "WB11-BARASAT RTO",
-    PUCCenterAddress: "Barasat",
-    PUCCenterApprovalStatus: "Active",
-    PUCCenterType: "Integrated",
-    PucCenterStatus: "Approved",
-    AccountCreatedOn: "2024-04-12T08:55:10.000",
-  },
-  {
-    SNo: "7",
-    AuthPuccCenterCode: "WB451278",
-    PUCCCenterName: "Pollution Check Hub",
-    MachineType: "Opacity Meter",
-    RTO: "WB45-SILIGURI RTO",
-    PUCCenterAddress: "Siliguri",
-    PUCCenterApprovalStatus: "Inactive",
-    PUCCenterType: "Stand Alone",
-    PucCenterStatus: "Cancelled",
-    AccountCreatedOn: "2024-03-27T12:40:35.000",
-  },
-  {
-    SNo: "8",
-    AuthPuccCenterCode: "WB091764",
-    PUCCCenterName: "Eco Test",
-    MachineType: "Gas Analyzer",
-    RTO: "WB09-BARRACKPORE RTO",
-    PUCCenterAddress: "Barrackpore",
-    PUCCenterApprovalStatus: "Active",
-    PUCCenterType: "Integrated",
-    PucCenterStatus: "Pending",
-    AccountCreatedOn: "2024-02-20T15:18:42.000",
-  },
-  {
-    SNo: "9",
-    AuthPuccCenterCode: "WB381623",
-    PUCCCenterName: "Clean Air Centre",
-    MachineType: "Opacity Meter",
-    RTO: "WB38-KALYANI RTO",
-    PUCCenterAddress: "Kalyani",
-    PUCCenterApprovalStatus: "Suspended",
-    PUCCenterType: "Stand Alone",
-    PucCenterStatus: "Rejected",
-    AccountCreatedOn: "2024-01-11T10:10:55.000",
-  },
-  {
-    SNo: "10",
-    AuthPuccCenterCode: "WB171908",
-    PUCCCenterName: "Vehicle Care",
-    MachineType: "Gas Analyzer",
-    RTO: "WB17-BURDWAN RTO",
-    PUCCenterAddress: "Burdwan",
-    PUCCenterApprovalStatus: "Active",
-    PUCCenterType: "Integrated",
-    PucCenterStatus: "Approved",
-    AccountCreatedOn: "2023-12-30T13:45:28.000",
-  },
-];
+
 
 const RegisteredPUCCCentersCashier = () => {
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then(data => {
+      sethistoryData(data);
+      setFilteredData(data);
+    });
+  }, []);
+
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -145,7 +40,7 @@ const RegisteredPUCCCentersCashier = () => {
   const totalPage = Math.ceil(filteredData.length / rowsPerPage);
 
   const handleDetails = () =>{
-    RegisteredPUCCCentersCashierService(filteredData)
+    // RegisteredPUCCCentersCashierService(filteredData)
   }
 
   return (

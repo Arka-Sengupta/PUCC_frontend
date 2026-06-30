@@ -1,73 +1,14 @@
 import { useState } from "react";
 import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/dashboardmenu.css"
+import { useEffect } from "react";
+import { getRenewalRequestList, type RenewalRequestRecord } from "../../../services/menu/RTO/ApproveRenewalRequestService";
+
 const ApproveRenewalRequest = () =>{
-    const Data = [
-    {
-        AppNo:"WBAB1234",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    },
-    {
-        AppNo:"WBAB2345",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    },
-    {
-        AppNo:"WBAB3456",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    },
-    {
-        AppNo:"WBAB4567",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    },
-    {
-        AppNo:"WBAB1234",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    },
-    {
-        AppNo:"WBAB2345",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    },
-    {
-        AppNo:"WBAB3456",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    },
-    {
-        AppNo:"WBAB4567",
-        PuCCenterCode:"ABCD",
-        PucCenterName:"XYZ",
-        Add1:"ASDF GHJK",
-        RequestDate:"01/01/2026",
-        PuccApprStatus:"Approved"
-    }
-];
+    const [Data, setData] = useState<RenewalRequestRecord[]>([]);
+    useEffect(() => {
+        getRenewalRequestList().then(setData);
+    }, []);
     const [currentPage, setCurrentPage] = useState(1);
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;

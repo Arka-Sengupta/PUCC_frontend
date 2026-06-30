@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import Pagination from "../../../components/common/Pagination";
 import MergePucCentreApprovalService from "../../../services/menu/PUCC_center/MergePucCentreApprovalService";
+import { useEffect } from "react";
+import { getMergeApprovalRecords, type MergeApprovalRecord } from "../../../services/menu/PUCC_center/MergePucCentreApprovalService";
 
 interface CenterMachine {
     MachineType: string;
@@ -31,14 +33,7 @@ interface CenterDetails {
     Machines: CenterMachine[];
 }
 
-interface MergeApprovalRecord {
-    ApplicationId: string;
-    RequestedCenterCode: string;
-    MergedCenterCode: string;
-    RequestedDetails: CenterDetails;
-    MergedDetails: CenterDetails;
-    ApprovedBy: string;
-}
+
 
 // Reusable mock machines array based on the screenshot
 const mockMachinesList: CenterMachine[] = [
@@ -75,98 +70,11 @@ const mockMachinesList: CenterMachine[] = [
 ];
 
 const MergePucCentreApproval: React.FC = () => {
-    const Data: MergeApprovalRecord[] = [
-        {
-            ApplicationId: "WB210615U0000007",
-            RequestedCenterCode: "WB0310170",
-            MergedCenterCode: "WB0310171",
-            ApprovedBy: "TEST",
-            RequestedDetails: {
-                PucAppId: "WB200723U0000003",
-                PuccCode: "WB0310170",
-                CenterName: "SAM 23072020",
-                ApplicantName: "SAM23072020",
-                Address1: "CCBCBCBCVCVB",
-                Address2: "CBVCBCBCBV",
-                PinCode: "798779",
-                MobileNo: "9330963672",
-                EmailId: "sam_adin@yahoo.co.in",
-                Machines: mockMachinesList // Added mock data here
-            },
-            MergedDetails: {
-                PucAppId: "WB200723U0000007",
-                PuccCode: "WB0310171",
-                CenterName: "SAM 23072020 EX",
-                ApplicantName: "SAM EX 23072020",
-                Address1: "GHGHGJHGGH",
-                Address2: "JHGHGJGGJ",
-                PinCode: "789797",
-                MobileNo: "9330963672",
-                EmailId: "sam_adin@yahoo.co.in",
-                Machines: mockMachinesList // Added mock data here
-            }
-        },
-        {
-            ApplicationId: "WB211002U0000008",
-            RequestedCenterCode: "WB0310255",
-            MergedCenterCode: "WB0310238",
-            ApprovedBy: "ADMIN_KOLKATA",
-            RequestedDetails: {
-                PucAppId: "WB210810U0000012",
-                PuccCode: "WB0310255",
-                CenterName: "KOLKATA AUTO CHECK",
-                ApplicantName: "Namit DAS",
-                Address1: "SALT LAKE SEC 5",
-                Address2: "NEAR SDF",
-                PinCode: "700091",
-                MobileNo: "9876543210",
-                EmailId: "Naman.das@test.com",
-                Machines: mockMachinesList
-            },
-            MergedDetails: {
-                PucAppId: "WB210810U0000015",
-                PuccCode: "WB0310238",
-                CenterName: "KOLKATA AUTO CHECK MAIN",
-                ApplicantName: "Naman DAS MAIN",
-                Address1: "SALT LAKE SEC 1",
-                Address2: "CITY CENTER",
-                PinCode: "700064",
-                MobileNo: "9876543210",
-                EmailId: "Naman.das@test.com",
-                Machines: mockMachinesList
-            }
-        },
-        {
-            ApplicationId: "WB211109U0000010",
-            RequestedCenterCode: "WB0310259",
-            MergedCenterCode: "WB0310258",
-            ApprovedBy: "SUPER_ADMIN",
-            RequestedDetails: {
-                PucAppId: "WB210905U0000044",
-                PuccCode: "WB0310259",
-                CenterName: "ECO EMISSION TEST",
-                ApplicantName: "AMIT SHARMA",
-                Address1: "NEW TOWN ACTION AREA 1",
-                Address2: "DLF 1",
-                PinCode: "700156",
-                MobileNo: "9123456789",
-                EmailId: "amit.eco@mail.com",
-                Machines: mockMachinesList
-            },
-            MergedDetails: {
-                PucAppId: "WB210905U0000045",
-                PuccCode: "WB0310258",
-                CenterName: "ECO EMISSION TEST HUB",
-                ApplicantName: "AMIT SHARMA",
-                Address1: "NEW TOWN ACTION AREA 2",
-                Address2: "ECO PARK",
-                PinCode: "700157",
-                MobileNo: "9123456789",
-                EmailId: "amit.eco@mail.com",
-                Machines: mockMachinesList
-            }
-        }
-    ];
+    const [Data, setData] = useState<MergeApprovalRecord[]>([]);
+    useEffect(() => {
+        getMergeApprovalRecords().then(setData);
+    }, []);
+    
 
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<MergeApprovalRecord | null>(null);
@@ -433,7 +341,7 @@ const MergePucCentreApproval: React.FC = () => {
                             <div className="table-responsive">
                                 <table className="table table-bordered table-sm align-middle mb-0" style={{ fontSize: "0.9rem" }}>
                                     <tbody>
-                                        {selectedRecord[showMachineModal === 'Requested' ? 'RequestedDetails' : 'MergedDetails'].Machines.map((machine, idx) => (
+                                        {selectedRecord[showMachineModal === 'Requested' ? 'RequestedDetails' : 'MergedDetails'].Machines.map((machine: any, idx: number) => (
                                             <React.Fragment key={idx}>
                                                 <tr>
                                                     <td colSpan={3} className="text-center py-2 bg-light">Machine Type: {machine.MachineType}</td>

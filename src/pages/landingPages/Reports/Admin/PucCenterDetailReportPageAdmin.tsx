@@ -2,109 +2,11 @@ import { useState, useEffect } from "react";
 import { FaFilePdf } from "react-icons/fa6";
 import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
-// import IssuedPUCCCertificatesservice from "../../../../services/menu/Reports/IssuedPUCCCertificates";
+// import { getReportData } from "../../../../services/menu/Reports/IssuedPUCCCertificates";
 import "../../../../assets/styles/dashboardmenu.css";
+import { getReportData } from "../../../../services/menu/Reports/PucCenterDetailReportPageAdminService";
 
-const historyData = [
-    {
-        SNo: "1",
-        PuccNo: "WB1234",
-        TestDate: "01-Jun-2026",
-        RegNo: "1234",
-        Maker: "AVC",
-        Model: "ASD",
-        Cat: "IUY",
-        Class: "LKJ",
-        EmNorm: "WIS",
-        PucFrom: "12-Apr-2026",
-        PucTo: "30-Sep-2026",
-        PUC: "PASS",
-    },
-    {
-        SNo: "2",
-        PuccNo: "WB1234",
-        TestDate: "11-Jun-2026",
-        RegNo: "12234",
-        Maker: "AVC",
-        Model: "ASD",
-        Cat: "IUY",
-        Class: "LKJ",
-        EmNorm: "WIS",
-        PucFrom: "19-Jun-2026",
-        PucTo: "30-Jul-2026",
-        PUC: "PASS",
-    },
-    {
-        SNo: "3",
-        PuccNo: "WB1234",
-        TestDate: "01-Jun-2026",
-        RegNo: "1234",
-        Maker: "AVC",
-        Model: "ASD",
-        Cat: "IUY",
-        Class: "LKJ",
-        EmNorm: "WIS",
-        PucFrom: "12-Jun-2026",
-        PucTo: "30-Aug-2026",
-        PUC: "PASS",
-    },
-    {
-        SNo: "4",
-        PuccNo: "WB1234",
-        TestDate: "01-Jun-2026",
-        RegNo: "1234",
-        Maker: "AVC",
-        Model: "ASD",
-        Cat: "IUY",
-        Class: "LKJ",
-        EmNorm: "WIS",
-        PucFrom: "10-Jun-2026",
-        PucTo: "30-Jul-2026",
-        PUC: "FAIL",
-    },
-    {
-        SNo: "5",
-        PuccNo: "WB1234",
-        TestDate: "01-Jun-2026",
-        RegNo: "1234",
-        Maker: "AVC",
-        Model: "ASD",
-        Cat: "IUY",
-        Class: "LKJ",
-        EmNorm: "WIS",
-        PucFrom: "12-Nov-2026",
-        PucTo: "30-Dec-2026",
-        PUC: "PASS",
-    },
-    {
-        SNo: "6",
-        PuccNo: "WB1234",
-        TestDate: "01-Jun-2026",
-        RegNo: "1234",
-        Maker: "AVC",
-        Model: "ASD",
-        Cat: "IUY",
-        Class: "LKJ",
-        EmNorm: "WIS",
-        PucFrom: "12-Mar-2026",
-        PucTo: "30-May-2026",
-        PUC: "PASS",
-    },
-    {
-        SNo: "7",
-        PuccNo: "WB1234",
-        TestDate: "01-Jun-2026",
-        RegNo: "1234",
-        Maker: "AVC",
-        Model: "ASD",
-        Cat: "IUY",
-        Class: "LKJ",
-        EmNorm: "WIS",
-        PucFrom: "12-Jan-2026",
-        PucTo: "30-Feb-2026",
-        PUC: "FAIL",
-    },
-];
+
 
 const PUCCenterDetailedReportPageAdmin = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -112,7 +14,23 @@ const PUCCenterDetailedReportPageAdmin = () => {
   const [todate, settodate] = useState("");
   
   // NEW STATE: Holds the currently displayed data
-  const [filteredData, setFilteredData] = useState(historyData);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  const [Data, setData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      setData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
+  const [historyData, sethistoryData] = useState<any[]>([]);
+  useEffect(() => {
+    getReportData().then((data: any) => {
+      sethistoryData(data);
+      if (typeof setFilteredData !== "undefined") setFilteredData(data);
+    });
+  }, []);
+
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -144,7 +62,7 @@ const PUCCenterDetailedReportPageAdmin = () => {
     // Add 86399999ms (almost a full day) to include the entire 'To' date
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    const newFilteredData = historyData.filter((item) => {
+    const newFilteredData = historyData.filter((item: any) => {
         const itemTime = parseTableDate(item.TestDate);
         return itemTime >= fromTime && itemTime <= toTime;
     });
