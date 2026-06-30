@@ -1,4 +1,3 @@
-// 1. Export the interface so it can be shared between this service and your UI component
 export interface MachineFormData {
     machine_type: string;
     man_name: string;

@@ -1,6 +1,3 @@
-// EditPUCCenterValidityService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
-
 export interface EditCenterValidityFormData {
   puccCenterCode: string;
   puccAuthName: string;
@@ -14,7 +11,6 @@ export interface EditCenterValidityFormData {
 }
 
 export const getEditCenterValidityData = async (): Promise<EditCenterValidityFormData> => {
-  // TODO: Replace with API call: return await apiClient.get('/user/edit-center-validity')
   return {
     puccCenterCode: "WB0310155",
     puccAuthName: "DEMOPUCCENTER",

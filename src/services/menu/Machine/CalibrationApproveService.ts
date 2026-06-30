@@ -1,6 +1,3 @@
-// CalibrationApproveService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
-
 export interface CalibrationRecord {
   PucApplicationId: string;
   PucCentreName: string;
@@ -35,7 +32,6 @@ export interface CalibrationRecord {
 }
 
 export const getCalibrationRecords = async (): Promise<CalibrationRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/machine/calibration-approval')
   return [
     {
       PucApplicationId: "WB230802U0000002", PucCentreName: "TEST", Address1: "CGHFDHFDHFH",

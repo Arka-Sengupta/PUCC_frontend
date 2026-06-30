@@ -1,6 +1,3 @@
-// TransferOfOwnershipApprovalService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
-
 export interface ContactInfo {
   MobileNumber: string;
   OfficeNumber: string;
@@ -24,7 +21,6 @@ export interface SurrenderUserRecord {
 }
 
 export const getTransferOfOwnershipRecords = async (): Promise<SurrenderUserRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/rto/transfer-of-ownership')
   return [
     {
       ApplicationNumber: "WB240101U0000012", PucCentreCode: "WB0310244", PucCentreName: "CONTAI EMISSION TESTING",

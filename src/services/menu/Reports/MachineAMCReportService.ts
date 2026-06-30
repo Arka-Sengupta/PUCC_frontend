@@ -1,6 +1,3 @@
-// Report services: MachineAMCReport (shared across roles)
-// When real API is ready, replace the return values with API calls
-
 export interface MachineAMCRecord {
   SNo: string;
   ApplicationDate: string;
@@ -11,7 +8,6 @@ export interface MachineAMCRecord {
 }
 
 export const getMachineAMCReportData = async (): Promise<MachineAMCRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/reports/machine-amc')
   return [
     { SNo: "1", ApplicationDate: "10-Mar-2020", ApplicationID: "1001", PucCenterCode: "ABC", From: "01-Jan-2026", To: "01-Jan-2027" },
     { SNo: "2", ApplicationDate: "10-Apr-2020", ApplicationID: "1002", PucCenterCode: "ABC", From: "02-Jan-2026", To: "02-Jan-2027" },

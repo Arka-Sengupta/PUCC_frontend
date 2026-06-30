@@ -1,8 +1,4 @@
-// Auto-generated service for PuccHistoryPagePUCuser
-// When real API is ready, replace mock data with API calls
-
 export const getReportData = async (): Promise<any[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/reports/...')
   return [
   { certNo: "WB03103390000040", from: "10/Mar/2026", upto: "09/Mar/2027", center: "WB0310339", puc: "YES", date: "10/Mar/2026 15:18" },
   { certNo: "WB03103390000039", from: "10/Mar/2026", upto: "09/Mar/2027", center: "WB0310339", puc: "YES", date: "10/Mar/2026 15:05" },

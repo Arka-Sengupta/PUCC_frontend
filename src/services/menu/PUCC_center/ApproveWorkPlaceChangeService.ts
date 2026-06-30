@@ -1,5 +1,3 @@
-// ApproveWorkPlaceChangeService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
 
 export interface AddressInfo {
   address1: string;
@@ -23,7 +21,6 @@ export interface WorkPlaceChangeUserRecord {
 }
 
 export const getWorkPlaceChangeRecords = async (): Promise<WorkPlaceChangeUserRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/pucc-center/workplace-change')
   return [
     {
       ApplicationNumber: "WB240101U0000012", PucCentreCode: "WB0310244", PucCentreName: "CONTAI EMISSION TESTING",

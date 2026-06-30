@@ -1,7 +1,3 @@
-// CancelPUCCCenterService — data fetching for center cancellation
-// Used by both RTO and site-verifier pages
-// When real API is ready, replace mock data with API calls
-
 export interface CenterData {
     id:string;
     Centername: string;
@@ -18,7 +14,6 @@ export interface CenterData {
 }
 
 export const getCancelCenterDatabase = async (): Promise<Record<string, CenterData>> => {
-  // TODO: Replace with API call: return await apiClient.get('/centers/cancellations')
   return {
     a: {id:"a", Centername: "Center A", CenterCode: "WB0101", Email: "ABC@mail.com", Mob: "9999999999", Add: "XYZ", Status: "Active", ManName: "Netel (India) Ltd.", ManCode: "nete", OrderDate: "", OrderCopy: null, remark:""},
     b: {id:"b", Centername: "Center B", CenterCode: "AP0101", Email: "XYZ@mail.com", Mob: "8888888888", Add: "ABC", Status: "Active", ManName: "AIRSON ELECTRONICS", ManCode: "air", OrderDate: "", OrderCopy: null , remark:""},

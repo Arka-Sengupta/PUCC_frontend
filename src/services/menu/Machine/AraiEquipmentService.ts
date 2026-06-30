@@ -1,6 +1,3 @@
-// AraiEquipmentService — ARAI Approved Equipment List data
-// When real API is ready, replace the return values with API calls
-
 export interface AraiEquipmentRecord {
   ManufacturerName: string;
   PucMachineType: string;
@@ -8,7 +5,6 @@ export interface AraiEquipmentRecord {
 }
 
 export const getMachineTypes = async (): Promise<string[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/equipment/machine-types')
   return [
     "Opacity Meter(Diesel)",
     "Multi Gas Analyser(Diesel/CNG/LPG)",
@@ -17,7 +13,6 @@ export const getMachineTypes = async (): Promise<string[]> => {
 };
 
 export const getAraiEquipmentList = async (): Promise<AraiEquipmentRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/equipment/arai-approved')
   return [
     { ManufacturerName: "AIRSON ELECTRONICS", PucMachineType: "Multi Gas Analyser(Diesel/CNG/LPG)", MachineModelName: "ABC" },
     { ManufacturerName: "AIRVISOR TECHNOLOGIES PVT. LTD.", PucMachineType: "Opacity Meter(Diesel)", MachineModelName: "CDE" },

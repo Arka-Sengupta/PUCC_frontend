@@ -1,5 +1,3 @@
-// NotificationService — download action + data fetching
-// When real API is ready, replace mock data with API calls
 
 export interface NotificationRecord {
   id: number;
@@ -11,7 +9,6 @@ export interface NotificationRecord {
 }
 
 export const getNotifications = async (): Promise<NotificationRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/notifications')
   return [
     { id: 1,  NotificationNo: "NOTIF-001", StateName: "West Bengal",    NotificationDate: "05-05-2026", NotificationDesc: "PUCC Validity Extension Guidelines",         fileDownload: "Download" },
     { id: 2,  NotificationNo: "NOTIF-002", StateName: "Maharashtra",    NotificationDate: "10-05-2026", NotificationDesc: "Revised Emission Testing Fee",               fileDownload: "Download" },

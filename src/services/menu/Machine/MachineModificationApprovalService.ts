@@ -1,5 +1,3 @@
-// MachineModificationApprovalService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
 
 export interface MachineInfo {
   MachineType: string;
@@ -38,7 +36,6 @@ export interface MachineVerificationRecord {
 }
 
 export const getMachineVerificationRecords = async (): Promise<MachineVerificationRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/machine/modification-approval')
   return [
     {
       PucApplicationId: "WB231012U0000009", PucCentreName: "KOLKATA PUCC", Address1: "PARK STREET",

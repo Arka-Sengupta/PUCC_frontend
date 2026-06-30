@@ -1,6 +1,3 @@
-// Report service: PucCenterRenewalReport Admin
-// When real API is ready, replace the return values with API calls
-
 export interface RenewalStatusRecord {
   ApplicationId: string;
   PuccCentreCode: string;
@@ -15,7 +12,6 @@ export interface RenewalStatusRecord {
 }
 
 export const getPucCenterRenewalReportData = async (): Promise<RenewalStatusRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/reports/admin/puc-center-renewal')
   return [
     {
       ApplicationId: "WB230224U0000006",

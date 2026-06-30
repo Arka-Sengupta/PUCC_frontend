@@ -1,5 +1,3 @@
-// PucCenterList service — PDF export + data fetching + states
-// When real API is ready, replace mock data with API calls
 
 export interface PucCenterRecord {
   id: number;
@@ -10,7 +8,6 @@ export interface PucCenterRecord {
 }
 
 export const getPucCenterList = async (): Promise<PucCenterRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/pucc-center/list')
   return [
     { id: 1,  code: "PUC001",   name: "ABC", address: "Kolkata",      type: "Diesel" },
     { id: 2,  code: "PUC002",   name: "DEF", address: "Mumbai",       type: "Petrol" },

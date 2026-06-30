@@ -1,5 +1,3 @@
-// ApproveMachineAMCByPCB service — submit action + data fetching
-// When real API is ready, replace mock data with API calls
 
 export interface CalibrationRecordPCB {
   PucApplicationId: string;
@@ -35,7 +33,6 @@ export interface CalibrationRecordPCB {
 }
 
 export const getCalibrationRecordsPCB = async (): Promise<CalibrationRecordPCB[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/machine/amc/pcb-approval')
   return [
     {
       PucApplicationId: "WB230802U0000002", PucCentreName: "TEST", Address1: "CGHFDHFDHFH",

@@ -1,6 +1,3 @@
-// VahanDataCorrectionApprovalService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
-
 export interface VahanDataType {
   RegdNo: string;
   ReqType: string;
@@ -15,7 +12,6 @@ export interface VahanDataType {
 }
 
 export const getVahanDataCorrectionRecords = async (): Promise<VahanDataType[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/rto/vahan-data-corrections')
   return [
     { RegdNo: "WB1234", ReqType: "Vehicle Norms", ReqDate: "01/01/2026", stateCode: "WB", StateName: "West Bengal", OfficeCode: "4", OfficeName: "Kolkata RTO", ReqCenterCode: "CG0101", ReqCenterStateCode: "CG", ReqCenterOfficeCode: "11" },
     { RegdNo: "MH02AB5678", ReqType: "Transfer of Ownership", ReqDate: "15/02/2026", stateCode: "MH", StateName: "Maharashtra", OfficeCode: "2", OfficeName: "Andheri RTO", ReqCenterCode: "MH0201", ReqCenterStateCode: "MH", ReqCenterOfficeCode: "2" },

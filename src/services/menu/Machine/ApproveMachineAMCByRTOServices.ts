@@ -1,5 +1,3 @@
-// ApproveMachineAMCByRTO service — submit action + data fetching
-// When real API is ready, replace mock data with API calls
 
 export interface CalibrationRecordRTO {
   PucApplicationId: string;
@@ -35,7 +33,6 @@ export interface CalibrationRecordRTO {
 }
 
 export const getCalibrationRecordsRTO = async (): Promise<CalibrationRecordRTO[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/machine/amc/rto-approval')
   return [
     {
       PucApplicationId: "WB230802U0000002", PucCentreName: "TEST", Address1: "CGHFDHFDHFH",

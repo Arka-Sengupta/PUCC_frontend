@@ -1,6 +1,3 @@
-// EditPUCUserService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
-
 export interface EditPUCUserFormData {
   puccCenterCode: string;
   puccUserName: string;
@@ -15,7 +12,6 @@ export interface EditPUCUserFormData {
 }
 
 export const getEditPUCUserData = async (): Promise<EditPUCUserFormData> => {
-  // TODO: Replace with API call: return await apiClient.get('/user/edit-puc-user')
   return {
     puccCenterCode: "WB0310155",
     puccUserName: "DEMOPUCCENTER",

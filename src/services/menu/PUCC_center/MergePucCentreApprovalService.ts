@@ -1,5 +1,3 @@
-// MergePucCentreApprovalService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
 
 export interface CenterMachine {
   MachineType: string;
@@ -45,7 +43,6 @@ const mockMachinesList: CenterMachine[] = [
 ];
 
 export const getMergeApprovalRecords = async (): Promise<MergeApprovalRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/pucc-center/merge-approval')
   return [
     {
       ApplicationId: "WB210615U0000007", RequestedCenterCode: "WB0310170", MergedCenterCode: "WB0310171", ApprovedBy: "TEST",

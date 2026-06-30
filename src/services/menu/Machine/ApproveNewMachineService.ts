@@ -1,5 +1,3 @@
-// ApproveNewMachineService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
 
 export interface MachineApprovalRecord {
   CenterCode: string;
@@ -18,7 +16,6 @@ export interface MachineApprovalRecord {
 }
 
 export const getMachineApprovalRecords = async (): Promise<MachineApprovalRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/machine/approve-new')
   return [
     {
       CenterCode: "WB0310388",

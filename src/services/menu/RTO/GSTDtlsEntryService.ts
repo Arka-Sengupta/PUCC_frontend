@@ -1,6 +1,3 @@
-// GSTDtlsEntryService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
-
 export interface GSTCenterDataType {
   id: string;
   CenterCode: string;
@@ -14,7 +11,6 @@ export interface GSTCenterDataType {
 }
 
 export const getGSTDtlsCenterDatabase = async (): Promise<Record<string, GSTCenterDataType>> => {
-  // TODO: Replace with API call: return await apiClient.get('/rto/gst-dtls-database')
   return {
     a: { id: "a", Centername: "Center A", CenterCode: "WB0101", Email: "ABC@mail.com", Mob: "9999999999", Add: "XYZ", AuthPersonName: "ABCD", OffNum: "6666666666", GstNum: "ABCD1234" },
     b: { id: "b", Centername: "Center B", CenterCode: "AP0101", Email: "XYZ@mail.com", Mob: "8888888888", Add: "ABC", AuthPersonName: "ABCD", OffNum: "6666666666", GstNum: "ABCD1234" },

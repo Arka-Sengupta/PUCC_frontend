@@ -1,6 +1,3 @@
-// CenterMobileConfigurationApprovalService — submit action + data fetching
-// When real API is ready, replace mock data with API calls
-
 export interface MobileConfigFormData {
   puccCenterCode: string;
   puccAuthName: string;
@@ -11,7 +8,6 @@ export interface MobileConfigFormData {
 }
 
 export const getCenterMobileConfigurationData = async (): Promise<MobileConfigFormData> => {
-  // TODO: Replace with API call: return await apiClient.get('/rto/mobile-config-approval')
   return {
     puccCenterCode: "WB0310155",
     puccAuthName: "DEMO PUC CENTER",

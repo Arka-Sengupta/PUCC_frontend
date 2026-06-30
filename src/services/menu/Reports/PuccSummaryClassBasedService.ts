@@ -1,8 +1,4 @@
-// Auto-generated service for PuccSummaryClassBased
-// When real API is ready, replace mock data with API calls
-
 export const getReportData = async (): Promise<any[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/reports/...')
   return [
     {
         cat:"ABC",

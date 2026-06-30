@@ -1,5 +1,3 @@
-// MachineDetailsEditPendingService — pending machine edit requests
-// When real API is ready, replace the return values with API calls
 
 export interface PendingMachineEditRecord {
   puccCode: string;
@@ -10,7 +8,6 @@ export interface PendingMachineEditRecord {
 }
 
 export const getPendingMachineEditList = async (): Promise<PendingMachineEditRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/machine/edit-pending')
   return [
     { puccCode: "WB01010", AppID: "WBABCD", PuccAuthName: "ABCD", PuccAddress: "CDEF", RequestDate: "01/08/2026" },
     { puccCode: "AP01011", AppID: "APABCD", PuccAuthName: "ABCD", PuccAddress: "CDEF", RequestDate: "01/07/2026" },
