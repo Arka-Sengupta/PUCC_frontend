@@ -6,6 +6,7 @@ import * as bootstrap from "bootstrap";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "../../assets/styles/login.css";
 import { loginUser, type LoginRequest } from "../../services/landing/loginservice";
+import { Label } from "recharts";
 
 // =========================
 // TYPES
@@ -33,7 +34,10 @@ const ROLE_OPTIONS = [
   { value: "CASHIER", label: "Cashier" },
   { value: "PCB_VERIFIER", label: "PCB Verifier" },
   { value: "SITE_VERIFIER", label: "Site Verifier" },
-  { value: "PUC_CENTER_USER", label: "PUC Center User" }
+  { value: "PUC_CENTER_USER", label: "PUC Center User" },
+  { value: "PORTAL_ADMIN", label: "Portal Admin" },
+  { value:"PCB_USER",label:"PCB User"},
+  { value: "SUPER_ADMIN", label: "Super Admin" }
 ];
 
 // =========================
@@ -156,6 +160,15 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
             break;
           case "PUC_CENTER_USER":
             navigate("/pucc-dashboard");
+            break;
+          case "PORTAL_ADMIN":
+            navigate("/portal-admin-dashboard");
+            break;
+          case "PCB_USER":
+            navigate("/pcb-user-dashboard");
+            break;
+          case "SUPER_ADMIN":
+            navigate("/super-admin-dashboard");
             break;
           default:
             navigate("/");

@@ -9,8 +9,7 @@ import { MdDashboard } from "react-icons/md";
 import { FaUserEdit } from "react-icons/fa";
 import { useState, useRef, useEffect, useCallback } from "react";
 import type { CSSProperties } from "react";
-import { FaChevronDown } from "react-icons/fa";
-import { FaWrench } from "react-icons/fa";
+import { FaBars, FaChevronDown, FaUserCircle, FaPowerOff, FaCheckCircle, FaCar, FaWrench, FaIndustry, FaPlus, FaEnvelope, FaEdit, FaClock, FaFileAlt, FaCheck } from "react-icons/fa";
 import { FaRegQuestionCircle } from "react-icons/fa";
 import userManualPdf from "../../assets/PUC-UserManual.pdf";
 import mobileApp from "../../assets/app/puc-center-app.apk";
@@ -749,6 +748,217 @@ const handleMouseLeave = () => {
                       <FaRegQuestionCircle size={"0.77em"} />&nbsp;Help
                     </a>
                   </li>
+                </ul>
+              </li>
+            </>
+          )}
+
+          {/* =================PORTAL ADMIN=============== */}
+          {role==="PORTAL_ADMIN" &&(
+            <>
+              <li>
+                <Link to={"/portal-admin-dashboard"} className="nav-link text-white">
+                  <MdDashboard size={"0.77em"}/>Dashboard                
+                </Link>
+              </li>
+              <li 
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("portal-admin-reports")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  ref={(el) => { btnRefs.current["portal-admin-reports"] = el; }}
+                  type="button"
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("portal-admin-reports")}
+                >
+                  <TbReportSearch size={"0.77em"} /> Reports
+                  <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("pucc-reports") ? "show" : ""}`}
+                  style={menuStyle("portal-admin-reports")}
+                >
+                  <li><Link className="dropdown-item" to="/portal-admin-dashboard/pucc-certificates-issued">PUCC Certificates Issued</Link></li>
+                  <li><Link className="dropdown-item" to="/portal-admin-dashboard/registered-pucc-user">Registered PUC Users</Link></li>
+                  <li><Link className="dropdown-item" to="/portal-admin-dashboard/register-pucc-center-reports">Register PUC Center Reports</Link></li>
+                  <li><Link className="dropdown-item" to="/portal-admin-dashboard/audit-trail">Audit Trail</Link></li>
+                  <li><Link className="dropdown-item" to="/portal-admin-dashboard/site-verification-report">Site Verification Report</Link></li>
+                </ul>
+              </li>
+              <li>
+                <a className="nav-link d-flex align-items-center gap-0" href={userManualPdf} style={{ cursor: "pointer" }} target="_blanck" title="download manual">
+                  <FaRegQuestionCircle size={"0.77em"}/>&nbsp;Help
+                </a>
+              </li>
+              <li>
+                <a className="nav-link d-flex align-items-center gap-0" href={mobileApp} style={{ cursor: "pointer" }} download={"pucc-app.apk"} title="download mobile app">
+                  <IoLogoAndroid/>Download Mobile App
+                </a>
+              </li>
+            </>
+          )}
+
+          {role === "PCB_USER" && (
+            <>
+              <li>
+                <Link to="/pcb-user-dashboard" className="nav-link text-white">
+                  <MdDashboard size={"0.77em"} /> Dashboard
+                </Link>
+              </li>
+              <li
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("pcb-user-admin-activity")}
+                onMouseLeave={() => setOpenDropdown(null)}
+                style={{ position: "relative" }}
+              >
+                <button
+                  ref={(el) => { if (el) btnRefs.current["pcb-user-admin-activity"] = el; }}
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("pcb-user-admin-activity")}
+                >
+                  Admin Activity <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("pcb-user-admin-activity") ? "show" : ""}`}
+                  style={menuStyle("pcb-user-admin-activity")}
+                >
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/create-user">Create User</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/create-manufacturer">Create Manufacturer</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/edit-manufacturer">Edit Manufacturer</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/create-model">Create Model</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/edit-manufacturer-model">Edit Manufacturer Model</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/insert-type-approval">Insert Type Approval Details</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/edit-type-approval">Edit Type Approval Dtls</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/manufacturer-api-config">Manufacturer API Configuration</Link></li>
+                </ul>
+              </li>
+              <li
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("pcb-user-reports")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  ref={(el) => { if (el) btnRefs.current["pcb-user-reports"] = el; }}
+                  type="button"
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("pcb-user-reports")}
+                >
+                  <TbReportSearch size={"0.77em"} /> Reports
+                  <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("pcb-user-reports") ? "show" : ""}`}
+                  style={menuStyle("pcb-user-reports")}
+                >
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/certificate-fee-report">Certificate Fee Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/certificate-issued-govt-fees-report">Certificate Issued Govt Fees Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/download-inspection-report">Download Inspection Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/puc-center-application-report">PUC Center Application Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/puc-centre-certificate-issue-details-report">PUC Centre Certificate Issue Details</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/puc-centre-summary-report">PUC Centre Summary Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/puc-revenue-report">PUC Revenue Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/recharge-report">Recharge Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/hq-consolidated-report">HQ Consolidated Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/pucc-darpan-report">PUCC Darpan Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/vahan-darpan-report">Vahan Darpan Report</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/aets-details-report">AETS Details Report</Link></li>
+                </ul>
+              </li>
+              <li className="nav-item menu-heading">
+                <Link className="nav-link border-0 bg-transparent" to="/pcb-user-dashboard/certificate-issue-exempted">
+                  Vehicle Certificate Exemption
+                </Link>
+              </li>
+              <li
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("pcb-user-machine")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  ref={(el) => { if (el) btnRefs.current["pcb-user-machine"] = el; }}
+                  type="button"
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("pcb-user-machine")}
+                >
+                  <FaCar size={"0.77em"} /> Machine
+                  <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("pcb-user-machine") ? "show" : ""}`}
+                  style={menuStyle("pcb-user-machine")}
+                >
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/machine/amc-oem">Machine AMC Request (OEM)</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/machine/calibration">Machine Calibration</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/machine/calibration-oem">Machine Calibration (OEM)</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/machine/calibration-approve-pcb">Approve Calibration (PCB)</Link></li>
+                </ul>
+              </li>
+              <li
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("pcb-user-manufacturer")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  ref={(el) => { if (el) btnRefs.current["pcb-user-manufacturer"] = el; }}
+                  type="button"
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("pcb-user-manufacturer")}
+                >
+                   Manufacturer
+                  <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("pcb-user-manufacturer") ? "show" : ""}`}
+                  style={menuStyle("pcb-user-manufacturer")}
+                >
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/manufacturer/approve-model">Approve Model</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/manufacturer/create-model">Create Model</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/manufacturer/edit-model">Edit Model</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/manufacturer/edit-serial">Edit Serial</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/manufacturer/api-config">API Config</Link></li>
+                  <li><Link className="dropdown-item" to="/pcb-user-dashboard/manufacturer/api-config-model">API Config (Model Wise)</Link></li>
+                </ul>
+              </li>
+            </>
+          )}
+
+          {role === "SUPER_ADMIN" && (
+            <>
+              <li>
+                <Link to="/super-admin-dashboard" className="nav-link text-white">
+                  <MdDashboard size={"0.77em"} /> Dashboard
+                </Link>
+              </li>
+              <li
+                className="nav-item menu-heading dropdown"
+                onMouseEnter={() => setOpenDropdown("super-admin-activity")}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  ref={(el) => { if (el) btnRefs.current["super-admin-activity"] = el; }}
+                  type="button"
+                  className="nav-link dropdown-toggle border-0 bg-transparent"
+                  onClick={() => toggleDropdown("super-admin-activity")}
+                >
+                   Admin Activity
+                  <FaChevronDown size={"0.77em"} className="dropdown-icon" />
+                </button>
+                <ul
+                  className={`dropdown-menu modern-dropdown ${isOpen("super-admin-activity") ? "show" : ""}`}
+                  style={menuStyle("super-admin-activity")}
+                >
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/create-user">Create User</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/insert-notification">Insert Notification</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/mobile-apk-upload">mobile Apk Upload</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/send-message">Send Message</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/edit-notification">Edit Notification</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/state-configuration">State Configuration</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/state-configuration-audit-log">State Configuration Audit Log</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/server-logs"> Server Logs</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/office-configuration">Office Configuration</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/create-type-approval-agency">create Type Approval Agency</Link></li>
+                  <li><Link className="dropdown-item" to="/super-admin-dashboard/manufacturer-api-configuration">Manufacturer API Configuration</Link></li>
                 </ul>
               </li>
             </>

@@ -61,6 +61,33 @@ const mockUsers: Record<string, Omit<LoginResponse, 'message'>> = {
       role: "PUC_CENTER_USER",
       pucCenterCode: "PUC-CENTER-001"
     }
+  },
+  PORTAL_ADMIN:{
+    token:"mock-token-portal-"+Date.now(),
+    userResponse:{
+      id:6,
+      username:"portal-admin",
+      role:"PORTAL_ADMIN",
+      pucCenterCode:"PUC-Center-1111"
+    }
+  },
+  PCB_USER: {
+    token: "mock-token-pcb-user-" + Date.now(),
+    userResponse: {
+      id: 7,
+      username: "pcb-user",
+      role: "PCB_USER",
+      pucCenterCode: "PUC-Center-2222"
+    }
+  },
+  SUPER_ADMIN: {
+    token: "mock-token-super-admin-" + Date.now(),
+    userResponse: {
+      id: 8,
+      username: "super-admin",
+      role: "SUPER_ADMIN",
+      pucCenterCode: "SUPER-ADMIN-000"
+    }
   }
 };
 

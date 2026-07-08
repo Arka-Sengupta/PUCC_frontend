@@ -122,6 +122,7 @@ import PollutionCenterSummaryReportCashier from "../../pages/landingPages/Report
 import RegisterPUCCUserPCB from "../../pages/landingPages/Reports/PCBVerifier/RegisteredPUCCUsersPCB";
 import RegisteredPUCCCentersPCB from "../../pages/landingPages/Reports/PCBVerifier/RegisteredPUCCCentersPCB";
 import SiteVerificationReportPCB from "../../pages/landingPages/Reports/PCBVerifier/SiteVerificationReportPCB";
+import SuperAdminDashboard from "../../pages/dashboard/SuperAdminDashboard";
 import PUCCCenterAplicationStatusReportPCB from "../../pages/landingPages/Reports/PCBVerifier/PUCCCenterApplicationStatusReportPCB";
 import PUCCCenterAplicationPendencyReportPCB from "../../pages/landingPages/Reports/PCBVerifier/PuccCenterApplicationPendencyReportPCB";
 import MonthlyPUCCAppFeeStatusReportPCB from "../../pages/landingPages/Reports/PCBVerifier/MonthlyPUCCCenterApplicationFeeStatusReportPCB";
@@ -133,6 +134,50 @@ import PUCCCenterAplicationStatusReportSiteVerifier from "../../pages/landingPag
 import PUCCCenterAplicationPendencyReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/PuccCenterApplicationPendencyReportSiteVerifier";
 import MonthlyPUCCAppFeeStatusReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/MonthlyPUCCCenterApplicationFeeStatusReportSiteVerifier";
 import PollutionCenterSummaryReportSiteVerifier from "../../pages/landingPages/Reports/SiteVerifier/PollutionCenterMonthlyReportSiteVerifier";
+import DownloadPUCCertificatePage from "../../pages/landingPages/Download/DownloadPUCCertificatePage";
+import PortalAdminDashboard from "../../pages/dashboard/PortalAdminDashboard";
+import IssuedPUCCCertificates from "../../pages/landingPages/Reports/PortalAdmin/IssuedPUCCCertificates";
+import RegisterPUCCUser from "../../pages/landingPages/Reports/PortalAdmin/RegisteredPUCCUser";
+import RegisteredPUCCCenter from "../../pages/landingPages/Reports/PortalAdmin/RegisteredPucCenter";
+import SiteVerificationReport from "../../pages/landingPages/Reports/PortalAdmin/SiteVerificationReport";
+import AuditTrail from "../../pages/landingPages/Reports/PortalAdmin/AuditTrail";
+import PcbUserDashboard from "../../pages/dashboard/PcbUserDashboard";
+import CreateUserPage from "../../pages/menus/pcb-user/CreateUserPage";
+import CreateManufacturerPage from "../../pages/menus/pcb-user/CreateManufacturerPage";
+import EditManufacturerPage from "../../pages/menus/pcb-user/EditManufacturerPage";
+import CreateModelPage from "../../pages/menus/pcb-user/CreateModelPage";
+import EditManufacturerModelPage from "../../pages/menus/pcb-user/EditManufacturerModelPage";
+import InsertTypeApprovalPage from "../../pages/menus/pcb-user/InsertTypeApprovalPage";
+import EditTypeApprovalPage from "../../pages/menus/pcb-user/EditTypeApprovalPage";
+import ManufacturerApiConfigPage from "../../pages/menus/pcb-user/ManufacturerApiConfigPage";
+import CertificateFeeReport from "../../pages/landingPages/Reports/PCB_User/CertificateFeeReport";
+import CertificateIssuedGovtFeesReport from "../../pages/landingPages/Reports/PCB_User/CertificateIssuedGovtFeesReport";
+import DownloadInspectionReport from "../../pages/landingPages/Reports/PCB_User/DownloadInspectionReport";
+import PucCenterApplicationReport from "../../pages/landingPages/Reports/PCB_User/PucCenterApplicationReport";
+import PucCentreCertificateIssueDetailsReport from "../../pages/landingPages/Reports/PCB_User/PucCentreCertificateIssueDetailsReport";
+import PucCentreSummaryReport from "../../pages/landingPages/Reports/PCB_User/PucCentreSummaryReport";
+import PucRevenueReport from "../../pages/landingPages/Reports/PCB_User/PucRevenueReport";
+import RechargeReport from "../../pages/landingPages/Reports/PCB_User/RechargeReport";
+import HqConsolidatedReport from "../../pages/landingPages/Reports/PCB_User/HqConsolidatedReport";
+import PuccDarpanReport from "../../pages/landingPages/Reports/PCB_User/PuccDarpanReport";
+import VahanDarpanReport from "../../pages/landingPages/Reports/PCB_User/VahanDarpanReport";
+import AETSDetailsReport from "../../pages/landingPages/Reports/PCB_User/AETSDetailsReport";
+import CertificateIssueExemptedVehicle from "../../pages/menus/PCB_User/CertificateIssueExemptedVehicle";
+
+import MachineAmcOEM from "../../pages/landingPages/Machine/MachineAmcOEM";
+import MachineCalibration from "../../pages/landingPages/Machine/MachineCalibration";
+import MachineCalibrationOEM from "../../pages/landingPages/Machine/MachineCalibrationOEM";
+import MachineCalibrationApprovePCB from "../../pages/landingPages/Machine/MachineCalibrationApprovePCB";
+
+import ApproveManufacturerModelDtls from "../../pages/landingPages/Manufacturer/ApproveManufacturerModelDtls";
+import CreateManufacturedModel from "../../pages/landingPages/Manufacturer/CreateManufacturedModel";
+import EditManufacturerModelDtls from "../../pages/landingPages/Manufacturer/EditManufacturerModelDtls";
+import EditManufacturerSerialDtls from "../../pages/landingPages/Manufacturer/EditManufacturerSerialDtls";
+import ManufacturerApiConfiguration from "../../pages/landingPages/Manufacturer/ManufacturerApiConfiguration";
+import ManufacturerApiConfigurationModelWise from "../../pages/landingPages/Manufacturer/ManufacturerApiConfigurationModelWise";
+import CreateUserPageSA from "../../pages/menus/SuperAdmin/CreateUserPage";
+import InsertNotification from "../../pages/menus/SuperAdmin/InsertNotificationPage";
+
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -148,6 +193,7 @@ const AppRoutes = () => {
           <Route path="/view-application-status" element={<ApplicationTrackerPage />} />
           <Route path="/application-slip" element={<ApplicationSlipPage />} />
           <Route path="/puc-certificate" element={<PUCCertificateHomePage />} />
+          <Route path="/download-puc-certificate" element={<DownloadPUCCertificatePage />} />
           <Route path="/online-pucc-payment" element={<OnlinePuccPaymentPage />} />
           <Route path="/online-vehicle-payment" element={<OnlineVehiclePaymentPage />} />
           <Route path="/fine-reciepts" element={<DownloadFineRecieptPage />} />
@@ -292,6 +338,63 @@ const AppRoutes = () => {
             <Route path="pucc-dashboard/machine-amc-update-request" element={<MachineAMCUpdateRequest/>}/>
             <Route path="pucc-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReport/>}/>
           </Route>
+
+          {/* PORTAL ADMIN ROUTES */}
+          <Route element={<ProtectedRoute allowedRoles={["PORTAL_ADMIN"]}/>}>
+            <Route path="/portal-admin-dashboard" element={<PortalAdminDashboard/>}/>
+            <Route path="/portal-admin-dashboard/pucc-certificates-issued" element={<IssuedPUCCCertificates/>}/>
+            <Route path="/portal-admin-dashboard/registered-pucc-user" element={<RegisterPUCCUser/>}/>
+            <Route path="/portal-admin-dashboard/register-pucc-center-reports" element={<RegisteredPUCCCenter/>}/>
+            <Route path="/portal-admin-dashboard/site-verification-report" element={<SiteVerificationReport/>}/>
+            <Route path="/portal-admin-dashboard/audit-trail" element={<AuditTrail/>}/>
+          </Route>
+
+          {/* PCB USER ROUTES */}
+          <Route element={<ProtectedRoute allowedRoles={["PCB_USER"]}/>}>
+            <Route path="/pcb-user-dashboard" element={<PcbUserDashboard/>}/>
+            <Route path="/pcb-user-dashboard/create-user" element={<CreateUserPage/>}/>
+            <Route path="/pcb-user-dashboard/create-manufacturer" element={<CreateManufacturerPage/>}/>
+            <Route path="/pcb-user-dashboard/edit-manufacturer" element={<EditManufacturerPage/>}/>
+            <Route path="/pcb-user-dashboard/create-model" element={<CreateModelPage/>}/>
+            <Route path="/pcb-user-dashboard/edit-manufacturer-model" element={<EditManufacturerModelPage/>}/>
+            <Route path="/pcb-user-dashboard/insert-type-approval" element={<InsertTypeApprovalPage/>}/>
+            <Route path="/pcb-user-dashboard/edit-type-approval" element={<EditTypeApprovalPage/>}/>
+            <Route path="/pcb-user-dashboard/manufacturer-api-config" element={<ManufacturerApiConfigPage/>}/>
+            <Route path="/pcb-user-dashboard/certificate-fee-report" element={<CertificateFeeReport/>}/>
+            <Route path="/pcb-user-dashboard/certificate-issued-govt-fees-report" element={<CertificateIssuedGovtFeesReport/>}/>
+            <Route path="/pcb-user-dashboard/download-inspection-report" element={<DownloadInspectionReport/>}/>
+            <Route path="/pcb-user-dashboard/puc-center-application-report" element={<PucCenterApplicationReport/>}/>
+            <Route path="/pcb-user-dashboard/puc-centre-certificate-issue-details-report" element={<PucCentreCertificateIssueDetailsReport/>}/>
+            <Route path="/pcb-user-dashboard/puc-centre-summary-report" element={<PucCentreSummaryReport/>}/>
+            <Route path="/pcb-user-dashboard/puc-revenue-report" element={<PucRevenueReport/>}/>
+            <Route path="/pcb-user-dashboard/recharge-report" element={<RechargeReport/>}/>
+            <Route path="/pcb-user-dashboard/hq-consolidated-report" element={<HqConsolidatedReport/>}/>
+            <Route path="/pcb-user-dashboard/pucc-darpan-report" element={<PuccDarpanReport/>}/>
+            <Route path="/pcb-user-dashboard/vahan-darpan-report" element={<VahanDarpanReport/>}/>
+            <Route path="/pcb-user-dashboard/aets-details-report" element={<AETSDetailsReport/>}/>
+            <Route path="/pcb-user-dashboard/certificate-issue-exempted" element={<CertificateIssueExemptedVehicle/>}/>
+
+            {/* Machine Routes */}
+            <Route path="/pcb-user-dashboard/machine/amc-oem" element={<MachineAmcOEM/>}/>
+            <Route path="/pcb-user-dashboard/machine/calibration" element={<MachineCalibration/>}/>
+            <Route path="/pcb-user-dashboard/machine/calibration-oem" element={<MachineCalibrationOEM/>}/>
+            <Route path="/pcb-user-dashboard/machine/calibration-approve-pcb" element={<MachineCalibrationApprovePCB/>}/>
+
+            {/* Manufacturer Routes */}
+            <Route path="/pcb-user-dashboard/manufacturer/approve-model" element={<ApproveManufacturerModelDtls/>}/>
+            <Route path="/pcb-user-dashboard/manufacturer/create-model" element={<CreateManufacturedModel/>}/>
+            <Route path="/pcb-user-dashboard/manufacturer/edit-model" element={<EditManufacturerModelDtls/>}/>
+            <Route path="/pcb-user-dashboard/manufacturer/edit-serial" element={<EditManufacturerSerialDtls/>}/>
+            <Route path="/pcb-user-dashboard/manufacturer/api-config" element={<ManufacturerApiConfiguration/>}/>
+            <Route path="/pcb-user-dashboard/manufacturer/api-config-model" element={<ManufacturerApiConfigurationModelWise/>}/>
+          </Route>
+
+          <Route element={<ProtectedRoute allowedRoles={["SUPER_ADMIN"]} />}>
+            <Route path="/super-admin-dashboard" element={<SuperAdminDashboard/>}/>
+            <Route path="/super-admin-dashboard/create-user" element={<CreateUserPageSA/>}/>
+            <Route path="/super-admin-dashboard/insert-notification" element={<InsertNotification/>}/>
+          </Route>
+
         </Route>
       </Routes>
     </BrowserRouter>

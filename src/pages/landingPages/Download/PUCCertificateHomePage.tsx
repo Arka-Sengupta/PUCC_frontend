@@ -1,8 +1,11 @@
 import "../../../assets/styles/dashboardmenu.css"
 import { useState } from "react";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
 import { PUCCertificateHomepageService } from "../../../services/menu/Common/PucCertificateHomepageService";
 const PUCCertificateHomePage = () =>{
+        const navigate = useNavigate();
+
         // Generate a 6-character random string for the captcha
         const generateCaptcha = (): string => Math.random().toString(36).substring(2, 8);
         
@@ -77,11 +80,12 @@ const PUCCertificateHomePage = () =>{
                 title: "Success",
                 text: "Application details have been submitted successfully.",
                 confirmButtonColor: "#198754",
-            });
-            
-            // Optional: clear form after successful submit
-            // handleReset();
-        };
+            }).then((result)=>{
+                if(result.isConfirmed||result.isDismissed){
+                    navigate("/download-puc-certificate");
+                }
+            }
+        )};
     
         const handleReset = (): void => {
             setFormData({

@@ -1,0 +1,124 @@
+import React, { useState, useEffect } from "react";
+import Pagination from "../../../../components/common/Pagination";
+import "../../../../assets/styles/Pagination.css";
+import "../../../../assets/styles/dashboardmenu.css";
+import { FaDownload } from "react-icons/fa";
+import { getReportData } from "../../../../services/menu/Reports/DownloadInspectionReportService";
+
+const DownloadInspectionReport = () => {
+  const [data, setData] = useState<any[]>([]);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
+  
+  const [verificationStatus, setVerificationStatus] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 10;
+  const lastRowIndex = currentPage * rowsPerPage;
+  const firstRowIndex = lastRowIndex - rowsPerPage;
+  
+  const currentRows = filteredData.slice(firstRowIndex, lastRowIndex);
+  const totalPage = Math.ceil(filteredData.length / rowsPerPage);
+
+  const handleGetDetails = async () => {
+    const response = await getReportData();
+    setData(response);
+    setFilteredData(response);
+  };
+
+  useEffect(() => {
+    handleGetDetails();
+  }, []);
+
+  const handleReset = () => {
+    setVerificationStatus("");
+    setFilteredData(data);
+    setCurrentPage(1);
+  };
+
+  return (
+    <div className="section-body" id="card_comp">
+      <div className="container mt-4">
+        <div className="mb-4">
+          <h4 id="issuePUCcol" className="mb-4">
+            <strong>Download Inspection Report</strong>
+          </h4>
+        </div>
+        <div className="row justify-content-center">
+          <div className="col-md-12">
+            <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
+                <div className="row mb-3">
+                    <div className="col-md-4 mb-3">
+                        <label className="fw-medium mb-2">Verification Status</label>
+                        <select className="form-select" value={verificationStatus} onChange={(e) => setVerificationStatus(e.target.value)}>
+                            <option value="">Select Approve Status</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div className="d-flex flex-row justify-content-center align-items-center gap-3 mt-3">
+                    <button className="btn btn-outline-secondary" type="button" onClick={handleGetDetails}>Show</button>
+                    <button className="btn btn-outline-secondary" type="button"><FaDownload size={"0.78em"}/>&nbsp;Download</button>
+                    <button className="btn btn-outline-secondary" type="button" onClick={handleReset}>Reset</button>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        {/* TABLE SECTION */}
+        <div className="row justify-content-center">
+          <div className="col-md-12">
+            <div className="bg-white p-4 rounded-3 shadow-sm border">
+              <div className="table table-responsive">
+                <table className="table table-hover table-bordered align-middle text-center">
+                  <thead className="table-light align-middle">
+                      <tr>
+                        <th>PUCC Application Id</th>
+                        <th>PUCC Centre Name</th>
+                        <th>PUCC Centre Address</th>
+                        <th>Application Date</th>
+                        <th>Application Purpose</th>
+                        <th>Old Puc Centre</th>
+                        <th>Old Puc Center Code</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                    {currentRows.length > 0 ? (
+                      currentRows.map((row, index) => (
+                        <tr key={index}>
+                          <td>{row.applicationId}</td>
+                          <td>{row.puccCentreName}</td>
+                          <td>{row.puccCentreAddress}</td>
+                          <td>{row.applicationDate}</td>
+                          <td>{row.applicationPurpose}</td>
+                          <td>{row.oldPucCentre}</td>
+                          <td>{row.oldPucCenterCode}</td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={7} className="text-center text-muted py-4">
+                          No records.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
+              {totalPage > 0 && (
+                <div className="d-flex justify-content-center mt-3">
+                    <Pagination currentPage={currentPage} setCurrentPage={setCurrentPage} totalPage={totalPage} />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DownloadInspectionReport;
