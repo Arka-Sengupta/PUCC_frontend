@@ -2,6 +2,7 @@ import HeroCarousel from "../components/common/HeroCarousel";
 import PuccStatisticsCards from "../components/common/PuccStatisticsCards";
 import DashboardCharts from "../components/dashboard/DashboardCharts";
 import ImportantLinks from "../components/common/ImportantLinks";
+import IndiaMap from "../components/common/IndiaMap";
 
 const HomePage = () => {
   return (

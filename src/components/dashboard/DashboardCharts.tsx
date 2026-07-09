@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import PieChartComponent from "../../components/charts/BarChartComponent.tsx";
 import BarChartComponent from "../../components/charts/PieChartComponent.tsx";
+import IndiaMap from "../common/IndiaMap.tsx";
 
 import "../../assets/styles/chart.css";
 
@@ -173,10 +174,9 @@ const DashboardCharts = () => {
 
         <div className="col-lg-6">
 
-          <PieChartComponent
-            title="Payment Mode"
-            data={data.pie1}
-          />
+          <div className="chart-card">
+            <IndiaMap/>
+          </div>
 
         </div>
 
@@ -196,9 +196,9 @@ const DashboardCharts = () => {
 
         <div className="col-lg-6">
 
-          <BarChartComponent
-            title="Fuel Type"
-            data={data.bar2}
+          <PieChartComponent
+            title="Payment Mode"
+            data={data.pie1}
           />
 
         </div>
