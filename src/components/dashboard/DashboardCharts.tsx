@@ -141,7 +141,7 @@ const DashboardCharts = () => {
 
       {/* DROPDOWN */}
       <div className="dropdown-container">
-
+      <div className="d-flex flex-row justify-content-center">
         <select
           value={selectedState}
           onChange={(e) =>
@@ -153,68 +153,190 @@ const DashboardCharts = () => {
             India
           </option>
 
-          <option value="wb">
-            West Bengal
+          <option value="andhra_pradesh">
+            Andhra Pradesh
+          </option>
+
+          <option value="arunachal_pradesh">
+            Arunachal Pradesh
           </option>
 
           <option value="assam">
             Assam
           </option>
 
+          <option value="bihar">
+            Bihar
+          </option>
+
+          <option value="chhattisgarh">
+            Chhattisgarh
+          </option>
+
+          <option value="goa">
+            Goa
+          </option>
+
+          <option value="gujarat">
+            Gujarat
+          </option>
+
+          <option value="haryana">
+            Haryana
+          </option>
+
+          <option value="himachal_pradesh">
+            Himachal Pradesh
+          </option>
+
+          <option value="jharkhand">
+            Jharkhand
+          </option>
+
+          <option value="karnataka">
+            Karnataka
+          </option>
+
+          <option value="kerala">
+            Kerala
+          </option>
+
+          <option value="madhya_pradesh">
+            Madhya Pradesh
+          </option>
+
+          <option value="maharashtra">
+            Maharashtra
+          </option>
+
+          <option value="manipur">
+            Manipur
+          </option>
+
+          <option value="meghalaya">
+            Meghalaya
+          </option>
+
+          <option value="mizoram">
+            Mizoram
+          </option>
+
+          <option value="nagaland">
+            Nagaland
+          </option>
+
           <option value="odisha">
             Odisha
           </option>
 
+          <option value="punjab">
+            Punjab
+          </option>
+
+          <option value="rajasthan">
+            Rajasthan
+          </option>
+
+          <option value="sikkim">
+            Sikkim
+          </option>
+
+          <option value="tamil_nadu">
+            Tamil Nadu
+          </option>
+
+          <option value="telangana">
+            Telangana
+          </option>
+
+          <option value="tripura">
+            Tripura
+          </option>
+
+          <option value="uttar_pradesh">
+            Uttar Pradesh
+          </option>
+
+          <option value="uttarakhand">
+            Uttarakhand
+          </option>
+
+          <option value="wb">
+            West Bengal
+          </option>
+
+          <option value="andaman_nicobar">
+            Andaman and Nicobar Islands
+          </option>
+
+          <option value="chandigarh">
+            Chandigarh
+          </option>
+
+          <option value="dadra_nagar_daman_diu">
+            Dadra and Nagar Haveli and Daman and Diu
+          </option>
+
+          <option value="delhi">
+            Delhi
+          </option>
+
+          <option value="jammu_kashmir">
+            Jammu and Kashmir
+          </option>
+
+          <option value="ladakh">
+            Ladakh
+          </option>
+
+          <option value="lakshadweep">
+            Lakshadweep
+          </option>
+
+          <option value="puducherry">
+            Puducherry
+          </option>
+
         </select>
-
+      </div>
       </div>
 
-      {/* ROW 1 */}
-      <div className="row g-4">
-
-        <div className="col-lg-6">
-
-          <div className="chart-card">
-            <IndiaMap/>
-          </div>
-
+      {/* MAIN LAYOUT */}
+      <div className="custom-dashboard-grid mt-2">
+    {/* LEFT COLUMN: Map Area */}
+    <div className="map-area">
+      <div className="chart-card w-100 h-100 d-flex flex-column">
+        <h5 className="chart-title">Map Overview</h5>
+        <div className="flex-grow-1 d-flex align-items-center justify-content-center overflow-hidden">
+          <IndiaMap />
         </div>
-
-        <div className="col-lg-6">
-
-          <BarChartComponent
-            title="Vehicle Type"
-            data={data.bar1}
-          />
-
-        </div>
-
       </div>
-
-      {/* ROW 2 */}
-      <div className="row g-4 mt-1">
-
-        <div className="col-lg-6">
-
-          <PieChartComponent
-            title="Payment Mode"
-            data={data.pie1}
-          />
-
-        </div>
-
-        <div className="col-lg-6">
-
-          <PieChartComponent
-            title="Category"
-            data={data.pie2}
-          />
-
-        </div>
-
-      </div>
-
     </div>
+
+    {/* RIGHT COLUMN: Stacked Charts */}
+    <div className="chart-1-area">
+      <BarChartComponent
+        title="Vehicle Type"
+        data={data.bar1}
+      />
+    </div>
+
+    <div className="chart-2-area">
+      <PieChartComponent
+        title="Payment Mode"
+        data={data.pie1}
+      />
+    </div>
+
+    <div className="chart-3-area">
+      <PieChartComponent
+        title="Category"
+        data={data.pie2}
+      />
+    </div>
+  </div>
+
+  </div>
   );
 };
 

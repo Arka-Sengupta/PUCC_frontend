@@ -26,7 +26,8 @@ const IndiaMap = () => {
       .attr("viewBox", `0 0 ${dimensions.width} ${dimensions.height}`)
       .attr("preserveAspectRatio", "xMidYMid meet")
       .style("width", "100%")
-      .style("height", "auto");
+      .style("height", "100%") // Changed from auto to 100% to fill tall cards
+      .style("min-height", "400px"); // Ensure it doesn't get too small
 
     const g = svg.append("g");
 
@@ -85,13 +86,8 @@ const IndiaMap = () => {
   }, []);
 
   return (
-    <div className="text-center">
-      <div 
-        className="d-flex flex-row justify-content-center" 
-        style={{ width: "100%", maxWidth: "900px", margin: "0 auto" }}
-      >
-        <svg ref={svgRef}></svg>
-      </div>
+    <div className="w-100 h-100 d-flex justify-content-center align-items-center">
+      <svg ref={svgRef} className="w-100 h-100"></svg>
     </div>
   );
 };
