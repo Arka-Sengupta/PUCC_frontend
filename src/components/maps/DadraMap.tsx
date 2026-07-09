@@ -1,13 +1,12 @@
 import { useEffect, useRef } from "react";
 import * as d3 from "d3";
-import IndiaGeoJson from "../../assets/geoJSONs/in.json";
+import StateGeoJson from "../../assets/geoJSONs/Dadra.json";
 import type { FeatureCollection, Geometry, Feature } from "geojson";
+import "../../assets/styles/D3Styles.css";
 
-const IndiaMap = () => {
+const DadraMap = () => {
   const svgRef = useRef<SVGSVGElement>(null);
 
-  // These become the "internal coordinate system" dimensions, 
-  // not the literal pixel dimensions on the screen.
   const dimensions = {
     width: 900,
     height: 600,
@@ -16,31 +15,24 @@ const IndiaMap = () => {
   useEffect(() => {
     if (!svgRef.current) return;
 
-    const geoData = IndiaGeoJson as FeatureCollection<Geometry>;
+    const geoData = StateGeoJson as FeatureCollection<Geometry>;
     const svg = d3.select(svgRef.current);
 
     svg.selectAll("*").remove();
 
-    // 1. Make the SVG responsive using viewBox
     svg
       .attr("viewBox", `0 0 ${dimensions.width} ${dimensions.height}`)
       .attr("preserveAspectRatio", "xMidYMid meet")
       .style("width", "100%")
-      .style("height", "100%") // Changed from auto to 100% to fill tall cards
-      .style("min-height", "400px"); // Ensure it doesn't get too small
+      .style("height", "100%")
+      .style("min-height", "400px");
 
     const g = svg.append("g");
 
     const tooltip = d3
       .select("body")
       .append("div")
-      .style("position", "absolute")
-      .style("background", "white")
-      .style("padding", "8px")
-      .style("border", "1px solid black")
-      .style("border-radius", "5px")
-      .style("pointer-events", "none")
-      .style("opacity", 0);
+      .attr("class", "d3-tooltip");
 
     const projection = d3
       .geoMercator()
@@ -62,14 +54,30 @@ const IndiaMap = () => {
           .duration(150)
           .attr("fill", "#f2b862");
 
+        // Use District name or fallback to state/region name
+        const distName = d.properties?.Dist_Name ?? d.properties?.dtname ?? d.properties?.district ?? d.properties?.name ?? d.properties?.State_Name ?? "Unknown Region";
+        
+        // Deterministic mock for PUC Centers based on district name
+        let hash = 0;
+        for (let i = 0; i < distName.length; i++) {
+          hash = distName.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const pucCenters = Math.abs(hash % 450) + 12;
+
         tooltip
           .style("opacity", 1)
-          .html(d.properties?.name ?? "Unknown");
+          .html(`
+            <div class="d3-tooltip-header">${distName}</div>
+            <div class="d3-tooltip-row">
+              <span class="d3-tooltip-label">PUC Centers:</span>
+              <span class="d3-tooltip-value">${pucCenters}</span>
+            </div>
+          `);
       })
       .on("mousemove", function (event) {
         tooltip
-          .style("left", `${event.pageX + 10}px`)
-          .style("top", `${event.pageY + 10}px`);
+          .style("left", `${event.pageX + 15}px`)
+          .style("top", `${event.pageY + 15}px`);
       })
       .on("mouseout", function () {
         d3.select(this)
@@ -92,4 +100,4 @@ const IndiaMap = () => {
   );
 };
 
-export default IndiaMap;
+export default DadraMap;

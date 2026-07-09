@@ -108,27 +108,4 @@
 }
 
 /* Base mobile layout: Stacks everything in one column with gap */
-.custom-dashboard-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem; 
-}
-
-/* Desktop layout: The 6-row grid magic */
-@media (min-width: 992px) {
-  .custom-dashboard-grid {
-    grid-template-columns: 1fr 1fr; /* Two equal columns */
-    grid-template-rows: repeat(6, 1fr); /* Divide height into 6 equal rows */
-  }
-
-  /* Right column charts: each spans 2 rows */
-  .chart-1-area { grid-column: 2; grid-row: 1 / 3; transform: scale(0.95); transform-origin: center center; margin-bottom: 0; }
-  .chart-2-area { grid-column: 2; grid-row: 3 / 5; transform: scale(0.95); transform-origin: center center; margin-bottom: 0; }
-  .chart-3-area { grid-column: 2; grid-row: 5 / 7; transform: scale(0.95); transform-origin: center center; margin-bottom: 0; }
-
-  /* Left column map: starts at row 2 (mid of chart 1) and ends at row 6 (mid of chart 3) */
-  .map-area { 
-    grid-column: 1; 
-    grid-row: 2 / 6; 
-  }
-}
+/* Grid layout is now fully handled by Bootstrap (col-lg-6, row g-4) */

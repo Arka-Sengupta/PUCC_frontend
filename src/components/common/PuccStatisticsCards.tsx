@@ -1,4 +1,4 @@
-import { FiFileText, FiDollarSign, FiCheckCircle, FiAlertTriangle } from "react-icons/fi";
+import { FiFileText, FiCheckCircle, FiAlertTriangle } from "react-icons/fi";
 import "../../assets/styles/card.css";
 import React from 'react';
 
@@ -19,7 +19,7 @@ const data: CardData[] = [
   {
     title: "Revenue Collected",
     count: 494260820,
-    icon: <FiDollarSign />,
+    icon: "₹",
     colorClass: "icon-green",
   },
   {

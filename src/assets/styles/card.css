@@ -5,7 +5,11 @@
   overflow: hidden;
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  background: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #fecb3f,
+    #e9b013
+  );
   border: 1px solid rgba(226, 232, 240, 0.8);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
   display: flex;
@@ -48,7 +52,7 @@
   left: 0;
   height: 4px;
   width: 0%;
-  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  background: #5fa9a2;
   transition: width 0.4s ease;
 }
 .modern-card:hover::after {
