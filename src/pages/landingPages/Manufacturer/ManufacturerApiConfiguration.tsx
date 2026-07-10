@@ -8,8 +8,7 @@ const ManufacturerApiConfiguration = () => {
   const [machineType, setMachineType] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [config, setConfig] = useState<ApiConfiguration | null>(null);
-  
-  // Form State
+
   const [testUrl, setTestUrl] = useState("");
   const [productionUrl, setProductionUrl] = useState("");
   
@@ -32,7 +31,7 @@ const ManufacturerApiConfiguration = () => {
         setIsNew(false);
         setMessage(null);
       } else {
-        // No existing config found, allow creating a new one
+        
         setConfig(null);
         setTestUrl("");
         setProductionUrl("");

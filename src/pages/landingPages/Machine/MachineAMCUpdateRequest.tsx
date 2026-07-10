@@ -70,13 +70,13 @@ const MachineAMCUpdateRequest = () =>{
     }));}
     const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement   >) => {
             const file = event.target.files?.[0];
-            const maxSize = 200 * 1024; // 200KB in bytes
+            const maxSize = 200 * 1024; // 200kb   in bytes
     
             if (file) {
                 if (file.size > maxSize) {
                     alert("File size exceeds 200KB. Please upload a smaller document.");
-                    event.target.value = ""; // Clear UI input
-                    setformdata((prev) => ({ ...prev, document: null })); // Clear state
+                    event.target.value = ""; // clear ui input
+                    setformdata((prev) => ({ ...prev, document: null })); // clear     state
                 } else {
                     console.log("Valid file selected:", file.name);
                     setformdata((prev) => ({ ...prev, document: file }));
@@ -103,7 +103,7 @@ return(
                 <div className="fw-bold text-center">
                     <h4><strong>EDIT MACHINE AMC DETAILS</strong></h4>
                 </div>
-                    {/* ROW 1 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -122,7 +122,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 2 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -141,7 +141,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 3 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -160,7 +160,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 4 */}
+                    
                         <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -179,7 +179,7 @@ return(
                             </p>
                         </div>
                         </div>
-                        {/* ROW 5 */}
+                        
                         <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -190,7 +190,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 6*/}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -209,7 +209,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 7*/}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -228,7 +228,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 8 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -239,7 +239,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 9 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -258,7 +258,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 10 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -277,7 +277,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 11 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -296,7 +296,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 12 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -315,7 +315,7 @@ return(
                             </p>
                         </div>
                     </div>
-                    {/* ROW 13 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -338,7 +338,7 @@ return(
                         <h5 id="issuePUCcol">
                             <strong>AMC Details</strong>
                         </h5>
-                       {/* ROW 1 */}
+                       
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 align-items-center d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -367,7 +367,7 @@ return(
                             />
                         </div>
                     </div>
-                    {/* ROW 2 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -391,7 +391,7 @@ return(
                         </div>
                     </div>
                     </div>
-                    {/* Buttons */}
+                    
                     <div className="d-flex flex-row gap-3 justify-content-center">
                         <button className="btn btn-outline-secondary px-4" onClick={handleSave}>
                             Save

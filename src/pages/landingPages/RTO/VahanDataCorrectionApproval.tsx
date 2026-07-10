@@ -4,7 +4,6 @@ import VahanDataCorrectionApprovalService from "../../../services/menu/RTO/Vahan
 import { useEffect } from "react";
 import { getVahanDataCorrectionRecords, type VahanDataType } from "../../../services/menu/RTO/VahanDataCorrectionApprovalService";
 
-
 const VahanDataCorrectionApproval:React.FC = () =>{
     const [Data, setData] = useState<VahanDataType[]>([]);
     useEffect(() => {

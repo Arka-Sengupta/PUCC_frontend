@@ -5,8 +5,6 @@ import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 import { getReportData } from "../../../../services/menu/Reports/SiteVerificationReportPCBService";
 
-
-
 const SiteVerificationReportPCB = () => {
   const [historyData, sethistoryData] = useState<any[]>([]);
   useEffect(() => {
@@ -19,8 +17,7 @@ const SiteVerificationReportPCB = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
-  
-  // NEW STATE: Holds the currently displayed data
+
   const [filteredData, setFilteredData] = useState<any[]>([]);
   const [Data, setData] = useState<any[]>([]);
   useEffect(() => {
@@ -30,22 +27,21 @@ const SiteVerificationReportPCB = () => {
     });
   }, []);
 
-
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
   const firstRowIndex = lastRowIndex - rowsPerPage;
   
-  // Update rendering to use filteredData instead of historyData
+  // update   rendering     to use   filtereddata instead     of historydata
   const currentRows = filteredData.slice(firstRowIndex, lastRowIndex);
   const totalPage = Math.ceil(filteredData.length / rowsPerPage);
 
   const handleDetails = () =>{
-    // SiteVerificationReportPCBService(filteredData)
+    
   }
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      
       <div className="container mt-4">
         <div className="mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -109,12 +105,10 @@ const SiteVerificationReportPCB = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/*Export */}
+
               <div className="d-flex flex-row justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <div className="d-flex flex-row align-items-center">
@@ -134,8 +128,6 @@ const SiteVerificationReportPCB = () => {
                 </div>
               </div>
 
-
-              {/* Table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -176,7 +168,6 @@ const SiteVerificationReportPCB = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                     <Pagination

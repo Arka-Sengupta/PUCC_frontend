@@ -4,12 +4,50 @@ import IndiaGeoJson from "../../assets/geoJSONs/in.json";
 import type { FeatureCollection, Geometry, Feature } from "geojson";
 import "../../assets/styles/D3Styles.css";
 
-// Interface for mock data matching India's state names
 interface StateData {
   PucCenters:number
 }
 
-// Mock database mapped by state name
+// map exact geojson   state names to our dropdown keys
+const stateNameToKey: Record<string, string> = {
+  "Andhra Pradesh": "andhra_pradesh",
+  "Arunachal Pradesh": "arunachal_pradesh",
+  "Assam": "assam",
+  "Bihar": "bihar",
+  "Chhattisgarh": "chhattisgarh",
+  "Goa": "goa",
+  "Gujarat": "gujarat",
+  "Haryana": "haryana",
+  "Himachal Pradesh": "himachal_pradesh",
+  "Jharkhand": "jharkhand",
+  "Karnataka": "karnataka",
+  "Kerala": "kerala",
+  "Madhya Pradesh": "madhya_pradesh",
+  "Maharashtra": "maharashtra",
+  "Manipur": "manipur",
+  "Meghalaya": "meghalaya",
+  "Mizoram": "mizoram",
+  "Nagaland": "nagaland",
+  "Odisha": "odisha",
+  "Punjab": "punjab",
+  "Rajasthan": "rajasthan",
+  "Sikkim": "sikkim",
+  "Tamil Nadu": "tamil_nadu",
+  "Telangana": "telangana",
+  "Tripura": "tripura",
+  "Uttar Pradesh": "uttar_pradesh",
+  "Uttarakhand": "uttarakhand",
+  "West Bengal": "wb",
+  "Andaman and Nicobar": "andaman_nicobar",
+  "Chandigarh": "chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu": "dadra_nagar_daman_diu",
+  "Delhi": "delhi",
+  "Jammu and Kashmir": "jammu_kashmir",
+  "Ladakh": "ladakh",
+  "Lakshadweep": "lakshadweep",
+  "Puducherry": "puducherry"
+};
+
 const stateDetails: Record<string, StateData> = {
   "Andhra Pradesh": { "PucCenters": 2000 },
   "Arunachal Pradesh": { "PucCenters": 120 },
@@ -49,7 +87,11 @@ const stateDetails: Record<string, StateData> = {
   "Puducherry": { "PucCenters": 110 }
 };
 
-const IndiaMap = () => {
+interface IndiaMapProps {
+  onStateClick?: (stateKey: string) => void;
+}
+
+const IndiaMap: React.FC<IndiaMapProps> = ({ onStateClick }) => {
   const svgRef = useRef<SVGSVGElement>(null);
 
   const dimensions = {
@@ -93,6 +135,7 @@ const IndiaMap = () => {
       .attr("fill", "#F5F5DC")
       .attr("stroke", "#000000")
       .attr("stroke-width", 0.5)
+      .style("cursor", "pointer")
       .on("mouseover", function (event, d: any) {
         d3.select(this)
           .transition()
@@ -108,7 +151,10 @@ const IndiaMap = () => {
             <div class="d3-tooltip-header">${stateName}</div>
             <div class="d3-tooltip-row">
               <span class="d3-tooltip-label">PUC Centers:</span>
-              <span class="d3-tooltip-value">${details.PucCenters}</span>
+              <span class="d3-tooltip-value">${details?.PucCenters ?? 0}</span>
+            </div>
+            <div class="d3-tooltip-row" style="font-size: 0.8rem; margin-top: 4px; color: #666;">
+              <em>view details</em>
             </div>
           `);
       })
@@ -124,12 +170,22 @@ const IndiaMap = () => {
           .attr("fill", "#F5F5DC");
 
         tooltip.style("opacity", 0);
+      })
+      .on("click", function (event, d: any) {
+        const stateName = d.properties?.name;
+        if (stateName && onStateClick) {
+          const stateKey = stateNameToKey[stateName];
+          if (stateKey) {
+            onStateClick(stateKey);
+            tooltip.style("opacity", 0);
+          }
+        }
       });
 
     return () => {
       tooltip.remove();
     };
-  }, []);
+  }, [onStateClick]);
 
   return (
     <div className="w-100 h-100 d-flex justify-content-center align-items-center">

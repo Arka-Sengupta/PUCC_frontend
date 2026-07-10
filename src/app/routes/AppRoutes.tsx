@@ -184,7 +184,7 @@ const AppRoutes = () => {
       <Routes>
         <Route element={<PublicLayout />}>
           
-          {/*  PUBLIC ROUTES               */}
+          {/* public   routes */}
           <Route path="/" element={<HomePage />} />
           <Route path="/register-puc-center" element={<PucCenterRegisterPage />} />
           <Route path="/upload-docs" element={<DocumentUploadPage />} />
@@ -201,7 +201,7 @@ const AppRoutes = () => {
           <Route path="/contactus" element={<ContactPage />} />
           <Route path="/notification-forms" element={<NotificationPage />} />
 
-          {/* ADMIN ONLY ROUTES */}
+          {/* admin only   routes */}
           <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
             <Route path="/admin-dashboard/approve-users" element={<ApproveUserMenu />} />
@@ -249,7 +249,6 @@ const AppRoutes = () => {
             <Route path="/admin-dashboard/cancelled-pucc-center-report" element={<CanceledPucCenterReport/>} />
           </Route>
 
-          {/* CASHIER ONLY ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["CASHIER"]} />}>
             <Route path="/cashier-dashboard" element={<CashierDashboard />} />
             <Route path="/cashier-dashboard/fees-collect" element={<FeeCollectMenu />} />
@@ -266,7 +265,6 @@ const AppRoutes = () => {
             <Route path="/cashier-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReportCashier />} />
           </Route>
 
-          {/* PCB VERIFIER ONLY ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["PCB_VERIFIER"]} />}>
             <Route path="/pcb-verifier-dashboard" element={<PcbVerifierDashboard />} />
             <Route path="/pcb-verifier-dashboard/pcb-verification-status" element={<PcbVerificationStatus />} />
@@ -284,7 +282,6 @@ const AppRoutes = () => {
             <Route path="/pcb-verifier-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReportPCB/>} />
           </Route>
 
-          {/* SITE VERIFIER ONLY ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["SITE_VERIFIER"]} />}>
             <Route path="/site-verifier-dashboard" element={<SiteVerifierDashboard />} />
             <Route path="/site-verifier-dashboard/site-inspection" element={<SiteInspectionMenu />} />
@@ -303,7 +300,6 @@ const AppRoutes = () => {
             <Route path="/site-verifier-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReportSiteVerifier />} />
           </Route>
 
-          {/* PUC CENTER USER ONLY ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["PUC_CENTER_USER"]} />}>
             <Route path="/pucc-dashboard" element={<PuccDashboard />} />
             <Route path="/pucc-dashboard/issue-puc" element={<IssuePuc />} />
@@ -339,7 +335,6 @@ const AppRoutes = () => {
             <Route path="pucc-dashboard/pollution-center-performance-report" element={<PollutionCenterSummaryReport/>}/>
           </Route>
 
-          {/* PORTAL ADMIN ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["PORTAL_ADMIN"]}/>}>
             <Route path="/portal-admin-dashboard" element={<PortalAdminDashboard/>}/>
             <Route path="/portal-admin-dashboard/pucc-certificates-issued" element={<IssuedPUCCCertificates/>}/>
@@ -349,7 +344,6 @@ const AppRoutes = () => {
             <Route path="/portal-admin-dashboard/audit-trail" element={<AuditTrail/>}/>
           </Route>
 
-          {/* PCB USER ROUTES */}
           <Route element={<ProtectedRoute allowedRoles={["PCB_USER"]}/>}>
             <Route path="/pcb-user-dashboard" element={<PcbUserDashboard/>}/>
             <Route path="/pcb-user-dashboard/create-user" element={<CreateUserPage/>}/>
@@ -374,13 +368,12 @@ const AppRoutes = () => {
             <Route path="/pcb-user-dashboard/aets-details-report" element={<AETSDetailsReport/>}/>
             <Route path="/pcb-user-dashboard/certificate-issue-exempted" element={<CertificateIssueExemptedVehicle/>}/>
 
-            {/* Machine Routes */}
+            {/* machine   routes */}
             <Route path="/pcb-user-dashboard/machine/amc-oem" element={<MachineAmcOEM/>}/>
             <Route path="/pcb-user-dashboard/machine/calibration" element={<MachineCalibration/>}/>
             <Route path="/pcb-user-dashboard/machine/calibration-oem" element={<MachineCalibrationOEM/>}/>
             <Route path="/pcb-user-dashboard/machine/calibration-approve-pcb" element={<MachineCalibrationApprovePCB/>}/>
 
-            {/* Manufacturer Routes */}
             <Route path="/pcb-user-dashboard/manufacturer/approve-model" element={<ApproveManufacturerModelDtls/>}/>
             <Route path="/pcb-user-dashboard/manufacturer/create-model" element={<CreateManufacturedModel/>}/>
             <Route path="/pcb-user-dashboard/manufacturer/edit-model" element={<EditManufacturerModelDtls/>}/>

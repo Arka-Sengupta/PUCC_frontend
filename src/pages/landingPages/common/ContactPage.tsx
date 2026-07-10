@@ -5,7 +5,7 @@ const ContactPage = () => {
         <div id="card_comp" >
 
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '30px' }}>
-                {/* Envelope */}
+                
                 <div style={{ 
                     backgroundColor: '#ed6c24', 
                     borderRadius: '50%', 

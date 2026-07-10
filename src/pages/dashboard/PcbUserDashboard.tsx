@@ -63,7 +63,6 @@ const PcbUserDashboard = () => {
             role={userData.role}
           />
 
-          {/*FUTURE CONTENT*/}
         </>
       ) : (
         <div className="text-danger text-center">

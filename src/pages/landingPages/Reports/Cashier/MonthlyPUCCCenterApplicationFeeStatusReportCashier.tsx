@@ -5,10 +5,6 @@ import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 import { getReportData } from "../../../../services/menu/Reports/MonthlyPUCCCenterApplicationFeeStatusReportCashierService";
 
-// Updated Mock Data to match the new headers
-
-
-// Helper arrays for dropdowns
 const years = Array.from({ length: 2026 - 2010 + 1 }, (_, i) => 2010 + i);
 const months = [
   "January", "February", "March", "April", "May", "June", 
@@ -18,8 +14,7 @@ const statuses = ["ALL", "SUCCESS", "REJECT", "PENDING", "CANCEL"];
 
 const MonthlyPUCCAppFeeStatusReportCashier = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  
-  // NEW STATES: For the Select Dropdowns & Radios
+
   const [selectedYear, setSelectedYear] = useState("");
   const [selectedMonth, setSelectedMonth] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("ALL");
@@ -42,7 +37,6 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
     });
   }, []);
 
-
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
   const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -52,7 +46,6 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
 
   const inputStyle = { width: "250px" };
 
-  // HANDLER: Filter the data
   const handleGetDetails = () => {
     if (!selectedYear || !selectedMonth) {
         alert("Please select both Year and Month.");
@@ -73,7 +66,6 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
     setCurrentPage(1);
   };
 
-  // HANDLER: Reset the filters
   const handleReset = () => {
     setSelectedYear("");
     setSelectedMonth("");
@@ -85,7 +77,7 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      {/* header     & search   card */}
       <div className="container mt-4">
         <div className=" mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -96,8 +88,7 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
         <div className="row justify-content-center">
           <div className="col-md-11">
             <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
-                
-                {/* ROW 1: 3 Select Dropdowns */}
+
                 <div className="d-flex flex-row justify-content-center flex-wrap gap-4 mb-4">
                     <div className="d-flex flex-column align-items-start">
                         <label className="fw-medium mb-2">Year <span className="text-danger">*</span></label>
@@ -144,7 +135,6 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
                     </div>
                 </div>
 
-                {/* ROW 2: 3 Radio Buttons */}
                 <div className="d-flex flex-row justify-content-center align-items-center mb-4">
                     <div className="form-check form-check-inline mx-3">
                         <input
@@ -190,7 +180,6 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
                     </div>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="d-flex flex-row justify-content-center align-items-center gap-3 mt-3">
                     <button className="btn btn-outline-secondary" type="button" onClick={handleGetDetails}>Get Details</button>
                     <button className="btn btn-outline-secondary" type="button" onClick={handleReset}>Reset</button>
@@ -201,12 +190,10 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/*PDF Export */}
+
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <span className="fw-semibold me-3">Export to pdf</span>
@@ -221,7 +208,6 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
                 </div>
               </div>
 
-              {/* Table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -270,7 +256,6 @@ const MonthlyPUCCAppFeeStatusReportCashier = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                     <Pagination

@@ -51,18 +51,15 @@ const PuccMenuBar = ({ role, onLogout }: Props) => {
 const handleMouseLeave = () => {
   hideTimeoutRef.current = setTimeout(() => {
     setOpenDropdown(null);
-  }, 200); // Gives time to cross the gap
+  }, 200); 
 };
 
-
-  // One ref per named dropdown button
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const toggleDropdown = (name: string) => {
     setOpenDropdown((prev) => (prev === name ? null : name));
   };
 
-// Close on outside click or link click, and on scroll
   useEffect(() => {
     const handleInteraction = (e: Event) => {
       const target = e.target as HTMLElement;
@@ -78,18 +75,16 @@ const handleMouseLeave = () => {
 
     const handleScroll = (e: Event) => {
       const target = e.target as HTMLElement;
-      
-      // Prevent closing if the user is scrolling INSIDE the dropdown menu itself
+
       if (target && target.classList && target.classList.contains("modern-dropdown")) {
         return;
       }
-      
-      // Otherwise, close the dropdown
+
       setOpenDropdown(null);
     };
 
     document.addEventListener("click", handleInteraction);
-    // 'true' uses the capture phase, which is required to catch element-level scrolling
+    
     window.addEventListener("scroll", handleScroll, true);
 
     return () => {
@@ -98,8 +93,6 @@ const handleMouseLeave = () => {
     };
   }, []);
 
-  // Returns inline style that positions the dropdown with position:fixed
-  // anchored below its trigger button (escapes overflow:auto parent).
   const menuStyle = useCallback(
   (name: string): CSSProperties => {
     if (openDropdown !== name) return {};
@@ -121,10 +114,9 @@ const handleMouseLeave = () => {
   return (
     <div className="pucc-menubar text-white p-2">
       <div className="container-fluid d-flex justify-content-between align-items-center">
-        {/* LEFT MENU */}
+        
         <ul className="nav pucc-menu gap-3 flex-nowrap scrollable-navbar">
 
-          {/* ==================== ADMIN ==================== */}
           {role === "ADMIN" && (
             <>
               <li>
@@ -193,7 +185,6 @@ const handleMouseLeave = () => {
                 </Link>
               </li>
 
-              {/* ADMIN: PUC Center Renew */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-renew")}
@@ -220,7 +211,6 @@ const handleMouseLeave = () => {
                 </ul>
               </li>
 
-              {/* ADMIN: Transfer of Ownership */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-transfer")}
@@ -258,7 +248,6 @@ const handleMouseLeave = () => {
                 </Link>
               </li>
 
-              {/* ADMIN: Reports */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-reports")}
@@ -304,7 +293,6 @@ const handleMouseLeave = () => {
                 </ul>
               </li>
 
-              {/* ADMIN: Edit Profile */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("admin-editprofile")}
@@ -346,7 +334,6 @@ const handleMouseLeave = () => {
             </>
           )}
 
-          {/* ==================== PCB VERIFIER ==================== */}
           {role === "PCB_VERIFIER" && (
             <>
               <li>
@@ -409,7 +396,6 @@ const handleMouseLeave = () => {
             </>
           )}
 
-          {/* ==================== SITE VERIFIER ==================== */}
           {role === "SITE_VERIFIER" && (
             <>
               <li>
@@ -477,7 +463,6 @@ const handleMouseLeave = () => {
             </>
           )}
 
-          {/* ==================== CASHIER ==================== */}
           {role === "CASHIER" && (
             <>
               <li className="nav-item menu-heading">
@@ -535,7 +520,6 @@ const handleMouseLeave = () => {
             </>
           )}
 
-          {/* ==================== PUC CENTER USER ==================== */}
           {role === "PUC_CENTER_USER" && (
             <>
               <li>
@@ -544,7 +528,6 @@ const handleMouseLeave = () => {
                 </Link>
               </li>
 
-              {/* PUCC Center */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-center")}
@@ -580,7 +563,6 @@ const handleMouseLeave = () => {
                 </Link>
               </li>
 
-              {/* Transfer of Ownership */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-transfer")}
@@ -605,7 +587,6 @@ const handleMouseLeave = () => {
                 </ul>
               </li>
 
-              {/* Work Place Change */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-workplace")}
@@ -631,7 +612,6 @@ const handleMouseLeave = () => {
                 </ul>
               </li>
 
-              {/* Machine Details */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-machine")}
@@ -656,7 +636,6 @@ const handleMouseLeave = () => {
                 </ul>
               </li>
 
-              {/* Reports */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-reports")}
@@ -689,7 +668,6 @@ const handleMouseLeave = () => {
                 </ul>
               </li>
 
-              {/* Profile */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-profile")}
@@ -714,7 +692,6 @@ const handleMouseLeave = () => {
                 </ul>
               </li>
 
-              {/* Other */}
               <li 
                 className="nav-item menu-heading dropdown"
                 onMouseEnter={() => setOpenDropdown("pucc-other")}
@@ -753,7 +730,6 @@ const handleMouseLeave = () => {
             </>
           )}
 
-          {/* =================PORTAL ADMIN=============== */}
           {role==="PORTAL_ADMIN" &&(
             <>
               <li>
@@ -965,7 +941,6 @@ const handleMouseLeave = () => {
           )}
         </ul>
 
-        {/* RIGHT SIDE */}
         <div className="d-flex align-items-center gap-3 flex-shrink-0 ms-3">
           <span>Welcome {username}</span>
           <button

@@ -13,7 +13,6 @@ const ApproveNewMachine: React.FC = () => {
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<MachineApprovalRecord | null>(null);
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -29,13 +28,13 @@ const ApproveNewMachine: React.FC = () => {
 }
     return (
         <div className="container mt-4" id="card_comp">
-            {/* Header */}
+            
             <h4 id="issuePUCcol">
                 <strong>Approve New Machine</strong>
             </h4>
             
             <div className="bg-white p-4 rounded-bottom shadow-sm border mb-4">
-                {/* Approval Status Filter */}
+                
                 <div className="row mb-4">
                     <div className="col-md-12">
                         <label className="form-label mb-1">PUC User Approval Status</label>
@@ -48,8 +47,7 @@ const ApproveNewMachine: React.FC = () => {
                 </div>
 
                 <div className="p-0 border">
-                    {/* Table Header / Banner */}
-        
+
                     <div className="table-responsive">
                         <table className="table table-bordered align-middle text-start mb-0">
                             <thead className="align-middle">
@@ -92,10 +90,9 @@ const ApproveNewMachine: React.FC = () => {
                             </tbody>
                         </table>
                     </div>
-                    
-    
+
                 </div>
-                {/*  Pagination */}
+                
                     {totalPage > 0 && (
                         <div className="d-flex justify-content-center mt-4">
                             <Pagination
@@ -107,7 +104,7 @@ const ApproveNewMachine: React.FC = () => {
                     )}
             </div>
 
-            {/* MODAL */}
+            {/* modal */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -119,7 +116,7 @@ const ApproveNewMachine: React.FC = () => {
                         style={{ width: "95%", maxWidth: "800px", maxHeight: "95vh", overflowY: "auto", borderRadius: "0" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header d-flex justify-content-between align-items-center py-2 rounded-0">
                             <strong className="fs-6 fw-normal">{selectedRecord.PuccCentreName}</strong>
                             <button
@@ -130,7 +127,6 @@ const ApproveNewMachine: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* Modal Body */}
                         <div className="card-body p-2 border-top-0 border-bottom-0">
                             <table className="table table-bordered bg-white mb-0 text-start align-middle" style={{ fontSize: "0.95rem" }}>
                                 <tbody>
@@ -152,8 +148,7 @@ const ApproveNewMachine: React.FC = () => {
                                         <th className="fw-normal ps-2">User Name</th>
                                         <td colSpan={2}>{selectedRecord.UserName}</td>
                                     </tr>
-                                    
-                                    {/* Address Section */}
+
                                     <tr>
                                         <th colSpan={6} className="bg-secondary text-white text-center py-1 fw-normal fs-6">Address</th>
                                     </tr>
@@ -166,7 +161,7 @@ const ApproveNewMachine: React.FC = () => {
                                         <td>{selectedRecord.PinCode}</td>
                                     </tr>
 
-                                    {/* Contact Section */}
+                                    {/* contact section */}
                                     <tr>
                                         <th colSpan={6} className="bg-secondary text-white text-center py-1 fw-normal fs-6">Contact Details</th>
                                     </tr>
@@ -177,7 +172,6 @@ const ApproveNewMachine: React.FC = () => {
                                         <td colSpan={2}>{selectedRecord.EmailId}</td>
                                     </tr>
 
-                                    {/* Verification Remark */}
                                     <tr>
                                         <th colSpan={2} className="fw-bold fs-5 ps-2 py-3 align-middle">Site Verification Remark</th>
                                         <td colSpan={4} className="align-middle fs-5 font-monospace">

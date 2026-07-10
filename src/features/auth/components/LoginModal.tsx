@@ -1,7 +1,6 @@
-// import { useState } from "react";
+
 
 const LoginModal = () => {
-//   const [username, setUsername] = useState("");
 
   return (
     <div>

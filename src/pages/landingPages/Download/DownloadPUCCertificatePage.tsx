@@ -1,4 +1,4 @@
-import { downloadCenterCertificateDetails,downloadCenterCertificate } from "../../../services/menu/Download/downloadCertificateService";
+import { downloadCenterCertificateDetails,downloadCenterCertificate } from "../../../services/menu/Download/DownloadCertificateService";
 const DownloadPUCCertificatePage = () =>{
   const certificateDtls = downloadCenterCertificateDetails();
   const downloadHandler = () =>{

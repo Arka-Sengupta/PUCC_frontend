@@ -54,7 +54,7 @@ interface ErrorType {
 }
 
 const PucCenterRegister: React.FC = () => {
-  // Step Management State
+  
   const [currentStep, setCurrentStep] = useState<number>(1);
   const totalSteps = 6;
   const stepTitles = [
@@ -250,8 +250,6 @@ const PucCenterRegister: React.FC = () => {
     }));
   };
 
-  // ─── Validation Helpers ───────────────────────────────────────────────────
-
   const validateField = (name: string, value: string): string => {
     switch (name) {
       case "state":
@@ -384,7 +382,7 @@ const PucCenterRegister: React.FC = () => {
         newErrors[name] = err;
         isValid = false;
       } else {
-        newErrors[name] = ""; // Clear existing error if now valid
+        newErrors[name] = ""; 
       }
     };
 
@@ -405,7 +403,7 @@ const PucCenterRegister: React.FC = () => {
       check("latitude");
       check("longitude");
     } else if (step === 4) {
-      // Machine section validation
+      
       const newMachineErrors: ErrorType = {};
       if (!machineForm.machine_type) {
         newMachineErrors.machine_type = "Please select a machine type.";
@@ -450,7 +448,7 @@ const PucCenterRegister: React.FC = () => {
       }
       setMachineErrors(newMachineErrors);
     } else if (step === 5) {
-      // Payment (Assuming always valid as per original code constraints)
+      
       isValid = true;
     } else if (step === 6) {
       check("user_name");
@@ -477,7 +475,6 @@ const PucCenterRegister: React.FC = () => {
     }));
   };
 
-  // Step Navigation Handlers
   const handleNext = () => {
     if (validateStep(currentStep)) {
       setCurrentStep((prev) => prev + 1);
@@ -492,13 +489,11 @@ const PucCenterRegister: React.FC = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Handle final tab submission
   const handleSubmit = async (
     e: React.MouseEvent<HTMLButtonElement>
   ): Promise<void> => {
     e.preventDefault();
 
-    // 1. Validate step 6 inputs (Username, Password, Captcha)
     const isStep6Valid = validateStep(6);
     
     let isCaptchaValid = true;
@@ -584,7 +579,7 @@ const PucCenterRegister: React.FC = () => {
     setErrors({});
     setMachineErrors({});
     setSuccessMsg("");
-    setCurrentStep(1); // Reset to first step
+    setCurrentStep(1); 
   };
 
   const refreshString = (): void => {
@@ -630,9 +625,8 @@ const PucCenterRegister: React.FC = () => {
         })}
       </div> */}
 
-      {/* VISUAL PROGRESS TRACKER */}
       <div className="position-relative mb-5 mt-5 d-none d-md-block" style={{ padding: "0 20px" }}>
-        {/* Background Line (Gray) */}
+        
         <div
           style={{
             position: "absolute",
@@ -646,7 +640,6 @@ const PucCenterRegister: React.FC = () => {
           }}
         ></div>
 
-        {/* Foreground Line (Colored Progress) */}
         <div
           style={{
             position: "absolute",
@@ -662,12 +655,10 @@ const PucCenterRegister: React.FC = () => {
           }}
         ></div>
 
-        {/* Steps */}
         <div className="d-flex justify-content-between position-relative" style={{ zIndex: 2 }}>
           {stepTitles.map((title, index) => {
             const stepNum = index + 1;
-            
-            // Default: Pending (Upcoming steps)
+
             let ui = { 
                 bg: "bg-white text-secondary", 
                 border: "border-secondary", 
@@ -678,7 +669,7 @@ const PucCenterRegister: React.FC = () => {
             };
             
             if (stepNum < currentStep) {
-                // Completed Steps
+                
                 ui = { 
                     bg: "bg-success text-white", 
                     border: "border-success", 
@@ -688,20 +679,20 @@ const PucCenterRegister: React.FC = () => {
                     shadow: "0 0 10px rgba(25, 135, 84, 0.3)"
                 };
             } else if (stepNum === currentStep) {
-                // Active/Current Step
+                
                 ui = { 
                     bg: "bg-primary text-white", 
                     border: "border-primary", 
                     text: "text-primary", 
-                    icon: <span>{stepNum}</span>, // Show the step number instead of an icon
+                    icon: <span>{stepNum}</span>, 
                     status: "IN PROGRESS",
-                    shadow: "0 0 0 5px rgba(13, 110, 253, 0.25)" // Soft blue halo effect
+                    shadow: "0 0 0 5px rgba(13, 110, 253, 0.25)" 
                 }; 
             }
 
             return (
               <div key={index} className="d-flex flex-column align-items-center" style={{ width: "16.66%" }}>
-                {/* Step Circle */}
+                
                 <div
                   className={`rounded-circle d-flex align-items-center justify-content-center border border-2 ${ui.border} ${ui.bg}`}
                   style={{ 
@@ -716,8 +707,7 @@ const PucCenterRegister: React.FC = () => {
                 >
                   {ui.icon}
                 </div>
-                
-                {/* Stage Label */}
+
                 <div 
                   className={`mt-2 text-wrap text-center ${stepNum === currentStep ? "text-dark" : "text-muted"}`} 
                   style={{ fontSize: "0.85rem", fontWeight: stepNum === currentStep ? "700" : "500" }}
@@ -725,7 +715,7 @@ const PucCenterRegister: React.FC = () => {
                   {title}
                 </div>
                 
-                {/* Status Text */}
+                {/* status text */}
                 <div className={`mt-1 fw-bold ${ui.text}`} style={{ fontSize: "0.7rem", letterSpacing: "0.5px" }}>
                   {ui.status}
                 </div>
@@ -747,9 +737,9 @@ const PucCenterRegister: React.FC = () => {
       )}
 
       <form>
-        {/* ================================================= */}
-        {/* STEP 1: Center Details                            */}
-        {/* ================================================= */}
+        
+        {/* step   1:   center   details */}
+        
         {currentStep === 1 && (
           <div className="form-section mb-4">
             <div className="section-title mb-3">
@@ -866,9 +856,6 @@ const PucCenterRegister: React.FC = () => {
           </div>
         )}
 
-        {/* ================================================= */}
-        {/* STEP 2: Authorized Person Contact Details         */}
-        {/* ================================================= */}
         {currentStep === 2 && (
           <div className="form-section mb-4">
             <div className="section-title mb-3">
@@ -939,9 +926,6 @@ const PucCenterRegister: React.FC = () => {
           </div>
         )}
 
-        {/* ================================================= */}
-        {/* STEP 3: PUC Center Address                        */}
-        {/* ================================================= */}
         {currentStep === 3 && (
           <div className="form-section mb-4">
             <div className="section-title mb-3">
@@ -1042,8 +1026,6 @@ const PucCenterRegister: React.FC = () => {
           </div>
         )}
 
-        {/* ================================================= */}
-        {/* STEP 4: Machine Details                           */}
         {/* ================================================= */}
         {currentStep === 4 && (
           <div className="form-section mb-4">
@@ -1240,9 +1222,6 @@ const PucCenterRegister: React.FC = () => {
           </div>
         )}
 
-        {/* ================================================= */}
-        {/* STEP 5: Payment Details                           */}
-        {/* ================================================= */}
         {currentStep === 5 && (
           <div className="form-section mb-4">
             <div className="section-title mb-3">
@@ -1317,9 +1296,6 @@ const PucCenterRegister: React.FC = () => {
           </div>
         )}
 
-        {/* ================================================= */}
-        {/* STEP 6: Login Credentials                         */}
-        {/* ================================================= */}
         {currentStep === 6 && (
           <div className="form-section mb-4">
             <div className="section-title mb-3">
@@ -1408,7 +1384,6 @@ const PucCenterRegister: React.FC = () => {
           </div>
         )}
 
-        {/* BUTTON BAR */}
         <div className="text-center mb-5 mt-4 pt-3 border-top">
           {currentStep > 1 && (
             <button className="btn btn-secondary me-3" type="button" onClick={handlePrev}>

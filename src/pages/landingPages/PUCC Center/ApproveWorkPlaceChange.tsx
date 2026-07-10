@@ -16,7 +16,6 @@ const ApproveWorkChange: React.FC = () => {
     const [surrenderPucUserRemark, setsurrenderPucUserRemark] = useState<string>("");
     const [surrenderPucCenterSiteVerifierRemark, setsurrenderPucCenterSiteVerifierRemark] = useState<string>("");
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -77,7 +76,7 @@ const ApproveWorkChange: React.FC = () => {
                                             <td>{row.RequestDate}</td>
                                             <td>{row.PuccApprovalStatus}</td>
                                             <td className="text-center">
-                                                {/* Replaced bottom "View" button with an action column button */}
+                                                
                                                 <button 
                                                     className="btn btn-sm btn-outline-secondary text-nowrap"
                                                     onClick={() => setSelectedRecord(row)}
@@ -108,7 +107,6 @@ const ApproveWorkChange: React.FC = () => {
                 </div>
             </div>
 
-            {/* DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -120,7 +118,7 @@ const ApproveWorkChange: React.FC = () => {
                         style={{ width: "95%", maxWidth: "1100px", maxHeight: "95vh", overflowY: "auto", borderRadius: "8px" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header  d-flex justify-content-between align-items-center">
                             <strong className="fs-5">{selectedRecord.ApplicationNumber}</strong>
                             <button
@@ -129,13 +127,12 @@ const ApproveWorkChange: React.FC = () => {
                             >close</button>
                         </div>
 
-                        {/* Modal Body */}
                         <div className="card-body p-3">
                             <div className="table-responsive">
-                                {/* 6-column grid table to accommodate Address row and dense pairs */}
+                                
                                 <table className="table table-bordered table-sm align-middle text-start mb-0" style={{ fontSize: "0.95rem" }}>
                                     <tbody>
-                                        {/* Basic Info */}
+                                        
                                         <tr>
                                             <th colSpan={2} className="bg-light" style={{width: '33%'}}>PUC Application Id</th>
                                             <td colSpan={2} style={{width: '33%'}}>{selectedRecord.ApplicationNumber}</td>
@@ -147,7 +144,6 @@ const ApproveWorkChange: React.FC = () => {
                                             <td colSpan={4}>{selectedRecord.PucCentreName}</td>
                                         </tr>
 
-                                        {/* Existing PUC Center Details*/}
                                         <tr>
                                             <th colSpan={8} className="bg-secondary text-white text-center py-2">Existing PUC Center Details</th>
                                         </tr>
@@ -159,7 +155,7 @@ const ApproveWorkChange: React.FC = () => {
                                             <th className="bg-light">PIN Code</th>
                                             <td>{selectedRecord.OldAddress.pin}</td>
                                         </tr>
-                                        {/* Permanent Address Details */}
+                                        
                                         <tr>
                                             <th colSpan={8} className="bg-secondary text-white text-center py-2">Permanent Address</th>
                                         </tr>
@@ -172,7 +168,6 @@ const ApproveWorkChange: React.FC = () => {
                                             <td>{selectedRecord.OldAddress.pin}</td>
                                         </tr>
 
-                                        {/* Contact Details */}
                                         <tr>
                                             <th colSpan={8} className="bg-secondary text-white text-center py-2">Contact Details</th>
                                         </tr>
@@ -183,7 +178,6 @@ const ApproveWorkChange: React.FC = () => {
                                             <td>{selectedRecord.email}</td>
                                         </tr>
 
-                                        {/* New PUC Center Details */}
                                         <tr>
                                             <th colSpan={8} className="bg-secondary text-white text-center py-2">New PUCC Center Address</th>
                                         </tr>
@@ -200,7 +194,6 @@ const ApproveWorkChange: React.FC = () => {
                                             <td style={{width: '16.6%'}}>{selectedRecord.district}</td>
                                         </tr>
 
-                                        {/* Remarks */}
                                         <tr>
                                             <th colSpan={2} className="bg-light text-center py-4">Work Place Change Address Remark by PUC User</th>
                                             <td colSpan={8} className="p-2">
@@ -244,7 +237,7 @@ const ApproveWorkChange: React.FC = () => {
                                 </table>
                             </div>
 
-                            {/* Actions */}
+                            {/* actions */}
                             <div className="d-flex justify-content-center gap-3 mt-4 mb-2">
                                 <button className="btn btn-outline-secondary btn-sm"
                                 onClick={()=>handleAction()}>

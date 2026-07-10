@@ -1,0 +1,62 @@
+.chatbot-container{
+    position: fixed;
+    right: 0;
+    top: 86%;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    z-index: 9999;
+    border: none;
+    background-color: transparent;
+    border-radius: 100%;
+    transform: translateX(-10%);
+}
+
+.custom-chat-button {
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #47817b, #264542);
+  color: #fff;
+
+  font-size: 1.5rem;
+
+  box-shadow:
+    0 8px 24px rgba(72, 128, 123, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.15);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.custom-chat-button:hover {
+  transform: translateY(-4px) scale(1.08);
+
+  background: linear-gradient(135deg, #78cec6, #47817b);
+
+  box-shadow:
+    0 14px 30px rgba(72, 128, 123, 0.45),
+    0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.custom-chat-button:active {
+  transform: scale(0.95);
+}
+
+.custom-chat-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(95, 169, 162, 0.35),
+    0 10px 24px rgba(72, 128, 123, 0.4);
+}

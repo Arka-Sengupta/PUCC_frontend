@@ -58,7 +58,6 @@ const ImportantLinks = () => {
 
         <div className="marquee-content">
 
-          {/* ORIGINAL */}
           {links.map((item, index) => (
             <a
               key={index}
@@ -74,7 +73,6 @@ const ImportantLinks = () => {
             </a>
           ))}
 
-          {/* DUPLICATE FOR SMOOTH LOOP */}
           {links.map((item, index) => (
             <a
               key={`duplicate-${index}`}

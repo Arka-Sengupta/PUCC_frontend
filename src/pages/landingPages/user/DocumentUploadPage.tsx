@@ -37,9 +37,6 @@ const UploadDocumentsComponent: React.FC = () => {
   const [errors, setErrors] = useState<ErrorState>({});
   const fileInputRefs = useRef<HTMLInputElement[]>([]);
 
-  // =========================
-  // FILE HEADER VALIDATION (Magic Numbers)
-  // =========================
   const validateFileSignature = (file: File): Promise<boolean> => {
     return new Promise((resolve) => {
       const reader = new FileReader();
@@ -52,45 +49,36 @@ const UploadDocumentsComponent: React.FC = () => {
           }
           const hex = header.toUpperCase();
 
-          // 1. PDF: Starts with %PDF (25 50 44 46)
           if (hex.startsWith("25504446")) return resolve(true);
 
-          // 2. JPEG/JPG: Starts with FF D8 FF
           if (hex.startsWith("FFD8FF")) return resolve(true);
 
-          // 3. PNG: Starts with 89 50 4E 47 (‰PNG)
           if (hex.startsWith("89504E47")) return resolve(true);
 
-          // 4. WEBP: Starts with RIFF (52 49 46 46), bytes 8-11 are WEBP (57 45 42 50)
+          // 4. webp: starts with riff (52 49     46     46), bytes     8-11 are   webp (57 45 42 50)
           if (hex.startsWith("52494646") && hex.substring(16, 24) === "57454250") {
             return resolve(true);
           }
 
-          resolve(false); // Fails validation if it doesn't match any allowed format
+          resolve(false); 
         }
       };
       
       reader.onerror = () => resolve(false);
-      
-      // We only need the first 12 bytes to determine JPG, PNG, WEBP, and PDF
+
       reader.readAsArrayBuffer(file.slice(0, 12)); 
     });
   };
-
-  // =========================
-  // FILE CHANGE HANDLER
-  // =========================
 
   const handleFileChange = async (docName: string, file: File | null): Promise<void> => {
     if (!file) return;
 
     let errorMsg = "";
 
-    // 1. Check Size
     if (file.size > MAX_FILE_SIZE) {
       errorMsg = "File size must be less than 200KB";
     } else {
-      // 2. Check File Signature (Headers)
+      // 2. check     file   signature   (headers)
       const isValidFormat = await validateFileSignature(file);
       if (!isValidFormat) {
         errorMsg = "Only PNG, JPG, JPEG, WEBP and PDF files are allowed.";
@@ -121,10 +109,6 @@ const UploadDocumentsComponent: React.FC = () => {
       [docName]: file,
     }));
   };
-
-  // =========================
-  // SUBMIT
-  // =========================
 
   const handleSubmit = async (
     e: React.MouseEvent<HTMLButtonElement>
@@ -189,10 +173,6 @@ const UploadDocumentsComponent: React.FC = () => {
     }
   };
 
-  // =========================
-  // RESET
-  // =========================
-
   const handleReset = (): void => {
     setApplicationId("");
     setDocuments({});
@@ -209,7 +189,7 @@ const UploadDocumentsComponent: React.FC = () => {
     <div className="upload-page">
       <div className="container py-4">
         <div className="upload-card">
-          {/* HEADER */}
+          
           <div className="text-center mb-4">
             <h2 className="upload-title">Upload Documents</h2>
             <p className="upload-subtitle">
@@ -217,7 +197,6 @@ const UploadDocumentsComponent: React.FC = () => {
             </p>
           </div>
 
-          {/* APPLICATION ID */}
           <div className="form-section">
             <div className="row justify-content-center">
               <div className="col-md-6">
@@ -245,7 +224,6 @@ const UploadDocumentsComponent: React.FC = () => {
             </div>
           </div>
 
-          {/* DOCUMENT SECTION */}
           <div className="form-section mt-4">
             <div className="section-title">Document Upload Section</div>
 
@@ -301,7 +279,6 @@ const UploadDocumentsComponent: React.FC = () => {
             </div>
           </div>
 
-          {/* BUTTONS */}
           <div className="text-center mt-5">
             <button
               type="button"

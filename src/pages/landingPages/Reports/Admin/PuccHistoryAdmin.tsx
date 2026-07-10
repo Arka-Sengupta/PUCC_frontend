@@ -5,8 +5,6 @@ import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 import { getReportData } from "../../../../services/menu/Reports/PuccHistoryAdminService";
 
-
-
 const PuccHistoryAdmin = () => {
   const [filteredData, setFilteredData] = useState<any[]>([]);
   const [historyData, sethistoryData] = useState<any[]>([]);
@@ -38,7 +36,7 @@ const PuccHistoryAdmin = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      
       <div className="container mt-4">
         <div className="mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -77,12 +75,10 @@ const PuccHistoryAdmin = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/*PDF Export */}
+
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <span className="fw-semibold me-3">Export to pdf</span>
@@ -97,7 +93,7 @@ const PuccHistoryAdmin = () => {
                 </div>
               </div>
 
-              {/* Table */}
+              {/* table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center">
                   <thead className="table-light align-middle">
@@ -146,7 +142,6 @@ const PuccHistoryAdmin = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               <div className="d-flex justify-content-center mt-3">
                  <Pagination
                     currentPage={currentPage}

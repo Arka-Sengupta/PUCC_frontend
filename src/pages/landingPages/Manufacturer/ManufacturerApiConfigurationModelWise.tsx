@@ -9,8 +9,7 @@ const ManufacturerApiConfigurationModelWise = () => {
   const [companyName, setCompanyName] = useState("");
   const [modelName, setModelName] = useState("");
   const [config, setConfig] = useState<ApiConfigurationModelWise | null>(null);
-  
-  // Form State
+
   const [testUrl, setTestUrl] = useState("");
   const [productionUrl, setProductionUrl] = useState("");
   

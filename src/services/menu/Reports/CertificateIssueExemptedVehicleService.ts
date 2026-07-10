@@ -2,12 +2,11 @@ export const fetchVehicleDetails = async (regnNo: string): Promise<any> => {
 
   await new Promise((resolve) => setTimeout(resolve, 500));
 
-
   if (!regnNo || regnNo.length < 5) {
     return null;
   }
 
-  // Mock data response
+  // mock data response
   return {
     stateName: "Maharashtra",
     regnNo: regnNo.toUpperCase(),

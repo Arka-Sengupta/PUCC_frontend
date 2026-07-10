@@ -31,11 +31,11 @@ const [formData, setFormData] = useState({
 }); 
 const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
   const { name, value } = e.target;
-  setFormData((prev) => ({ //updating data of form
+  setFormData((prev) => ({ 
     ...prev,
     [name]: value,
   }));
-  // validation
+  
   if (!value) {
     setErrors((prev) => ({
       ...prev,
@@ -52,7 +52,7 @@ const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
 return (
 <div className="section-body">
 
-  {/*CARD */}
+  {/* card */}
   <div id="card_comp" className="container mt-4">
     <div className="container mt-4 text-center">
       <h4 className="mb-4" id="issuePUCcol">
@@ -62,15 +62,10 @@ return (
   <div className="row justify-content-center mt-4">
     <div className="col-md-8">
 
-      
-
       <div className="bg-white p-4 rounded-3 shadow-sm border">
-
-        
 
         <div className="row">
 
-          {/* State */}
           <div className="col-md-6">
             <label className="fw-medium">
               State <span className="text-danger">*</span>
@@ -98,7 +93,6 @@ return (
             )}
           </div>
 
-          {/* Office */}
           <div className="col-md-6">
             <label className="fw-medium">
               Select Office <span className="text-danger">*</span>
@@ -129,7 +123,6 @@ return (
     </div>
   </div>
 
-  {/*PDF LIST DOWNLOAD */}
   <div className="row justify-content-center mt-4">
     <div className="col-md-8 d-flex justify-content-between align-items-center p-3 border rounded bg-white shadow-sm">
 
@@ -145,16 +138,15 @@ return (
 
     </div>
   </div>
-{/*TABLE SECTION */}
+
 <div className="row justify-content-center mt-4">
   <div className="col-md-8">
 
     <div className="bg-white p-4 rounded-3 shadow-sm border">
 
-      {/* Title */}
+      {/* title */}
       <h5 className="fw-semibold mb-3">PUC Center Details</h5>
 
-      {/* Table */}
       <div className="table-responsive">
         <table className="table table-hover align-middle">
           <thead className="table-light">
@@ -168,7 +160,7 @@ return (
           </thead>
 
           <tbody>
-            {/* Dummy Data*/}
+            
             {currentRows.map((row,index) => (
               <tr key={row.id}>
                 <td>{firstRowIndex + index + 1}</td>

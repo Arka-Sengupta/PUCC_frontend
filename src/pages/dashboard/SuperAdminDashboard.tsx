@@ -63,7 +63,7 @@ const SuperAdminDashboard = () => {
             role={userData.role}
           />
 
-          {/* FUTURE SUPER ADMIN CONTENT */}
+          {/* future super admin   content */}
         </>
       ) : (
         <div className="text-danger text-center">

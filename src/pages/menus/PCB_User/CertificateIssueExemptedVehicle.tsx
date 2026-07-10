@@ -6,8 +6,7 @@ import { FaSearch, FaSave, FaSync } from "react-icons/fa";
 const CertificateIssueExemptedVehicle = () => {
   const [regnNo, setRegnNo] = useState("");
   const [vehicleDetails, setVehicleDetails] = useState<any>(null);
-  
-  // Exemption Settings
+
   const [otpExempted, setOtpExempted] = useState(false);
   const [ageExempted, setAgeExempted] = useState(false);
   const [orderNo, setOrderNo] = useState("");
@@ -87,7 +86,6 @@ const CertificateIssueExemptedVehicle = () => {
           </div>
         )}
 
-        {/* SEARCH SECTION */}
         <div className="row justify-content-center mb-4">
           <div className="col-md-10">
             <div className="bg-light p-4 rounded-3 shadow-sm border text-center">
@@ -114,14 +112,12 @@ const CertificateIssueExemptedVehicle = () => {
           </div>
         </div>
 
-        {/* DETAILS SECTION */}
         {vehicleDetails && (
           <div className="row justify-content-center">
             <div className="col-md-10">
               <div className="bg-white p-0 rounded-3 shadow-sm border overflow-hidden">
                 <div className="row g-0">
-                  
-                  {/* Vehicle Information */}
+
                   <div className="col-md-5 p-4 border-end bg-light">
                     <h5 className="fw-bold text-danger mb-4">Please Verify Vehicle Information</h5>
                     
@@ -168,7 +164,6 @@ const CertificateIssueExemptedVehicle = () => {
                     </div>
                   </div>
 
-                  {/* Exemption Settings */}
                   <div className="col-md-7 p-4">
                     <h5 className="fw-bold text-primary mb-4 border-bottom pb-2">Exemption Settings</h5>
                     
@@ -229,7 +224,7 @@ const CertificateIssueExemptedVehicle = () => {
                   </div>
                 </div>
 
-                {/* Actions */}
+                {/* actions */}
                 <div className="bg-light p-3 border-top d-flex justify-content-center gap-3">
                   <button className="btn btn-success px-4 shadow-sm" type="button" onClick={handleSaveExemption}>
                     <FaSave className="me-2" /> Save Exemption

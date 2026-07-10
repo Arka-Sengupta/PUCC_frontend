@@ -4,7 +4,6 @@ import GSTApprovalService from "../../../services/menu/RTO/GSTApprovalService";
 import { useEffect } from "react";
 import { getGSTApprovalRecords, type GSTApprovalRecord } from "../../../services/menu/RTO/GSTApprovalService";
 
-// Interfaces for Type Safety
 interface PucCenter {
     PuCCenterCode: string;
     PucCenterName: string;
@@ -34,22 +33,16 @@ const GSTApproval: React.FC = () => {
     useEffect(() => {
         getGSTApprovalRecords().then(setData);
     }, []);
-    // Dummy Data for the main table
-    
 
-    // Dummy Data for the Inner Document Modal
     const dummyDocuments: Document[] = [];
 
-    // State Management
     const [currentPage, setCurrentPage] = useState<number>(1);
-    
-    // Modal States
+
     const [selectedCenter, setSelectedCenter] = useState<PucCenter | null>(null); 
     const [showDocumentList, setShowDocumentList] = useState<boolean>(false);     
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);            
     const [previewType, setPreviewType] = useState<string>("");
-    
-    // Form State
+
     const [GstRemark, setGstRemark] = useState<string>("");
 
     const rowsPerPage = 5;
@@ -58,12 +51,11 @@ const GSTApproval: React.FC = () => {
     const currentRows = Data.slice(firstRowIndex, lastRowIndex);
     const totalPage = Math.ceil(Data.length / rowsPerPage);
 
-    // Handlers to properly close nested modals and clear state
     const handleCloseModal1 = () => {
         setSelectedCenter(null);
         setShowDocumentList(false);
         setPreviewUrl(null);
-        setGstRemark(""); // Clear remarks when closing
+        setGstRemark(""); 
     };
 
     const handleCloseModal2 = () => {
@@ -76,7 +68,6 @@ const GSTApproval: React.FC = () => {
         setPreviewType("");
     };
 
-    // UPDATED: Include the remark state in the payload before passing it to the service
     const handleSubmit = () => {
         if (selectedCenter) {
             const payload = {
@@ -152,7 +143,6 @@ const GSTApproval: React.FC = () => {
                 </div>
             </div>
 
-            {/* FIRST MODAL (PUC Center Details) - Z-Index 1050 */}
             {selectedCenter && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -187,7 +177,6 @@ const GSTApproval: React.FC = () => {
                                 </h4>
                             </div>
 
-                            {/* TABULAR DATA */}
                             <table className="table table-bordered table-sm mb-4">
                                 <tbody>
                                     <tr>
@@ -246,7 +235,7 @@ const GSTApproval: React.FC = () => {
                                 </div>
                                 <br />
                                 <div className="d-flex align-items-center gap-2 justify-content-center">
-                                    {/* UPDATED: Call handleSubmit before handleCloseModal1 */}
+                                    
                                     <button
                                         type="button"
                                         className="btn btn-outline-success"
@@ -276,7 +265,7 @@ const GSTApproval: React.FC = () => {
                 </div>
             )}
 
-            {/* SECOND MODAL (Document List Viewer) - Z-Index 1060 */}
+            {/* second modal   (document   list     viewer) - z-index 1060 */}
             {showDocumentList && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -329,7 +318,6 @@ const GSTApproval: React.FC = () => {
                 </div>
             )}
 
-            {/* THIRD MODAL (Actual File Preview) - Z-Index 1080 */}
             {previewUrl && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"

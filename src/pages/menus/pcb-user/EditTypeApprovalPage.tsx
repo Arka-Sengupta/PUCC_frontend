@@ -9,7 +9,7 @@ const EditTypeApprovalPage = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [machineType, setMachineType] = useState<string>("");
 
-  // Pagination state
+  // pagination state
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 5;
 
@@ -33,7 +33,7 @@ const EditTypeApprovalPage = () => {
     return data.filter((item) => item.pucMachineType === machineType);
   }, [data, machineType]);
 
-  // Reset pagination when filter changes
+  // reset pagination when filter   changes
   useEffect(() => {
     setCurrentPage(1);
   }, [machineType]);
@@ -47,7 +47,7 @@ const EditTypeApprovalPage = () => {
 
   const handleEditClick = (id: string) => {
     console.log("Edit clicked for type approval id:", id);
-    // Add real edit logic here later
+    
   };
 
   return (
@@ -55,7 +55,7 @@ const EditTypeApprovalPage = () => {
       <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
         <h3 className="mb-4"id="issuePUCcol"><strong>Edit Type Approval Details</strong></h3>
         
-        {/* Filter Section */}
+        {/* filter   section */}
         <div className="row mb-4 align-items-center">
             <div className="col-md-3">
                 <label className="fw-bold">Machine Type <span className="text-danger">*</span></label>

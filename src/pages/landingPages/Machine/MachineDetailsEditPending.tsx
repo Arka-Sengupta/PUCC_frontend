@@ -71,7 +71,7 @@ const MachineDetailsEditPending = () =>{
                                     </tbody>
                                 </table>
                             </div>
-                            {/* PAGINATION */}
+                            
                             {totalPage > 0 && (
                                 <div className="d-flex justify-content-center mt-3">
                                     <Pagination

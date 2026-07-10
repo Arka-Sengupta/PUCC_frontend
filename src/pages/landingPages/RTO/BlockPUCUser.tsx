@@ -4,7 +4,6 @@ import Pagination from "../../../components/common/Pagination";
 import { useEffect } from "react";
 import { getPucCenterBlockRecords, type PucCenterBlockRecord } from "../../../services/menu/RTO/BlockPUCUserService";
 
-// Interfaces for Type Safety
 interface PucCenter {
     PuCCenterCode: string;
     PucCenterName: string;
@@ -33,22 +32,16 @@ const BlockPUCUser: React.FC = () => {
     useEffect(() => {
         getPucCenterBlockRecords().then(setData);
     }, []);
-    // Dummy Data for the main table
-    
 
-    // Dummy Data for the Inner Document Modal
     const dummyDocuments: Document[] = [];
 
-    // State Management
     const [currentPage, setCurrentPage] = useState<number>(1);
-    
-    // Modal States
+
     const [selectedCenter, setSelectedCenter] = useState<PucCenter | null>(null); 
     const [showDocumentList, setShowDocumentList] = useState<boolean>(false);     
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);            
     const [previewType, setPreviewType] = useState<string>("");
-    
-    // Form State
+
     const [blockRemark, setBlockRemark] = useState<string>("");
 
     const rowsPerPage = 5;
@@ -57,12 +50,12 @@ const BlockPUCUser: React.FC = () => {
     const currentRows = Data.slice(firstRowIndex, lastRowIndex);
     const totalPage = Math.ceil(Data.length / rowsPerPage);
 
-    // Handlers to properly close nested modals and clear state
+    // handlers to   properly close nested modals   and clear   state
     const handleCloseModal1 = () => {
         setSelectedCenter(null);
         setShowDocumentList(false);
         setPreviewUrl(null);
-        setBlockRemark(""); // Clear remarks when closing
+        setBlockRemark(""); 
     };
 
     const handleCloseModal2 = () => {
@@ -75,7 +68,6 @@ const BlockPUCUser: React.FC = () => {
         setPreviewType("");
     };
 
-    // UPDATED: Include the remark state in the payload before passing it to the service
     const handleSubmit = () => {
         if (selectedCenter) {
             const payload = {
@@ -159,7 +151,6 @@ const BlockPUCUser: React.FC = () => {
                 </div>
             </div>
 
-            {/* FIRST MODAL (PUC Center Details) - Z-Index 1050 */}
             {selectedCenter && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -188,7 +179,6 @@ const BlockPUCUser: React.FC = () => {
                                 </h4>
                             </div>
 
-                            {/* TABULAR DATA */}
                             <table className="table table-bordered table-sm mb-4">
                                 <tbody>
                                     <tr>
@@ -271,7 +261,6 @@ const BlockPUCUser: React.FC = () => {
                 </div>
             )}
 
-            {/* SECOND MODAL (Document List Viewer) - Z-Index 1060 */}
             {showDocumentList && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -324,7 +313,6 @@ const BlockPUCUser: React.FC = () => {
                 </div>
             )}
 
-            {/* THIRD MODAL (Actual File Preview) - Z-Index 1080 */}
             {previewUrl && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"

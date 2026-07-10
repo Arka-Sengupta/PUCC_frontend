@@ -24,7 +24,6 @@ const EditPUCUser: React.FC = () => {
     const handleCenterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const val = e.target.value;
         setSelectedCenter(val);
-        
 
         setFormSubmit(prev => ({ ...prev, puccCenterCode: val }));
     };
@@ -67,8 +66,7 @@ const EditPUCUser: React.FC = () => {
                 <h4 className="mb-4 pb-2 border-bottom" id="issuePUCcol">
                     <strong>Edit User Details</strong>
                 </h4>
-                
-                {/* First Dropdown */}
+
                 <div className="mb-3">
                     <label className="form-label">PUCC Center Code <span className="text-danger">*</span></label>
                     <select 
@@ -81,8 +79,6 @@ const EditPUCUser: React.FC = () => {
                     </select>
                 </div>
 
-                
-                {/* inner modal */}
                 {selectedCenter !== "" && (
                     <form onSubmit={handleSubmit} className="mt-4 pt-3 border-top">
                         <div className="row g-3">
@@ -128,8 +124,7 @@ const EditPUCUser: React.FC = () => {
                                 <input type="text" name="EmailID" className="form-control" onChange={handleChange} value={formSubmit.EmailID} />
                             </div>
                         </div>
-                        
-                        {/* Action Buttons */}
+
                         <div className="d-flex justify-content-center gap-3 mt-4">
                             <button 
                                 type="submit" 

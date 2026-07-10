@@ -1,7 +1,6 @@
 import api from "../../../api/api";
 import { BASE_URL } from "../../../api/base";
 
-
 export const getDocumentsByCenterId = async (centerId: string) => {
   try {
     const response = await api.get(

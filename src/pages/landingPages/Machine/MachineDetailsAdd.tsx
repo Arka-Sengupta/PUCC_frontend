@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "../../../assets/styles/dashboardmenu.css";
-// Adjust the import path based on your folder structure
+
 import { machineDetailsAddService } from "../../../services/menu/Machine/MachineDetailsAddService";
 
 const initialState: MachineAddFormData = {
@@ -16,16 +16,14 @@ interface MachineAddFormData {
 }
 
 const MachineDetailsAdd = () => {
-    // 1. Initialize State
+    
     const [formData, setFormData] = useState<MachineAddFormData>(initialState);
 
-    // 2. Generic Input Handler
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-    // 3. Button Handlers
     const handleSave = () => {
         machineDetailsAddService.saveData(formData);
     };
@@ -46,7 +44,6 @@ const MachineDetailsAdd = () => {
                     <h5>ADD NEW MACHINE DETAILS</h5>
                 </div>
 
-                {/* Row 1: Center Name and Address */}
                 <div className="row mb-3 px-md-4">
                     <div className="col-12 col-md-6 d-flex gap-3 mb-2 mb-md-0">
                         <strong>PUC Center Name :</strong>
@@ -58,7 +55,6 @@ const MachineDetailsAdd = () => {
                     </div>
                 </div>
 
-                {/* Row 2: Application and Certificate Numbers */}
                 <div className="row px-md-4 mb-3">
                     <div className="col-12 col-md-6 d-flex gap-3 mb-2 mb-md-0">
                         <strong>Application Number :</strong>
@@ -70,7 +66,6 @@ const MachineDetailsAdd = () => {
                     </div>
                 </div>
 
-                {/* Row 3 */}
                 <div className="row mb-4 px-md-4">
                     <div className="col-12 col-md-6 d-flex gap-3 mb-2 mb-md-0">
                         <strong>PUC Validity From :</strong>
@@ -87,13 +82,13 @@ const MachineDetailsAdd = () => {
                         <strong>Machine Details</strong>
                     </h4>
                     
-                    {/* Centered Machine Type Selection */}
+                    {/* centered     machine type selection */}
                     <div className="row justify-content-center mb-4">
                         <div className="col-auto d-flex flex-row align-items-center">
                             <label className="fw-medium me-3 mb-0" style={{width: "125px", textAlign: "left"}}>
                                 Machine Type <span className="text-danger">*</span>
                             </label>
-                            {/* Bound state to machine_type */}
+                            
                             <select 
                                 name="machine_type"
                                 value={formData.machine_type}
@@ -108,10 +103,9 @@ const MachineDetailsAdd = () => {
                             </select>
                         </div>
                     </div>
-                    
-                    {/* Secondary Inputs */}
+
                     <div className="d-flex flex-row justify-content-center gap-5">
-                        {/* Bound state to approval_number */}
+                        
                         <select 
                             name="approval_number"
                             value={formData.approval_number}
@@ -124,7 +118,6 @@ const MachineDetailsAdd = () => {
                             <option value="appr_2">Approval Type 2</option>
                         </select>
 
-                        {/* Bound state to serial_number */}
                         <input 
                             name="serial_number"
                             value={formData.serial_number}
@@ -136,7 +129,6 @@ const MachineDetailsAdd = () => {
                     </div>
                 </div>
 
-                {/* Buttons wired to handlers */}
                 <div className="d-flex flex-row gap-3 justify-content-center">
                     <button
                         className="btn btn-outline-secondary px-4"

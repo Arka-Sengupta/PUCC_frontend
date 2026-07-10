@@ -71,8 +71,7 @@ const GSTRequestPage = () => {
             </h4>
             
             <form className="d-flex flex-column align-items-center mb-3" onSubmit={handleSubmit}>
-                
-                {/* CENTER NAME */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-2" style={labelStyle}>
                         PUC Center Name <span className="text-danger">*</span>
@@ -82,11 +81,10 @@ const GSTRequestPage = () => {
                         className="form-control mb-2"
                         style={inputStyle}
                         disabled
-                        value={"ABC"} // to be replaced by sessionStorage
+                        value={"ABC"} 
                     />
                 </div>
-                
-                {/* ADDRESS 1 */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-2" style={labelStyle}>
                         Address 1 <span className="text-danger">*</span>
@@ -95,11 +93,11 @@ const GSTRequestPage = () => {
                         className="form-control mb-2"
                         style={inputStyle}
                         disabled
-                        value={"ABC CDE"} // to be replaced by sessionStorage
+                        value={"ABC CDE"} 
                     />
                 </div>
                 
-                {/* AUTHORISED PERSON NAME */}
+                {/* authorised person name */}
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-2" style={labelStyle}>
                         Authorised Person Name <span className="text-danger">*</span>
@@ -108,11 +106,10 @@ const GSTRequestPage = () => {
                         className="form-control mb-2"
                         style={inputStyle}
                         disabled
-                        value={"XYZ"} // to be replaced by sessionStorage
+                        value={"XYZ"} 
                     />
                 </div>
-                
-                {/* MOBILE NUMBER */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-2" style={labelStyle}>
                         Mobile Number <span className="text-danger">*</span>
@@ -121,11 +118,10 @@ const GSTRequestPage = () => {
                         className="form-control mb-2"
                         style={inputStyle}
                         disabled
-                        value={"9999999999"} // to be replaced by sessionStorage
+                        value={"9999999999"} // to be       replaced   by sessionstorage
                     />
                 </div>
-                
-                {/* EMAIL ID */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-2" style={labelStyle}>
                         Email ID <span className="text-danger">*</span>
@@ -134,11 +130,10 @@ const GSTRequestPage = () => {
                         className="form-control mb-2"
                         style={inputStyle}
                         disabled
-                        value={"abc@mail.com"} // to be replaced by sessionStorage
+                        value={"abc@mail.com"} 
                     />
                 </div>
-                
-                {/* GST NO */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-0" style={labelStyle}>
                         GST Number <span className="text-danger">*</span>
@@ -157,8 +152,7 @@ const GSTRequestPage = () => {
                         />
                     </div>
                 </div>
-                
-                {/* Error Message Display */}
+
                 {errors.GSTNum && (
                     <div className="text-danger text-start mb-3" style={{ width: "530px", paddingLeft: "195px", fontSize: "0.875rem" }}>
                         {errors.GSTNum}
@@ -166,7 +160,6 @@ const GSTRequestPage = () => {
                 )}
                 {!errors.GSTNum && <div className="mb-3"></div>}
 
-                {/* Submit Button */}
                 <div className="mt-3">
                     <button type="submit" className="btn btn-outline-success px-4">
                         Save GST Certificate

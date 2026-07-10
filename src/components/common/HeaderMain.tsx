@@ -6,13 +6,13 @@ import digitalIndia from "../../assets/images/digital_india1.png";
 import React from "react";
 
 const HeaderMain = () => {
-  // Preventing right click options menu
+  // preventing right     click options   menu
   const handleContextMenu = () =>{(
     e: React.MouseEvent<HTMLImageElement>) =>{
       e.preventDefault();
     }
   };
-  // Preventing dragging the image
+  
   const handleDragStart = (e: React.DragEvent<HTMLImageElement>) => {
     e.preventDefault();
   };
@@ -21,7 +21,6 @@ const HeaderMain = () => {
 
       <div className="header-main-container">
 
-        {/* LEFT LOGOS */}
         <div className="header-logos">
 
           <img
@@ -54,7 +53,6 @@ const HeaderMain = () => {
 
         </div>
 
-        {/* CENTER TEXT */}
         <div className="header-title">
 
           <h1>

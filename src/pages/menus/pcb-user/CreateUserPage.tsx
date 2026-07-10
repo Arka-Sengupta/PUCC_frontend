@@ -4,7 +4,6 @@ import "../../../assets/styles/dashboardmenu.css";
 const CreateUserPage = () => {
     const [userType, setUserType] = useState<string>("");
 
-    // Form States
     const [manufacturerName, setManufacturerName] = useState("aakash");
     const [userName, setUserName] = useState("");
     const [password, setPassword] = useState("");

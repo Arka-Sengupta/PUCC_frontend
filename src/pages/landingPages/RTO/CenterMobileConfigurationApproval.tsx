@@ -22,7 +22,6 @@ const CenterMobileConfigurationApproval: React.FC = () => {
         const val = e.target.value;
         setSelectedCenter(val);
         setSelectedNumber("");
-        
 
         setFormSubmit(prev => ({ ...prev, puccCenterCode: val }));
     };
@@ -30,7 +29,6 @@ const CenterMobileConfigurationApproval: React.FC = () => {
     const handleNumberChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         setSelectedNumber(e.target.value);
     };
-
 
     const handleReasonChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         setFormSubmit(prev => ({ ...prev, reason: e.target.value }));
@@ -57,8 +55,7 @@ const CenterMobileConfigurationApproval: React.FC = () => {
                 <h4 className="mb-4 pb-2 border-bottom" id="issuePUCcol">
                     <strong>Issue of PUCC Mobile Data Center Reset Location Configuration</strong>
                 </h4>
-                
-                {/* First Dropdown */}
+
                 <div className="mb-3">
                     <label className="form-label">PUCC Center Code <span className="text-danger">*</span></label>
                     <select 
@@ -71,7 +68,6 @@ const CenterMobileConfigurationApproval: React.FC = () => {
                     </select>
                 </div>
 
-                {/* Second Dropdown */}
                 {selectedCenter !== "" && (
                     <div className="mb-4">
                         <label className="form-label">Existing Mobile Number List <span className="text-danger">*</span></label>
@@ -86,7 +82,6 @@ const CenterMobileConfigurationApproval: React.FC = () => {
                     </div>
                 )}
 
-                {/* Details Grid & Form Submission */}
                 {selectedNumber !== "" && (
                     <form onSubmit={handleSubmit} className="mt-4 pt-3 border-top">
                         <div className="row g-3">
@@ -106,7 +101,7 @@ const CenterMobileConfigurationApproval: React.FC = () => {
                                 <input type="text" className="form-control bg-light" value={formSubmit.address1} disabled />
                             </div>
                             
-                            <div className="col-12 col-md-6"></div> {/* Empty space for layout balance if needed */}
+                            <div className="col-12 col-md-6"></div> 
 
                             <div className="col-12 col-md-6">
                                 <label className="form-label fw-bold">Existing Center Validity From <span className="text-danger">*</span></label>
@@ -131,8 +126,7 @@ const CenterMobileConfigurationApproval: React.FC = () => {
                             </div>
 
                         </div>
-                        
-                        {/* Action Buttons */}
+
                         <div className="d-flex justify-content-center gap-3 mt-4">
                             <button 
                                 type="button" 

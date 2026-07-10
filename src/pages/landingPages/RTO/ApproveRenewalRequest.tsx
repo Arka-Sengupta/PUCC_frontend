@@ -16,11 +16,10 @@ const ApproveRenewalRequest = () =>{
     const currentRows = Data.slice(firstRowIndex, lastRowIndex);
     const totalPage = Math.ceil(Data.length / rowsPerPage);
 
-
     return(
         <div className="container mt-4" id="card_comp">
             <h4 id="issuePUCcol">
-               <strong>Pending PUC User List with state West Bengal and office CONTAI ARTO </strong>{/*Here now the data of state and office is hardcoded, later it would be dynamically changed either by taking the data from sessionstorage or calling an API for that */}
+               <strong>Pending PUC User List with state West Bengal and office CONTAI ARTO </strong>
             </h4>
             <div className="row justify-content-center">
                 <div className="col-md-12">

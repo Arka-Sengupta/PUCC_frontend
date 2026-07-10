@@ -4,7 +4,6 @@ import "../../../assets/styles/Pagination.css";
 import "../../../assets/styles/dashboardmenu.css";
 import { NotificationService } from "../../../services/menu/Notification/NotificationService";
 
-
 import { getNotifications, type NotificationRecord } from "../../../services/menu/Notification/NotificationService";
 import { getStates } from "../../../services/common/LocationService";
 import { useEffect } from "react";
@@ -26,7 +25,7 @@ const NotificationPage = () => {
     ? tableData.filter((item) => item.StateName === selectedState)
     : tableData;
 
-  const totalPage = Math.ceil(filteredData.length / rowsPerPage) || 1; // fallback to 1 if empty
+  const totalPage = Math.ceil(filteredData.length / rowsPerPage) || 1; 
   const lastRowIndex = currentPage * rowsPerPage;
   const firstRowIndex = lastRowIndex - rowsPerPage;
   const currentRows = filteredData.slice(firstRowIndex, lastRowIndex);
@@ -38,14 +37,13 @@ const NotificationPage = () => {
     const { name, value } = e.target;
     
     setSelectedState(value);
-    setCurrentPage(1); // BUG FIX: Reset to page 1 when filter changes
+    setCurrentPage(1); 
 
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
 
-    // Validation
     if (!value) {
       setErrors((prev) => ({ ...prev, [name]: `${name} is required` }));
     } else {
@@ -55,7 +53,7 @@ const NotificationPage = () => {
 
   return (
     <div className="section-body">
-      {/* CARD */}
+      
       <div id="card_comp" className="container mt-4">
         <div className="container mt-4">
           <h4 className="mb-4" id="issuePUCcol">
@@ -63,7 +61,7 @@ const NotificationPage = () => {
           </h4>
         </div>
         
-        {/* FILTER SECTION */}
+        {/* filter section */}
         <div className="row justify-content-center mt-4">
           <div className="col-md-8">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
@@ -94,7 +92,6 @@ const NotificationPage = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center mt-4">
           <div className="col-md-8">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
@@ -116,7 +113,7 @@ const NotificationPage = () => {
                     {currentRows.length > 0 ? (
                       currentRows.map((row, index) => (
                         <tr key={row.id}>
-                          {/* S.No calculates actual number across pages */}
+                          
                           <td>{firstRowIndex + index + 1}</td>
                           <td>{row.NotificationNo}</td>
                           <td>{row.StateName}</td>
@@ -146,7 +143,6 @@ const NotificationPage = () => {
           </div>
         </div>
 
-        {/* PAGINATION SECTION */}
         {filteredData.length > 0 && (
           <div className="mt-4">
             <Pagination

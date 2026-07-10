@@ -4,7 +4,6 @@ import "../../../assets/styles/dashboardmenu.css";
 const CreateUserPageSA = () => {
     const [userType, setUserType] = useState<string>("");
 
-    // Form States
     const [manufacturerName, setManufacturerName] = useState("aakash")
     const [typeApprovalAgency, setTypeApprovalAgency] = useState("");
     const [stateSelection, setStateSelection] = useState("");
@@ -144,7 +143,6 @@ const CreateUserPageSA = () => {
             <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
                 <h3 className="mb-4" id="issuePUCcol"><strong>Create User</strong></h3>
 
-                
             </div>
 
             {userType === "ReportAdmin" && (

@@ -29,7 +29,6 @@ export const issueVehicleCertificate = async (
   }
 };
 
-
 export const downloadPucCertificate = async (vehicleNo: string, id: number) => {
   try {
     const response = await api.get(

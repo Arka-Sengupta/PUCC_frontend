@@ -45,8 +45,7 @@ const EditUserPage = () => {
 
   useEffect(() => {
     const username = sessionStorage.getItem("username") || "";
-    
-    
+
     setFormData((prev) => ({
       ...prev,
       userName: username,
@@ -100,7 +99,6 @@ const EditUserPage = () => {
       return;
     }
 
-    
     EditUserDetails(formData);
 
     Swal.fire({
@@ -129,8 +127,7 @@ const EditUserPage = () => {
             <h4 className="mb-4" id="issuePUCcol">
               <strong>Edit User Details</strong>
             </h4>
-            
-            {/* The onSubmit handler runs handleUpdate when the button is clicked */}
+
             <form id="formEditUser" onSubmit={handleUpdate}>
               <div className="row g-3">
                 <div className="col-12">

@@ -4,7 +4,6 @@ import Pagination from "../../../../components/common/Pagination";
 import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 
-
 interface HistoryItem {
   SNo: string;
   RecieptNo: string;
@@ -67,8 +66,7 @@ const initialhistoryData: HistoryItem[] = [
 
 const DailyAccountStatementReport: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  
-  // Form State
+
   const [paymentMode, setPaymentMode] = useState("");
   const [fromdate, setfromdate] = useState("");
   const [machineType, setMachineType] = useState("");
@@ -91,7 +89,6 @@ const DailyAccountStatementReport: React.FC = () => {
 
   const inputStyle = { width: "350px" };
 
-  // Calculate totals
   const columnTotals = processedHistory.reduce(
     (acc, curr) => {
       acc.CertificateCount += curr.CertificateCount || 0;
@@ -104,7 +101,7 @@ const DailyAccountStatementReport: React.FC = () => {
     { CertificateCount: 0, Amount: 0, Penalty: 0, UserCharges: 0, Total: 0 }
   );
 
-  // HANDLER: Filter the data and call the service
+  // handler: filter the data and   call   the service
   const handleGetDetails = async () => {
     if (!fromdate || !todate) {
       alert("Please select both 'From' and 'To' dates.");
@@ -124,7 +121,7 @@ const DailyAccountStatementReport: React.FC = () => {
     };
 
     try {
-      // DailyAccountStatementReportService(payload);
+      
     } catch (error) {
       console.error("Error fetching report details:", error);
     }
@@ -242,7 +239,7 @@ const DailyAccountStatementReport: React.FC = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
+        {/* table section */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
@@ -297,14 +294,13 @@ const DailyAccountStatementReport: React.FC = () => {
                       ))
                     ) : (
                       <tr>
-                        {/* Updated colSpan to 11 to match the actual number of header columns */}
+                        
                         <td colSpan={11} className="text-center text-muted py-4">
                           No history details found for the selected date range.
                         </td>
                       </tr>
                     )}
-                    
-                    {/* Summary Row */}
+
                     {currentRows.length > 0 && (
                         <tr>
                         <td><strong>Total</strong></td>
@@ -324,7 +320,6 @@ const DailyAccountStatementReport: React.FC = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                   <Pagination

@@ -34,20 +34,12 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // =========================
-  // STATES
-  // =========================
-
   const [menuOpen, setMenuOpen] =
     useState<boolean>(false);
 
   const [openDropdown, setOpenDropdown] =
     useState<string | null>(null);
 
-
-    // =========================
-  // DROPDOWN HOVER LOGIC
-  // =========================
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleMouseEnter = (name: string) => {
@@ -64,15 +56,10 @@ const Navbar = () => {
     }, 200);
   };
 
-  // Update your existing toggleDropdown to clear timeouts as well (for clicks)
   const toggleDropdown = (name: string) => {
     if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
     setOpenDropdown(openDropdown === name ? null : name);
   };
-
-  // =========================
-  // USER STATE
-  // =========================
 
   const [user, setUser] =
     useState<LoggedInUser | null>(() => {
@@ -104,35 +91,12 @@ const Navbar = () => {
       return null;
     });
 
-  // =========================
-  // TOGGLE DROPDOWN
-  // =========================
-
-  // const toggleDropdown = (
-  //   name: string
-  // ) => {
-
-  //   setOpenDropdown(
-  //     openDropdown === name
-  //       ? null
-  //       : name
-  //   );
-  // };
-
-  // =========================
-  // LOGIN SUCCESS
-  // =========================
-
   const handleLoginSuccess = (
     loggedInUser: LoggedInUser
   ) => {
 
     setUser(loggedInUser);
   };
-
-  // =========================
-  // LOGOUT
-  // =========================
 
   const handleLogout = () => {
 
@@ -142,11 +106,6 @@ const Navbar = () => {
 
     navigate("/");
   };
-
-  // =========================
-  // IF USER LOGGED IN AND ON DASHBOARD
-  // SHOW MENUBAR ONLY
-  // =========================
 
   const isDashboardRoute = location.pathname.includes("-dashboard");
 
@@ -160,14 +119,8 @@ const Navbar = () => {
     );
   }
 
-  // =========================
-  // NORMAL NAVBAR
-  // =========================
-
   return (
     <>
-
-      {/* OVERLAY */}
 
       {menuOpen && (
 
@@ -180,15 +133,11 @@ const Navbar = () => {
 
       )}
 
-      {/* NAVBAR */}
-
       <div className="pucc-navbar">
 
         <div className="container-fluid">
 
           <nav className="navbar navbar-expand-lg">
-
-            {/* MOBILE BUTTON */}
 
             <button
               className="navbar-toggler"
@@ -200,8 +149,6 @@ const Navbar = () => {
               <FaBars />
             </button>
 
-            {/* MENU */}
-
             <div
               className={`collapse navbar-collapse ${
                 menuOpen
@@ -209,8 +156,6 @@ const Navbar = () => {
                   : ""
               }`}
             >
-
-              {/* CLOSE BUTTON */}
 
               <button
                 className="close-btn"
@@ -223,7 +168,7 @@ const Navbar = () => {
 
               <ul className="navbar-nav mx-auto pucc-menu">
 
-                {/* HOME */}
+                {/* home */}
 
                 <li className="nav-item menu-heading">
 
@@ -238,8 +183,6 @@ const Navbar = () => {
 
                 </li>
 
-                {/* REGISTER */}
-
                 <li className="nav-item menu-heading">
 
                   <Link
@@ -252,8 +195,6 @@ const Navbar = () => {
 
                 </li>
 
-                {/* UPLOAD */}
-
                 <li className="nav-item menu-heading">
 
                   <Link
@@ -265,7 +206,7 @@ const Navbar = () => {
                   </Link>
 
                 </li>
-                {/* APPLICATION SLIP */}
+                
                 <li className="nav-item menu-heading">
                   <Link
                     to="/application-slip"
@@ -276,8 +217,7 @@ const Navbar = () => {
                   </Link>
 
                 </li>
-                
-                {/* ONLINE SERVICES */}
+
                 <li 
                   className="nav-item menu-heading dropdown"
                   onMouseEnter={() => handleMouseEnter("online")}
@@ -333,7 +273,7 @@ const Navbar = () => {
                         Download Fine Reciepts
                       </Link>
                     </li>
-                    {/*Application Tracker*/}
+                    
                     <li>
 
                       <Link
@@ -349,7 +289,7 @@ const Navbar = () => {
 
                 </li>
 
-                {/* OTHER SERVICES */}
+                {/* other   services */}
                 <li 
                   className="nav-item menu-heading dropdown"
                   onMouseEnter={() => handleMouseEnter("otherservices")}
@@ -384,7 +324,7 @@ const Navbar = () => {
                           );
                         }}
                       >
-                        {/* <CiBoxList size={"1.2em"} /> */}
+                        
                         PUC Center List
                       </Link>
                     </li>
@@ -454,8 +394,6 @@ const Navbar = () => {
                   </ul>
                 </li>
 
-                {/* LOGIN OR DASHBOARD */}
-
                 {user ? (
                   <li className="nav-item menu-heading d-flex flex-row align-items-center">
                     <button
@@ -504,8 +442,6 @@ const Navbar = () => {
         </div>
 
       </div>
-
-      {/* LOGIN MODAL */}
 
       <LoginModal
         onLoginSuccess={

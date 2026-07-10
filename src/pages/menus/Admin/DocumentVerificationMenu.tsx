@@ -1,23 +1,23 @@
 import { useState, useEffect } from "react";
 import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/dashboardmenu.css";
-import { getPucCentersDetailsDoc } from "../../../services/menu/RTO/document_verification_service";
+import { getPucCentersDetailsDoc } from "../../../services/menu/RTO/DocumentVerificationService";
 import "../../../assets/styles/button.css";
 import { getDocumentsByCenterId } from "../../../services/menu/RTO/DocVerInnerMenu";
 import { verifyDocuments } from "../../../services/menu/RTO/VerifyDocumentServiceApproval";
-import { downloadAttachment } from "../../../services/menu/Download/downloadAttachmentService";
+import { downloadAttachment } from "../../../services/menu/Download/DownloadAttachmentService";
 import Swal from "sweetalert2";
 const DocumentVerificationMenu = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [previewType, setPreviewType] = useState<string>(""); // image/pdf
+  const [previewType, setPreviewType] = useState<string>(""); 
   const [verificationStatus, setVerificationStatus] = useState("");
   const [remark, setRemark] = useState("");
   const [documents, setDocuments] = useState<any[]>([]);
-  // Tracks individual document verification statuses
+  
   const [docStatuses, setDocStatuses] = useState<Record<number, string>>({});
   const [loadingDocs, setLoadingDocs] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any | null>(null);
-  const [selectedselectedRow, setSelectedselectedRow] = useState<any | null>(null); // Controls the second modal
+  const [selectedselectedRow, setSelectedselectedRow] = useState<any | null>(null); 
   const [tableData, setTableData] = useState<any[]>([]);
   const [currentPage, setcurrentPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
@@ -71,9 +71,7 @@ const DocumentVerificationMenu = () => {
   useEffect(() => {
     fetchData();
   }, [currentPage, rowsPerPage, filterStatus]);
-  // ========================================================
-  // AUTO-COMPUTE OUTER MODAL STATUS BASED ON INNER MODAL
-  // ========================================================
+
   useEffect(() => {
     if (documents.length === 0) return;
     let hasRejected = false;
@@ -141,7 +139,7 @@ const DocumentVerificationMenu = () => {
         confirmButtonColor: "#198754",
       });
       await fetchData();
-      //resetting
+      
       handleCloseOuterModal();
     } catch (e) {
       console.error(e);
@@ -238,7 +236,7 @@ const DocumentVerificationMenu = () => {
                         <button
                           className="btn btn-secondary btn-sm"
                           onClick={() => {
-                            handleCloseOuterModal(); // Reset state before opening
+                            handleCloseOuterModal(); 
                             setSelectedRow(row);
                           }}
                         >
@@ -264,7 +262,7 @@ const DocumentVerificationMenu = () => {
               )}
             </tbody>
           </table>
-          {/* FIRST MODAL (Verification Details) - Base Modal */}
+          
           {selectedRow && (
             <div
               className="overlay"
@@ -295,7 +293,7 @@ const DocumentVerificationMenu = () => {
                     <strong className="text-muted">PUC Application ID:</strong>
                     <h4 className="text-primary mt-1">{selectedRow.centerId}</h4>
                   </div>
-                  {/* TABULAR DATA */}
+                  
                   <table className="table table-bordered table-sm mb-4">
                     <tbody>
                       <tr>
@@ -343,7 +341,7 @@ const DocumentVerificationMenu = () => {
                         value="APPROVED"
                         className="form-check-input approved-radio"
                         checked={verificationStatus === "APPROVED"}
-                        disabled={verificationStatus !== "APPROVED"} // Enabled only if APPROVED
+                        disabled={verificationStatus !== "APPROVED"} 
                         readOnly
                       />
                       <label 
@@ -359,7 +357,7 @@ const DocumentVerificationMenu = () => {
                         value="REJECTED"
                         className="form-check-input rejected-radio"
                         checked={verificationStatus === "REJECTED"}
-                        disabled={verificationStatus !== "REJECTED"} // Enabled only if REJECTED
+                        disabled={verificationStatus !== "REJECTED"} 
                         readOnly
                       />
                       <label 
@@ -396,7 +394,7 @@ const DocumentVerificationMenu = () => {
               </div>
             </div>
           )}
-          {/* SECOND MODAL (View Document List) - Sits above First Modal */}
+          
           {selectedselectedRow && (
             <div
               className="overlay"
@@ -459,7 +457,7 @@ const DocumentVerificationMenu = () => {
                               <td>
                                 {new Date(doc.createdAt).toLocaleString()}
                               </td>
-                              {/* Inner Modal Verification Options */}
+                              
                               <td>
                                 <div className="d-flex gap-3 justify-content-center">
                                   <div className="form-check mb-0">
@@ -494,7 +492,7 @@ const DocumentVerificationMenu = () => {
               </div>
             </div>
           )}
-          {/* THIRD MODAL (Actual File Preview) - Sits above ALL other Modals */}
+          
           {previewUrl && (
             <div
               className="overlay"

@@ -6,7 +6,7 @@ interface PrintCertificateDataType {
     PucAuthName:string;
     UserName: string;
     PuccAddr:string;    
-    // inner Modal Info
+    
     ApplicantNo: string;
     CertNo:string;
     CenterValidFrom:string;
@@ -160,15 +160,12 @@ const Data: PrintCertificateDataType[] = [
 ];
 const PrintPUCCenterCertificateAdmin: React.FC = () => {
 
-    
-
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<PrintCertificateDataType | null>(null);
     const [approvalRemark, setApprovalRemark] = useState<string>("");
     const [surrenderPucUserRemark, setsurrenderPucUserRemark] = useState<string>("");
     const [surrenderPucCenterSiteVerifierRemark, setsurrenderPucCenterSiteVerifierRemark] = useState<string>("");
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -182,7 +179,7 @@ const PrintPUCCenterCertificateAdmin: React.FC = () => {
         setsurrenderPucCenterSiteVerifierRemark("");
     };
     const handleDownload = () =>{
-        // PrintPUCCenterCertificateAdminService(selectedRecord);
+        
     }
 
     return (
@@ -253,7 +250,6 @@ const PrintPUCCenterCertificateAdmin: React.FC = () => {
                 </div>
             </div>
 
-            {/* DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -265,7 +261,7 @@ const PrintPUCCenterCertificateAdmin: React.FC = () => {
                         style={{ width: "95%", maxWidth: "1100px", maxHeight: "95vh", overflowY: "auto", borderRadius: "8px" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header  d-flex justify-content-end align-items-center">
                             <button
                                 className="btn btn-sm btn-danger"
@@ -273,7 +269,6 @@ const PrintPUCCenterCertificateAdmin: React.FC = () => {
                             >close</button>
                         </div>
 
-                        {/* Modal Body */}
                         <div className="card-body p-3">
                             <div className="text-center">
                                 <h4>

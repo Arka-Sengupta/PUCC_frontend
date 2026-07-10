@@ -4,21 +4,17 @@ import ApproveMachineAMCByRTOService from "../../../services/menu/Machine/Approv
 import { useEffect } from "react";
 import { getCalibrationRecordsRTO, type CalibrationRecordRTO } from "../../../services/menu/Machine/ApproveMachineAMCByRTOServices";
 
-
-
 const ApproveMachineAMCByRTO: React.FC = () => {
     const [Data, setData] = useState<CalibrationRecordRTO[]>([]);
     useEffect(() => {
         getCalibrationRecordsRTO().then(setData);
     }, []);
 
-    
     const [showDocumentList, setShowDocumentList] = useState<boolean>(false);     
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<CalibrationRecordRTO | null>(null); 
     const [siteRemark, setSiteRemark] = useState<string>("");
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -34,17 +30,16 @@ const ApproveMachineAMCByRTO: React.FC = () => {
         setSiteRemark("");
     };
 
-    // UPDATED: Now takes the action type and merges the typed remark into the payload
     const handleAction = (actionType: "Approve" | "Reject") => {
         if (selectedRecord) {
             const payload = {
                 ...selectedRecord,
-                siteRemark: siteRemark, // Inject the state value here
-                actionStatus: actionType // Optional: sending the action type to the backend
+                siteRemark: siteRemark, 
+                actionStatus: actionType 
             };
             
             ApproveMachineAMCByRTOService(payload);
-            handleCloseModal(); // Close modal after successful submission
+            handleCloseModal(); 
         }
     };
 
@@ -103,7 +98,6 @@ const ApproveMachineAMCByRTO: React.FC = () => {
                     )}
                 </div>
 
-            {/* DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -115,7 +109,7 @@ const ApproveMachineAMCByRTO: React.FC = () => {
                         style={{ width: "90%", maxWidth: "1000px", maxHeight: "90vh", overflowY: "auto" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header d-flex justify-content-between align-items-center">
                             <strong>{selectedRecord.PucCentreName} --Approve AMC</strong>
                             <button
@@ -126,7 +120,6 @@ const ApproveMachineAMCByRTO: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* Modal Body */}
                         <div className="card-body p-4">
                             <table className="table table-bordered table-sm align-middle mb-4">
                                 <tbody>
@@ -246,7 +239,6 @@ const ApproveMachineAMCByRTO: React.FC = () => {
                                         <td>{selectedRecord.NewAMCTo}</td>
                                     </tr>
 
-                                    {/* Section: Remarks */}
                                     <tr>
                                         <th className="bg-light align-middle">Site Verification Remark</th>
                                         <td colSpan={3}>
@@ -265,7 +257,7 @@ const ApproveMachineAMCByRTO: React.FC = () => {
                                 </tbody>
                             </table>
 
-                            {/* Modal Actions */}
+                            {/* modal actions */}
                             <div className="d-flex justify-content-center gap-3 pb-2">
                                 <button
                                 className="btn btn-outline-secondary px-4"
@@ -273,14 +265,14 @@ const ApproveMachineAMCByRTO: React.FC = () => {
                                 >
                                     View Document
                                 </button>
-                                {/* UPDATED: Pass "Approve" to handleAction */}
+                                
                                 <button 
                                     className="btn btn-outline-success px-4"
                                     onClick={() => handleAction("Approve")}
                                 >
                                     Approve
                                 </button>
-                                {/* UPDATED: Pass "Reject" to handleAction */}
+                                
                                 <button 
                                     className="btn btn-outline-danger px-4"
                                     onClick={() => handleAction("Reject")}
@@ -292,7 +284,7 @@ const ApproveMachineAMCByRTO: React.FC = () => {
                     </div>
                 </div>
             )}
-                {/* 2nd modal */}
+                
                 {showDocumentList && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"

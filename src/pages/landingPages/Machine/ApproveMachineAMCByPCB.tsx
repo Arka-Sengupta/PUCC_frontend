@@ -4,20 +4,17 @@ import ApproveMachineAMCByRTOService from "../../../services/menu/Machine/Approv
 import { useEffect } from "react";
 import { getCalibrationRecordsPCB, type CalibrationRecordPCB } from "../../../services/menu/Machine/ApproveMachineAMCByPCB";
 
-
 const ApproveMachineAMCByPCB: React.FC = () => {
     const [Data, setData] = useState<CalibrationRecordPCB[]>([]);
     useEffect(() => {
         getCalibrationRecordsPCB().then(setData);
     }, []);
 
-    
     const [showDocumentList, setShowDocumentList] = useState<boolean>(false);     
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<CalibrationRecordPCB | null>(null); 
     const [siteRemark, setSiteRemark] = useState<string>("");
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -33,7 +30,6 @@ const ApproveMachineAMCByPCB: React.FC = () => {
         setSiteRemark("");
     };
 
-    // UPDATED: Now takes the action type and merges the typed remark into the payload
     const handleAction = () => {
         ApproveMachineAMCByRTOService(selectedRecord)
         handleCloseModal()
@@ -94,7 +90,6 @@ const ApproveMachineAMCByPCB: React.FC = () => {
                     )}
                 </div>
 
-            {/* DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -106,7 +101,7 @@ const ApproveMachineAMCByPCB: React.FC = () => {
                         style={{ width: "90%", maxWidth: "1000px", maxHeight: "90vh", overflowY: "auto" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header d-flex justify-content-between align-items-center">
                             <strong>{selectedRecord.PucCentreName} --Approve Calibration</strong>
                             <button
@@ -117,7 +112,6 @@ const ApproveMachineAMCByPCB: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* Modal Body */}
                         <div className="card-body p-4">
                             <table className="table table-bordered table-sm align-middle mb-4">
                                 <tbody>
@@ -234,7 +228,6 @@ const ApproveMachineAMCByPCB: React.FC = () => {
                                         <td>{selectedRecord.NewAMCTo}</td>
                                     </tr>
 
-                                    {/* Section: Remarks */}
                                     <tr>
                                         <th className="bg-light align-middle">Site Verification Remark</th>
                                         <td colSpan={3}>
@@ -253,7 +246,6 @@ const ApproveMachineAMCByPCB: React.FC = () => {
                                 </tbody>
                             </table>
 
-                            {/* Modal Actions */}
                             <div className="d-flex justify-content-center gap-3 pb-2">
                                 <button
                                 className="btn btn-outline-secondary px-4"
@@ -261,14 +253,14 @@ const ApproveMachineAMCByPCB: React.FC = () => {
                                 >
                                     View Document
                                 </button>
-                                {/* UPDATED: Pass "Approve" to handleAction */}
+                                
                                 <button 
                                     className="btn btn-outline-success px-4"
                                     onClick={() => handleAction()}
                                 >
                                     Approve
                                 </button>
-                                {/* UPDATED: Pass "Reject" to handleAction */}
+                                
                                 <button 
                                     className="btn btn-outline-danger px-4"
                                     onClick={() => handleAction()}
@@ -280,7 +272,7 @@ const ApproveMachineAMCByPCB: React.FC = () => {
                     </div>
                 </div>
             )}
-                {/* 2nd modal */}
+                
                 {showDocumentList && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"

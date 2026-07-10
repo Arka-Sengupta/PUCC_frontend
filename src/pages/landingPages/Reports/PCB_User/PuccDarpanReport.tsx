@@ -27,7 +27,7 @@ const PuccDarpanReport = () => {
   }, []);
 
   const handleImportantInfo = () => {
-    // Info logic
+    
   };
 
   return (
@@ -40,7 +40,6 @@ const PuccDarpanReport = () => {
           <button className="btn btn-outline-secondary" onClick={handleImportantInfo}>Project related Important Information</button>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">

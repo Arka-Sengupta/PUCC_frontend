@@ -4,18 +4,13 @@ import MachineModificationApprovalService from "../../services/menu/site-verifie
 import { useEffect } from "react";
 import { getMachineVerificationRecords, type MachineVerificationRecord, type MachineInfo } from "../../services/menu/Machine/MachineModificationApprovalService";
 
-
-
-
 const MachineModificationApprovalSV: React.FC = () => {
-    
 
     const [Data, setData] = useState<any[]>([]);
     useEffect(() => { getMachineVerificationRecords().then(setData); }, []);
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<MachineVerificationRecord | null>(null);
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -155,7 +150,6 @@ const MachineModificationApprovalSV: React.FC = () => {
                 </div>
             </div>
 
-            {/* DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -167,7 +161,7 @@ const MachineModificationApprovalSV: React.FC = () => {
                         style={{ width: "95%", maxWidth: "1200px", maxHeight: "95vh", overflowY: "auto", borderRadius: "8px" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header d-flex justify-content-between align-items-center">
                             <strong className="fs-5">{selectedRecord.PucCentreName} -</strong>
                             <button
@@ -178,23 +172,23 @@ const MachineModificationApprovalSV: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* Modal Body */}
+                        {/* modal   body */}
                         <div className="card-body p-3">
                             <div className="table-responsive">
-                                {/* Using a 6-column grid table to match the dense layout of the screenshot */}
+                                
                                 <table className="table table-bordered table-sm align-middle text-start" style={{ fontSize: "0.9rem" }}>
                                     <tbody>
-                                        {/* Row 1 */}
+                                        
                                         <tr>
                                             <th colSpan={3} className="bg-light w-50">Application Purpose</th>
                                             <td colSpan={3} className="w-50">{selectedRecord.ApplicationPurpose}</td>
                                         </tr>
-                                        {/* Row 2 */}
+                                        
                                         <tr>
                                             <th colSpan={3} className="bg-light">PUC Application Id</th>
                                             <td colSpan={3}>{selectedRecord.PucApplicationId}</td>
                                         </tr>
-                                        {/* Row 3 */}
+                                        
                                         <tr>
                                             <th className="bg-light" style={{ width: "16.66%" }}>PUC Centre Name</th>
                                             <td colSpan={2} style={{ width: "33.33%" }}>{selectedRecord.PucCentreName}</td>
@@ -202,7 +196,6 @@ const MachineModificationApprovalSV: React.FC = () => {
                                             <td colSpan={2} style={{ width: "33.33%" }}>{selectedRecord.ApplicantName}</td>
                                         </tr>
 
-                                        {/* Address Section */}
                                         <tr>
                                             <th colSpan={6} className="bg-secondary text-white text-center py-2">Address</th>
                                         </tr>
@@ -215,7 +208,6 @@ const MachineModificationApprovalSV: React.FC = () => {
                                             <td>{selectedRecord.PinCode}</td>
                                         </tr>
 
-                                        {/* Contact Section */}
                                         <tr>
                                             <th colSpan={6} className="bg-secondary text-white text-center py-2">Contact Details</th>
                                         </tr>
@@ -226,17 +218,14 @@ const MachineModificationApprovalSV: React.FC = () => {
                                             <td colSpan={2}>{selectedRecord.EmailId}</td>
                                         </tr>
 
-                                        {/* Old Machine Details */}
                                         {renderMachineDetails(selectedRecord.OldMachine, "Old Machine Details")}
 
-                                        {/* New Machine Details */}
                                         {renderMachineDetails(selectedRecord.NewMachine, "New Machine Details")}
 
                                     </tbody>
                                 </table>
                             </div>
 
-                            {/* Actions */}
                             <div className="d-flex justify-content-center gap-3 mt-4 mb-2">
                                 <button className="btn btn-outline-secondary px-4">
                                     View Document

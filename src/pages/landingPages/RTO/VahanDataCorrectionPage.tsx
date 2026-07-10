@@ -1,4 +1,4 @@
-import { vahanDataCorrectionService } from "../../../services/menu/RTO/vahanDataCorrectionService";
+import { vahanDataCorrectionService } from "../../../services/menu/RTO/VahanDataCorrectionService";
 import { useState } from "react";
 import "../../../assets/styles/dashboardmenu.css"
 import Swal from "sweetalert2";
@@ -31,7 +31,7 @@ const VahanDataCorrectionPage = () =>{
         if(!validateForm()){
             return;
         }
-        // API CALL HERE
+        
         vahanDataCorrectionService(formData);
 
         Swal.fire({
@@ -48,7 +48,7 @@ return(
             <strong>Vahan Data Correction</strong>
         </h4>
         <form className="d-flex flex-column align-items-center mb-3" onSubmit={handleSubmit}>
-            {/* VEHICLE NUMBER */}
+            
             <div className="d-flex align-items-center mb-1">
                 <label className="me-3 mb-2" style={labelStyle}>
                     Vehicle Number <span className="text-danger">*</span>
@@ -65,7 +65,7 @@ return(
                 maxLength={10}
                 />
             </div>
-            {/* VAHAN DATA CHANGE ID */}
+            
             <div className="d-flex align-items-center mb-1">
                 <label className="me-3 mb-2" style={labelStyle}>
                     Vahan Data Change ID <span>:</span>
@@ -80,7 +80,7 @@ return(
                     <option value="norms">Vehicle Norms</option>
                 </select>
             </div>
-            {/* ERROR DISPLAY */}
+            
             {
                 errors.Vnum &&(
                     <div className="text-danger text-start mb-3" style={{ width: "530px", paddingLeft: "195px", fontSize: "0.875rem" }}>

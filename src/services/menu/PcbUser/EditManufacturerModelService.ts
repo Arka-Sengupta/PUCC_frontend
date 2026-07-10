@@ -25,7 +25,7 @@ const mockModels: ManufacturerModelData[] = [
 ];
 
 export const getEditManufacturerModelData = async (): Promise<ManufacturerModelData[]> => {
-  // Simulate an API call
+  
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(mockModels);

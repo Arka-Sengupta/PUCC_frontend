@@ -2,29 +2,27 @@ import React, { useState } from "react";
 import "../../../assets/styles/dashboardmenu.css";
 import { machineDetailsService } from "../../../services/menu/Machine/MachineDetailsEditService";
 
-// 1. Define the Interface for all form elements (Editable & Static)
 interface MachineFormData {
     machine_type: string;
     man_name: string;
     mod_name: string;
     app_type: string;
     serial_no: string;
-    appr: string; // Static
-    app_date: string; // Static
-    app_date_upto: string; // Static
+    appr: string; 
+    app_date: string; 
+    app_date_upto: string; 
     man_year: string;
     lambda_test: boolean;
     rect_det: string;
     rect_type_appr: string;
     bs_norms: string;
-    amc_date: string; // Static
-    amc_exp_date: string; // Static
-    calb_from_date: string; // Static
-    calb_to_date: string; // Static
+    amc_date: string; 
+    amc_exp_date: string; 
+    calb_from_date: string; // static
+    calb_to_date: string; 
     document: File | null;
 }
 
-// 2. Define the Initial State
 const initialState: MachineFormData = {
     machine_type: "",
     man_name: "",
@@ -46,14 +44,10 @@ const initialState: MachineFormData = {
     document: null,
 };
 
-// 3. Mock Service to handle the save action
-
-
 const MachineDetailsEdit = () => {
-    // Initialize State
+    
     const [formData, setFormData] = useState<MachineFormData>(initialState);
 
-    // Generic handler for text inputs and selects
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value, type } = e.target;
         
@@ -65,16 +59,15 @@ const MachineDetailsEdit = () => {
         }
     };
 
-    // Specific handler for file uploads
     const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement   >) => {
         const file = event.target.files?.[0];
-        const maxSize = 200 * 1024; // 200KB in bytes
+        const maxSize = 200 * 1024; 
 
         if (file) {
             if (file.size > maxSize) {
                 alert("File size exceeds 200KB. Please upload a smaller document.");
-                event.target.value = ""; // Clear UI input
-                setFormData((prev) => ({ ...prev, document: null })); // Clear state
+                event.target.value = ""; // clear   ui input
+                setFormData((prev) => ({ ...prev, document: null })); // clear state
             } else {
                 console.log("Valid file selected:", file.name);
                 setFormData((prev) => ({ ...prev, document: file }));
@@ -82,13 +75,12 @@ const MachineDetailsEdit = () => {
         }
     };
 
-    // Form Action Handlers
     const handleSave = () => {
         machineDetailsService.saveData(formData);
     };
 
     const handleReset = () => {
-        // Reset state, but we need to grab the file input element to clear its text visually
+        
         setFormData(initialState);
         const fileInput = document.getElementById("doc_upload") as HTMLInputElement;
         if (fileInput) fileInput.value = "";
@@ -106,7 +98,6 @@ const MachineDetailsEdit = () => {
                     <h5>EDIT MACHINE DETAILS</h5>
                 </div>
 
-                {/* Read Only Form Data (Unchanged) */}
                 <div className="row mb-3 px-md-4">
                     <div className="col-12 col-md-6 d-flex gap-3 mb-2 mb-md-0">
                         <strong>PUC Center Name :</strong>
@@ -145,7 +136,6 @@ const MachineDetailsEdit = () => {
                         <strong>Machine Details</strong>
                     </h4>
 
-                    {/* ROW 1 - Centered */}
                     <div className="row mb-3 px-md-4 justify-content-center">
                         <div className="col-auto d-flex flex-column flex-md-row align-items-center gap-3">
                             <label htmlFor="machine_type" className="mb-0 fw-semibold text-md-end" style={{ width: "160px" }}>
@@ -159,7 +149,6 @@ const MachineDetailsEdit = () => {
                         </div>
                     </div>
 
-                    {/* ROW 2 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -181,7 +170,6 @@ const MachineDetailsEdit = () => {
                         </div>
                     </div>
 
-                    {/* ROW 3 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -196,23 +184,21 @@ const MachineDetailsEdit = () => {
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
                                 Machine Serial No. <span className="text-danger">*</span>
                             </label>
-                            {/* Changed name from mod_name to serial_no */}
+                            {/* changed   name     from     mod_name   to serial_no */}
                             <input name="serial_no" value={formData.serial_no} onChange={handleChange} className="form-control flex-grow-1" placeholder="Enter Machine Serial Number" />
                         </div>
                     </div>
 
-                    {/* ROW 4 - Centered */}
                     <div className="row mb-3 px-md-4 justify-content-center">
                         <div className="col-auto d-flex flex-column flex-md-row align-items-center gap-3">
                             <label htmlFor="appr" className="mb-0 fw-semibold text-md-end" style={{ width: "160px" }}>
                                 Approval Agency <span className="text-danger">*</span>
                             </label>
-                            {/* Bound to formData but kept disabled */}
+                            
                             <input name="appr" value={formData.appr} className="form-control" disabled style={{ width: "43%" }}/>
                         </div>
                     </div>
 
-                    {/* ROW 5 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -228,7 +214,6 @@ const MachineDetailsEdit = () => {
                         </div>
                     </div>
 
-                    {/* ROW 6 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -240,12 +225,11 @@ const MachineDetailsEdit = () => {
                             <label className="form-check-label fw-semibold mb-0" style={{ width: "200px" }}>
                                 Lambda Test Capability <span className="text-danger">*</span>
                             </label>
-                            {/* Added name and bound checked attribute */}
+                            {/* added name and bound checked attribute */}
                             <input name="lambda_test" checked={formData.lambda_test} onChange={handleChange} className="form-check-input mt-0" type="checkbox" id="check_machine" />
                         </div>
                     </div>
 
-                    {/* ROW 7 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -261,7 +245,6 @@ const MachineDetailsEdit = () => {
                         </div>
                     </div>
 
-                    {/* ROW 8 - Centered */}
                     <div className="row mb-3 px-md-4 justify-content-center">
                         <div className="col-auto d-flex flex-column flex-md-row align-items-center gap-3">
                             <label htmlFor="bs_norms" className="mb-0 fw-semibold text-md-end" style={{ width: "160px" }}>
@@ -279,7 +262,6 @@ const MachineDetailsEdit = () => {
                         </div>
                     </div>
 
-                    {/* ROW 9 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -295,7 +277,6 @@ const MachineDetailsEdit = () => {
                         </div>
                     </div>
 
-                    {/* ROW 10 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -311,7 +292,6 @@ const MachineDetailsEdit = () => {
                         </div>
                     </div>
 
-                    {/* ROW 11 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -336,7 +316,6 @@ const MachineDetailsEdit = () => {
                     </div>
                 </div>
 
-                {/* Buttons */}
                 <div className="d-flex flex-row gap-3 justify-content-center">
                     <button className="btn btn-outline-secondary px-4" onClick={handleSave}>
                         Save

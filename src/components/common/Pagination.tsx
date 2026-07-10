@@ -11,7 +11,6 @@ const Pagination = ({ currentPage, setCurrentPage, totalPage }: Props) => {
     <div className="col-md-6 col-lg-12 d-flex justify-content-center">
       <ul className="pagination custom-pagination mb-0">
 
-        {/* Previous */}
         <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
           <button
             className="page-link"
@@ -21,7 +20,6 @@ const Pagination = ({ currentPage, setCurrentPage, totalPage }: Props) => {
           </button>
         </li>
 
-        {/* Numbers */}
         {[...Array(totalPage)].map((_, i) => (
           <li
             key={i}
@@ -36,7 +34,6 @@ const Pagination = ({ currentPage, setCurrentPage, totalPage }: Props) => {
           </li>
         ))}
 
-        {/* Next */}
         <li className={`page-item ${currentPage === totalPage ? "disabled" : ""}`}>
           <button
             className="page-link"

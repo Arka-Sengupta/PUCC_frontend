@@ -2,11 +2,11 @@ import "../../../assets/styles/dashboardmenu.css";
 import { useLocation } from "react-router-dom";
 import { payPuc } from "../../../services/menu/PUCC_center/PayPucService";
 import { useState, useEffect } from "react";
-import { getPucCentersDetails } from "../../../services/menu/RTO/commonservice";
+import { getPucCentersDetails } from "../../../services/menu/RTO/CommonService";
 import { 
   issueVehicleCertificate, 
   downloadPucCertificate 
-} from "../../../services/menu/PUCC_center/issueVehicleCertificate";
+} from "../../../services/menu/PUCC_center/IssueVehicleCertificate";
 import Swal from "sweetalert2"; 
 
 const IssuePuc = () => {
@@ -52,7 +52,7 @@ const IssuePuc = () => {
         confirmButtonColor: "#198754",
       });
       
-      setPaid(true); //enables the issue cert button
+      setPaid(true); 
     } catch (e) {
       console.error(e);
       Swal.fire({
@@ -109,7 +109,7 @@ const IssuePuc = () => {
     }
   };
 
-  // Handler to download and open the blob URL
+  // handler to download   and open the blob url
   const handleDownloadCertificate = async () => {
     if (!vehicleNumber || !vehicleData?.id) {
       Swal.fire({
@@ -132,7 +132,6 @@ const IssuePuc = () => {
       const blob = new Blob([response.data], { type: contentType });
       const url = window.URL.createObjectURL(blob);
 
-      // Opens the PDF/Image in a new browser tab
       window.open(url, "_blank");
 
     } catch (error) {
@@ -157,7 +156,6 @@ const IssuePuc = () => {
         <h4><strong>Issue PUC</strong></h4>
       </div>
 
-      {/* Vehicle Number */}
       <div className="row mb-3">
         <div className="col-md-4">
           <label>Vehicle Number</label><span className="text-danger ms-1"> *</span>
@@ -165,13 +163,11 @@ const IssuePuc = () => {
         </div>
       </div>
 
-      {/* Mobile */}
       <div className="d-flex align-items-center gap-3 mb-4">
         <label>Mobile Number </label><span className="text-danger ms-1">*</span>
         <h6>{maskMobile(vehicleData?.mobileNumber)}</h6>
       </div>
 
-      {/* VEHICLE DETAILS */}
       <div className="row g-3">
         <div className="col-md-4">
           <label>Category</label>
@@ -204,7 +200,7 @@ const IssuePuc = () => {
         </div>
       </div>
 
-      {/* EXISTING PUC */}
+      {/* existing puc */}
       <div className="mt-4">
         <h6><strong>Existing PUC Details:</strong></h6>
         <div className="row g-3">
@@ -220,7 +216,6 @@ const IssuePuc = () => {
         </div>
       </div>
 
-      {/* FEES */}
       <div className="mt-4 row g-3">
         <div className="col-md-4">
           <label>Fee Without GST</label>
@@ -242,7 +237,6 @@ const IssuePuc = () => {
           <input className="form-control fw-bold" disabled value="118.00" />
         </div>
 
-        
         <div className="d-flex gap-2 mt-3 mb-4">
           <button 
             className="btn btn-outline-success" 
@@ -261,7 +255,6 @@ const IssuePuc = () => {
           </button>
         </div>
 
-        {/* SUCCESS MESSAGE & DOWNLOAD */}
         {successData && (
           <div className="alert alert-success text-center mt-3">
             <div>

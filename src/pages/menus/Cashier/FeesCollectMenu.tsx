@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/dashboardmenu.css";
-import { getPucCentersDetails } from "../../../services/menu/RTO/commonservice";
-import { updatePaymentStatus } from "../../../services/menu/Payments/updatingPendingPayments";
+import { getPucCentersDetails } from "../../../services/menu/RTO/CommonService";
+import { updatePaymentStatus } from "../../../services/menu/Payments/UpdatingPendingPayments";
 import Swal from "sweetalert2";
 
 interface PucCenterData {
@@ -30,7 +30,6 @@ const FeeCollectMenu = () => {
   const [paymentMode, setPaymentMode] = useState("CASH");
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(false);
-  
 
   const amount = 540;
   const formatDate = (dateString?: string) => {
@@ -87,13 +86,11 @@ const FeeCollectMenu = () => {
 
       setSelectedRow(null);
 
-      // Refresh table 
       fetchData();
 
     } catch (err) {
       console.error(err);
-      
-      
+
       Swal.fire({
         icon: "error",
         title: "Payment Failed",
@@ -114,7 +111,6 @@ const FeeCollectMenu = () => {
             <strong>Fee Collection</strong>
           </h3>
 
-          {/* FILTERS */}
           <div className="d-flex align-items-center gap-3 mb-3">
             <div>
               <strong>Payment Status</strong>
@@ -149,7 +145,6 @@ const FeeCollectMenu = () => {
             </div>
           </div>
 
-          {/* TABLE */}
           <table className="table table-bordered text-center">
             <thead>
               <tr>
@@ -227,7 +222,6 @@ const FeeCollectMenu = () => {
             </tbody>
           </table>
 
-          {/* MODAL */}
           {selectedRow && (
             <div
               className="overlay d-flex justify-content-center align-items-center"
@@ -238,7 +232,7 @@ const FeeCollectMenu = () => {
                 style={{ width: "500px", borderRadius: "10px" }}
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Header */}
+                
                 <div className="card-header d-flex justify-content-between align-items-center">
                   <strong className="mb-0">Payment Details</strong>
                   <button
@@ -249,18 +243,17 @@ const FeeCollectMenu = () => {
                   </button>
                 </div>
 
-                {/* Body */}
                 <div className="card-body">
-                  {/* App ID */}
+                  
                   <div className="mb-3 text-center">
                     <small className="text-muted d-block">
                       PUC Application ID
                     </small>
                     <h5 className="text-primary">{selectedRow.centerId}</h5>
                   </div>
-                  {/* Divider */}
+                  
                   <hr />
-                  {/* Table */}
+                  
                   <table className="table table-bordered table-sm text-center">
                     <tbody>
                       <tr>
@@ -278,12 +271,10 @@ const FeeCollectMenu = () => {
                     </tbody>
                   </table>
 
-                  {/* Amount */}
                   <p className="mb-3">
                     <strong>Amount to Pay:</strong> ₹{amount}
                   </p>
 
-                  {/* Payment Mode */}
                   <div className="mb-4">
                     <strong className="d-block mb-2">Payment Mode:</strong>
 
@@ -312,7 +303,6 @@ const FeeCollectMenu = () => {
                     </div>
                   </div>
 
-                  {/* Submit */}
                   <button
                     className="btn btn-success w-100 mb-4"
                     disabled={submitting}
@@ -325,7 +315,7 @@ const FeeCollectMenu = () => {
             </div>
           )}
 
-          {/* PAGINATION */}
+          {/* pagination */}
           <div className="d-flex justify-content-center">
             <Pagination
               currentPage={currentPage}

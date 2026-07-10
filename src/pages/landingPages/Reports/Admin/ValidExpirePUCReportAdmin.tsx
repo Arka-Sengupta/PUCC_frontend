@@ -5,7 +5,6 @@ import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 import { getReportData } from "../../../../services/menu/Reports/ValidExpirePUCReportAdminService";
 
-
 const vehicleCategories = [
   "All", "Motor Cycle/Scooter", "Motor Cycle/Scooter-With Side Car", "Moped",
   "Motorised Cycle (CC > 25cc)", "Three Wheeler (Personal)", "Motor Car",
@@ -41,8 +40,6 @@ const vehicleCategories = [
   "2-3 Combi (Goods)", "Puller Tractor", "School Bus"
 ];
 
-
-
 const ValidExpirePUCReportAdmin = () => {
   const [historyData, sethistoryData] = useState<any[]>([]);
   useEffect(() => {
@@ -74,11 +71,10 @@ const ValidExpirePUCReportAdmin = () => {
   const inputStyle = { width: "350px" };
 
   const handleGetDetails = () => {
-    // ValidExpirePUCReportAdminService();
+    
     setCurrentPage(1);
   };
 
-  // HANDLER: Reset the filters
   const handleReset = () => {
     setSelectedCategory("All");
     setFilteredData(historyData);
@@ -87,7 +83,7 @@ const ValidExpirePUCReportAdmin = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      
       <div className="container mt-4">
         <div className=" mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -139,12 +135,11 @@ const ValidExpirePUCReportAdmin = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
+        {/* table   section */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/*PDF Export */}
+
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <span className="fw-semibold me-3">Export to pdf</span>
@@ -159,7 +154,6 @@ const ValidExpirePUCReportAdmin = () => {
                 </div>
               </div>
 
-              {/* Table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -194,7 +188,6 @@ const ValidExpirePUCReportAdmin = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                     <Pagination

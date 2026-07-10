@@ -1,59 +1,12 @@
-// import { useEffect, useState } from "react";
-// import UserDetailsTable from "../../components/common/UserDetailTable";
-// import "../../assets/styles/dashboardmenu.css";
 
-// interface User {
-//   username: string;
-//   role: string;
+
+// username: string;
+
 // }
 
-// const PuccDashboard = () => {
-//   const [userData, setUserData] = useState<User | null>(null);
+// if (storeduser) {
 
-//   useEffect(() => {
-//     const hasReloaded = sessionStorage.getItem("hasReloaded");
-//     if (!hasReloaded) {
-//       sessionStorage.setItem("hasReloaded", "true");
-//       window.location.reload();
-//       return;
-//     }
-//     const storedUser = sessionStorage.getItem("user");
-
-//     if (storedUser) {
-//       const parsedUser = JSON.parse(storedUser);
-
-//       setUserData({
-//         username: parsedUser.username,
-//         role: parsedUser.role,
-//       });
-//     }
-//   }, []);
-
-//   return (
-//     <div className="container mt-4"id="card_comp">
-//       <h3 className="text-center mb-4">
-//         <strong>PUCC Dashboard</strong>
-//       </h3>
-
-//       {userData ? (
-//         <>
-//           <UserDetailsTable
-//             username={userData.username}
-//             role={userData.role}
-//           />
-
-//           {/*FUTURE CONTENT*/}
-//         </>
-//       ) : (
-//         <div className="text-danger text-center">
-//           No user data found
-//         </div>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default PuccDashboard;
+// {/*   future content */}
 
 import { useEffect, useState } from "react";
 import UserDetailsTable from "../../components/common/UserDetailTable";
@@ -100,14 +53,12 @@ const PuccDashboard = () => {
       });
     }
 
-    
     fetchPucDetails();
   }, []);
 
   const fetchPucDetails = async () => {
     try {
-      // const data = await getPucCenterDetails();
-      // setPucData(data);
+
       setPucData(null);
     } catch (error) {
       console.error("Failed to fetch PUC data", error);
@@ -127,7 +78,6 @@ const PuccDashboard = () => {
             role={userData.role}
           />
 
-         
           {pucData && (
             <div className="card mt-4 shadow">
               <div className="card-header">

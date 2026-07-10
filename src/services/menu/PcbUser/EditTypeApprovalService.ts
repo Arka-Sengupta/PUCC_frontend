@@ -26,7 +26,7 @@ const mockTypeApprovals: TypeApprovalData[] = [
 ];
 
 export const getEditTypeApprovalData = async (): Promise<TypeApprovalData[]> => {
-  // Simulate an API call
+  
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(mockTypeApprovals);

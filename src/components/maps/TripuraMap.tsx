@@ -54,10 +54,9 @@ const TripuraMap = () => {
           .duration(150)
           .attr("fill", "#f2b862");
 
-        // Use District name or fallback to state/region name
         const distName = d.properties?.Dist_Name ?? d.properties?.dtname ?? d.properties?.district ?? d.properties?.name ?? d.properties?.State_Name ?? "Unknown Region";
         
-        // Deterministic mock for PUC Centers based on district name
+        // deterministic     mock   for   puc centers   based on district     name
         let hash = 0;
         for (let i = 0; i < distName.length; i++) {
           hash = distName.charCodeAt(i) + ((hash << 5) - hash);

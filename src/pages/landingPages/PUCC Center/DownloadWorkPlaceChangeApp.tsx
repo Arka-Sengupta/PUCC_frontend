@@ -76,7 +76,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                     <h5 id="issuePUCcol" className="py-2 mb-4 text-center">
                         <strong>PUC CENTER DETAILS</strong>
                     </h5>
-                    {/* ROW 1 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -95,7 +95,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 2 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -114,7 +114,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 3 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -133,7 +133,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 4 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -152,7 +152,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 5 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -168,7 +168,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                     <h5 id="issuePUCcol" className="py-2 mb-4 text-center">
                         <strong>PUCC CENTER MACHINE DETAILS</strong>
                     </h5>
-                    {/* ROW 1 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -187,7 +187,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 2 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -206,7 +206,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 3 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -225,7 +225,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 4 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -244,7 +244,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 5 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -263,7 +263,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 6 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -282,7 +282,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 7 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -306,7 +306,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                     <h5 id="issuePUCcol" className="py-2 mb-4 text-center">
                         <strong>WORK PLACE CHANGE DETAILS</strong>
                     </h5>
-                    {/* ROW 1 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -325,7 +325,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 2 */}
+                    {/* row 2 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -336,7 +336,7 @@ const DownloadWorkPlaceChangeApp = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 3 */}
+                    {/* row 3 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">

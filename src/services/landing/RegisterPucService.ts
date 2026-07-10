@@ -1,8 +1,7 @@
-// src/services/RegisterPucService.ts
+
 
 import axios from "axios";
 import { BASE_URL } from "../../api/base";
-
 
 export interface RegisterPucPayload {
   sateCode: string;
@@ -41,6 +40,5 @@ export const postPucCenterCreate = async (
       error
     );
 
-    // throw error?.response?.data || error.message;
   }
 };

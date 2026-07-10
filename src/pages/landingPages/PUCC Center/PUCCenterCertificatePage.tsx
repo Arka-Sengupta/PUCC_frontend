@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "../../../assets/styles/dashboardmenu.css";
-import { downloadCenterCertificate } from "../../../services/menu/Download/downloadCertificateService";
+import { downloadCenterCertificate } from "../../../services/menu/Download/DownloadCertificateService";
 import dummypdf from "../../../assets/dummy.pdf"
 
 const PucCenterCertificatePage = () => {
@@ -19,7 +19,6 @@ const PucCenterCertificatePage = () => {
                 const res = await downloadCenterCertificate(centerCode);
                 const pdfBlob = res.data ? res.data : res; 
 
-                // Create the temporary URL for the iframe
                 objectUrl = URL.createObjectURL(pdfBlob);
                 setPdfUrl(objectUrl);
             } catch (err) {
@@ -29,8 +28,6 @@ const PucCenterCertificatePage = () => {
                 setIsLoading(false);
             }
         };
-
-        // fetchCertificate();
 
         return () => {
             if (objectUrl) {
@@ -46,12 +43,11 @@ const PucCenterCertificatePage = () => {
             </h4>
             
             <div className="d-flex justify-content-center">
-                
-                {/* The Native Browser iframe */}
+
                 { (
                     <div className="embed-responsive embed-responsive-16by9" style={{ width: '100%', height: '75vh', border: '1px solid #ccc' }}>
                         <iframe 
-                            // src={pdfUrl}
+                            
                             className="embed-responsive-item"
                             src={dummypdf}
                             width="100%" 

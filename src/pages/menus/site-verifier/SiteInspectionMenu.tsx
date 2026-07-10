@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/dashboardmenu.css";
-import { getPucCentersDetails } from "../../../services/menu/RTO/commonservice";
+import { getPucCentersDetails } from "../../../services/menu/RTO/CommonService";
 import { approveSite } from "../../../services/menu/RTO/SiteInspectionService";
 import { getDocumentsByCenterId } from "../../../services/menu/RTO/DocVerInnerMenu";
-import { downloadAttachment } from "../../../services/menu/Download/downloadAttachmentService";
+import { downloadAttachment } from "../../../services/menu/Download/DownloadAttachmentService";
 import Swal from "sweetalert2";
 const SiteInspectionMenu = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [previewType, setPreviewType] = useState<string>(""); // image/pdf
+  const [previewType, setPreviewType] = useState<string>(""); 
   const [docStatuses, setDocStatuses] = useState<Record<number, string>>({});
   const [documents, setDocuments] = useState<any[]>([]);
   const [selectedselectedRow, setSelectedselectedRow] = useState<any | null>(null);
@@ -69,9 +69,7 @@ const SiteInspectionMenu = () => {
   useEffect(() => {
     fetchData();
   }, [currentPage, rowsPerPage, filterStatus]);
-  // ========================================================
-  // AUTO-COMPUTE OUTER MODAL STATUS BASED ON INNER MODAL
-  // ========================================================
+
   useEffect(() => {
     if (documents.length === 0) return;
     let hasRejected = false;
@@ -139,7 +137,7 @@ const SiteInspectionMenu = () => {
         confirmButtonColor: "#198754",
       });
       fetchData();
-      //resetting
+      // resetting
       handleCloseOuterModal();
     } catch (e) {
       console.error(e);
@@ -235,7 +233,7 @@ const SiteInspectionMenu = () => {
                       <td>
                         <button
                           onClick={() => {
-                            handleCloseOuterModal(); // Reset state before opening
+                            handleCloseOuterModal(); 
                             setSelectedRow(row);
                           }}
                           className="btn btn-sm btn-secondary"
@@ -262,7 +260,7 @@ const SiteInspectionMenu = () => {
               )}
             </tbody>
           </table>
-          {/* FIRST MODAL (Site Verification Details) */}
+          
           {selectedRow && (
             <div
               className="overlay"
@@ -293,7 +291,7 @@ const SiteInspectionMenu = () => {
                     <strong className="text-muted">PUC Application ID:</strong>
                     <h4 className="text-primary mt-1">{selectedRow.centerId}</h4>
                   </div>
-                  {/* TABULAR DATA */}
+                  
                   <table className="table table-bordered table-sm mb-4">
                     <tbody>
                       <tr>
@@ -311,7 +309,7 @@ const SiteInspectionMenu = () => {
                     </tbody>
                   </table>
                   <div className="d-flex gap-2">
-                    {/*ONCLICK HANDLER */}
+                    
                     <button
                       className="btn btn-sm btn-secondary w-100"
                       onClick={async () => {
@@ -398,7 +396,7 @@ const SiteInspectionMenu = () => {
               </div>
             </div>
           )}
-          {/* SECOND MODAL (View Document List) */}
+          
           {selectedselectedRow && (
             <div
               className="overlay"
@@ -428,7 +426,7 @@ const SiteInspectionMenu = () => {
                   <h5 className="mb-3">
                     Documents for {selectedselectedRow.centerName}
                   </h5>
-                  {/*DOCUMENT HOLDER*/}
+                  
                   <div
                     className="bg-light border p-3"
                     style={{ minHeight: "400px", overflowY: "auto" }}
@@ -462,7 +460,7 @@ const SiteInspectionMenu = () => {
                               <td>
                                 {new Date(doc.createdAt).toLocaleString()}
                               </td>
-                              {/* Inner Modal Verification Options */}
+                              
                               <td>
                                 <div className="d-flex gap-3 justify-content-center">
                                   <div className="form-check mb-0">
@@ -497,7 +495,7 @@ const SiteInspectionMenu = () => {
               </div>
             </div>
           )}
-          {/* THIRD MODAL (Actual File Preview) */}
+          
           {previewUrl && (
             <div
               className="overlay"

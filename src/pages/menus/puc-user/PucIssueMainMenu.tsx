@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../../assets/styles/dashboardmenu.css";
-import { getVehicleDetails } from "../../../services/menu/PUCC_center/issuePucService";
+import { getVehicleDetails } from "../../../services/menu/PUCC_center/IssuePucService";
 const IssuePucMain = () => {
 
     const navigate = useNavigate();
@@ -42,7 +42,6 @@ const IssuePucMain = () => {
             <strong>Issue PUC</strong>
         </h4>
 
-       
         <form className="row justify-content-center mb-3" onSubmit={handleShow}>
             <div className="col-md-4 d-flex flex-column align-items-center">
                 
@@ -64,7 +63,7 @@ const IssuePucMain = () => {
                 <br />
 
                 <button
-                    type="submit" // Add this so the form knows this is the submit button
+                    type="submit" 
                     className="btn btn-outline-secondary"
                     disabled={loading}
                 >

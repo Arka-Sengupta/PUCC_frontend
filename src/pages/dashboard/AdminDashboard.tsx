@@ -8,7 +8,6 @@ interface User {
   role: string;
 }
 
-
 const AdminDashboard = () => {
   const [userData, setUserData] = useState<User | null>(null);
   const navigate = useNavigate();
@@ -16,7 +15,6 @@ const AdminDashboard = () => {
 useEffect(() => {
   const loadUser = () => {
     const storedUser = sessionStorage.getItem("user");
-    
 
     if (storedUser) {
       const parsedUser = JSON.parse(storedUser);
@@ -34,7 +32,7 @@ useEffect(() => {
 }, []);
 
   useEffect(() => {
-    // const hasReloaded = sessionStorage.getItem("hasReloaded");
+    
     if (!sessionStorage.getItem("reloaded")) {
     sessionStorage.setItem("reloaded", "true");
     window.location.reload();
@@ -66,7 +64,6 @@ useEffect(() => {
             role={userData.role}
           />
 
-          {/*FUTURE CONTENT*/}
         </>
       ) : (
         <div className="text-danger text-center">

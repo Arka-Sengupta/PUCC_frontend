@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/dashboardmenu.css";
-import { getPucCentersDetails } from "../../../services/menu/RTO/commonservice";
-import { approveUsers } from "../../../services/menu/RTO/approvalServices";
+import { getPucCentersDetails } from "../../../services/menu/RTO/CommonService";
+import { approveUsers } from "../../../services/menu/RTO/ApprovalServices";
 import { getDocumentsByCenterId } from "../../../services/menu/RTO/DocVerInnerMenu";
-import { downloadCenterCertificate } from "../../../services/menu/Download/downloadCertificateService";
-import { downloadAttachment } from "../../../services/menu/Download/downloadAttachmentService";
+import { downloadCenterCertificate } from "../../../services/menu/Download/DownloadCertificateService";
+import { downloadAttachment } from "../../../services/menu/Download/DownloadAttachmentService";
 import { href, useLocation } from "react-router-dom";
 import Swal from "sweetalert2";
 const ApproveUserMenu = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [previewType, setPreviewType] = useState<string>(""); // image/pdf
-  // Tracks individual document verification statuses
+  const [previewType, setPreviewType] = useState<string>(""); 
+  
   const [docStatuses, setDocStatuses] = useState<Record<number, string>>({});
   const [documents, setDocuments] = useState<any[]>([]);
   const [selectedselectedRow, setSelectedselectedRow] = useState<any | null>(null);
@@ -62,9 +62,7 @@ const ApproveUserMenu = () => {
   useEffect(() => {
     fetchData();
   }, [currentPage, rowsPerPage, filterStatus]);
-  // ========================================================
-  // AUTO-COMPUTE OUTER MODAL STATUS BASED ON INNER MODAL
-  // ========================================================
+
   useEffect(() => {
     if (documents.length === 0) return;
     let hasRejected = false;
@@ -165,7 +163,7 @@ const ApproveUserMenu = () => {
         confirmButtonColor: "#198754",
       });
       fetchData();
-      //resetting
+      
       handleCloseOuterModal();
     } catch (e) {
       console.error(e);
@@ -215,7 +213,7 @@ const ApproveUserMenu = () => {
               >
                 <option value={5}>5</option>
                 <option value={10}>10</option>
-                {/* <option value={20}>20</option> */}
+                
               </select>
             </div>
           </div>
@@ -244,7 +242,7 @@ const ApproveUserMenu = () => {
               ) : (
                 tableData.map((row) => (
                   <tr key={row.id}>
-                    {/* <td>{row.centerId}</td> */}
+                    
                     {filterStatus === "PENDING" && <td>{row.centerId}</td>}
                     {filterStatus === "APPROVED" && (
                       <td>{row.pucCenterCode}</td>
@@ -253,7 +251,7 @@ const ApproveUserMenu = () => {
                     <td>
                       {row.address1} {row.address2}, PIN:{row.pincode}
                     </td>
-                    {/* <td>{row.mobileNo}</td> */}
+                    
                     <td>{row.username}</td>
                     {filterStatus === "PENDING"&&(
                       <td>
@@ -271,7 +269,7 @@ const ApproveUserMenu = () => {
                         <button
                           className="btn btn-secondary btn-sm"
                           onClick={() => {
-                            handleCloseOuterModal(); // Reset state before opening
+                            handleCloseOuterModal(); // reset state before   opening
                             setSelectedRow(row);
                           }}
                         >
@@ -316,7 +314,7 @@ const ApproveUserMenu = () => {
               
             </tbody>
           </table>
-          {/* FIRST MODAL (User Approval Details) - Base Modal */}
+          
           {selectedRow && (
             <div
               className="overlay"
@@ -349,7 +347,7 @@ const ApproveUserMenu = () => {
                       {selectedRow.centerId}
                     </h4>
                   </div>
-                  {/* TABULAR DATA */}
+                  
                   <table className="table table-bordered table-sm mb-4">
                     <tbody>
                       <tr>
@@ -367,7 +365,7 @@ const ApproveUserMenu = () => {
                     </tbody>
                   </table>
                   <div className="d-flex gap-2">
-                    {/*ONCLICK HANDLER */}
+                    {/* onclick handler */}
                     <button
                       className="btn btn-sm btn-secondary w-100"
                       onClick={async () => {
@@ -398,7 +396,7 @@ const ApproveUserMenu = () => {
                         value="APPROVED"
                         className="form-check-input approved-radio"
                         checked={verificationStatus === "APPROVED"}
-                        disabled={verificationStatus !== "APPROVED"} // Enabled only if APPROVED
+                        disabled={verificationStatus !== "APPROVED"} 
                         readOnly
                       />
                       <label
@@ -414,7 +412,7 @@ const ApproveUserMenu = () => {
                         value="REJECTED"
                         className="form-check-input rejected-radio"
                         checked={verificationStatus === "REJECTED"}
-                        disabled={verificationStatus !== "REJECTED"} // Enabled only if REJECTED
+                        disabled={verificationStatus !== "REJECTED"} 
                         readOnly
                       />
                       <label
@@ -451,7 +449,7 @@ const ApproveUserMenu = () => {
               </div>
             </div>
           )}
-          {/* SECOND MODAL (View Document List) - Sits above First Modal */}
+          
           {selectedselectedRow && (
             <div
               className="overlay"
@@ -481,7 +479,7 @@ const ApproveUserMenu = () => {
                   <h5 className="mb-3">
                     Documents for {selectedselectedRow.centerName}
                   </h5>
-                  {/*DOCUMENT HOLDER*/}
+                  
                   <div
                     className="bg-light border p-3"
                     style={{ minHeight: "400px", overflowY: "auto" }}
@@ -515,7 +513,7 @@ const ApproveUserMenu = () => {
                               <td>
                                 {new Date(doc.createdAt).toLocaleString()}
                               </td>
-                              {/* Inner Modal Verification Options */}
+                              
                               <td>
                                 <div className="d-flex gap-3 justify-content-center">
                                   <div className="form-check mb-0">
@@ -550,7 +548,7 @@ const ApproveUserMenu = () => {
               </div>
             </div>
           )}
-          {/* THIRD MODAL (Actual File Preview) - Sits above ALL other Modals */}
+          
           {previewUrl && (
             <div
               className="overlay"

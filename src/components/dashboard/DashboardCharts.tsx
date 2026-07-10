@@ -39,7 +39,6 @@ import UttarPradeshMap from "../maps/UttarPradeshMap.tsx";
 import UttarakhandMap from "../maps/UttarakhandMap.tsx";
 import WestBengalMap from "../maps/WestBengalMap.tsx";
 
-
 import "../../assets/styles/chart.css";
 
 const MapComponents: Record<string, React.FC> = {
@@ -77,7 +76,7 @@ const MapComponents: Record<string, React.FC> = {
   "dadra_nagar_daman_diu": DadraMap,
   "delhi": DelhiMap,
   "jammu_kashmir": JammuAndKashmirMap,
-  "ladakh": JammuAndKashmirMap, // Fallback since no Ladakh map
+  "ladakh": JammuAndKashmirMap, 
   "lakshadweep": LakshadweepMap,
   "puducherry": PuducherryMap
 };
@@ -120,7 +119,7 @@ const DashboardCharts = () => {
 
   return (
     <div className="container mt-4">
-      {/* DROPDOWN */}
+      
       <div className="dropdown-container">
         <div className="d-flex flex-row justify-content-center">
           <select
@@ -173,7 +172,6 @@ const DashboardCharts = () => {
         </div>
       </div>
 
-      {/* 2x2 GRID */}
       <div className="mt-4">
         <div className="row g-4">
           
@@ -181,7 +179,11 @@ const DashboardCharts = () => {
             <div className="chart-card w-100 h-100 d-flex flex-column">
               <h5 className="chart-title">Map Overview</h5>
               <div className="flex-grow-1 d-flex align-items-center justify-content-center overflow-hidden">
-                <ActiveMap />
+                {selectedState === "india" ? (
+                  <IndiaMap onStateClick={(stateKey) => setSelectedState(stateKey)} />
+                ) : (
+                  <ActiveMap />
+                )}
               </div>
             </div>
           </div>

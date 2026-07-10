@@ -64,7 +64,7 @@ const TransferOfOwnership = () =>{
                     <h5>WEST BENGAL MOTOR VEHICLES DEPARTMENT</h5>
                     <h5>TRANSFER OF OWNERSHIP</h5>
                 </div>
-                {/* ROW 1 */}
+                
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -83,7 +83,7 @@ const TransferOfOwnership = () =>{
                             </p>
                         </div>
                     </div>
-                {/* ROW 2 */}
+                {/* row 2 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -94,7 +94,7 @@ const TransferOfOwnership = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 3 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -113,7 +113,7 @@ const TransferOfOwnership = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 4 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -124,7 +124,7 @@ const TransferOfOwnership = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 5 */}
+                    {/* row   5 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -143,7 +143,7 @@ const TransferOfOwnership = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 6 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -154,7 +154,7 @@ const TransferOfOwnership = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 7 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -164,14 +164,14 @@ const TransferOfOwnership = () =>{
                                 {formData.pucCenterCode}
                             </p> */}
                             <input
-                            //  disabled
+                            
                             name="newAuthPersonName"
                               value={FormData.newAuthPersonName}
                               onChange={handleChange}
                             className="form-control mb-0 flex-grow-1"/>
                         </div>
                     </div>
-                    {/* ROW 8 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0 align-items-center">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -179,7 +179,7 @@ const TransferOfOwnership = () =>{
                             </p>
                             <input
                             name="NewMobNo"
-                            //  disabled 
+                            
                              value={FormData.NewMobNo}
                              onChange={handleChange}
                              style={{marginLeft:"20%"}} className="form-control mb-0 flex-grow-1"/>
@@ -190,12 +190,12 @@ const TransferOfOwnership = () =>{
                             </p>
                             <input 
                             name="newOfficeNo"
-                            // disabled 
+                            
                             onChange={handleChange}
                             value={FormData.newOfficeNo} style={{maxWidth:"40%"}} className="form-control mb-0"/>
                         </div>
                     </div>
-                    {/* ROW 9 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0 align-items-center">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -203,12 +203,12 @@ const TransferOfOwnership = () =>{
                             </p>
                             <input 
                             name="newEmailID"
-                            // disabled 
+                            // disabled
                             onChange={handleChange}
                             value={FormData.newEmailID} style={{marginLeft:"27%"}} className="form-control mb-0 flex-grow-1"/>
                         </div>
                     </div>
-                    {/* ROW 10 */}
+                    
                     <div className="mb-4 px-md-4">
                         <p className="mb-0 fw-bold text-nowrap">
                             Transfer of Ownership Remark
@@ -220,7 +220,7 @@ const TransferOfOwnership = () =>{
                         className="form-control"
                         placeholder="Write remarks here...(250 characters max)"
                         maxLength={250}
-                        // disabled
+                        
                     />
                     </div>
                     <div className="text-end mt-1">
@@ -240,7 +240,7 @@ const TransferOfOwnership = () =>{
                         <p style={{minWidth:"30%"}}><strong>Total Amount</strong></p>
                         <p>1040</p>
                     </div>
-                    {/* Buttons */}
+                    
                 <div className="d-flex flex-row gap-3 justify-content-center">
                     <button className="btn btn-outline-secondary px-4" onClick={handleSave}>
                         Save

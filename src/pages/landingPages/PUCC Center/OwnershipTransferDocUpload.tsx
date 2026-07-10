@@ -38,7 +38,7 @@ const OwnershipTransferDocUpload = () =>{
                 <h4 id="issuePUCcol" className="py-2 mb-4">
                     <strong>Upload Documents</strong>
                 </h4>
-                {/* ROW 1 */}
+                
                 <div className="row px-md-4 mb-3">
                     <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                         <p className="mb-0 fw-bold text-nowrap">
@@ -57,7 +57,7 @@ const OwnershipTransferDocUpload = () =>{
                         </p>
                     </div>
                 </div>
-                {/* ROW 2 */}
+                
                 <div className="row px-md-4 mb-3">
                     <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                         <p className="mb-0 fw-bold text-nowrap">
@@ -76,7 +76,7 @@ const OwnershipTransferDocUpload = () =>{
                         </p>
                     </div>
                 </div>
-                {/* ROW 3 */}
+                
                 <div className="row px-md-4 mb-3">
                     <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                         <p className="mb-0 fw-bold text-nowrap">

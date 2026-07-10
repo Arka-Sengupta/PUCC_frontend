@@ -33,9 +33,6 @@ interface CenterDetails {
     Machines: CenterMachine[];
 }
 
-
-
-// Reusable mock machines array based on the screenshot
 const mockMachinesList: CenterMachine[] = [
     {
         MachineType: "Opacity Meter",
@@ -74,14 +71,12 @@ const MergePucCentreApproval: React.FC = () => {
     useEffect(() => {
         getMergeApprovalRecords().then(setData);
     }, []);
-    
 
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<MergeApprovalRecord | null>(null);
     const [showMachineModal, setShowMachineModal] = useState<'Requested' | 'Merged' | null>(null);
     const [verificationRemark, setVerificationRemark] = useState<string>("");
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -108,7 +103,7 @@ const MergePucCentreApproval: React.FC = () => {
     };
 
     const renderCenterDetails = (details: CenterDetails, title: string) => {
-        // Calculate centerType correctly based on the title passed
+        
         const centerType = title.includes("Requested") ? "Requested" : "Merged";
 
         return (
@@ -129,7 +124,6 @@ const MergePucCentreApproval: React.FC = () => {
                     <td colSpan={2}>{details.ApplicantName}</td>
                 </tr>
 
-                {/* Sub-section: Address */}
                 <tr>
                     <th colSpan={6} className="bg-secondary text-white text-center py-2">PUC Centre Address</th>
                 </tr>
@@ -142,7 +136,6 @@ const MergePucCentreApproval: React.FC = () => {
                     <td>{details.PinCode}</td>
                 </tr>
 
-                {/* Sub-section: Contact */}
                 <tr>
                     <th colSpan={6} className="bg-secondary text-white text-center py-2">Contact Details</th>
                 </tr>
@@ -173,7 +166,7 @@ const MergePucCentreApproval: React.FC = () => {
             </h4>
             
             <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
-                {/* Verification Status Filter */}
+                {/* verification status filter */}
                 <div className="row mb-4">
                     <div className="col-md-4">
                         <label className="form-label fw-semibold">Verification Status</label>
@@ -234,7 +227,6 @@ const MergePucCentreApproval: React.FC = () => {
                 </div>
             </div>
 
-            {/* PRIMARY DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -246,7 +238,7 @@ const MergePucCentreApproval: React.FC = () => {
                         style={{ width: "95%", maxWidth: "1000px", maxHeight: "95vh", overflowY: "auto", borderRadius: "8px" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header d-flex justify-content-between align-items-center">
                             <strong className="fs-5">{selectedRecord.ApplicationId}</strong>
                             <button
@@ -257,18 +249,16 @@ const MergePucCentreApproval: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* Modal Body */}
+                        {/* modal   body */}
                         <div className="card-body p-3">
                             <div className="table-responsive">
                                 <table className="table table-bordered table-sm align-middle text-start mb-0" style={{ fontSize: "0.95rem" }}>
                                     <tbody>
-                                        {/* Requested Center Details */}
+                                        {/* requested center details */}
                                         {renderCenterDetails(selectedRecord.RequestedDetails, "Requested Center Details")}
 
-                                        {/* Merged Center Details */}
                                         {renderCenterDetails(selectedRecord.MergedDetails, "Merged Center Details")}
 
-                                        {/* Footer / Remark Section */}
                                         <tr>
                                             <th colSpan={2} className="bg-light align-middle text-center w-25">Site Verification Remark</th>
                                             <td colSpan={4} className="p-3">
@@ -294,7 +284,6 @@ const MergePucCentreApproval: React.FC = () => {
                                 </table>
                             </div>
 
-                            {/* Actions */}
                             <div className="d-flex justify-content-center gap-3 mt-4 mb-2">
                                 <button 
                                     className="btn btn-outline-success px-5"
@@ -314,7 +303,6 @@ const MergePucCentreApproval: React.FC = () => {
                 </div>
             )}
 
-            {/* SECONDARY MODAL: MACHINE DETAILS */}
             {showMachineModal && selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"

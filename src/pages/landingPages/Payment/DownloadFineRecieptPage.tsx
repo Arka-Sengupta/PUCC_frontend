@@ -3,7 +3,7 @@ import { useState } from "react";
 import Swal from "sweetalert2";
 import { DownloadFineRecieptPageService } from "../../../services/menu/Payments/DownloadFineRecieptPageService";
 const DownloadFineRecieptPage = () =>{
-        // Generate a 6-character random string for the captcha
+        
         const generateCaptcha = (): string => Math.random().toString(36).substring(2, 8);
         
         const [captcha, setCaptcha] = useState<string>(generateCaptcha());
@@ -19,34 +19,30 @@ const DownloadFineRecieptPage = () =>{
             ChassisNumber: "",
         });
     
-        // State to track and display field-specific validation errors
+        // state   to track and display   field-specific   validation errors
         const [errors, setErrors] = useState<Partial<Record<keyof FormDataType, string>>>({});
     
         const validateForm = (): boolean => {
             const currentErrors: Partial<Record<keyof FormDataType, string>> = {};
             let isValid = true;
-    
-            // Validate Application ID
+
             if (!formData.RegistrationNumber.trim()) {
                 currentErrors.RegistrationNumber = "Registration Number is required.";
                 isValid = false;
             }
-    
-            // Validate Mobile Number
+
             if (!formData.ChassisNumber.trim()) {
                 currentErrors.ChassisNumber = "Chassis number is required.";
                 isValid = false;
             }
-    
-            // Update state with any errors found
+
             setErrors(currentErrors);
             return isValid;
         };
     
         const handleSubmit = (e: React.SyntheticEvent) => {
             e.preventDefault();
-            
-            // 1. Check form fields first
+
             if (!validateForm()) {
                 Swal.fire({
                     icon: "warning",
@@ -57,8 +53,7 @@ const DownloadFineRecieptPage = () =>{
                 return;
             }
             DownloadFineRecieptPageService(formData);
-    
-            // 2. Check Captcha
+
             if (captchaInput !== captcha) {
                 Swal.fire({
                     icon: "error", 
@@ -70,17 +65,15 @@ const DownloadFineRecieptPage = () =>{
                 setCaptchaInput("");
                 return;
             }
-    
-            // 3. Success
+
             Swal.fire({
                 icon: "success",
                 title: "Success",
                 text: "Application details have been submitted successfully.",
                 confirmButtonColor: "#198754",
             });
-            
-            // Optional: clear form after successful submit
-            // handleReset();
+
+            // handlereset();
         };
     
         const handleReset = (): void => {
@@ -90,10 +83,9 @@ const DownloadFineRecieptPage = () =>{
             });
             setCaptchaInput("");
             setCaptcha(generateCaptcha());
-            setErrors({}); // Clear validation errors on reset
+            setErrors({}); // clear validation   errors on reset
         };
-    
-        // Shared styling to guarantee uniform sizes and perfect centering
+
         const labelStyle = { width: "140px", textAlign: "right" as const };
         const inputStyle = { width: "350px" };
     
@@ -104,8 +96,7 @@ const DownloadFineRecieptPage = () =>{
                 </h4>
                 
                 <form className="d-flex flex-column align-items-center mb-3" onSubmit={handleSubmit}>
-                    
-                    {/* Application ID */}
+
                     <div className="d-flex align-items-center mb-1">
                         <label className="me-3 mb-0" style={labelStyle}>
                             Registration Number <span className="text-danger">*</span>
@@ -128,8 +119,7 @@ const DownloadFineRecieptPage = () =>{
                         </div>
                     )}
                     {!errors.RegistrationNumber && <div className="mb-3"></div>}
-                    
-                    {/* Chassis Number */}
+
                     <div className="d-flex align-items-center mb-1">
                         <label className="me-3 mb-0" style={labelStyle}>
                             Chassis Number <span className="text-danger">*</span>
@@ -152,8 +142,7 @@ const DownloadFineRecieptPage = () =>{
                         </div>
                     )}
                     {!errors.ChassisNumber && <div className="mb-3"></div>}
-                    
-                    {/* Captcha Input */}
+
                     <div className="d-flex align-items-center mb-3">
                         <label className="me-3 mb-0" style={labelStyle}>
                             Enter Captcha <span className="text-danger">*</span>
@@ -169,8 +158,7 @@ const DownloadFineRecieptPage = () =>{
                             />
                         </div>
                     </div>
-    
-                    {/* Captcha Display & Refresh Button - Using mb-1 to keep spacing tight */}
+
                     <div className="d-flex flex-column justify-content-center align-items-center mb-1">
                         <div className="me-3" style={labelStyle}></div>
                         
@@ -203,8 +191,7 @@ const DownloadFineRecieptPage = () =>{
                             </button>
                         </div>
                     </div>
-                    
-                    {/* Buttons - Added mt-3 to control exact distance from captcha */}
+
                     <div className="d-flex flex-row gap-5 mt-3" >
                         <button type="submit" className="btn btn-outline-success">
                             View PUC Details

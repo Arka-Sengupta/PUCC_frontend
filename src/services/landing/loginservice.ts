@@ -1,4 +1,4 @@
-// Mock login service for frontend testing (no backend coupling)
+
 
 export interface LoginRequest {
   role: string;
@@ -15,7 +15,6 @@ export interface LoginResponse {
   message?: string;
 }
 
-// Mock user data for each role
 const mockUsers: Record<string, Omit<LoginResponse, 'message'>> = {
   ADMIN: {
     token: "mock-token-admin-" + Date.now(),
@@ -91,11 +90,10 @@ const mockUsers: Record<string, Omit<LoginResponse, 'message'>> = {
   }
 };
 
-// Mock login function - returns user data for selected role
 export const loginUser = async (
   loginData: LoginRequest
 ): Promise<LoginResponse> => {
-  // Simulate network delay
+  
   await new Promise(resolve => setTimeout(resolve, 500));
 
   const user = mockUsers[loginData.role];

@@ -5,14 +5,11 @@ import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 import { getReportData } from "../../../../services/menu/Reports/PUCCCenterApplicationStatusReportPCBService";
 
-
-
 const PUCCCenterAplicationStatusReportPCB = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
-  
-  // NEW STATE: Holds the currently displayed data
+
   const [filteredData, setFilteredData] = useState<any[]>([]);
   const [Data, setData] = useState<any[]>([]);
   useEffect(() => {
@@ -30,7 +27,6 @@ const PUCCCenterAplicationStatusReportPCB = () => {
     });
   }, []);
 
-
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
   const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -47,28 +43,22 @@ const PUCCCenterAplicationStatusReportPCB = () => {
     return new Date(`${year}-${month}-${day}`).getTime();
   };
 
-  // HANDLER: Filter the data based on selected dates
+  // handler: filter the data   based   on     selected dates
   const handleGetDetails = () => {
     if (!fromdate || !todate) {
         alert("Please select both 'From' and 'To' dates.");
         return;
     }
 
-    // Convert input strings (YYYY-MM-DD) to timestamps
     const fromTime = new Date(fromdate).getTime();
-    // Add 86399999ms (almost a full day) to include the entire 'To' date
+    
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = historyData.filter((item: any) => {
-    //     const itemTime = parseTableDate(item.TD);
-    //     return itemTime >= fromTime && itemTime <= toTime;
     // });
 
-    // setFilteredData(newFilteredData);
-    setCurrentPage(1); // Reset pagination to the first page
+    setCurrentPage(1); 
   };
 
-  // HANDLER: Reset the filters
   const handleReset = () => {
     setfromdate("");
     settodate("");
@@ -78,7 +68,7 @@ const PUCCCenterAplicationStatusReportPCB = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      
       <div className="container mt-4">
         <div className=" mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -144,12 +134,10 @@ const PUCCCenterAplicationStatusReportPCB = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/*PDF Export */}
+
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <span className="fw-semibold me-3">Export to pdf</span>
@@ -164,7 +152,7 @@ const PUCCCenterAplicationStatusReportPCB = () => {
                 </div>
               </div>
 
-              {/* Table */}
+              {/* table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -209,7 +197,6 @@ const PUCCCenterAplicationStatusReportPCB = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                     <Pagination

@@ -2,13 +2,12 @@ import React, { useState, useEffect, useMemo } from "react";
 import { getEditManufacturerData, type ManufacturerData } from "../../../services/menu/PcbUser/EditManufacturerService";
 import Pagination from "../../../components/common/Pagination";
 import { FaEdit } from "react-icons/fa";
-import "../../../assets/styles/dashboardmenu.css"; // Ensure standard container styling
+import "../../../assets/styles/dashboardmenu.css"; 
 
 const EditManufacturerPage = () => {
   const [data, setData] = useState<ManufacturerData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 5;
 
@@ -36,7 +35,7 @@ const EditManufacturerPage = () => {
 
   const handleEditClick = (id: string) => {
     console.log("Edit clicked for id:", id);
-    // Add real edit logic here later
+    
   };
 
   return (

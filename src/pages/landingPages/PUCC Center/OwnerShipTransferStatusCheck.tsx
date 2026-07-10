@@ -30,7 +30,7 @@ const OwnershipTransferStatusCheck = () =>{
                     <h4 id="issuePUCcol" className="py-2 mb-4">
                         <strong>Transfer of Ownership Status Report</strong>
                     </h4>
-                    {/* ROW 1 */}
+                    {/* row       1 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -49,7 +49,7 @@ const OwnershipTransferStatusCheck = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 2 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -68,7 +68,7 @@ const OwnershipTransferStatusCheck = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 3 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -87,7 +87,7 @@ const OwnershipTransferStatusCheck = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 4 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <p className="mb-0 fw-bold text-nowrap">
@@ -98,7 +98,7 @@ const OwnershipTransferStatusCheck = () =>{
                             </p>
                         </div>
                     </div>
-                    {/* ROW 5 */}
+                    
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex gap-2 mb-2 mb-md-0">
                             <button className="btn btn-outline-secondary" onClick={handleDownload}>

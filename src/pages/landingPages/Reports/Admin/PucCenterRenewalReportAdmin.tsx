@@ -23,7 +23,6 @@ const PucCenterRenewalStatusReportAdmin: React.FC = () => {
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<RenewalStatusRecord | null>(null);
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -41,7 +40,7 @@ const PucCenterRenewalStatusReportAdmin: React.FC = () => {
             </h4>
             
             <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
-                {/* Filters Section */}
+                
                 <div className="row mb-4 align-items-center">
                     <div className="col-md-6 mb-3 mb-md-0">
                         <div className="d-flex align-items-center gap-3">
@@ -119,13 +118,13 @@ const PucCenterRenewalStatusReportAdmin: React.FC = () => {
                         </div>
                     )}
                 </div>
-                {/* INNER MODAL */}
+                
                 {selectedRecord && (
                 <div
                 >
                     <div
                     >
-                        {/* Modal Body */}
+                        
                         <div className="card-body p-4">
                             <div className="table-responsive">
                                 <table className="table table-bordered table-sm align-middle text-start mb-0" style={{ fontSize: "0.95rem" }}>
@@ -164,7 +163,6 @@ const PucCenterRenewalStatusReportAdmin: React.FC = () => {
                                 </table>
                             </div>
 
-                            {/* Modal Close Action */}
                             <div className="d-flex justify-content-center mt-4">
                                 <button 
                                     className="btn btn-outline-secondary px-5"

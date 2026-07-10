@@ -41,7 +41,7 @@ const CreateManufacturedModel = () => {
       modelName: "",
       productionStopRemark: ""
     });
-    // Intentionally keep message to let the user see the success alert
+    
   };
 
   return (

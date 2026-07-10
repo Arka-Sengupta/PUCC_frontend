@@ -6,7 +6,6 @@ import "../../../assets/styles/dashboardmenu.css"
 
 import { getMachineTypes, getAraiEquipmentList, type AraiEquipmentRecord } from "../../../services/menu/Machine/AraiEquipmentService";
 
-
 const AraiEquipmentPage = () => {
   const [currentPage, setcurrentPage] = useState(1);
   const [tableData, setTableData] = useState<AraiEquipmentRecord[]>([]);
@@ -27,11 +26,11 @@ const [formData, setFormData] = useState({
 }); 
 const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
   const { name, value } = e.target;
-  setFormData((prev) => ({ //updating data of form
+  setFormData((prev) => ({ 
     ...prev,
     [name]: value,
   }));
-  // validation
+  
   if (!value) {
     setErrors((prev) => ({
       ...prev,
@@ -45,7 +44,6 @@ const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
   }
 };
 
-//filtering logic
 const filteredData = tableData.filter((row)=>{
     const matchesMachineType = 
     !selectedState || selectedState === "All" || row.PucMachineType === selectedState;
@@ -59,7 +57,6 @@ useEffect(()=>{
     setcurrentPage(1);
 },[selectedState,formData.office_name]);
 
-
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
   const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -69,7 +66,6 @@ useEffect(()=>{
 return (
 <div className="section-body">
 
-  {/*CARD */}
   <div id="card_comp" className="container mt-4">
     <div className="container mt-4 ">
       <h4 className="mb-4" id="issuePUCcol">
@@ -79,15 +75,10 @@ return (
   <div className="row justify-content-center mt-4">
     <div className="col-md-8">
 
-      
-
       <div className="bg-white p-4 rounded-3 shadow-sm border">
-
-        
 
         <div className="row">
 
-          {/* Machine Type */}
           <div className="col-md-6">
             <label className="fw-medium">
               Machine Type <span className="text-danger">*</span>
@@ -115,7 +106,7 @@ return (
             )}
           </div>
 
-          {/* Manufacturer Name */}
+          {/* manufacturer   name */}
           <div className="col-md-6">
             <label className="fw-medium">
               Manufacturer Name <span className="text-danger">*</span>
@@ -144,16 +135,13 @@ return (
     </div>
   </div>
 
-{/*TABLE SECTION */}
 <div className="row justify-content-center mt-4">
   <div className="col-md-8">
 
     <div className="bg-white p-4 rounded-3 shadow-sm border">
 
-      {/* Title */}
       <h5 className="fw-semibold mb-3"></h5>
 
-      {/* Table */}
       <div className="table-responsive">
         <table className="table table-hover align-middle">
           <thead className="table-light">
@@ -165,7 +153,7 @@ return (
           </thead>
 
           <tbody>
-            {/* Dummy Data*/}
+            
             {currentRows.map((row) => (
               <tr>
                 <td>{row.ManufacturerName}</td>

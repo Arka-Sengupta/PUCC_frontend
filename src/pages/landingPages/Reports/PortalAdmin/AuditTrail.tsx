@@ -5,13 +5,11 @@ import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 import { getReportDataAudit } from "../../../../services/menu/Reports/AuditTrailService";
 
-
 const AuditTrail = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
-  
-  // NEW STATE: Holds the currently displayed data
+
   const [filteredData, setFilteredData] = useState<any[]>([]);
   const [Data, setData] = useState<any[]>([]);
   useEffect(() => {
@@ -21,7 +19,6 @@ const AuditTrail = () => {
     });
   }, []);
 
-
   const [historyData, sethistoryData] = useState<any[]>([]);
   useEffect(() => {
     getReportDataAudit().then((data: any[]) => {
@@ -29,7 +26,6 @@ const AuditTrail = () => {
       setFilteredData(data);
     });
   }, []);
-
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -47,28 +43,24 @@ const AuditTrail = () => {
     return new Date(`${year}-${month}-${day}`).getTime();
   };
 
-  // HANDLER: Filter the data based on selected dates
+  // handler:   filter   the data   based on selected dates
   const handleGetDetails = () => {
     if (!fromdate || !todate) {
         alert("Please select both 'From' and 'To' dates.");
         return;
     }
 
-    // Convert input strings (YYYY-MM-DD) to timestamps
+    // convert input strings (yyyy-mm-dd) to timestamps
     const fromTime = new Date(fromdate).getTime();
-    // Add 86399999ms (almost a full day) to include the entire 'To' date
+    
     const toTime = new Date(todate).getTime() + 86399999; 
 
-    // const newFilteredData = historyData.filter((item: any) => {
-    //     const itemTime = parseTableDate(item.TD);
-    //     return itemTime >= fromTime && itemTime <= toTime;
-    // });
+    // const itemtime   =   parsetabledate(item.td);
+    // return itemtime >= fromtime     && itemtime   <= totime;
 
-    // setFilteredData(newFilteredData);
-    setCurrentPage(1); // Reset pagination to the first page
+    setCurrentPage(1); 
   };
 
-  // HANDLER: Reset the filters
   const handleReset = () => {
     setfromdate("");
     settodate("");
@@ -78,7 +70,7 @@ const AuditTrail = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      
       <div className="container mt-4">
         <div className=" mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -134,20 +126,18 @@ const AuditTrail = () => {
                     <div className="d-flex flex-row align-items-center">
                     <button className="btn btn-outline-secondary" type="button" onClick={handleReset}>Reset</button>
                     </div>
-                    
-                     
+
                 </div>
                 </div>
             </div>
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
               
-              {/*PDF Export */}
+              {/* pdf   export */}
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <span className="fw-semibold me-3">Export to pdf</span>
@@ -162,7 +152,6 @@ const AuditTrail = () => {
                 </div>
               </div>
 
-              {/* Table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -199,7 +188,6 @@ const AuditTrail = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                     <Pagination

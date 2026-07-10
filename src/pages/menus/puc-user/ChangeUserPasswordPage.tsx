@@ -21,13 +21,12 @@ const ChangeUserPasswordPage = () => {
         const currentErrors: Partial<Record<keyof FormDataType, string>> = {};
         let isValid = true;
 
-        // Validate Old Password
+        // validate old   password
         if (!formData.OldPassword.trim()) {
             currentErrors.OldPassword = "Old Password is required.";
             isValid = false;
         }
 
-        // Validate New Password
         if (!formData.NewPassword.trim()) {
             currentErrors.NewPassword = "New password is required.";
             isValid = false;
@@ -36,7 +35,6 @@ const ChangeUserPasswordPage = () => {
             isValid = false;
         }
 
-        // Validate Confirm Password
         if (!formData.ConfirmPassword.trim()) {
             currentErrors.ConfirmPassword = "You must re-enter your new password.";
             isValid = false;
@@ -45,15 +43,13 @@ const ChangeUserPasswordPage = () => {
             isValid = false;
         }
 
-        // Update state with any errors found
         setErrors(currentErrors);
         return isValid;
     };
 
     const handleSubmit = (e: React.SyntheticEvent) => {
         e.preventDefault();
-        
-        // 1. Check form fields first
+
         if (!validateForm()) {
             Swal.fire({
                 icon: "warning",
@@ -64,18 +60,15 @@ const ChangeUserPasswordPage = () => {
             return;
         }
 
-        
         ChangePasswordService(formData);
 
-        // 3. Success
         Swal.fire({
             icon: "success",
             title: "Success",
             text: "Your Password has been updated!",
             confirmButtonColor: "#198754",
         });
-        
-        // Clear form after successful submit
+
         handleReset();
     };
 
@@ -98,8 +91,7 @@ const ChangeUserPasswordPage = () => {
             </h4>
             
             <form className="d-flex flex-column align-items-center mb-3" onSubmit={handleSubmit}>
-                
-                {/* Old Password */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-0" style={labelStyle}>
                         Old Password <span className="text-danger">*</span>
@@ -123,8 +115,7 @@ const ChangeUserPasswordPage = () => {
                     </div>
                 )}
                 {!errors.OldPassword && <div className="mb-3"></div>}
-                
-                {/* New Password */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-0" style={labelStyle}>
                         New Password <span className="text-danger">*</span>
@@ -148,8 +139,7 @@ const ChangeUserPasswordPage = () => {
                     </div>
                 )}
                 {!errors.NewPassword && <div className="mb-3"></div>}
-                
-                {/* Confirm Password Check */}
+
                 <div className="d-flex align-items-center mb-1">
                     <label className="me-3 mb-0" style={labelStyle}>
                         Re-enter New Password <span className="text-danger">*</span>

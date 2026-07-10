@@ -10,17 +10,16 @@ const ReprintPUCCertificate = () =>{
     const [formData,setformData] = useState<FormDataType>({
         Vnum:""
     });
-    const [errors, setErrors] = useState<Partial<Record<keyof FormDataType, string>>>({});//state to track errrors
+    const [errors, setErrors] = useState<Partial<Record<keyof FormDataType, string>>>({});
     const validateForm = (): boolean => {
         const currentErrors: Partial<Record<keyof FormDataType, string>> = {};
         let isValid = true;
 
-        // Validate PUC code
         if (!formData.Vnum.trim()) {
             currentErrors.Vnum = "Vehicle Number is required.";
             isValid = false;
         }
-       // Update state with any errors found
+       
         setErrors(currentErrors);
         return isValid;
     };
@@ -36,8 +35,6 @@ const ReprintPUCCertificate = () =>{
                 });
                 return;
             }
-            //API CALL
-            // ReprintPUCCertificateService(formData)
 
             Swal.fire({
                 icon: "success",
@@ -71,7 +68,7 @@ const ReprintPUCCertificate = () =>{
                     />
                 </div>
                 </div>
-                {/* ERROR */}
+                
                 <div className="d-flex flex-row align-items-center justify-content-center">
                     <button
                     className="btn btn-sm btn-outline-secondary" 

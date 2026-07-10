@@ -166,7 +166,6 @@ const MachineAmcOEM = () => {
                   </div>
                 </div>
 
-                {/* Actions */}
                 <div className="bg-light p-3 border rounded-3 d-flex justify-content-center gap-3">
                   <button className="btn btn-success px-4 shadow-sm" type="button" onClick={handleSave}>
                     <FaSave className="me-2" /> Save

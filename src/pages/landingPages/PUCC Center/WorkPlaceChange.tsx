@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "../../../assets/styles/dashboardmenu.css";
-// Adjust the import path based on where you save the service file:
+
 import { workPlaceChangeService} from "../../../services/menu/PUCC_center/WorkPlaceChangeService"
 
 interface WorkPlaceChangeFormData {
@@ -16,7 +16,7 @@ const initialState: WorkPlaceChangeFormData = {
     add2: "",
     pin: "",
     remark: "",
-    paymentType: "" // Added to handle the dropdown
+    paymentType: "" 
 };
 
 const WorkPlaceChange = () => {
@@ -25,8 +25,7 @@ const WorkPlaceChange = () => {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value, type } = e.target;
-        
-        // Dynamically update the character count if the user is typing in the remark field
+
         if (name === "remark") {
             setcharLength(250 - value.length);
         }
@@ -40,13 +39,13 @@ const WorkPlaceChange = () => {
     };
 
     const handleSave = () => {
-        // Calls the service and passes the current state object
+        
         workPlaceChangeService.saveData(formData);
     };
 
     const handleReset = () => {
         setFormData(initialState);
-        setcharLength(250); // Reset the character counter
+        setcharLength(250); // reset the character   counter
     };
 
     return (
@@ -101,7 +100,7 @@ const WorkPlaceChange = () => {
                         <strong>New PUC Center Address</strong>
                     </h4>
 
-                    {/* ROW 1 */}
+                    {/* row     1 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -117,7 +116,6 @@ const WorkPlaceChange = () => {
                         </div>
                     </div>
 
-                    {/* ROW 2 */}
                     <div className="row px-md-4 mb-3">
                         <div className="col-12 col-md-6 d-flex align-items-center gap-3 mb-2 mb-md-0">
                             <label className="mb-0 fw-semibold" style={{ width: "200px" }}>
@@ -140,7 +138,7 @@ const WorkPlaceChange = () => {
                         placeholder="Write remarks here...(250 characters max)"
                         maxLength={250}
                     />
-                    {/* Dynamic character counter display */}
+                    
                     <div className="text-end mt-1">
                         <small className={`fw-semibold ${charLength === 0 ? 'text-danger' : 'text-muted'}`}>
                             {charLength} characters
@@ -157,7 +155,7 @@ const WorkPlaceChange = () => {
                 </div>
                 <div className="d-flex flex-row gap-4 px-md-4 mb-4 align-items-center">
                     <p className="mb-0" style={{minWidth:"30%"}}><strong>Payment Type <span className="text-danger">*</span></strong></p>
-                    {/* Added name, value, and onChange to bind it to state */}
+                    
                     <select 
                         name="paymentType" 
                         value={formData.paymentType} 
@@ -171,9 +169,8 @@ const WorkPlaceChange = () => {
                     </select>
                 </div>
 
-                {/* Buttons */}
                 <div className="d-flex flex-row gap-3 justify-content-center">
-                    {/* Added onClick={handleSave} */}
+                    
                     <button className="btn btn-outline-secondary px-4" onClick={handleSave}>
                         Save
                     </button>

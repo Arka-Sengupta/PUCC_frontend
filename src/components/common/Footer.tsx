@@ -13,7 +13,6 @@ const Footer = () => {
 
         <div className="row align-items-center">
 
-          {/* LEFT */}
           <div className="col-md-4 footer-left">
 
             <img
@@ -25,14 +24,12 @@ const Footer = () => {
 
           </div>
 
-          {/* CENTER */}
           <div className="col-md-4 footer-center">
 
             Powered by National Informatics Centre
 
           </div>
 
-          {/* RIGHT */}
           <div className="col-md-4 footer-right">
 
             Version 2.7.8

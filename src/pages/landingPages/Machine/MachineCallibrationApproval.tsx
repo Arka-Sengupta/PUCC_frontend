@@ -4,8 +4,6 @@ import CalibrationApproveService from "../../../services/menu/Machine/Calibratio
 import { useEffect } from "react";
 import { getCalibrationRecords, type CalibrationRecord } from "../../../services/menu/Machine/CalibrationApproveService";
 
-
-
 const MachineCalibrationApproval: React.FC = () => {
     
     const [historyData, setHistoryData] = useState<CalibrationRecord[]>([]);
@@ -17,7 +15,6 @@ const MachineCalibrationApproval: React.FC = () => {
     const [selectedRecord, setSelectedRecord] = useState<CalibrationRecord | null>(null); 
     const [siteRemark, setSiteRemark] = useState<string>("");
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -32,7 +29,6 @@ const MachineCalibrationApproval: React.FC = () => {
         setSelectedRecord(null);
         setSiteRemark("");
     };
-
 
     const handleAction = () => {
         CalibrationApproveService(selectedRecord);
@@ -94,7 +90,6 @@ const MachineCalibrationApproval: React.FC = () => {
                     )}
                 </div>
 
-            {/* DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -106,7 +101,7 @@ const MachineCalibrationApproval: React.FC = () => {
                         style={{ width: "90%", maxWidth: "1000px", maxHeight: "90vh", overflowY: "auto" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header d-flex justify-content-between align-items-center">
                             <strong>{selectedRecord.PucCentreName} --Approve Calibration</strong>
                             <button
@@ -117,7 +112,6 @@ const MachineCalibrationApproval: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* Modal Body */}
                         <div className="card-body p-4">
                             <table className="table table-bordered table-sm align-middle mb-4">
                                 <tbody>
@@ -237,7 +231,6 @@ const MachineCalibrationApproval: React.FC = () => {
                                         <td>{selectedRecord.NewCalibTo}</td>
                                     </tr>
 
-                                    {/* Section: Remarks */}
                                     <tr>
                                         <th className="bg-light align-middle">Site Verification Remark</th>
                                         <td colSpan={3}>
@@ -256,7 +249,7 @@ const MachineCalibrationApproval: React.FC = () => {
                                 </tbody>
                             </table>
 
-                            {/* Modal Actions */}
+                            {/* modal     actions */}
                             <div className="d-flex justify-content-center gap-3 pb-2">
                                 <button
                                 className="btn btn-outline-secondary px-4"
@@ -281,7 +274,7 @@ const MachineCalibrationApproval: React.FC = () => {
                     </div>
                 </div>
             )}
-                {/* 2nd modal */}
+                
                 {showDocumentList && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"

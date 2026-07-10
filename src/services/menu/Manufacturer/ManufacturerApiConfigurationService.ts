@@ -10,8 +10,7 @@ export const fetchApiConfiguration = async (machineType: string, companyName: st
   await new Promise((resolve) => setTimeout(resolve, 500));
   
   if (!machineType || !companyName) return null;
-  
-  // Return dummy data if found, or null if it's a new config
+
   if (machineType === "DIESEL" && companyName === "COMP1") {
     return {
       id: "API-001",

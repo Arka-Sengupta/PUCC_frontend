@@ -1,5 +1,4 @@
-// PUCCenterRenewalStatusService — renewal application records
-// When real API is ready, replace the return values with API calls
+
 
 export interface RenewalStatusRecord {
   ApplicationId: string;
@@ -15,7 +14,7 @@ export interface RenewalStatusRecord {
 }
 
 export const getRenewalStatusRecords = async (): Promise<RenewalStatusRecord[]> => {
-  // TODO: Replace with API call: return await apiClient.get('/pucc-center/renewal-status')
+  
   return [
     {
       ApplicationId: "WB230224U0000006",

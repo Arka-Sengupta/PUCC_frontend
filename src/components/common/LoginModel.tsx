@@ -5,12 +5,8 @@ import * as bootstrap from "bootstrap";
 
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "../../assets/styles/login.css";
-import { loginUser, type LoginRequest } from "../../services/landing/loginservice";
+import { loginUser, type LoginRequest } from "../../services/landing/LoginService";
 import { Label } from "recharts";
-
-// =========================
-// TYPES
-// =========================
 
 interface LoginModalProps {
   onLoginSuccess?: (user: LoggedInUser) => void;
@@ -25,10 +21,6 @@ export interface LoggedInUser {
   pucCenterCode: string;
 }
 
-// =========================
-// ROLE OPTIONS
-// =========================
-
 const ROLE_OPTIONS = [
   { value: "ADMIN", label: "Admin" },
   { value: "CASHIER", label: "Cashier" },
@@ -40,32 +32,20 @@ const ROLE_OPTIONS = [
   { value: "SUPER_ADMIN", label: "Super Admin" }
 ];
 
-// =========================
-// COMPONENT
-// =========================
-
 const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
-  // =========================
-  // STATES
-  // =========================
+
   const navigate = useNavigate();
 
   const [selectedRole, setSelectedRole] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
 
-  // =========================
-  // RESET FORM
-  // =========================
-
   const resetForm = (): void => {
     setSelectedRole("");
     setError("");
   };
 
-  // =========================
-  // HANDLE LOGIN
-  // =========================
+  // handle     login
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -79,36 +59,20 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
     try {
       setLoading(true);
 
-      // =========================
-      // REQUEST BODY
-      // =========================
-
       const requestBody: LoginRequest = {
         role: selectedRole,
       };
 
       console.log("Logging in as role:", requestBody.role);
 
-      // =========================
-      // CALL MOCK LOGIN SERVICE
-      // =========================
-
       const data = await loginUser(requestBody);
 
       console.log("Login Response Data:", data);
-
-      // =========================
-      // CHECK TOKEN
-      // =========================
 
       if (!data?.token) {
         alert("Invalid login response");
         return;
       }
-
-      // =========================
-      // CREATE USER OBJECT
-      // =========================
 
       const loggedInUser: LoggedInUser = {
         id: data.userResponse.id,
@@ -119,19 +83,13 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
         pucCenterCode: data.userResponse.pucCenterCode,
       };
 
-      // =========================
-      // STORE IN SESSION STORAGE
-      // =========================
-
       sessionStorage.setItem("token", data.token);
       sessionStorage.setItem("username", data.userResponse.username);
       sessionStorage.setItem("userType", data.userResponse.role);
       sessionStorage.setItem("loginStatus", "true");
       sessionStorage.setItem("user", JSON.stringify(loggedInUser));
 
-      // ==========================
-      // ROLE BASED NAVIGATION
-      // ==========================
+      // role based navigation
 
       const token = sessionStorage.getItem("token");
       const userTypeRole = sessionStorage.getItem("userType");
@@ -175,17 +133,9 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
         }
       }
 
-      // =========================
-      // CALLBACK
-      // =========================
-
       if (onLoginSuccess) {
         onLoginSuccess(loggedInUser);
       }
-
-      // =========================
-      // CLOSE MODAL
-      // =========================
 
       const modalElement = document.getElementById("loginModal");
 
@@ -196,7 +146,6 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
 
         modal.hide();
 
-        // REMOVE BACKDROP
         setTimeout(() => {
           document.body.classList.remove("modal-open");
           document.body.style.overflow = "";
@@ -206,10 +155,6 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
             .forEach((el) => el.remove());
         }, 300);
       }
-
-      // =========================
-      // RESET FORM
-      // =========================
 
       resetForm();
     } catch (err) {
@@ -221,8 +166,6 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
     }
   };
 
-  // Use a portal to render at document.body level so the modal
-  // escapes the sticky header's stacking context (z-index: 1030)
   return createPortal(
     <div
       className="modal fade"
@@ -235,7 +178,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
     >
       <div className="modal-dialog modal-dialog-centered modal-lg">
         <div className="modal-content puc-modal">
-          {/* HEADER */}
+          
           <div className="modal-header puc-modal-header">
             <h5 className="modal-title" id="loginModalLabel">
               PUCC Login
@@ -248,10 +191,9 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
             />
           </div>
 
-          {/* BODY */}
           <div className="modal-body">
             <form onSubmit={handleLogin} className="puc-login-form">
-              {/* ROLE SELECTION */}
+              
               <div className="mb-3">
                 <label className="puc-label">Select Role</label>
                 <select
@@ -269,14 +211,10 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
                 </select>
               </div>
 
-             
-
-              {/* ERROR */}
               {error && (
                 <div className="text-danger text-center mb-3">{error}</div>
               )}
 
-              {/* BUTTONS */}
               <div className="d-flex justify-content-center gap-3 mt-4">
                 <button
                   type="submit"

@@ -5,13 +5,9 @@ import "../../../../assets/styles/Pagination.css";
 import "../../../../assets/styles/dashboardmenu.css";
 import { getReportData } from "../../../../services/menu/Reports/PollutionCenterMonthlyReportAdminService";
 
-// Updated Mock Data to match the new headers
-
-
 const PollutionCenterSummaryReport = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  
-  // NEW STATES: For the dates and select
+
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("ALL");
@@ -33,7 +29,6 @@ const PollutionCenterSummaryReport = () => {
     });
   }, []);
 
-
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
   const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -43,19 +38,17 @@ const PollutionCenterSummaryReport = () => {
 
   const inputStyle = { width: "250px" };
 
-  // HANDLER: Filter the data (Currently just checks if dates are entered for mock purposes)
   const handleGetDetails = () => {
     if (!fromDate || !toDate) {
         alert("Please select both 'From' and 'To' dates.");
         return;
     }
 
-    // You can implement your actual date filtering logic here
     setFilteredData(historyData);
     setCurrentPage(1);
   };
 
-  // HANDLER: Reset the filters
+  // handler:   reset the   filters
   const handleReset = () => {
     setFromDate("");
     setToDate("");
@@ -66,7 +59,7 @@ const PollutionCenterSummaryReport = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      {/* header   & search card */}
       <div className="container mt-4">
         <div className=" mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -77,8 +70,7 @@ const PollutionCenterSummaryReport = () => {
         <div className="row justify-content-center">
           <div className="col-md-11">
             <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
-                
-                {/* ROW 1: 2 Date Inputs and 1 Select */}
+
                 <div className="d-flex flex-row justify-content-center flex-wrap gap-4 mb-4">
                     <div className="d-flex flex-column align-items-start">
                         <label className="fw-medium mb-2">From Date <span className="text-danger">*</span></label>
@@ -115,7 +107,6 @@ const PollutionCenterSummaryReport = () => {
                     </div>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="d-flex flex-row justify-content-center align-items-center gap-3 mt-3">
                     <button className="btn btn-outline-secondary" type="button" onClick={handleGetDetails}>Get Details</button>
                     <button className="btn btn-outline-secondary" type="button" onClick={handleReset}>Reset</button>
@@ -126,12 +117,10 @@ const PollutionCenterSummaryReport = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/*PDF Export */}
+
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <span className="fw-semibold me-3">Export to pdf</span>
@@ -146,7 +135,6 @@ const PollutionCenterSummaryReport = () => {
                 </div>
               </div>
 
-              {/* Table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -183,7 +171,6 @@ const PollutionCenterSummaryReport = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                     <Pagination

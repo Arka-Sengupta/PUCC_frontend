@@ -1,9 +1,8 @@
 import api from "../../../api/api";
 import { BASE_URL } from "../../../api/base";
 
-//This service was made different from common service because there has been no usertype, DOCUMENT_VERIFIER
-//in local storage, so this service works same as common Service, it also serves the same API
-//just the usertype is different
+// this service was       made different   from   common   service because there has been no usertype, document_verifier
+
 export const getPucCentersDetailsDoc = async ({
   page,
   size,

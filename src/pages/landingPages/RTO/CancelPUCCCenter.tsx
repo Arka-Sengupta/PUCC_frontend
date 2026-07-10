@@ -22,7 +22,7 @@ const CancelPUCCUser = () => {
     };
      const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    const maxSize = 200 * 1024; // 200KB in bytes
+    const maxSize = 200 * 1024; 
     if (file) {
         if (file.size > maxSize) {
             alert("File size exceeds 200KB.");
@@ -55,10 +55,6 @@ const CancelPUCCUser = () => {
         });
     };
 
-    // const handleClearSelection = () => {
-    //     setSelectedCenter(null);
-    // };
-
     const handleCancel = () =>{
         CancelPucCenterService(selectedCenter);
     }
@@ -68,7 +64,7 @@ const CancelPUCCUser = () => {
             <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
                 <h3 className="mb-4">Cancel Pucc Center</h3>
 
-                {/* Dropdown Section */}
+                {/* dropdown section */}
                 <div className="mb-4">
                     <select
                         className="form-select"
@@ -85,7 +81,6 @@ const CancelPUCCUser = () => {
                 </div>
             </div>
 
-            {/* Inline Container */}
             {selectedCenter && (
                 <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
                     <h5>PUCC Details</h5>

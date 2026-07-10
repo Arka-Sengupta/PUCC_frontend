@@ -16,12 +16,9 @@ interface cancelRTODataType{
     status:string;
 };
 
-
-
 const CanceledPucCenterReport = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  
-  // NEW STATES: For RTO Select and Dates
+
   const [selectedRto, setSelectedRto] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -58,19 +55,18 @@ const CanceledPucCenterReport = () => {
     setSelectedRow(null)
   }
 
-  // HANDLER: Filter the data
+  // handler:     filter the data
   const handleGetDetails = () => {
     if (!fromDate || !toDate) {
         alert("Please select both 'From' and 'To' dates.");
         return;
     }
 
-    // Replace this with your actual filtering logic later
+    // replace   this   with your   actual filtering     logic later
     setFilteredData(historyData);
     setCurrentPage(1);
   };
 
-  // HANDLER: Reset the filters
   const handleReset = () => {
     setSelectedRto("CONTAI RTO");
     setFromDate("");
@@ -81,7 +77,7 @@ const CanceledPucCenterReport = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      
       <div className="container mt-4">
         <div className=" mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -108,7 +104,6 @@ const CanceledPucCenterReport = () => {
                     </div>
                 </div>
 
-                {/* ROW 2: 2 Date Inputs */}
                 <div className="d-flex flex-row justify-content-center flex-wrap gap-4 mb-4">
                     <div className="d-flex flex-column align-items-start">
                         <label className="fw-medium mb-2">From Date <span className="text-danger">*</span></label>
@@ -133,7 +128,6 @@ const CanceledPucCenterReport = () => {
                     </div>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="d-flex flex-row justify-content-center align-items-center gap-3 mt-3">
                     <button className="btn btn-outline-secondary" type="button" onClick={handleGetDetails}>Get Details</button>
                     <button className="btn btn-outline-secondary" type="button" onClick={handleReset}>Reset</button>
@@ -144,12 +138,10 @@ const CanceledPucCenterReport = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/*PDF Export */}
+
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                     <span className="fw-semibold me-3">Export to pdf</span>
@@ -164,7 +156,6 @@ const CanceledPucCenterReport = () => {
                 </div>
               </div>
 
-              {/* Table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -232,7 +223,6 @@ const CanceledPucCenterReport = () => {
                 </div>
               )}
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                     <Pagination

@@ -11,29 +11,27 @@ const IssuedPUCCCertificates = () => {
   const [fromdate, setfromdate] = useState("");
   const [todate, settodate] = useState("");
   
-  // States for the new select dropdowns
+  // states for the new select dropdowns
   const [States, setStates] = useState<string[]>([]);
   const [selectedState, setSelectedState] = useState<string>("");
   const [selectedOffice, setSelectedOffice] = useState<string>("");
   const [selectedPucUser, setSelectedPucUser] = useState<string>("");
 
-  // Data states
+  // data   states
   const [filteredData, setFilteredData] = useState<any[]>([]);
   const [Data, setData] = useState<any[]>([]);
   const [historyData, sethistoryData] = useState<any[]>([]);
 
-  // Consolidated useEffect to prevent infinite loops and duplicate API calls
   useEffect(() => {
-    // Fetch States
+    
     getStates().then(setStates);
 
-    // Fetch Report Data
     getReportData().then((data: any) => {
       setData(data);
       sethistoryData(data);
       setFilteredData(data);
     });
-  }, []); // Empty dependency array ensures this runs only once on mount
+  }, []); 
 
   const rowsPerPage = 5;
   const lastRowIndex = currentPage * rowsPerPage;
@@ -44,36 +42,25 @@ const IssuedPUCCCertificates = () => {
 
   const inputStyle = { width: "350px" };
 
-  // HELPER: Convert "DD-MM-YYYY HH:MM:SS" string to a numeric timestamp
   const parseTableDate = (dateString: string) => {
     const [datePart] = dateString.split(" ");
     const [day, month, year] = datePart.split("-");
     return new Date(`${year}-${month}-${day}`).getTime();
   };
 
-  // HANDLER: Filter the data based on selected dates
   const handleGetDetails = () => {
     if (!fromdate || !todate) {
       alert("Please select both 'From' and 'To' dates.");
       return;
     }
 
-    // Convert input strings (YYYY-MM-DD) to timestamps
     const fromTime = new Date(fromdate).getTime();
-    // Add 86399999ms (almost a full day) to include the entire 'To' date
+    
     const toTime = new Date(todate).getTime() + 86399999;
 
-    // Uncomment and adapt your filtering logic when needed:
-    // const newFilteredData = historyData.filter((item: any) => {
-    //     const itemTime = parseTableDate(item.TD);
-    //     return itemTime >= fromTime && itemTime <= toTime;
-    // });
-    // setFilteredData(newFilteredData);
-    
-    setCurrentPage(1); // Reset pagination to the first page
+    setCurrentPage(1); 
   };
 
-  // HANDLER: Reset the filters
   const handleReset = () => {
     setfromdate("");
     settodate("");
@@ -86,7 +73,7 @@ const IssuedPUCCCertificates = () => {
 
   return (
     <div className="section-body" id="card_comp">
-      {/* HEADER & SEARCH CARD */}
+      
       <div className="container mt-4">
         <div className=" mb-4">
           <h4 id="issuePUCcol" className="mb-4">
@@ -97,10 +84,9 @@ const IssuedPUCCCertificates = () => {
         <div className="row justify-content-center">
           <div className="col-md-10">
             <div className="bg-white p-4 rounded-3 shadow-sm border mb-4">
-              
-              {/* --- NEW DROPDOWNS: State, Office, PUC User --- */}
+
               <div className="d-flex flex-row gap-4 mb-4">
-                {/* State Select */}
+                
                 <div className="d-flex flex-column flex-fill text-start">
                   <label className="ms-2 mb-1 fw-medium">State</label>
                   <select 
@@ -117,7 +103,6 @@ const IssuedPUCCCertificates = () => {
                   </select>
                 </div>
 
-                {/* Office Select */}
                 <div className="d-flex flex-column flex-fill text-start">
                   <label className="ms-2 mb-1 fw-medium">Office</label>
                   <select 
@@ -129,7 +114,6 @@ const IssuedPUCCCertificates = () => {
                   </select>
                 </div>
 
-                {/* PUC User Select */}
                 <div className="d-flex flex-column flex-fill text-start">
                   <label className="ms-2 mb-1 fw-medium">PUC User</label>
                   <select 
@@ -141,7 +125,6 @@ const IssuedPUCCCertificates = () => {
                   </select>
                 </div>
               </div>
-              {/* ---------------------------------------------- */}
 
               <div className="d-flex flex-row mt-2">
                 <form className="d-flex flex-column align-items-center" onSubmit={(e) => e.preventDefault()}>
@@ -206,12 +189,11 @@ const IssuedPUCCCertificates = () => {
           </div>
         </div>
 
-        {/* TABLE SECTION */}
+        {/* table   section */}
         <div className="row justify-content-center">
           <div className="col-md-12">
             <div className="bg-white p-4 rounded-3 shadow-sm border">
-              
-              {/* PDF Export */}
+
               <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div className="d-flex align-items-center">
                   <span className="fw-semibold me-3">Export to pdf</span>
@@ -226,7 +208,6 @@ const IssuedPUCCCertificates = () => {
                 </div>
               </div>
 
-              {/* Table */}
               <div className="table-responsive">
                 <table className="table table-hover align-middle text-center" id="tab_PUC_cert">
                   <thead className="table-light align-middle">
@@ -273,7 +254,6 @@ const IssuedPUCCCertificates = () => {
                 </table>
               </div>
 
-              {/* Bottom Pagination */}
               {totalPage > 0 && (
                 <div className="d-flex justify-content-center mt-3">
                   <Pagination

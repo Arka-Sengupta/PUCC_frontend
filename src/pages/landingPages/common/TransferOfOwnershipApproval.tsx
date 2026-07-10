@@ -10,15 +10,11 @@ interface ContactInfo {
     EmailId: string;
 }
 
-
-
 const TransferOfOwnershipApproval: React.FC = () => {
     const [Data, setData] = useState<SurrenderUserRecord[]>([]);
     useEffect(() => {
         getTransferOfOwnershipRecords().then(setData);
     }, []);
-
-    
 
     const [currentPage, setCurrentPage] = useState<number>(1);
     const [selectedRecord, setSelectedRecord] = useState<SurrenderUserRecord | null>(null);
@@ -26,7 +22,6 @@ const TransferOfOwnershipApproval: React.FC = () => {
     const [surrenderPucUserRemark, setsurrenderPucUserRemark] = useState<string>("");
     const [surrenderPucCenterSiteVerifierRemark, setsurrenderPucCenterSiteVerifierRemark] = useState<string>("");
 
-    // Pagination Logic
     const rowsPerPage = 5;
     const lastRowIndex = currentPage * rowsPerPage;
     const firstRowIndex = lastRowIndex - rowsPerPage;
@@ -87,7 +82,7 @@ const TransferOfOwnershipApproval: React.FC = () => {
                                             <td>{row.RequestDate}</td>
                                             <td>{row.PuccApprovalStatus}</td>
                                             <td className="text-center">
-                                                {/* Replaced bottom "View" button with an action column button */}
+                                                
                                                 <button 
                                                     className="btn btn-sm btn-outline-secondary text-nowrap"
                                                     onClick={() => setSelectedRecord(row)}
@@ -118,7 +113,6 @@ const TransferOfOwnershipApproval: React.FC = () => {
                 </div>
             </div>
 
-            {/* DETAILS MODAL */}
             {selectedRecord && (
                 <div
                     className="overlay d-flex justify-content-center align-items-center"
@@ -130,7 +124,7 @@ const TransferOfOwnershipApproval: React.FC = () => {
                         style={{ width: "95%", maxWidth: "1100px", maxHeight: "95vh", overflowY: "auto", borderRadius: "8px" }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Modal Header */}
+                        
                         <div className="card-header  d-flex justify-content-between align-items-center">
                             <strong className="fs-5">{selectedRecord.ApplicationNumber}</strong>
                             <button
@@ -139,13 +133,12 @@ const TransferOfOwnershipApproval: React.FC = () => {
                             >close</button>
                         </div>
 
-                        {/* Modal Body */}
                         <div className="card-body p-3">
                             <div className="table-responsive">
-                                {/* 6-column grid table to accommodate Address row and dense pairs */}
+                                
                                 <table className="table table-bordered table-sm align-middle text-start mb-0" style={{ fontSize: "0.95rem" }}>
                                     <tbody>
-                                        {/* Basic Info */}
+                                        
                                         <tr>
                                             <th colSpan={2} className="bg-light" style={{width: '33%'}}>PUC Application Id</th>
                                             <td colSpan={2} style={{width: '33%'}}>{selectedRecord.ApplicationNumber}</td>
@@ -157,7 +150,6 @@ const TransferOfOwnershipApproval: React.FC = () => {
                                             <td colSpan={4}>{selectedRecord.PucCentreName}</td>
                                         </tr>
 
-                                        {/* Authorised Person Details */}
                                         <tr>
                                             <th colSpan={6} className="bg-secondary text-white text-center py-2">Authorised Person Details</th>
                                         </tr>
@@ -168,7 +160,6 @@ const TransferOfOwnershipApproval: React.FC = () => {
                                             <td>{selectedRecord.NewApplicantName}</td>
                                         </tr>
 
-                                        {/* Contact Details */}
                                         <tr>
                                             <th colSpan={6} className="bg-secondary text-white text-center py-2">Contact Details</th>
                                         </tr>
@@ -197,7 +188,6 @@ const TransferOfOwnershipApproval: React.FC = () => {
                                             <td>{selectedRecord.NewContact.EmailId}</td>
                                         </tr>
 
-                                        {/* Address Details */}
                                         <tr>
                                             <th colSpan={6} className="bg-secondary text-white text-center py-2">Address</th>
                                         </tr>
@@ -210,7 +200,6 @@ const TransferOfOwnershipApproval: React.FC = () => {
                                             <td style={{width: '16.6%'}}>{selectedRecord.PinCode}</td>
                                         </tr>
 
-                                        {/* Remarks */}
                                         <tr>
                                             <th colSpan={2} className="bg-light text-center py-4">Surrender PUC Centre User Remark</th>
                                             <td colSpan={4} className="p-2">
@@ -254,7 +243,6 @@ const TransferOfOwnershipApproval: React.FC = () => {
                                 </table>
                             </div>
 
-                            {/* Actions */}
                             <div className="d-flex justify-content-center gap-3 mt-4 mb-2">
                                 <button className="btn btn-outline-secondary btn-sm"
                                 onClick={()=>handleAction()}>

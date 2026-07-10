@@ -7,12 +7,12 @@ useEffect(()=>{
 },[]);
 const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement   >) => {
             const file = event.target.files?.[0];
-            const maxSize = 1 * 1024 * 1024; //1 MB 
+            const maxSize = 1 * 1024 * 1024; 
     
             if (file) {
                 if (file.size > maxSize) {
                     alert("File size exceeds 1MB. Please upload a smaller document.");
-                    event.target.value = ""; // Clear UI input
+                    event.target.value = ""; 
                     
                 } else {
                     console.log("Valid file selected:", file.name);

@@ -26,7 +26,7 @@ const HeroCarousel = () => {
       const activeSlide = event.relatedTarget;
       const video = activeSlide.querySelector("video");
       if (video) {
-        video.currentTime = 0; // Reset video to the beginning
+        video.currentTime = 0; 
         video.play().catch((e: any) => console.log("Autoplay prevented:", e));
       }
     };
@@ -44,7 +44,7 @@ const HeroCarousel = () => {
       data-bs-ride="carousel"
       data-bs-interval="3000"
     >
-      {/* INDICATORS */}
+      
       <div className="carousel-indicators">
         {carouselData.map((item, index) => (
           <button
@@ -59,7 +59,6 @@ const HeroCarousel = () => {
         ))}
       </div>
 
-      {/* SLIDES */}
       <div className="carousel-inner">
         {carouselData.map((item, index) => (
           <div
@@ -87,7 +86,6 @@ const HeroCarousel = () => {
         ))}
       </div>
 
-      {/* PREVIOUS BUTTON */}
       <button
         className="carousel-control-prev"
         type="button"
@@ -97,7 +95,6 @@ const HeroCarousel = () => {
         <span className="carousel-control-prev-icon"></span>
       </button>
 
-      {/* NEXT BUTTON */}
       <button
         ref={nextButtonRef}
         className="carousel-control-next"

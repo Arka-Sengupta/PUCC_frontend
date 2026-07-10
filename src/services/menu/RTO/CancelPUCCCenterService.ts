@@ -24,6 +24,6 @@ export const getCancelCenterDatabase = async (): Promise<Record<string, CenterDa
 };
 
 export const cancelPuccCenter = async (pucCode: string, remarks: string) => {
-  // TODO: Implement actual cancel logic
+  
   console.log("Canceling PUC Center", pucCode, remarks);
 };

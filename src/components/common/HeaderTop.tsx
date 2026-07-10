@@ -33,7 +33,6 @@ const HeaderTop = () => {
 
         <div className="row align-items-center">
 
-          {/* LEFT */}
           <div className="col-lg-6 col-md-12">
 
             <div className="marquee-wrapper">
@@ -46,7 +45,6 @@ const HeaderTop = () => {
 
           </div>
 
-          {/* RIGHT */}
           <div className="col-lg-6 col-md-12">
 
             <div className="header-actions">
@@ -73,7 +71,6 @@ const HeaderTop = () => {
                 A+
               </button>
 
-              {/* LANGUAGE */}
               <div className="lang-wrapper">
 
                 <button

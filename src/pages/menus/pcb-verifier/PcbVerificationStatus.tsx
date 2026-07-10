@@ -1,19 +1,19 @@
 import { useState, useEffect } from "react";
 import Pagination from "../../../components/common/Pagination";
 import "../../../assets/styles/dashboardmenu.css";
-import { getPucCentersDetails } from "../../../services/menu/RTO/commonservice";
-import { approvePcb } from "../../../services/menu/RTO/pcbVerificationServices";
+import { getPucCentersDetails } from "../../../services/menu/RTO/CommonService";
+import { approvePcb } from "../../../services/menu/RTO/PcbVerificationServices";
 import { getDocumentsByCenterId } from "../../../services/menu/RTO/DocVerInnerMenu";
-import { downloadAttachment } from "../../../services/menu/Download/downloadAttachmentService";
+import { downloadAttachment } from "../../../services/menu/Download/DownloadAttachmentService";
 import Swal from "sweetalert2";
 const PcbVerificationStatus = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [previewType, setPreviewType] = useState<string>(""); // image/pdf
-  // Tracks individual document verification statuses
+  const [previewType, setPreviewType] = useState<string>(""); 
+  
   const [docStatuses, setDocStatuses] = useState<Record<number, string>>({});
   const [documents, setDocuments] = useState<any[]>([]);
   const [loadingDocs, setLoadingDocs] = useState(false);
-  const [selectedselectedRow, setSelectedselectedRow] = useState<any | null>(null); // Controls the second modal
+  const [selectedselectedRow, setSelectedselectedRow] = useState<any | null>(null); // controls     the second modal
   const [remark, setRemark] = useState("");
   const [verificationStatus, setVerificationStatus] = useState("");
   const [selectedRow, setSelectedRow] = useState<any | null>(null);
@@ -71,9 +71,7 @@ const PcbVerificationStatus = () => {
   useEffect(() => {
     fetchData();
   }, [currentPage, rowsPerPage, filterStatus]);
-  // ========================================================
-  // AUTO-COMPUTE OUTER MODAL STATUS BASED ON INNER MODAL
-  // ========================================================
+
   useEffect(() => {
     if (documents.length === 0) return;
     let hasRejected = false;
@@ -141,7 +139,7 @@ const PcbVerificationStatus = () => {
         confirmButtonColor: "#198754",
       });
       fetchData();
-      //resetting
+      
       handleCloseOuterModal();
     } catch (e) {
       console.error(e);
@@ -189,7 +187,7 @@ const PcbVerificationStatus = () => {
               >
                 <option value={5}>5</option>
                 <option value={10}>10</option>
-                {/* <option value={20}>20</option> */}
+                
               </select>
             </div>
           </div>
@@ -239,7 +237,7 @@ const PcbVerificationStatus = () => {
                       <td>
                         <button
                           onClick={() => {
-                            handleCloseOuterModal(); // Reset state before opening
+                            handleCloseOuterModal(); 
                             setSelectedRow(row);
                           }}
                           className="btn-sm btn-secondary btn"
@@ -266,7 +264,7 @@ const PcbVerificationStatus = () => {
               )}
             </tbody>
           </table>
-          {/* FIRST MODAL (PCB Verification Details) */}
+          
           {selectedRow && (
             <div
               className="overlay"
@@ -297,7 +295,7 @@ const PcbVerificationStatus = () => {
                     <strong className="text-muted">PUC Application ID:</strong>
                     <h4 className="text-primary mt-1">{selectedRow.centerId}</h4>
                   </div>
-                  {/* TABULAR DATA */}
+                  
                   <table className="table table-bordered table-sm mb-4">
                     <tbody>
                       <tr>
@@ -315,7 +313,7 @@ const PcbVerificationStatus = () => {
                     </tbody>
                   </table>
                   <div className="d-flex gap-2">
-                    {/*ONCLICK HANDLER */}
+                    {/* onclick   handler */}
                     <button
                       className="btn btn-sm btn-secondary w-100"
                       onClick={async () => {
@@ -346,7 +344,7 @@ const PcbVerificationStatus = () => {
                         value="APPROVED"
                         className="form-check-input approved-radio"
                         checked={verificationStatus === "APPROVED"}
-                        disabled={verificationStatus !== "APPROVED"} // Enabled only if APPROVED
+                        disabled={verificationStatus !== "APPROVED"} 
                         readOnly
                       />
                       <label 
@@ -362,7 +360,7 @@ const PcbVerificationStatus = () => {
                         value="REJECTED"
                         className="form-check-input rejected-radio"
                         checked={verificationStatus === "REJECTED"}
-                        disabled={verificationStatus !== "REJECTED"} // Enabled only if REJECTED
+                        disabled={verificationStatus !== "REJECTED"} 
                         readOnly
                       />
                       <label 
@@ -399,7 +397,7 @@ const PcbVerificationStatus = () => {
               </div>
             </div>
           )}
-          {/* SECOND MODAL (View Document List) */}
+          
           {selectedselectedRow && (
             <div
               className="overlay"
@@ -429,7 +427,7 @@ const PcbVerificationStatus = () => {
                   <h5 className="mb-3">
                     Documents for {selectedselectedRow.centerName}
                   </h5>
-                  {/*DOCUMENT HOLDER*/}
+                  {/* document holder */}
                   <div
                     className="bg-light border p-3"
                     style={{ minHeight: "400px", overflowY: "auto" }}
@@ -463,7 +461,7 @@ const PcbVerificationStatus = () => {
                               <td>
                                 {new Date(doc.createdAt).toLocaleString()}
                               </td>
-                              {/* Inner Modal Verification Options */}
+                              
                               <td>
                                 <div className="d-flex gap-3 justify-content-center">
                                   <div className="form-check mb-0">
@@ -498,7 +496,7 @@ const PcbVerificationStatus = () => {
               </div>
             </div>
           )}
-          {/* THIRD MODAL (Actual File Preview) - Sits above ALL other Modals */}
+          
           {previewUrl && (
             <div
               className="overlay"
