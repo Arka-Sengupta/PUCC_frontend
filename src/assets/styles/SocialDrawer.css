@@ -1,54 +1,49 @@
-.social-drawer-container {
+.social-drawer-wrapper {
   position: fixed;
   top: 30%;
-  right: 0;
-
-  display: flex;
-  align-items: stretch;
-
-  transform: translateX(170px);
-  transition: transform .35s ease;
-
-  background: #48807b;
-  border-radius: 12px 0 0 12px;
-  overflow: hidden;
+  left: 0;
   z-index: 9999;
+  pointer-events: none;
 }
 
-.social-drawer-container:hover {
-  transform: translateX(0);
-}
-
-.drawer-tab {
-  width: 42px;
+.social-drawer-container {
+  position: absolute;
+  top: 0;
+  left: 0;
   background: #48807b;
+  width: 170px;
+  overflow: hidden;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+  border-radius: 0 12px 12px 0;
+  pointer-events: auto;
+}
 
+.social-drawer-bubble {
+  position: absolute;
+  top: 112px;
+  left: 0;
+  background: #48807b;
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 0 25px 25px 0;
   display: flex;
   justify-content: center;
   align-items: center;
-
-  transition: opacity .2s ease;
+  cursor: pointer;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.15);
+  font-size: 20px;
+  pointer-events: auto;
+  transition: background-color 0.2s;
+  outline: none;
 }
 
-.drawer-tab span {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  color: white;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2px;
+.social-drawer-bubble:hover {
+  background: #396763;
 }
 
-.social-drawer-container:hover .drawer-tab {
-  opacity: 0;
-  width: 0;
-  overflow: hidden;
-}
 
-.drawer-tab {
-  width: 42px;
-  transition: width .3s ease, opacity .2s ease;
-}
 
 .social-drawer-list {
   list-style: none;
@@ -56,28 +51,24 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .social-drawer-item {
   display: flex;
 }
 
+.social-drawer-item:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .social-drawer-link {
   width: 170px;
   padding: 14px 18px;
-
   display: flex;
   align-items: center;
-
   text-decoration: none;
   color: white;
-
   transition: background-color 0.2s;
-}
-
-.social-drawer-item:not(:last-child) {
-  border-bottom: 1px solid #48807b;
 }
 
 .social-drawer-link:hover {

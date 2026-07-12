@@ -1,62 +1,160 @@
-.chatbot-container{
+
+.chatbot-container {
     position: fixed;
-    right: 0;
-    top: 86%;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999999;
     display: flex;
-    align-items: stretch;
-    overflow: hidden;
-    z-index: 9999;
-    border: none;
-    background-color: transparent;
-    border-radius: 100%;
-    transform: translateX(-10%);
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
 }
 
 .custom-chat-button {
-  width: 64px;
-  height: 64px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  border: none;
-  border-radius: 50%;
-
-  cursor: pointer;
-
-  background: linear-gradient(135deg, #47817b, #264542);
-  color: #fff;
-
-  font-size: 1.5rem;
-
-  box-shadow:
-    0 8px 24px rgba(72, 128, 123, 0.35),
-    0 2px 8px rgba(0, 0, 0, 0.15);
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+    background-color: #5fa9a2;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.custom-chat-button:hover {
-  transform: translateY(-4px) scale(1.08);
-
-  background: linear-gradient(135deg, #78cec6, #47817b);
-
-  box-shadow:
-    0 14px 30px rgba(72, 128, 123, 0.45),
-    0 6px 16px rgba(0, 0, 0, 0.2);
+/* The Modal Window */
+.chat-modal {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 320px;
+    height: 400px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
 }
 
-.custom-chat-button:active {
-  transform: scale(0.95);
+/* Header */
+.chat-header {
+    background-color: #5fa9a2;
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.custom-chat-button:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 4px rgba(95, 169, 162, 0.35),
-    0 10px 24px rgba(72, 128, 123, 0.4);
+.chat-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    padding: 4px;
+    transition: opacity 0.2s;
+}
+
+.close-btn:hover {
+    opacity: 0.8;
+}
+
+/* Body and Message Bubbles */
+.chat-body {
+    flex: 1; 
+    padding: 16px;
+    background-color: #f8f9fa;
+    overflow-y: auto;
+}
+
+.bot-message {
+    background: #e9ecef;
+    color: #333;
+    padding: 10px 14px;
+    border-radius: 12px 12px 12px 0;
+    display: inline-block;
+    max-width: 85%;
+    font-size: 14px;
+}
+
+/* Footer and Input */
+.chat-footer {
+    display: flex;
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #eee;
+    gap: 8px;
+}
+
+.chat-input {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 8px 16px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.chat-input:focus {
+    border-color: #5fa9a2;
+}
+
+.send-btn {
+    background: #5fa9a2;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: #e9ecef;
+    border-radius: 12px 12px 12px 0;
+    width: fit-content;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #888;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
 }
