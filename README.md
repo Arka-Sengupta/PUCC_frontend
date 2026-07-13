@@ -1091,5 +1091,3 @@ The backend API endpoint is currently hardcoded in two files:
 This project is a government portal developed for the Pollution Under Control Certificate management system under the Ministry of Road Transport & Highways, Government of India.
 
 ---
-
-*This README was auto-generated from a comprehensive analysis of the entire codebase.*
