@@ -159,81 +159,794 @@ The **PUCC Frontend** is a government-scale single-page application (SPA) that d
 
 ### Directory Structure
 
+
 ```
-pucc-frontend/
-├── index.html                    # HTML entry — mounts React at #root
-├── package.json                  # Dependencies and scripts
-├── vite.config.ts                # Vite build configuration
-├── tsconfig.json                 # TypeScript project references
-├── tsconfig.app.json             # App TypeScript config (ES2023, react-jsx, bundler mode)
-├── tsconfig.node.json            # Node TypeScript config (for Vite config files)
-├── eslint.config.js              # ESLint flat config
-├── analyze.json                  # Bundle analysis data
-├── mapping.json                  # Route/component mapping data
-├── public/
-│   └── favicon.svg               # Application favicon (SVG)
-├── test/
-│   ├── old_pucc_pages_done/      # Archived test pages (completed)
-│   └── old_pucc_pages_pending/   # Archived test pages (pending)
-├── dist/                         # Production build output
-└── src/
-    ├── Main.tsx                  # Application entry point (StrictMode + createRoot)
-    ├── App.tsx                   # Root component (renders AppRoutes)
-    ├── index.css                 # Global CSS reset
-    ├── App.css                   # App-level styles
-    ├── custom.d.ts               # Custom TypeScript declarations (.apk module)
-    ├── api/                      # HTTP client layer
-    │   ├── api.ts                # Axios instance with JWT interceptor
-    │   └── base.ts               # API base URL constant
-    ├── app/
-    │   └── routes/
-    │       ├── AppRoutes.tsx      # Master route configuration (~200 routes)
-    │       └── ProtectedRoutes.tsx # Role-based route guard
-    ├── assets/                   # Static assets
-    │   ├── images/               # Government logos and branding (12 images)
-    │   ├── geoJSONs/             # GeoJSON data for 36 states/UTs + India (37 files)
-    │   ├── styles/               # Component-level CSS (16 stylesheets)
-    │   ├── videos/               # Promotional video
-    │   ├── app/                  # Android APK download
-    │   ├── hero.png              # Hero banner image
-    │   ├── PUC-UserManual.pdf    # User manual PDF
-    │   └── dummy.pdf             # Placeholder PDF
-    ├── components/               # Reusable UI components
-    │   ├── common/               # 13 shared components
-    │   ├── charts/               # 2 chart components (Bar, Pie)
-    │   ├── dashboard/            # 1 dashboard chart orchestrator
-    │   └── maps/                 # 37 map components (India + 36 states/UTs)
-    ├── config/                   # Configuration files (empty — reserved)
-    ├── constants/                # Constants (empty — reserved)
-    ├── features/
-    │   └── auth/                 # Authentication feature module
-    │       ├── components/       # Auth-related components
-    │       ├── types/            # Auth type definitions
-    │       └── utils/            # Auth utility functions
-    ├── hooks/                    # Custom React hooks (reserved)
-    ├── interfaces/
-    │   └── landing/
-    │       └── loginInterfaces/  # Login-related TypeScript interfaces
-    ├── layouts/
-    │   └── PublicLayout.tsx      # Main page layout wrapper
-    ├── pages/                    # Page components
-    │   ├── HomePage.tsx          # Landing page
-    │   ├── dashboard/            # 8 role-specific dashboards
-    │   ├── landingPages/         # 10 category folders with 100+ pages
-    │   ├── menus/                # 8 role-specific menu pages
-    │   └── site-verifier/        # Site verifier specific pages
-    ├── routes/                   # Route definitions (reserved)
-    ├── services/                 # API service layer
-    │   ├── chat/                 # Chatbot service
-    │   ├── common/               # Shared services (Location)
-    │   ├── landing/              # Public page services (Login, Register, Upload, Tracker)
-    │   └── menu/                 # 12 domain-specific service folders
-    ├── store/                    # Redux store configuration (reserved)
-    ├── styles/
-    │   └── global.css            # Global stylesheet
-    ├── types/
-    │   └── chart.types.ts        # Chart type definitions
-    └── utils/                    # Utility functions (reserved)
+├── public
+│   └── favicon.svg
+├── src
+│   ├── api
+│   │   ├── api.ts
+│   │   └── base.ts
+│   ├── app
+│   │   └── routes
+│   │       ├── AppRoutes.tsx
+│   │       └── ProtectedRoutes.tsx
+│   ├── assets
+│   │   ├── app
+│   │   │   └── puc-center-app.apk
+│   │   ├── geoJSONs
+│   │   │   ├── Andaman.json
+│   │   │   ├── AndhraPradesh.json
+│   │   │   ├── Arunachal.json
+│   │   │   ├── Assam.json
+│   │   │   ├── Bihar.json
+│   │   │   ├── Chandigarh.json
+│   │   │   ├── Chhattisgarh.json
+│   │   │   ├── Dadra.json
+│   │   │   ├── Daman.json
+│   │   │   ├── Delhi.json
+│   │   │   ├── Goa.json
+│   │   │   ├── Gujrat.json
+│   │   │   ├── Haryana.json
+│   │   │   ├── Himanchal.json
+│   │   │   ├── JammuAndKashmir.json
+│   │   │   ├── Jharkhand.json
+│   │   │   ├── Karnataka.json
+│   │   │   ├── Kerala.json
+│   │   │   ├── Lakshadweep.json
+│   │   │   ├── MadhyaPradesh.json
+│   │   │   ├── Maharashtra.json
+│   │   │   ├── Manipur.json
+│   │   │   ├── Meghalaya.json
+│   │   │   ├── Mizoram.json
+│   │   │   ├── Nagaland.json
+│   │   │   ├── Orissa.json
+│   │   │   ├── Puducherry.json
+│   │   │   ├── Punjab.json
+│   │   │   ├── Rajasthan.json
+│   │   │   ├── Sikkim.json
+│   │   │   ├── TamilNadu.json
+│   │   │   ├── Telangana.json
+│   │   │   ├── Tripura.json
+│   │   │   ├── UttarPradesh.json
+│   │   │   ├── Uttarakhand.json
+│   │   │   ├── WestBengal.json
+│   │   │   └── in.json
+│   │   ├── images
+│   │   │   ├── Sanchar_Banne.jpg
+│   │   │   ├── ashok.png
+│   │   │   ├── digital_india.png
+│   │   │   ├── digital_india1.png
+│   │   │   ├── e_challan.png
+│   │   │   ├── indiaGovIn_logo.png
+│   │   │   ├── irda.jpg
+│   │   │   ├── morth_logo.png
+│   │   │   ├── nic-logo.png
+│   │   │   ├── pucc_logo.png
+│   │   │   ├── sarathi-logo-WB.png
+│   │   │   └── vahan-logo-WB.png
+│   │   ├── styles
+│   │   │   ├── ChatBot.css
+│   │   │   ├── D3Styles.css
+│   │   │   ├── Pagination.css
+│   │   │   ├── SocialDrawer.css
+│   │   │   ├── button.css
+│   │   │   ├── card.css
+│   │   │   ├── carousel.css
+│   │   │   ├── chart.css
+│   │   │   ├── dashboardmenu.css
+│   │   │   ├── footer.css
+│   │   │   ├── header-main.css
+│   │   │   ├── header-top.css
+│   │   │   ├── important-links.css
+│   │   │   ├── login.css
+│   │   │   ├── navbar.css
+│   │   │   └── upload-doc.css
+│   │   ├── videos
+│   │   │   └── PuccVideoNoSound_gwr_video_mvp.mp4
+│   │   ├── PUC-UserManual.pdf
+│   │   ├── dummy.pdf
+│   │   ├── hero.png
+│   │   ├── react.svg
+│   │   └── vite.svg
+│   ├── components
+│   │   ├── charts
+│   │   │   ├── BarChartComponent.tsx
+│   │   │   └── PieChartComponent.tsx
+│   │   ├── common
+│   │   │   ├── ChatBot.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── HeaderMain.tsx
+│   │   │   ├── HeaderTop.tsx
+│   │   │   ├── HeroCarousel.tsx
+│   │   │   ├── ImportantLinks.tsx
+│   │   │   ├── LoginModel.tsx
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── Pagination.tsx
+│   │   │   ├── PuccMenuBar.tsx
+│   │   │   ├── PuccStatisticsCards.tsx
+│   │   │   ├── SocialDrawer.tsx
+│   │   │   └── UserDetailTable.tsx
+│   │   ├── dashboard
+│   │   │   └── DashboardCharts.tsx
+│   │   └── maps
+│   │       ├── AndamanMap.tsx
+│   │       ├── AndhraPradeshMap.tsx
+│   │       ├── ArunachalMap.tsx
+│   │       ├── AssamMap.tsx
+│   │       ├── BiharMap.tsx
+│   │       ├── ChandigarhMap.tsx
+│   │       ├── ChhattisgarhMap.tsx
+│   │       ├── DadraMap.tsx
+│   │       ├── DamanMap.tsx
+│   │       ├── DelhiMap.tsx
+│   │       ├── GoaMap.tsx
+│   │       ├── GujratMap.tsx
+│   │       ├── HaryanaMap.tsx
+│   │       ├── HimanchalMap.tsx
+│   │       ├── IndiaMap.tsx
+│   │       ├── JammuAndKashmirMap.tsx
+│   │       ├── JharkhandMap.tsx
+│   │       ├── KarnatakaMap.tsx
+│   │       ├── KeralaMap.tsx
+│   │       ├── LakshadweepMap.tsx
+│   │       ├── MadhyaPradeshMap.tsx
+│   │       ├── MaharashtraMap.tsx
+│   │       ├── ManipurMap.tsx
+│   │       ├── MeghalayaMap.tsx
+│   │       ├── MizoramMap.tsx
+│   │       ├── NagalandMap.tsx
+│   │       ├── OrissaMap.tsx
+│   │       ├── PuducherryMap.tsx
+│   │       ├── PunjabMap.tsx
+│   │       ├── RajasthanMap.tsx
+│   │       ├── SikkimMap.tsx
+│   │       ├── TamilNaduMap.tsx
+│   │       ├── TelanganaMap.tsx
+│   │       ├── TripuraMap.tsx
+│   │       ├── UttarPradeshMap.tsx
+│   │       ├── UttarakhandMap.tsx
+│   │       └── WestBengalMap.tsx
+│   ├── config
+│   ├── constants
+│   ├── features
+│   │   └── auth
+│   │       ├── components
+│   │       │   └── LoginModal.tsx
+│   │       ├── types
+│   │       │   └── auth.types.ts
+│   │       └── utils
+│   │           └── captcha.ts
+│   ├── hooks
+│   ├── interfaces
+│   │   └── landing
+│   │       └── loginInterfaces
+│   │           └── LonginResponse
+│   ├── layouts
+│   │   └── PublicLayout.tsx
+│   ├── pages
+│   │   ├── dashboard
+│   │   │   ├── AdminDashboard.tsx
+│   │   │   ├── CashierDashboard.tsx
+│   │   │   ├── PcbUserDashboard.tsx
+│   │   │   ├── PcbVerifierDashboard.tsx
+│   │   │   ├── PortalAdminDashboard.tsx
+│   │   │   ├── PuccDashboard.tsx
+│   │   │   ├── SiteVerifierDashboard.tsx
+│   │   │   └── SuperAdminDashboard.tsx
+│   │   ├── landingPages
+│   │   │   ├── Download
+│   │   │   │   ├── DownloadPUCCertificatePage.tsx
+│   │   │   │   └── PUCCertificateHomePage.tsx
+│   │   │   ├── Machine
+│   │   │   │   ├── ApproveMachineAMCByPCB.tsx
+│   │   │   │   ├── ApproveMachineAMCByRTO.tsx
+│   │   │   │   ├── ApproveNewMachine.tsx
+│   │   │   │   ├── AraiEquipmentPage.tsx
+│   │   │   │   ├── MachineAMCUpdateRequest.tsx
+│   │   │   │   ├── MachineAmcOEM.tsx
+│   │   │   │   ├── MachineCalibration.tsx
+│   │   │   │   ├── MachineCalibrationApprovePCB.tsx
+│   │   │   │   ├── MachineCalibrationOEM.tsx
+│   │   │   │   ├── MachineCallibrationApproval.tsx
+│   │   │   │   ├── MachineDetailsAdd.tsx
+│   │   │   │   ├── MachineDetailsEdit.tsx
+│   │   │   │   ├── MachineDetailsEditPending.tsx
+│   │   │   │   └── MachineModificationApproval.tsx
+│   │   │   ├── Manufacturer
+│   │   │   │   ├── ApproveManufacturerModelDtls.tsx
+│   │   │   │   ├── CreateManufacturedModel.tsx
+│   │   │   │   ├── EditManufacturerModelDtls.tsx
+│   │   │   │   ├── EditManufacturerSerialDtls.tsx
+│   │   │   │   ├── ManufacturerApiConfiguration.tsx
+│   │   │   │   └── ManufacturerApiConfigurationModelWise.tsx
+│   │   │   ├── Notification
+│   │   │   │   └── NotificationPage.tsx
+│   │   │   ├── PUCC Center
+│   │   │   │   ├── ApproveWorkPlaceChange.tsx
+│   │   │   │   ├── CenterMobileConfigPage.tsx
+│   │   │   │   ├── DownloadWorkPlaceChangeApp.tsx
+│   │   │   │   ├── OwnerShipTransferStatusCheck.tsx
+│   │   │   │   ├── OwnershipTransferDocUpload.tsx
+│   │   │   │   ├── PUCCenterCertificatePage.tsx
+│   │   │   │   ├── PUCCenterMergeApproval.tsx
+│   │   │   │   ├── PUCCenterRenewalStatus.tsx
+│   │   │   │   ├── PucCenterListPage.tsx
+│   │   │   │   ├── PucCenterMerge.tsx
+│   │   │   │   ├── PucCenterRegisterPage.tsx
+│   │   │   │   ├── TransferOfOwnership.tsx
+│   │   │   │   ├── WorkPlaceChange.tsx
+│   │   │   │   ├── WorkPlaceChangeStatusCheck.tsx
+│   │   │   │   └── WorkPlaceChangeUploadDoc.tsx
+│   │   │   ├── Payment
+│   │   │   │   ├── DownloadFineRecieptPage.tsx
+│   │   │   │   ├── OnlinePuccPaymentPage.tsx
+│   │   │   │   ├── OnlineVehiclePaymentPage.tsx
+│   │   │   │   └── PaymentPage.tsx
+│   │   │   ├── RTO
+│   │   │   │   ├── ApproveRenewalRequest.tsx
+│   │   │   │   ├── BlockPUCUser.tsx
+│   │   │   │   ├── CancelPUCCCenter.tsx
+│   │   │   │   ├── CenterMobileConfigurationApproval.tsx
+│   │   │   │   ├── GSTApproval.tsx
+│   │   │   │   ├── GSTDtlsEntry.tsx
+│   │   │   │   ├── VahanDataCorrectionApproval.tsx
+│   │   │   │   └── VahanDataCorrectionPage.tsx
+│   │   │   ├── Reports
+│   │   │   │   ├── Admin
+│   │   │   │   │   ├── AETSReportPUCAdmin.tsx
+│   │   │   │   │   ├── CanceledPUCCenterReportAdmin.tsx
+│   │   │   │   │   ├── EPollutionReportAdmin.tsx
+│   │   │   │   │   ├── FeeCollectionReportAdmin.tsx
+│   │   │   │   │   ├── FeeCollectionReportSummaryAdmin.tsx
+│   │   │   │   │   ├── IssuedPUCCertificateAdmin.tsx
+│   │   │   │   │   ├── MachineAMCReportAdmin.tsx
+│   │   │   │   │   ├── MonthlyPUCCCenterApplicationFeeStatusReportAdmin.tsx
+│   │   │   │   │   ├── PUCCCenterApplicationPendencyReportAdmin.tsx
+│   │   │   │   │   ├── PUCCCenterApplicationStatusReportAdmin.tsx
+│   │   │   │   │   ├── PollutionCenterMonthlyReportAdmin.tsx
+│   │   │   │   │   ├── PrintPUCCenterCertificateAdmin.tsx
+│   │   │   │   │   ├── PucCenterDetailReportPageAdmin.tsx
+│   │   │   │   │   ├── PucCenterFeeCollectionSummaryReportAdmin.tsx
+│   │   │   │   │   ├── PucCenterRenewalReportAdmin.tsx
+│   │   │   │   │   ├── PuccDetailsCodeAdmin.tsx
+│   │   │   │   │   ├── PuccHistoryAdmin.tsx
+│   │   │   │   │   ├── PuccSummaryReportClassBasedAdmin.tsx
+│   │   │   │   │   ├── RegisteredPUCCCentersAdmin.tsx
+│   │   │   │   │   ├── RegisteredPUCCUsersAdmin.tsx
+│   │   │   │   │   ├── SiteVerificationReportAdmin.tsx
+│   │   │   │   │   ├── SuspendedPucCenterReportAdmin.tsx
+│   │   │   │   │   ├── ValidExpirePUCReportAdmin.tsx
+│   │   │   │   │   └── ZonalReportAdmin.tsx
+│   │   │   │   ├── Cashier
+│   │   │   │   │   ├── EPollutionReportCashier.tsx
+│   │   │   │   │   ├── IssuedPUCCertificateCashier.tsx
+│   │   │   │   │   ├── MachineAMCReportCashier.tsx
+│   │   │   │   │   ├── MonthlyPUCCCenterApplicationFeeStatusReportCashier.tsx
+│   │   │   │   │   ├── PUCCCenterApplicationStatusReportCashier.tsx
+│   │   │   │   │   ├── PollutionCenterMonthlyReportCashier.tsx
+│   │   │   │   │   ├── PuccCenterApplicationPendencyReportCashier.tsx
+│   │   │   │   │   ├── RegisteredPUCCCentersCashier.tsx
+│   │   │   │   │   ├── RegisteredPUCCUsersCashier.tsx
+│   │   │   │   │   ├── SiteVerificationReportCashier.tsx
+│   │   │   │   │   └── ZonalReportCashier.tsx
+│   │   │   │   ├── PCBVerifier
+│   │   │   │   │   ├── EPollutionReportPCB.tsx
+│   │   │   │   │   ├── IssuedPUCCertificatePCB.tsx
+│   │   │   │   │   ├── MachineAMCReportPCB.tsx
+│   │   │   │   │   ├── MonthlyPUCCCenterApplicationFeeStatusReportPCB.tsx
+│   │   │   │   │   ├── PUCCCenterApplicationStatusReportPCB.tsx
+│   │   │   │   │   ├── PollutionCenterMonthlyReportPCB.tsx
+│   │   │   │   │   ├── PuccCenterApplicationPendencyReportPCB.tsx
+│   │   │   │   │   ├── RegisteredPUCCCentersPCB.tsx
+│   │   │   │   │   ├── RegisteredPUCCUsersPCB.tsx
+│   │   │   │   │   ├── SiteVerificationReportPCB.tsx
+│   │   │   │   │   └── ZonalReportPCB.tsx
+│   │   │   │   ├── PCB_User
+│   │   │   │   │   ├── AETSDetailsReport.tsx
+│   │   │   │   │   ├── CertificateFeeReport.tsx
+│   │   │   │   │   ├── CertificateIssuedGovtFeesReport.tsx
+│   │   │   │   │   ├── DownloadInspectionReport.tsx
+│   │   │   │   │   ├── HqConsolidatedReport.tsx
+│   │   │   │   │   ├── PucCenterApplicationReport.tsx
+│   │   │   │   │   ├── PucCentreCertificateIssueDetailsReport.tsx
+│   │   │   │   │   ├── PucCentreSummaryReport.tsx
+│   │   │   │   │   ├── PucRevenueReport.tsx
+│   │   │   │   │   ├── PuccDarpanReport.tsx
+│   │   │   │   │   ├── RechargeReport.tsx
+│   │   │   │   │   └── VahanDarpanReport.tsx
+│   │   │   │   ├── PUCuser
+│   │   │   │   │   ├── DailyAccountStatementReportPUCuser.tsx
+│   │   │   │   │   ├── EPollutionReportPUCuser.tsx
+│   │   │   │   │   ├── FeeCollectionReportPUCuser.tsx
+│   │   │   │   │   ├── IssuedPUCCertificatePUCuser.tsx
+│   │   │   │   │   ├── MachineAMCReportPUCuser.tsx
+│   │   │   │   │   ├── PollutionCenterMonthlyReportPUCuser.tsx
+│   │   │   │   │   ├── PucCenterDetailReportPagePUCuser.tsx
+│   │   │   │   │   ├── PuccDetailsCodePUCuser.tsx
+│   │   │   │   │   ├── PuccHistoryPagePUCuser.tsx
+│   │   │   │   │   ├── ReprintPUCCertificatePUCuser.tsx
+│   │   │   │   │   └── ZonalReportPUCuser.tsx
+│   │   │   │   ├── PortalAdmin
+│   │   │   │   │   ├── AuditTrail.tsx
+│   │   │   │   │   ├── IssuedPUCCCertificates.tsx
+│   │   │   │   │   ├── RegisteredPUCCUser.tsx
+│   │   │   │   │   ├── RegisteredPucCenter.tsx
+│   │   │   │   │   └── SiteVerificationReport.tsx
+│   │   │   │   ├── SiteVerifier
+│   │   │   │   │   ├── EPollutionReportSiteVerifier.tsx
+│   │   │   │   │   ├── IssuedPUCCertificateSiteVerifier.tsx
+│   │   │   │   │   ├── MachineAMCReportSiteVerifier.tsx
+│   │   │   │   │   ├── MonthlyPUCCCenterApplicationFeeStatusReportSiteVerifier.tsx
+│   │   │   │   │   ├── PUCCCenterApplicationStatusReportSiteVerifier.tsx
+│   │   │   │   │   ├── PollutionCenterMonthlyReportSiteVerifier.tsx
+│   │   │   │   │   ├── PuccCenterApplicationPendencyReportSiteVerifier.tsx
+│   │   │   │   │   ├── RegisteredPUCCCentersSiteVerifier.tsx
+│   │   │   │   │   ├── RegisteredPUCCUsersSiteVerifier.tsx
+│   │   │   │   │   ├── SiteVerificationReportSiteVerifier.tsx
+│   │   │   │   │   └── ZonalReportSiteVerifier.tsx
+│   │   │   │   └── PuccSummaryClassBased.tsx
+│   │   │   ├── common
+│   │   │   │   ├── ApplicationSlipPage.tsx
+│   │   │   │   ├── ApplicationTrackerMainPage.tsx
+│   │   │   │   ├── ApplicationTrackerPage.tsx
+│   │   │   │   ├── ContactPage.tsx
+│   │   │   │   ├── GSTRequestPage.tsx
+│   │   │   │   ├── StatusPage.tsx
+│   │   │   │   └── TransferOfOwnershipApproval.tsx
+│   │   │   └── user
+│   │   │       ├── DocumentUploadPage.tsx
+│   │   │       ├── EditPUCCenterValidity.tsx
+│   │   │       └── EditPUCUser.tsx
+│   │   ├── menus
+│   │   │   ├── Admin
+│   │   │   │   ├── ApproveUserMenu.tsx
+│   │   │   │   └── DocumentVerificationMenu.tsx
+│   │   │   ├── Cashier
+│   │   │   │   └── FeesCollectMenu.tsx
+│   │   │   ├── PCB_User
+│   │   │   │   └── CertificateIssueExemptedVehicle.tsx
+│   │   │   ├── SuperAdmin
+│   │   │   │   ├── CreateUserPage.tsx
+│   │   │   │   └── InsertNotificationPage.tsx
+│   │   │   ├── pcb-user
+│   │   │   │   ├── CreateManufacturerPage.tsx
+│   │   │   │   ├── CreateModelPage.tsx
+│   │   │   │   ├── CreateUserPage.tsx
+│   │   │   │   ├── EditManufacturerModelPage.tsx
+│   │   │   │   ├── EditManufacturerPage.tsx
+│   │   │   │   ├── EditTypeApprovalPage.tsx
+│   │   │   │   ├── InsertTypeApprovalPage.tsx
+│   │   │   │   └── ManufacturerApiConfigPage.tsx
+│   │   │   ├── pcb-verifier
+│   │   │   │   └── PcbVerificationStatus.tsx
+│   │   │   ├── puc-user
+│   │   │   │   ├── ChangeUserPasswordPage.tsx
+│   │   │   │   ├── EditUserPage.tsx
+│   │   │   │   ├── PucIssueMainMenu.tsx
+│   │   │   │   └── PucIssueMenu.tsx
+│   │   │   └── site-verifier
+│   │   │       └── SiteInspectionMenu.tsx
+│   │   ├── site-verifier
+│   │   │   ├── CancelPUCCCenter.tsx
+│   │   │   └── MachineModificationApproval.tsx
+│   │   └── HomePage.tsx
+│   ├── routes
+│   ├── services
+│   │   ├── chat
+│   │   │   └── ChatService.ts
+│   │   ├── common
+│   │   │   └── LocationService.ts
+│   │   ├── landing
+│   │   │   ├── ApplicationTrackerService.ts
+│   │   │   ├── LoginService.ts
+│   │   │   ├── RegisterPucService.ts
+│   │   │   └── UploadDocumentService.ts
+│   │   └── menu
+│   │       ├── Common
+│   │       │   ├── ApplicationSlipService.ts
+│   │       │   ├── GSTRequestPageService.ts
+│   │       │   ├── PucCertificateHomepageService.ts
+│   │       │   └── TransferOfOwnershipApprovalService.ts
+│   │       ├── Download
+│   │       │   ├── DownloadAttachmentService.ts
+│   │       │   └── DownloadCertificateService.ts
+│   │       ├── Machine
+│   │       │   ├── ApproveMachineAMCByPCB.ts
+│   │       │   ├── ApproveMachineAMCByRTOServices.ts
+│   │       │   ├── ApproveNewMachineService.ts
+│   │       │   ├── AraiEquipmentService.ts
+│   │       │   ├── CalibrationApproveService.ts
+│   │       │   ├── MachineAMCUpdateRequestService.ts
+│   │       │   ├── MachineAmcOEMService.ts
+│   │       │   ├── MachineCalibrationApprovePCBService.ts
+│   │       │   ├── MachineCalibrationOEMService.ts
+│   │       │   ├── MachineCalibrationService.ts
+│   │       │   ├── MachineDetailsAddService.ts
+│   │       │   ├── MachineDetailsEditPendingService.ts
+│   │       │   ├── MachineDetailsEditService.ts
+│   │       │   └── MachineModificationApprovalService.ts
+│   │       ├── Manufacturer
+│   │       │   ├── ApproveManufacturerModelDtlsService.ts
+│   │       │   ├── CreateManufacturedModelService.ts
+│   │       │   ├── EditManufacturerModelDtlsService.ts
+│   │       │   ├── EditManufacturerSerialDtlsService.ts
+│   │       │   ├── ManufacturerApiConfigurationModelWiseService.ts
+│   │       │   └── ManufacturerApiConfigurationService.ts
+│   │       ├── Notification
+│   │       │   └── NotificationService.ts
+│   │       ├── PUCC_center
+│   │       │   ├── ApproveWorkPlaceChangeService.ts
+│   │       │   ├── DownloadWorkPlaceChangeService.ts
+│   │       │   ├── IssuePUCCertificate.ts
+│   │       │   ├── IssuePucService.ts
+│   │       │   ├── IssueVehicleCertificate.ts
+│   │       │   ├── MergePucCentreApprovalService.ts
+│   │       │   ├── OwnershipTransferDocUploadService.ts
+│   │       │   ├── OwnershipTransferStatusDownload.ts
+│   │       │   ├── PUCCenterRenewalStatusService.ts
+│   │       │   ├── PayPucService.ts
+│   │       │   ├── PucCenterList.ts
+│   │       │   ├── PucCenterMergeService.ts
+│   │       │   ├── TransferOfOwnershipService.ts
+│   │       │   ├── WorkPlaceChangeService.ts
+│   │       │   ├── WorkPlaceChangeStatusDownload.ts
+│   │       │   └── WorkPlaceChangeUploadDocService.ts
+│   │       ├── Payments
+│   │       │   ├── DownloadFineRecieptPageService.ts
+│   │       │   ├── OnlinePuccPaymentService.ts
+│   │       │   ├── OnlinePuccVehicleOwnerPaymentService.ts
+│   │       │   └── UpdatingPendingPayments.ts
+│   │       ├── PcbUser
+│   │       │   ├── CreateUserPageService.ts
+│   │       │   ├── EditManufacturerModelService.ts
+│   │       │   ├── EditManufacturerService.ts
+│   │       │   └── EditTypeApprovalService.ts
+│   │       ├── RTO
+│   │       │   ├── ApprovalServices.ts
+│   │       │   ├── ApproveRenewalRequestService.ts
+│   │       │   ├── BlockPUCUserService.ts
+│   │       │   ├── CancelPUCCCenterService.ts
+│   │       │   ├── CancelPucCenterService.ts
+│   │       │   ├── CenterMobileConfigurationApprovalService.ts
+│   │       │   ├── CommonService.ts
+│   │       │   ├── DocVerInnerMenu.ts
+│   │       │   ├── DocumentVerificationService.ts
+│   │       │   ├── GSTApprovalService.ts
+│   │       │   ├── GSTDtlsEntryService.ts
+│   │       │   ├── PcbVerificationServices.ts
+│   │       │   ├── SiteInspectionService.ts
+│   │       │   ├── VahanDataCorrectionApprovalService.ts
+│   │       │   ├── VahanDataCorrectionService.ts
+│   │       │   └── VerifyDocumentServiceApproval.ts
+│   │       ├── Reports
+│   │       │   ├── AETSDetailsReportService.ts
+│   │       │   ├── AETSReportAdminService.ts
+│   │       │   ├── AETSReportPUCAdminService.ts
+│   │       │   ├── AuditTrailService.ts
+│   │       │   ├── CanceledPUCCenterReportAdminService.ts
+│   │       │   ├── CertificateFeeReportService.ts
+│   │       │   ├── CertificateIssueExemptedVehicleService.ts
+│   │       │   ├── CertificateIssuedGovtFeesReportService.ts
+│   │       │   ├── DailyAccountStatementReportService.ts
+│   │       │   ├── DownloadInspectionReportService.ts
+│   │       │   ├── EPollutionReportAdminService.ts
+│   │       │   ├── EPollutionReportCashierService.ts
+│   │       │   ├── EPollutionReportPCBService.ts
+│   │       │   ├── EPollutionReportPUCuserService.ts
+│   │       │   ├── EPollutionReportSiteVerifierService.ts
+│   │       │   ├── FeeCollectionReportAdminService.ts
+│   │       │   ├── FeeCollectionReportPUCuserService.ts
+│   │       │   ├── FeeCollectionReportSummaryAdminService.ts
+│   │       │   ├── HqConsolidatedReportService.ts
+│   │       │   ├── IssuedPUCCCertificates.ts
+│   │       │   ├── IssuedPUCCertificateAdminService.ts
+│   │       │   ├── IssuedPUCCertificateCashierService.ts
+│   │       │   ├── IssuedPUCCertificatePCBService.ts
+│   │       │   ├── IssuedPUCCertificatePUCuserService.ts
+│   │       │   ├── IssuedPUCCertificateSiteVerifierService.ts
+│   │       │   ├── MachineAMCReportAdminService.ts
+│   │       │   ├── MachineAMCReportCashierService.ts
+│   │       │   ├── MachineAMCReportPCBService.ts
+│   │       │   ├── MachineAMCReportPUCuserService.ts
+│   │       │   ├── MachineAMCReportService.ts
+│   │       │   ├── MachineAMCReportSiteVerifierService.ts
+│   │       │   ├── MonthlyPUCCCenterApplicationFeeStatusReportAdminService.ts
+│   │       │   ├── MonthlyPUCCCenterApplicationFeeStatusReportCashierService.ts
+│   │       │   ├── MonthlyPUCCCenterApplicationFeeStatusReportPCBService.ts
+│   │       │   ├── MonthlyPUCCCenterApplicationFeeStatusReportSiteVerifierService.ts
+│   │       │   ├── PUCCCenterApplicationPendencyReportAdminService.ts
+│   │       │   ├── PUCCCenterApplicationStatusReportAdminService.ts
+│   │       │   ├── PUCCCenterApplicationStatusReportCashierService.ts
+│   │       │   ├── PUCCCenterApplicationStatusReportPCBService.ts
+│   │       │   ├── PUCCCenterApplicationStatusReportSiteVerifierService.ts
+│   │       │   ├── PollutionCenterMonthlyReportAdminService.ts
+│   │       │   ├── PollutionCenterMonthlyReportCashierService.ts
+│   │       │   ├── PollutionCenterMonthlyReportPCBService.ts
+│   │       │   ├── PollutionCenterMonthlyReportPUCuserService.ts
+│   │       │   ├── PollutionCenterMonthlyReportSiteVerifierService.ts
+│   │       │   ├── PrintPUCCenterCertificateAdminService.ts
+│   │       │   ├── PucCenterApplicationReportService.ts
+│   │       │   ├── PucCenterDetailReportPageAdminService.ts
+│   │       │   ├── PucCenterDetailReportPagePUCuserService.ts
+│   │       │   ├── PucCenterFeeCollectionSummaryReportAdminService.ts
+│   │       │   ├── PucCenterRenewalReportAdminService.ts
+│   │       │   ├── PucCentreCertificateIssueDetailsReportService.ts
+│   │       │   ├── PucCentreSummaryReportService.ts
+│   │       │   ├── PucDetailsCodeService.ts
+│   │       │   ├── PucDetailsCodeServiceAdmin.ts
+│   │       │   ├── PucRevenueReportService.ts
+│   │       │   ├── PuccCenterApplicationPendencyReportCashierService.ts
+│   │       │   ├── PuccCenterApplicationPendencyReportPCBService.ts
+│   │       │   ├── PuccCenterApplicationPendencyReportSiteVerifierService.ts
+│   │       │   ├── PuccDarpanReportService.ts
+│   │       │   ├── PuccHistoryAdminService.ts
+│   │       │   ├── PuccHistoryPagePUCuserService.ts
+│   │       │   ├── PuccHistoryPageService.ts
+│   │       │   ├── PuccSummaryClassBasedService.ts
+│   │       │   ├── PuccSummaryReportClassBasedAdminService.ts
+│   │       │   ├── RechargeReportService.ts
+│   │       │   ├── RegisteredPUCCCentersAdminService.ts
+│   │       │   ├── RegisteredPUCCCentersCashierService.ts
+│   │       │   ├── RegisteredPUCCCentersPCBService.ts
+│   │       │   ├── RegisteredPUCCCentersSiteVerifierService.ts
+│   │       │   ├── RegisteredPUCCUsersAdminService.ts
+│   │       │   ├── RegisteredPUCCUsersCashierService.ts
+│   │       │   ├── RegisteredPUCCUsersPCBService.ts
+│   │       │   ├── RegisteredPUCCUsersSiteVerifierService.ts
+│   │       │   ├── ReprintPUCCertificateService.ts
+│   │       │   ├── SiteVerificationReportAdminService.ts
+│   │       │   ├── SiteVerificationReportCashierService.ts
+│   │       │   ├── SiteVerificationReportPCBService.ts
+│   │       │   ├── SiteVerificationReportSiteVerifierService.ts
+│   │       │   ├── SuspendedPucCenterReportAdminService.ts
+│   │       │   ├── VahanDarpanReportService.ts
+│   │       │   ├── ValidExpirePUCReportAdminService.ts
+│   │       │   ├── ZonalReportAdminService.ts
+│   │       │   ├── ZonalReportCashierService.ts
+│   │       │   ├── ZonalReportPCBService.ts
+│   │       │   ├── ZonalReportPUCuserService.ts
+│   │       │   └── ZonalReportSiteVerifierService.ts
+│   │       ├── User
+│   │       │   ├── ChangePasswordService.ts
+│   │       │   ├── EditPUCCenterValidityService.ts
+│   │       │   ├── EditPUCCenterValidityService.tsx
+│   │       │   ├── EditPUCUserService.ts
+│   │       │   └── EditUserDetailsService.ts
+│   │       └── site-verifier
+│   │           ├── CancelPucCenterService.ts
+│   │           └── MachineModificationApprovalService.ts
+│   ├── store
+│   ├── styles
+│   │   └── global.css
+│   ├── types
+│   │   └── chart.types.ts
+│   ├── utils
+│   ├── App.css
+│   ├── App.tsx
+│   ├── Main.tsx
+│   ├── custom.d.ts
+│   └── index.css
+├── test
+│   ├── old_pucc_pages_done
+│   │   ├── AETSDetailsReport.xhtml
+│   │   ├── AETSPUCRevenueDetailsReport.xhtml
+│   │   ├── ARAIApprovedEquipment.xhtml
+│   │   ├── AddMachineDetails.xhtml
+│   │   ├── ApplicationSlip.xhtml
+│   │   ├── ApplicationStatusCheck.xhtml
+│   │   ├── ApplicationStatusReport.xhtml
+│   │   ├── ApproveManufacturerModelDtls.xhtml
+│   │   ├── ApproveNewMachine.xhtml
+│   │   ├── ApprovePUCCRenewRequest.xhtml
+│   │   ├── ApproveWorkPlaceChange.xhtml
+│   │   ├── AuditTrail.xhtml
+│   │   ├── BlockPUCCUserByRto.xhtml
+│   │   ├── CertificateFeeReport.xhtml
+│   │   ├── CertificateIssueExemptedVehicle.xhtml
+│   │   ├── CertificateIssuedGovtFeesReport.xhtml
+│   │   ├── ContactUs.xhtml
+│   │   ├── CreateManufacturedModel.xhtml
+│   │   ├── CreateManufacturer.xhtml
+│   │   ├── CreateModel.xhtml
+│   │   ├── CreateNotification.xhtml
+│   │   ├── CreateUser.xhtml
+│   │   ├── DailyAccountStatementRpt.xhtml
+│   │   ├── DisplayPuccUsers.xhtml
+│   │   ├── DownloadFeesReceipts.xhtml
+│   │   ├── DownloadInspectionReport.xhtml
+│   │   ├── DownloadWorkplaceChangeApplication.xhtml
+│   │   ├── EditMachineDetails.xhtml
+│   │   ├── EditMachineDetailsRequest.xhtml
+│   │   ├── EditManufacturer.xhtml
+│   │   ├── EditManufacturerModel.xhtml
+│   │   ├── EditManufacturerModelDtls.xhtml
+│   │   ├── EditManufacturerSerialDtls.xhtml
+│   │   ├── EditPuccCenterValidity.xhtml
+│   │   ├── EditPuccUser.xhtml
+│   │   ├── EditUser.xhtml
+│   │   ├── EpollutionReport.xhtml
+│   │   ├── GSTEntry.xhtml
+│   │   ├── GSTEntryByRto.xhtml
+│   │   ├── GstApproval.xhtml
+│   │   ├── HistoryCertificateIssueDtls.xhtml
+│   │   ├── InsertTypeApprovalDetails.xhtml
+│   │   ├── IssueOfPUCCMobileDataCentreReset.xhtml
+│   │   ├── MachineAMC.xhtml
+│   │   ├── MachineAMCApprovePCB.xhtml
+│   │   ├── MachineAMCApproveRTO.xhtml
+│   │   ├── MachineAmcOEM.xhtml
+│   │   ├── MachineCalibration.xhtml
+│   │   ├── MachineCalibrationApprovePCB.xhtml
+│   │   ├── MachineCalibrationApproveRTO.xhtml
+│   │   ├── MachineCalibrationDtlsRpt.xhtml
+│   │   ├── MachineCalibrationOEM.xhtml
+│   │   ├── MachineDtlsApprove.xhtml
+│   │   ├── ManufacturerApiConfiguration.xhtml
+│   │   ├── ManufacturerApiConfigurationModelWise.xhtml
+│   │   ├── MonthlyPuccAppStatusReport.xhtml
+│   │   ├── Notifications.xhtml
+│   │   ├── OnlineFineSelection.xhtml
+│   │   ├── OnlinePayment.xhtml
+│   │   ├── PUCCSummaryReportClassBased.xhtml
+│   │   ├── PUCCenterList.xhtml
+│   │   ├── PaymentRediection.xhtml
+│   │   ├── PolutionCheckedVehicleReport.xhtml
+│   │   ├── PrintPuccDtls.xhtml
+│   │   ├── PucCenterApplicationReport.xhtml
+│   │   ├── PucCenterCertificateDetails.xhtml
+│   │   ├── PucCenterFeesCollection.xhtml
+│   │   ├── PucCenterFeesCollectionSummary.xhtml
+│   │   ├── PucCenterMearge.xhtml
+│   │   ├── PucCenterMergeApproval.xhtml
+│   │   ├── PucCenterReport.xhtml
+│   │   ├── PucCentreCertificateIssueDetailsReport.xhtml
+│   │   ├── PucCentreDtlsCentreCodeBased.xhtml
+│   │   ├── PucCentreSummaryReport.xhtml
+│   │   ├── PucCertificate.xhtml
+│   │   ├── PucRevenueReport.xhtml
+│   │   ├── PuccUser.xhtml
+│   │   ├── RechargeReport.xhtml
+│   │   ├── RegisterUser.xhtml
+│   │   ├── RegisteredPucCentres.xhtml
+│   │   ├── RenewalPendencyReport.xhtml
+│   │   ├── SiteVerificationReport.xhtml
+│   │   ├── TransferOfOwnership.xhtml
+│   │   ├── TransferOfOwnershipApproval.xhtml
+│   │   ├── TransferOfOwnershipStatus.xhtml
+│   │   ├── TransferOfOwnershipUploadDocuments.xhtml
+│   │   ├── UploadDocuments.xhtml
+│   │   ├── VahanDataCorrectionApproval.xhtml
+│   │   ├── VahanDataCorrectionRequest.xhtml
+│   │   ├── VerifyDocument.xhtml
+│   │   ├── WorkPlaceChangeStatus.xhtml
+│   │   ├── WorkPlaceChangeUploadDocuments.xhtml
+│   │   ├── ZoneWiseMonthlyReport.xhtml
+│   │   ├── adminPage.xhtml
+│   │   ├── cancelPuccCenter.xhtml
+│   │   ├── cancelledpuccentresReport.xhtml
+│   │   ├── changePassword.xhtml
+│   │   ├── hqConsolidatedReport.xhtml
+│   │   ├── login.xhtml
+│   │   ├── pucCenterCertificate.xhtml
+│   │   ├── pucCenterCertificateByRTO.xhtml
+│   │   ├── pucCentreStatusSummaryReport.xhtml
+│   │   ├── pucRenewalStatus.xhtml
+│   │   ├── puccDarpanReport.xhtml
+│   │   ├── superAdminPage.xhtml
+│   │   ├── suspendedpuccentresReport.xhtml
+│   │   ├── vahandarpanreport.xhtml
+│   │   ├── validExpirePuccReport.xhtml
+│   │   └── workPlaceChange.xhtml
+│   ├── old_pucc_pages_pending
+│   │   ├── certificate
+│   │   ├── machine
+│   │   ├── manufacturer
+│   │   ├── notification
+│   │   │   └── EditNotificationDetails.xhtml
+│   │   ├── other
+│   │   │   ├── AapleRequestportal.xhtml
+│   │   │   ├── DisplayPuccUsersRTOCodeWise.xhtml
+│   │   │   ├── DisposeApplication.xhtml
+│   │   │   ├── DownloadCertificateFeesReceipts.xhtml
+│   │   │   ├── FlashMessage.xhtml
+│   │   │   ├── GSTEntryByCentre.xhtml
+│   │   │   ├── HQDistrictCategory.xhtml
+│   │   │   ├── HQRevenueCategory.xhtml
+│   │   │   ├── IpListInsert.xhtml
+│   │   │   ├── IpListInsertRto.xhtml
+│   │   │   ├── IssueOfPuccDetails.xhtml
+│   │   │   ├── IssueOfPuccDetailsMobileData.xhtml
+│   │   │   ├── MailSMSendTest.xhtml
+│   │   │   ├── Media.xhtml
+│   │   │   ├── OfficeConfiguration.xhtml
+│   │   │   ├── PucDuration.xhtml
+│   │   │   ├── PucExemption.xhtml
+│   │   │   ├── ReceiptDetails.xhtml
+│   │   │   ├── RegisterUser.bak.xhtml
+│   │   │   ├── RegisterUserModified.xhtml
+│   │   │   ├── RegistrationVehicleDetails.xhtml
+│   │   │   ├── RtoWiseSummary.xhtml
+│   │   │   ├── SendMessage.xhtml
+│   │   │   ├── ServerLogReader.xhtml
+│   │   │   ├── SiteVerification.xhtml
+│   │   │   ├── StateConfigAuditLog.xhtml
+│   │   │   ├── StateConfiguration.xhtml
+│   │   │   ├── SurrenderPucCentreUploadDocuments.xhtml
+│   │   │   ├── UnAuthorizedAccess.xhtml
+│   │   │   ├── VahanWsData.xhtml
+│   │   │   ├── downloadDuplicateCert.xhtml
+│   │   │   ├── error.xhtml
+│   │   │   ├── forgotUserId.xhtml
+│   │   │   ├── pucPublic.xhtml
+│   │   │   ├── pucPublicNew.xhtml
+│   │   │   ├── renewPucCenter.xhtml
+│   │   │   ├── resetPassword.xhtml
+│   │   │   └── surrenderPucCenter.xhtml
+│   │   ├── payment
+│   │   │   ├── FeesCollect.xhtml
+│   │   │   ├── FeesCollectionDailyCashbookDtls.xhtml
+│   │   │   ├── FineCollectionReport.xhtml
+│   │   │   ├── OnlineFinePayment.xhtml
+│   │   │   ├── OnlinePaymentSelection.xhtml
+│   │   │   ├── PaymentReceiptDtls.xhtml
+│   │   │   ├── PaymentReceiptDtlsCertificateFees.xhtml
+│   │   │   ├── PaymentReceiptFineDtls.xhtml
+│   │   │   ├── PaymentReceiptFineDtlsNew.xhtml
+│   │   │   ├── PaymentVerificationReceiptDtls.xhtml
+│   │   │   ├── PucPaymentReceiptDetails.xhtml
+│   │   │   └── RenewalApplicationReceipt.xhtml
+│   │   ├── reports
+│   │   ├── user
+│   │   │   ├── IssueOfPUCCMobileDataCentreConfiguration.xhtml
+│   │   │   ├── IssueOfPuccRegister.xhtml
+│   │   │   └── login_old.xhtml
+│   │   └── user_management
+│   │       ├── ApprovePUCCUser.xhtml
+│   │       ├── ApproveSerialDtls.xhtml
+│   │       ├── ApproveSurrenderPucCenter.xhtml
+│   │       ├── CenterUploadDocuments.xhtml
+│   │       ├── CertificateFeesApproval.xhtml
+│   │       ├── CertificateFeesRequest.xhtml
+│   │       ├── ComplainInbox.xhtml
+│   │       ├── ComplainRequest.xhtml
+│   │       ├── CreateSerialNo.xhtml
+│   │       ├── CreateTypeApprovalAgency.xhtml
+│   │       ├── EditOperatorDetails.xhtml
+│   │       ├── EditTypeApprovalDetails.xhtml
+│   │       ├── EditUserLatLong.xhtml
+│   │       ├── InsertTypeApprovalDetails.xhtml
+│   │       ├── MobileAppUpload.xhtml
+│   │       ├── MobileNumberApproval.xhtml
+│   │       ├── OperatorApproval.xhtml
+│   │       ├── PCBVerificationReport.xhtml
+│   │       ├── PgiResponseReturn.xhtml
+│   │       ├── PolutionCheckedVehicleReportDistrictWise.xhtml
+│   │       ├── PucApplicationReceipt.xhtml
+│   │       ├── PucCentreSurrenderStatus.xhtml
+│   │       ├── PucCertificateDetails.xhtml
+│   │       ├── approveCancelPucc.xhtml
+│   │       ├── canclCrtificateFeeRqust.xhtml
+│   │       ├── downloadRenewalApplication.xhtml
+│   │       ├── polutionDataUpload.xhtml
+│   │       ├── puc.xhtml
+│   │       ├── pucCertificateApproval.xhtml
+│   │       ├── pucCertificateNew.xhtml
+│   │       ├── pucCertificateNewHin.xhtml
+│   │       └── pucCertificateRequest.xhtml
+│   └── contextfile.xml
+├── .gitignore
+├── README.md
+├── analyze.json
+├── eslint.config.js
+├── index.html
+├── mapping.json
+├── package-lock.json
+├── package.json
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 ### Entry Point & Bootstrap
