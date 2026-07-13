@@ -83,19 +83,19 @@ const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
         pucCenterCode: data.userResponse.pucCenterCode,
       };
 
-      sessionStorage.setItem("token", data.token);
-      sessionStorage.setItem("username", data.userResponse.username);
-      sessionStorage.setItem("userType", data.userResponse.role);
-      sessionStorage.setItem("loginStatus", "true");
-      sessionStorage.setItem("user", JSON.stringify(loggedInUser));
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("username", data.userResponse.username);
+      localStorage.setItem("userType", data.userResponse.role);
+      localStorage.setItem("loginStatus", "true");
+      localStorage.setItem("user", JSON.stringify(loggedInUser));
 
       // role based navigation
 
-      const token = sessionStorage.getItem("token");
-      const userTypeRole = sessionStorage.getItem("userType");
+      const token = localStorage.getItem("token");
+      const userTypeRole = localStorage.getItem("userType");
       
       if (userTypeRole === "PUC_CENTER_USER") {
-        sessionStorage.setItem("pucCenterCode", data.userResponse.pucCenterCode);
+        localStorage.setItem("pucCenterCode", data.userResponse.pucCenterCode);
       }
 
       console.log("Session storage data set successfully");

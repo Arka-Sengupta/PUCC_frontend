@@ -1016,8 +1016,8 @@ The routing system is defined in `src/app/routes/AppRoutes.tsx` (397 lines, ~180
 
 A guard component that wraps protected route groups:
 
-- **Token Check**: Reads `sessionStorage.getItem("token")` — redirects to `/` via `<Navigate>` if missing
-- **Role Check**: Reads `sessionStorage.getItem("userType")` — compares against the `allowedRoles` prop array; redirects to `/` if the role is not in the allowed list
+- **Token Check**: Reads `localStorage.getItem("token")` — redirects to `/` via `<Navigate>` if missing
+- **Role Check**: Reads `localStorage.getItem("userType")` — compares against the `allowedRoles` prop array; redirects to `/` if the role is not in the allowed list
 - **Pass-Through**: Renders `<Outlet />` if both checks pass, allowing child routes to render
 
 **Session Storage Keys Used:**
@@ -1060,9 +1060,9 @@ const api = axios.create({
   baseURL: "http://10.173.17.106:9090/api/v1",
 });
 
-// Request interceptor: injects JWT Bearer token from sessionStorage
+// Request interceptor: injects JWT Bearer token from localStorage
 api.interceptors.request.use((config) => {
-  const token = sessionStorage.getItem("token");
+  const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

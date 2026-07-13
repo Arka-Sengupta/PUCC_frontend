@@ -2,7 +2,7 @@ import axios from "axios";
 import { BASE_URL } from "../../../api/base";
 export const payPuc = async (vehicleNo: string,id:number) => {
   try {
-    const token = sessionStorage.getItem("token");
+    const token = localStorage.getItem("token");
     const payload = {
       paymentStatus: "SUCCESS",
       amount: 118,

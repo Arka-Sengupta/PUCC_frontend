@@ -94,10 +94,10 @@
 			});
 
 			// MULTI-TAB DETECTION LOGIC
-			var myTabId = sessionStorage.getItem('myTabId');
+			var myTabId = localStorage.getItem('myTabId');
 			if (!myTabId) {
 				myTabId = generateTabId();
-				sessionStorage.setItem('myTabId', myTabId);
+				localStorage.setItem('myTabId', myTabId);
 			}
 
 			if (typeof BroadcastChannel !== 'undefined') {
@@ -132,7 +132,7 @@
 				}, 150);
 
 				$(window).on('beforeunload', function () {
-					sessionStorage.removeItem('myTabId');
+					localStorage.removeItem('myTabId');
 					channel.postMessage({
 						type: 'TAB_CLOSED',
 						fromTabId: myTabId
@@ -165,7 +165,7 @@
 					if (localStorage.getItem('puc_active_tab') === myTabId) {
 						localStorage.removeItem('puc_active_tab');
 						localStorage.removeItem('puc_active_tab_time');
-						sessionStorage.removeItem('myTabId');
+						localStorage.removeItem('myTabId');
 					}
 				});
 			}

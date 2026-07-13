@@ -8,7 +8,7 @@ const PucCenterCertificatePage = () => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-    const centerCode = (sessionStorage.getItem("pucCenterCode")) || "";
+    const centerCode = (localStorage.getItem("pucCenterCode")) || "";
 
     useEffect(() => {
         let objectUrl: string | null = null;

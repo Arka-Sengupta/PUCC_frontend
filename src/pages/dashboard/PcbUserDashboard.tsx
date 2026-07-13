@@ -14,7 +14,7 @@ const PcbUserDashboard = () => {
 
   useEffect(() => {
     const loadUser = () => {
-      const storedUser = sessionStorage.getItem("user");
+      const storedUser = localStorage.getItem("user");
       
       if (storedUser) {
         const parsedUser = JSON.parse(storedUser);
@@ -32,12 +32,12 @@ const PcbUserDashboard = () => {
   }, []);
 
   useEffect(() => {
-    if (!sessionStorage.getItem("reloaded")) {
-      sessionStorage.setItem("reloaded", "true");
+    if (!localStorage.getItem("reloaded")) {
+      localStorage.setItem("reloaded", "true");
       window.location.reload();
     }
     
-    const storedUser = sessionStorage.getItem("user");
+    const storedUser = localStorage.getItem("user");
     navigate("/pcb-user-dashboard/", { replace: true });
 
     if (storedUser) {

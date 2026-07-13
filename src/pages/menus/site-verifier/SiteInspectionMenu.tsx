@@ -126,7 +126,7 @@ const SiteInspectionMenu = () => {
     try {
       const payload = {
         siteApprovedStatus: verificationStatus,
-        siteVerifiedBy: Number(sessionStorage.getItem("userId")) || 0,
+        siteVerifiedBy: Number(localStorage.getItem("userId")) || 0,
         siteVerificationRemark: remark,
       };
       const res = await approveSite(selectedRow.centerId, payload);

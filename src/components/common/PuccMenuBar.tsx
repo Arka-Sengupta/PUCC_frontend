@@ -31,11 +31,11 @@ interface Props {
 }
 
 const PuccMenuBar = ({ role, onLogout }: Props) => {
-  const username = sessionStorage.getItem("username") || "User";
+  const username = localStorage.getItem("username") || "User";
 
   const handleLogoutClick = () => {
     onLogout();
-    sessionStorage.clear();
+    localStorage.clear();
   };
 
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);

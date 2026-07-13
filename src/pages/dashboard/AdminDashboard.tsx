@@ -14,7 +14,7 @@ const AdminDashboard = () => {
 
 useEffect(() => {
   const loadUser = () => {
-    const storedUser = sessionStorage.getItem("user");
+    const storedUser = localStorage.getItem("user");
 
     if (storedUser) {
       const parsedUser = JSON.parse(storedUser);
@@ -33,12 +33,12 @@ useEffect(() => {
 
   useEffect(() => {
     
-    if (!sessionStorage.getItem("reloaded")) {
-    sessionStorage.setItem("reloaded", "true");
+    if (!localStorage.getItem("reloaded")) {
+    localStorage.setItem("reloaded", "true");
     window.location.reload();
   }
     
-    const storedUser = sessionStorage.getItem("user");
+    const storedUser = localStorage.getItem("user");
     navigate("/admin-dashboard/", { replace: true });
 
     if (storedUser) {

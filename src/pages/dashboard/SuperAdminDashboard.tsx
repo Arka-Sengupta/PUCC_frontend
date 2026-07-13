@@ -14,7 +14,7 @@ const SuperAdminDashboard = () => {
 
   useEffect(() => {
     const loadUser = () => {
-      const storedUser = sessionStorage.getItem("user");
+      const storedUser = localStorage.getItem("user");
       
       if (storedUser) {
         const parsedUser = JSON.parse(storedUser);
@@ -32,12 +32,12 @@ const SuperAdminDashboard = () => {
   }, []);
 
   useEffect(() => {
-    if (!sessionStorage.getItem("reloaded")) {
-      sessionStorage.setItem("reloaded", "true");
+    if (!localStorage.getItem("reloaded")) {
+      localStorage.setItem("reloaded", "true");
       window.location.reload();
     }
     
-    const storedUser = sessionStorage.getItem("user");
+    const storedUser = localStorage.getItem("user");
     navigate("/super-admin-dashboard/", { replace: true });
 
     if (storedUser) {

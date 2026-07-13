@@ -28,7 +28,7 @@ const IssuePuc = () => {
         });
 
         const center = res.content.find(
-          (item: any) => item.pucCenterCode === sessionStorage.getItem("pucCenterCode")
+          (item: any) => item.pucCenterCode === localStorage.getItem("pucCenterCode")
         );
 
         setCenterData(center);
@@ -65,7 +65,7 @@ const IssuePuc = () => {
   };
 
   const handleIssue = async () => {
-    const storedUsername = sessionStorage.getItem("username") || "";
+    const storedUsername = localStorage.getItem("username") || "";
 
     const payload = {
       username: storedUsername,

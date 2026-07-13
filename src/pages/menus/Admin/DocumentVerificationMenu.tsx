@@ -127,7 +127,7 @@ const DocumentVerificationMenu = () => {
     }
     try {
       const payload = {
-        documentsVerifiedBy: Number(sessionStorage.getItem("userId")) || 0,
+        documentsVerifiedBy: Number(localStorage.getItem("userId")) || 0,
         documentsVerifiedStatus: verificationStatus,
         documentsVerificationRemark: remark,
       };

@@ -44,7 +44,7 @@ const EditUserPage = () => {
   };
 
   useEffect(() => {
-    const username = sessionStorage.getItem("username") || "";
+    const username = localStorage.getItem("username") || "";
 
     setFormData((prev) => ({
       ...prev,

@@ -10,7 +10,7 @@ export const getPucCentersDetails = async ({
   status?: string;
 }) => {
   try {
-    const userType = sessionStorage.getItem("userType");
+    const userType = localStorage.getItem("userType");
 
     const response = await api.get(
       `${BASE_URL}/puc-center/all-center-by-usertype`,

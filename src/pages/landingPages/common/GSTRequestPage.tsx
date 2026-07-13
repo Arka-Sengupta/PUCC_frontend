@@ -118,7 +118,7 @@ const GSTRequestPage = () => {
                         className="form-control mb-2"
                         style={inputStyle}
                         disabled
-                        value={"9999999999"} // to be       replaced   by sessionstorage
+                        value={"9999999999"} // to be       replaced   by localStorage
                     />
                 </div>
 

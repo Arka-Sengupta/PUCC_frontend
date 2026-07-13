@@ -128,7 +128,7 @@ const PcbVerificationStatus = () => {
     try {
       const payload = {
         pcbApprovedStatus: verificationStatus,
-        pcbVerifyBy: Number(sessionStorage.getItem("userId")) || 0,
+        pcbVerifyBy: Number(localStorage.getItem("userId")) || 0,
         pcbVerificationRemark: remark,
       };
       const res = await approvePcb(selectedRow.centerId, payload);

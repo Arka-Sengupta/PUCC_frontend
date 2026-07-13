@@ -6,8 +6,8 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) => {
-  const token = sessionStorage.getItem("token");
-  const userRole = sessionStorage.getItem("userType");
+  const token = localStorage.getItem("token");
+  const userRole = localStorage.getItem("userType");
 
   if (!token) {
     return <Navigate to="/" replace />;

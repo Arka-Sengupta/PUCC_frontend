@@ -3,7 +3,7 @@ const DownloadPUCCertificatePage = () =>{
   const certificateDtls = downloadCenterCertificateDetails();
   const downloadHandler = () =>{
     console.log("Certificate Download Initiated!");
-    const centercode = sessionStorage.getItem("pucCenterCode");
+    const centercode = localStorage.getItem("pucCenterCode");
     const fetchData = async() =>{
       downloadCenterCertificate(centercode||"");
     }

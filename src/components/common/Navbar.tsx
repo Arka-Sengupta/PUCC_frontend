@@ -65,16 +65,16 @@ const Navbar = () => {
     useState<LoggedInUser | null>(() => {
 
       const token =
-        sessionStorage.getItem("token");
+        localStorage.getItem("token");
 
       const username =
-        sessionStorage.getItem("username");
+        localStorage.getItem("username");
 
       const role =
-        sessionStorage.getItem("userType");
+        localStorage.getItem("userType");
 
       const pucCenterCode =
-        sessionStorage.getItem("pucCenterCode") ?? "";
+        localStorage.getItem("pucCenterCode") ?? "";
 
       if (token && username && role) {
 
@@ -100,7 +100,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
 
-    sessionStorage.clear();
+    localStorage.clear();
 
     setUser(null);
 

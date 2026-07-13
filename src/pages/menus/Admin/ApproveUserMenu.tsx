@@ -28,12 +28,12 @@ const ApproveUserMenu = () => {
   const vehicleData = location.state?.vehicleData;
   const [centerId, setCenterId] = useState<string>("");
   useEffect(() => {
-    const storedCenterCode = sessionStorage.getItem("pucCenterCode");
+    const storedCenterCode = localStorage.getItem("pucCenterCode");
     console.log(storedCenterCode);
     if (storedCenterCode) {
       setCenterId(storedCenterCode);
     } else {
-      console.warn("No PUC Center Code found in sessionStorage");
+      console.warn("No PUC Center Code found in localStorage");
     }
   }, []);
   const formatDate = (dateString?: string) => {
@@ -153,7 +153,7 @@ const ApproveUserMenu = () => {
       const payload = {
         approveStatus: verificationStatus,
         approvedRemark: remark,
-        approvedBy: Number(sessionStorage.getItem("user")) || 0,
+        approvedBy: Number(localStorage.getItem("user")) || 0,
       };
       const res = await approveUsers(selectedRow.centerId, payload);
       Swal.fire({

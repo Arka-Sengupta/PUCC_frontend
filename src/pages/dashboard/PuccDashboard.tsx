@@ -35,14 +35,14 @@ const PuccDashboard = () => {
   const [pucData, setPucData] = useState<PucCenter | null>(null);
 
   useEffect(() => {
-    const hasReloaded = sessionStorage.getItem("hasReloaded");
+    const hasReloaded = localStorage.getItem("hasReloaded");
     if (!hasReloaded) {
-      sessionStorage.setItem("hasReloaded", "true");
+      localStorage.setItem("hasReloaded", "true");
       window.location.reload();
       return;
     }
 
-    const storedUser = sessionStorage.getItem("user");
+    const storedUser = localStorage.getItem("user");
 
     if (storedUser) {
       const parsedUser = JSON.parse(storedUser);
