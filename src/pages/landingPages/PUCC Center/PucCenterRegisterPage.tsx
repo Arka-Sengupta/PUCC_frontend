@@ -1,13 +1,24 @@
 import { useState, type ChangeEvent } from "react";
 import { postPucCenterCreate } from "../../../services/landing/RegisterPucService";
 import { getStates } from "../../../services/common/LocationService";
+import { getStateConfiguration, type StateConfig } from "../../../services/landing/StateConfigService";
 import { useEffect } from "react";
 
 interface FormDataType {
   state: string;
   office_name: string;
   center_name: string;
+  center_category: string;
   gst_no: string;
+  urban: string;
+  owcatg: boolean;
+  operator_name: string;
+  operator_education: string;
+  operator_trained: boolean;
+  driver_license: boolean;
+  computer_hardware: boolean;
+  software_os: boolean;
+  person_address_other_state: boolean;
   latitude: string;
   longitude: string;
   authorized_person: string;
@@ -75,16 +86,22 @@ const PucCenterRegister: React.FC = () => {
   const [existingPUC, setExistingPUC] = useState<boolean>(false);
   const today = new Date().toISOString().split("T")[0];
 
+  const [stateConfig, setStateConfig] = useState<StateConfig | null>(null);
+
   const [States, setStates] = useState<string[]>([]);
+  
   useEffect(() => {
     getStates().then(setStates);
   }, []);
 
-  const stateFields: Record<string, boolean> = {
-    PUNJAB: true,
-    MAHARASHTRA: true,
-    GUJARAT: true,
-  };
+  useEffect(() => {
+    if (selectedState) {
+      getStateConfiguration(selectedState).then(setStateConfig);
+    } else {
+      setStateConfig(null);
+      setFormData(prev => ({ ...prev, office_name: "" }));
+    }
+  }, [selectedState]);
 
   const capitalizeWords = (text: string): string => {
     return text
@@ -124,7 +141,17 @@ const PucCenterRegister: React.FC = () => {
     state: "",
     office_name: "",
     center_name: "",
+    center_category: "",
     gst_no: "",
+    urban: "",
+    owcatg: false,
+    operator_name: "",
+    operator_education: "",
+    operator_trained: false,
+    driver_license: false,
+    computer_hardware: false,
+    software_os: false,
+    person_address_other_state: false,
     latitude: "",
     longitude: "",
     authorized_person: "",
@@ -551,12 +578,35 @@ const PucCenterRegister: React.FC = () => {
 
   const handleReset = (): void => {
     setFormData({
-      state: "", office_name: "", center_name: "", gst_no: "",
-      latitude: "", longitude: "", authorized_person: "",
-      additional_details_1: "", additional_details_2: "",
-      additional_details_3: "", mobile_no: "", office_no: "",
-      email: "", addr1: "", addr2: "", pin_code: "",
-      user_name: "", password: "", confirm_password: "",
+      state: "",
+      office_name: "",
+      center_name: "",
+      center_category: "",
+      gst_no: "",
+      urban: "",
+      owcatg: false,
+      operator_name: "",
+      operator_education: "",
+      operator_trained: false,
+      driver_license: false,
+      computer_hardware: false,
+      software_os: false,
+      person_address_other_state: false,
+      latitude: "",
+      longitude: "",
+      authorized_person: "",
+      additional_details_1: "",
+      additional_details_2: "",
+      additional_details_3: "",
+      mobile_no: "",
+      office_no: "",
+      email: "",
+      addr1: "",
+      addr2: "",
+      pin_code: "",
+      user_name: "",
+      password: "",
+      confirm_password: "",
     });
 
     setMachineForm({
@@ -779,9 +829,9 @@ const PucCenterRegister: React.FC = () => {
                     onBlur={handleBlur}
                   >
                     <option value="">Select</option>
-                    <option value="Office 1">Office 1</option>
-                    <option value="Office 2">Office 2</option>
-                    <option value="Office 3">Office 3</option>
+                    {stateConfig?.offices?.map((office) => (
+                      <option key={office} value={office}>{office}</option>
+                    ))}
                   </select>
                   {errors.office_name && <div className="invalid-feedback text">{errors.office_name}</div>}
                 </div>
@@ -821,35 +871,119 @@ const PucCenterRegister: React.FC = () => {
                 </div>
               </div>
 
-              <div className="row mt-3">
-                <div className="col-md-6 mb-3">
-                  <label>GST No.</label>
-                  <input
-                    type="text"
-                    className={`form-control ${errors.gst_no ? "is-invalid" : ""}`}
-                    name="gst_no"
-                    value={formData.gst_no}
-                    placeholder="Enter GST No."
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                  />
-                  {errors.gst_no && <div className="invalid-feedback text">{errors.gst_no}</div>}
-                </div>
-              </div>
-
-              {stateFields[selectedState] && (
+              {(stateConfig?.center_categoryRandered && stateConfig?.center_working_placeRandered) && (
                 <div className="row mt-3">
-                  <div className="col-md-8 mb-3">
-                    <label>Additional Details for {capitalizeWords(selectedState)}</label>
+                  <div className="col-md-6 mb-3">
+                    <label>Center Category <span className="text-danger ms-1">*</span></label>
+                    <select className="form-select" name="center_category" value={formData.center_category} onChange={handleChange} required>
+                      <option value="">Select Category</option>
+                      <option value="Cat1">Category 1</option>
+                      <option value="Cat2">Category 2</option>
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              <div className="row mt-3">
+                {stateConfig?.gstApplicable && (
+                  <div className="col-md-6 mb-3">
+                    <label>GST No. {stateConfig.gstMandatory && <span className="text-danger ms-1">*</span>}</label>
                     <input
                       type="text"
-                      className="form-control"
-                      name="additional_details_1"
-                      value={formData.additional_details_1}
-                      placeholder={`Only for ${capitalizeWords(selectedState)}`}
+                      className={`form-control ${errors.gst_no ? "is-invalid" : ""}`}
+                      name="gst_no"
+                      value={formData.gst_no}
+                      placeholder="Enter GST No."
                       onChange={handleChange}
+                      onBlur={handleBlur}
+                      required={stateConfig.gstMandatory}
                     />
+                    {errors.gst_no && <div className="invalid-feedback text">{errors.gst_no}</div>}
                   </div>
+                )}
+                {stateConfig?.centre_security_fees && (
+                  <div className="col-md-6 mb-3">
+                    <label className="d-block">Centre Locality</label>
+                    <div className="form-check form-check-inline mt-2">
+                      <input className="form-check-input" type="radio" name="urban" value="urban" checked={formData.urban === "urban"} onChange={handleChange} />
+                      <label className="form-check-label">Urban</label>
+                    </div>
+                    <div className="form-check form-check-inline">
+                      <input className="form-check-input" type="radio" name="urban" value="rural" checked={formData.urban === "rural"} onChange={handleChange} />
+                      <label className="form-check-label">Rural</label>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {stateConfig?.owcatg && (
+                <div className="row mt-3">
+                  <div className="col-md-12 mb-3">
+                    <div className="form-check">
+                      <input className="form-check-input" type="checkbox" name="owcatg" checked={formData.owcatg} onChange={(e) => setFormData({...formData, owcatg: e.target.checked})} />
+                      <label className="form-check-label">Other Caste</label>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {(stateConfig?.regn_page_father_nameRandered || stateConfig?.center_applicant_educationRandered || stateConfig?.center_applicant_experienceRandered) && (
+                <div className="row mt-3 border-top pt-3">
+                  <h6 className="mb-3">Operator / Applicant Details</h6>
+                  {stateConfig?.regn_page_father_nameRandered && (
+                    <div className="col-md-4 mb-3">
+                      <label>Father/Operator Name</label>
+                      <input type="text" className="form-control" name="operator_name" value={formData.operator_name} onChange={handleChange} />
+                    </div>
+                  )}
+                  {stateConfig?.center_applicant_educationRandered && (
+                    <div className="col-md-4 mb-3">
+                      <label>Applicant Education</label>
+                      <select className="form-select" name="operator_education" value={formData.operator_education} onChange={handleChange}>
+                        <option value="">Select Education</option>
+                        <option value="10th">10th Pass</option>
+                        <option value="12th">12th Pass</option>
+                        <option value="Graduate">Graduate</option>
+                      </select>
+                    </div>
+                  )}
+                  {stateConfig?.center_applicant_experienceRandered && (
+                    <div className="col-md-4 mb-3 d-flex align-items-end">
+                      <div className="form-check mb-2">
+                        <input className="form-check-input" type="checkbox" name="operator_trained" checked={formData.operator_trained} onChange={(e) => setFormData({...formData, operator_trained: e.target.checked})} />
+                        <label className="form-check-label">Applicant Experienced/Trained</label>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+              
+              {(stateConfig?.driver_license || stateConfig?.computer_hardware || stateConfig?.software_os) && (
+                <div className="row mt-2">
+                  {stateConfig?.driver_license && (
+                    <div className="col-md-4 mb-2">
+                      <div className="form-check">
+                        <input className="form-check-input" type="checkbox" name="driver_license" checked={formData.driver_license} onChange={(e) => setFormData({...formData, driver_license: e.target.checked})} />
+                        <label className="form-check-label">Driver License Available</label>
+                      </div>
+                    </div>
+                  )}
+                  {stateConfig?.computer_hardware && (
+                    <div className="col-md-4 mb-2">
+                      <div className="form-check">
+                        <input className="form-check-input" type="checkbox" name="computer_hardware" checked={formData.computer_hardware} onChange={(e) => setFormData({...formData, computer_hardware: e.target.checked})} />
+                        <label className="form-check-label">Computer Hardware Available</label>
+                      </div>
+                    </div>
+                  )}
+                  {stateConfig?.software_os && (
+                    <div className="col-md-4 mb-2">
+                      <div className="form-check">
+                        <input className="form-check-input" type="checkbox" name="software_os" checked={formData.software_os} onChange={(e) => setFormData({...formData, software_os: e.target.checked})} />
+                        <label className="form-check-label">Software/OS Installed</label>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -907,21 +1041,7 @@ const PucCenterRegister: React.FC = () => {
                 </div>
               </div>
 
-              {stateFields[selectedState] && (
-                <div className="row mt-3">
-                  <div className="col-md-8 mb-3">
-                    <label>Additional Details for {capitalizeWords(selectedState)}</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      name="additional_details_2"
-                      value={formData.additional_details_2}
-                      placeholder={`Only for ${capitalizeWords(selectedState)}`}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-              )}
+
             </div>
           </div>
         )}
@@ -1007,18 +1127,13 @@ const PucCenterRegister: React.FC = () => {
                 </div>
               </div>
 
-              {stateFields[selectedState] && (
-                <div className="row mt-3">
-                  <div className="col-md-8 mb-3">
-                    <label>Additional Details for {capitalizeWords(selectedState)}</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      name="additional_details_3"
-                      value={formData.additional_details_3}
-                      placeholder={`Only for ${capitalizeWords(selectedState)}`}
-                      onChange={handleChange}
-                    />
+              {stateConfig?.person_address_other_state && (
+                <div className="row mt-3 border-top pt-3">
+                  <div className="col-md-12 mb-3">
+                    <div className="form-check">
+                      <input className="form-check-input" type="checkbox" name="person_address_other_state" checked={formData.person_address_other_state} onChange={(e) => setFormData({...formData, person_address_other_state: e.target.checked})} />
+                      <label className="form-check-label">Applicant Address in Other State</label>
+                    </div>
                   </div>
                 </div>
               )}

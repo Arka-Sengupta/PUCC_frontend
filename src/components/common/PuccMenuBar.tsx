@@ -9,7 +9,7 @@ import { MdDashboard } from "react-icons/md";
 import { FaUserEdit } from "react-icons/fa";
 import { useState, useRef, useEffect, useCallback } from "react";
 import type { CSSProperties } from "react";
-import { FaBars, FaChevronDown, FaUserCircle, FaPowerOff, FaCheckCircle, FaCar, FaWrench, FaIndustry, FaPlus, FaEnvelope, FaEdit, FaClock, FaFileAlt, FaCheck } from "react-icons/fa";
+import { FaBars, FaChevronDown, FaUserCircle, FaPowerOff, FaCheckCircle, FaCar, FaWrench, FaIndustry, FaPlus, FaEnvelope, FaEdit, FaClock, FaFileAlt, FaCheck, FaBackward, FaForward, FaChevronLeft, FaChevronRight} from "react-icons/fa";
 import { FaRegQuestionCircle } from "react-icons/fa";
 import userManualPdf from "../../assets/PUC-UserManual.pdf";
 import mobileApp from "../../assets/app/puc-center-app.apk";
@@ -24,6 +24,7 @@ import { PiUserSwitch } from "react-icons/pi";
 import { FaPlusSquare } from "react-icons/fa";
 import { FaScroll } from "react-icons/fa";
 import { MdEditLocationAlt } from "react-icons/md";
+import { animate } from "framer-motion";
 
 interface Props {
   role: string;
@@ -59,6 +60,49 @@ const handleMouseLeave = () => {
   const toggleDropdown = (name: string) => {
     setOpenDropdown((prev) => (prev === name ? null : name));
   };
+
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const scrollContainerRef = useRef<HTMLUListElement>(null);
+
+  const checkScroll = useCallback(() => {
+    if (scrollContainerRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
+      setCanScrollLeft(scrollLeft > 0);
+      setCanScrollRight(Math.ceil(scrollLeft + clientWidth) < scrollWidth);
+    }
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(checkScroll, 100);
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [checkScroll, role]);
+
+  const scrollByAmount = (amount: number) => {
+  const container = scrollContainerRef.current;
+  
+  if (container) {
+    const start = container.scrollLeft;
+    const end = start + amount;
+
+    animate(start, end, {
+      type: "spring", //can also use tween too
+      stiffness: 50,   // Lower numbers = slower, gentler movement (Default is 100)
+      damping: 5,     // Controls the friction. Higher numbers = less bouncy
+      mass: 0.2,       // Makes the container feel heavier and glide longer
+      
+      onUpdate: (latestValue) => {
+        container.scrollLeft = latestValue;
+      }
+    });
+  }
+};
+
+
 
   useEffect(() => {
     const handleInteraction = (e: Event) => {
@@ -115,7 +159,19 @@ const handleMouseLeave = () => {
     <div className="pucc-menubar text-white p-2">
       <div className="container-fluid d-flex justify-content-between align-items-center">
         
-        <ul className="nav pucc-menu gap-3 flex-nowrap scrollable-navbar">
+        <div className="scroll-wrapper position-relative flex-grow-1" style={{ minWidth: 0, display: "flex", alignItems: "center" }}>
+          {canScrollLeft && (
+            <button className="scroll-arrow left" onClick={() => scrollByAmount(-200)}>
+              <FaChevronLeft size={"1em"} />
+              {/* <FaBackward size={"1em"} /> */}
+            </button>
+          )}
+          <ul 
+            className="nav pucc-menu gap-3 flex-nowrap scrollable-navbar w-100" 
+            ref={scrollContainerRef}
+            onScroll={checkScroll}
+            style={{ paddingLeft: canScrollLeft ? "36px" : "0", paddingRight: canScrollRight ? "36px" : "0", transition: "padding 0.3s ease" }}
+          >
 
           {role === "ADMIN" && (
             <>
@@ -939,7 +995,14 @@ const handleMouseLeave = () => {
               </li>
             </>
           )}
-        </ul>
+          </ul>
+          {canScrollRight && (
+            <button className="scroll-arrow right" onClick={() => scrollByAmount(200)}>
+              <FaChevronRight size={"1em"} />
+              {/* <FaForward size={"1em"} /> */}
+            </button>
+          )}
+        </div>
 
         <div className="d-flex align-items-center gap-3 flex-shrink-0 ms-3">
           <span>Welcome {username}</span>

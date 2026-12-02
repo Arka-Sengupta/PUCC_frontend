@@ -53,141 +53,124 @@ return (
 <div className="section-body">
 
   {/* card */}
-  <div id="card_comp" className="container mt-4">
+  <div id="card_comp" className="container-fluid mt-4 px-4">
     <div className="container mt-4 text-center">
       <h4 className="mb-4" id="issuePUCcol">
           <strong>PUC Center List</strong>
         </h4>
     </div>
-  <div className="row justify-content-center mt-4">
-    <div className="col-md-8">
+    
+    <div className="row justify-content-center mt-4">
+      <div className="col-xl-11 col-lg-12">
+        <div className="bg-white p-4 rounded-3 shadow border">
 
-      <div className="bg-white p-4 rounded-3 shadow-sm border">
+          {/* Filters */}
+          <div className="row mb-4">
+            <div className="col-md-6">
+              <label className="fw-medium">
+                State <span className="text-danger">*</span>
+              </label>
+              <select
+                className={`form-select ${errors.state ? "is-invalid" : ""}`}
+                value={selectedState}
+                onChange={(e) => {
+                  setSelectedState(e.target.value);
+                  handleChange(e);
+                }}
+                name="state"
+              >
+                <option value="">Select</option>
+                {States.map((state) => (
+                  <option key={state} value={state}>
+                    {state}
+                  </option>
+                ))}
+              </select>
+              {errors.state && (
+                <div className="invalid-feedback">{errors.state}</div>
+              )}
+            </div>
 
-        <div className="row">
-
-          <div className="col-md-6">
-            <label className="fw-medium">
-              State <span className="text-danger">*</span>
-            </label>
-
-            <select
-              className={`form-select ${errors.state ? "is-invalid" : ""}`}
-              value={selectedState}
-              onChange={(e) => {
-                setSelectedState(e.target.value);
-                handleChange(e);
-              }}
-              name="state"
-            >
-              <option value="">Select</option>
-              {States.map((state) => (
-                <option key={state} value={state}>
-                  {state}
-                </option>
-              ))}
-            </select>
-
-            {errors.state && (
-              <div className="invalid-feedback">{errors.state}</div>
-            )}
+            <div className="col-md-6">
+              <label className="fw-medium">
+                Select Office <span className="text-danger">*</span>
+              </label>
+              <select
+                className={`form-select ${errors.office_name ? "is-invalid" : ""}`}
+                name="office_name"
+                value={formData.office_name}
+                onChange={handleChange}
+              >
+                <option value="">Select</option>
+                <option>Office 1</option>
+                <option>Office 2</option>
+                <option>Office 3</option>
+                <option>Office 4</option>
+                <option>Office 5</option>
+              </select>
+              {errors.office_name && (
+                <div className="invalid-feedback">{errors.office_name}</div>
+              )}
+            </div>
           </div>
 
-          <div className="col-md-6">
-            <label className="fw-medium">
-              Select Office <span className="text-danger">*</span>
-            </label>
+          <hr className="my-4 text-muted" />
 
-            <select
-              className={`form-select ${errors.office_name ? "is-invalid" : ""}`}
-              name="office_name"
-              value={formData.office_name}
-              onChange={handleChange}
+          {/* Header & Export Button */}
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 className="mb-1 fw-semibold text-dark">Active PUC Center List</h5>
+              <p className="text-muted mb-0 small">List of all active PUC centers with their details</p>
+            </div>
+            <button 
+              className="btn btn-outline-danger d-flex align-items-center gap-2"
+              onClick={PucCenterList}
             >
-              <option value="">Select</option>
-              <option>Office 1</option>
-              <option>Office 2</option>
-              <option>Office 3</option>
-              <option>Office 4</option>
-              <option>Office 5</option>
-            </select>
+              <i className="bi bi-file-earmark-pdf fs-5"></i>
+              Export as PDF
+            </button>
+          </div>
 
-            {errors.office_name && (
-              <div className="invalid-feedback">{errors.office_name}</div>
-            )}
+          {/* Table */}
+          <div className="table-responsive">
+            <table className="table table-hover align-middle border">
+              <thead className="table-light">
+                <tr>
+                  <th>S. No.</th>
+                  <th>PUCC Center Code</th>
+                  <th>PUCC Authorized Name</th>
+                  <th>PUC Centre Address</th>
+                  <th>Vehicle Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                {currentRows.map((row,index) => (
+                  <tr key={row.id}>
+                    <td>{firstRowIndex + index + 1}</td>
+                    <td>{row.code}</td>
+                    <td>{row.name}</td>
+                    <td>{row.address}</td>
+                    <td>{row.type}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Pagination */}
+          <div className="mt-4 d-flex justify-content-center">
+            <Pagination 
+              currentPage={currentPage}
+              setCurrentPage={setcurrentPage}
+              totalPage={totalPage}
+            />
           </div>
 
         </div>
-
       </div>
     </div>
   </div>
-
-  <div className="row justify-content-center mt-4">
-    <div className="col-md-8 d-flex justify-content-between align-items-center p-3 border rounded bg-white shadow-sm">
-
-      <h5 className="mb-0">Active PUC Center List</h5>
-
-      <button 
-      className="btn btn-outline-danger d-flex align-items-center gap-2"
-      onClick={PucCenterList}
-      >
-        <i className="bi bi-file-earmark-pdf fs-5"></i>
-        Export as PDF
-      </button>
-
-    </div>
-  </div>
-
-<div className="row justify-content-center mt-4">
-  <div className="col-md-8">
-
-    <div className="bg-white p-4 rounded-3 shadow-sm border">
-
-      {/* title */}
-      <h5 className="fw-semibold mb-3">PUC Center Details</h5>
-
-      <div className="table-responsive">
-        <table className="table table-hover align-middle">
-          <thead className="table-light">
-            <tr>
-              <th>S. No.</th>
-              <th>PUCC Center Code</th>
-              <th>PUCC Authorized Name</th>
-              <th>PUC Centre Address</th>
-              <th>Vehicle Type</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            
-            {currentRows.map((row,index) => (
-              <tr key={row.id}>
-                <td>{firstRowIndex + index + 1}</td>
-                <td>{row.code}</td>
-                <td>{row.name}</td>
-                <td>{row.address}</td>
-                <td>{row.type}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-    </div>
-
-  </div>
 </div>
-<div>
-  <Pagination 
-  currentPage={currentPage}
-  setCurrentPage={setcurrentPage}
-  totalPage={totalPage}
-/>
-</div>
-</div>
-</div>
-
   );
 };
 export default PucCenterListPage;
